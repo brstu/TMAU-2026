@@ -4,6 +4,7 @@
 #include <iomanip>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -128,44 +129,41 @@ std::string readLine(const std::string& prompt, const std::string& fallback) {
 }
 
 /// Разобрать число с плавающей точкой без исключений.
-bool parseDouble(const std::string& text, double& result) {
+std::optional<double> parseDouble(const std::string& text) {
     if (text.empty()) {
-        return false;
+        return std::nullopt;
     }
 
     errno = 0;
     char* end = nullptr;
     const double value = std::strtod(text.c_str(), &end);
     if (errno == ERANGE || end == text.c_str() || *end != '\0') {
-        return false;
+        return std::nullopt;
     }
 
-    result = value;
-    return true;
+    return value;
 }
 
 /// Разобрать целое число без исключений.
-bool parseInteger(const std::string& text, long long& result) {
+std::optional<long long> parseInteger(const std::string& text) {
     if (text.empty()) {
-        return false;
+        return std::nullopt;
     }
 
     errno = 0;
     char* end = nullptr;
     const long long value = std::strtoll(text.c_str(), &end, 10);
     if (errno == ERANGE || end == text.c_str() || *end != '\0') {
-        return false;
+        return std::nullopt;
     }
 
-    result = value;
-    return true;
+    return value;
 }
 
 double readDouble(const std::string& prompt, double fallback) {
     const std::string line = readLine(prompt, std::to_string(fallback));
-    double value = 0.0;
-    if (parseDouble(line, value)) {
-        return value;
+    if (const auto value = parseDouble(line); value.has_value()) {
+        return *value;
     }
     std::cout << "Некорректное число, использую " << fallback << '\n';
     return fallback;
@@ -173,9 +171,8 @@ double readDouble(const std::string& prompt, double fallback) {
 
 int readInt(const std::string& prompt, int fallback, int low, int high) {
     const std::string line = readLine(prompt, std::to_string(fallback));
-    long long value = 0;
-    if (parseInteger(line, value) && value >= low && value <= high) {
-        return static_cast<int>(value);
+    if (const auto value = parseInteger(line); value && *value >= low && *value <= high) {
+        return static_cast<int>(*value);
     }
     std::cout << "Некорректный выбор, использую " << fallback << '\n';
     return fallback;
