@@ -8,6 +8,6 @@ StabilityAnalyzer::Roots StabilityAnalyzer::roots(double a1, double a2) {
 }
 bool StabilityAnalyzer::is_asymptotically_stable(double a1, double a2) {
     if (!std::isfinite(a1) || !std::isfinite(a2)) return false;
-    const auto r = roots(a1, a2);
+    const struct Roots r = roots(a1, a2);
     return std::abs(r.first) < 1.0 && std::abs(r.second) < 1.0;
 }

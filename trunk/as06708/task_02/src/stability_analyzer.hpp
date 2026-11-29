@@ -6,7 +6,11 @@
 // Характеристический полином z^2 - a1*z - a2.
 class StabilityAnalyzer {
 public:
-    using Roots = std::pair<std::complex<double>, std::complex<double>>;
+    struct Roots {
+        std::complex<double> first; 
+        std::complex<double> second;
+    };
+    static Roots rootsOf;
     static Roots roots(double a1, double a2);
     // True только при строгом |z_i| < 1 (асимптотическая устойчивость).
     static bool is_asymptotically_stable(double a1, double a2);
