@@ -15,7 +15,6 @@
     echo You have broken tests
     exit /b 1
  )
- set TESTS_RESULT=%errorlevel% 
  cd .. 
  type report\tests.txt 
   
@@ -26,16 +25,22 @@
  cmake --build build_cov || goto :error 
  cd build_cov
  ctest -C Debug --output-on-failure > ..\report\tests_coverage_build.txt 2>&1 --output-junit build_cov/test_report.xml
+ if errorlevel 1 (
+    echo You have broken test for coverage
+    exit /b 1
+ )
  cd ..
- gcovr -r . --filter src/ --object-directory build_cov --exclude src/main.cpp --txt report\coverage.txt --html-details report\coverage.html --print-summary 
-  
+ gcovr -r . -f src/ -f ../task_01/src -e "main[.]cpp" --html-details -o report/coverage.html
+ if errorlevel 1 (
+    echo You have broken Gcovr
+    exit /b 1
+ )
  echo. 
- if "%TESTS_RESULT%"=="0" (echo RESULT: ALL TESTS PASSED) else (echo RESULT: SOME TESTS FAILED, see report\tests.txt) 
- echo Reports: report\tests.txt, report\junit.xml, report\coverage.txt, report\coverage.html 
- pause 
- exit /b %TESTS_RESULT% 
+ echo Reports: report\tests.txt, report\junit.xml, report\coverage.txt, report\coverage.html
+ start report/coverage.html
+ exit /b 0
+ 
  :error 
  echo. 
  echo ERROR: a step failed. 
- pause 
  exit /b 1
