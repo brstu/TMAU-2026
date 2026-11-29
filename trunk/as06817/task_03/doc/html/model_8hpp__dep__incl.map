@@ -1,0 +1,13 @@
+<map id="src/model.hpp" name="src/model.hpp">
+<area shape="rect" id="Node000001" title="Абстрактный объект управления (Plant)." alt="" coords="278,5,381,32"/>
+<area shape="rect" id="Node000002" href="$control__system_8hpp.html" title="Замкнутая система регулирования и режимы симуляции." alt="" coords="5,80,163,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="271,39,128,82,126,77,273,34"/>
+<area shape="rect" id="Node000004" href="$diff__model_8hpp.html" title="Дифференциальное уравнение 3.5 (вариант 17, ЛР1)." alt="" coords="187,80,314,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="307,42,266,82,263,77,302,44"/>
+<area shape="rect" id="Node000005" href="$linear__model_8hpp.html" title="Линейная модель объекта 1.7 (вариант 17, ЛР1)." alt="" coords="339,80,480,107"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="355,40,398,80,393,79,354,45"/>
+<area shape="rect" id="Node000006" href="$nonlinear__model_8hpp.html" title="Нелинейная модель объекта 2.1 (вариант 17, ЛР1)." alt="" coords="504,80,666,107"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="389,34,543,79,538,80,388,39"/>
+<area shape="rect" id="Node000003" href="$csv__writer_8hpp.html" title="Экспорт результатов симуляции в CSV." alt="" coords="20,155,148,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,121,86,155,82,153,82,124"/>
+</map>
