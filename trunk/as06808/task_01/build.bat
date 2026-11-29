@@ -27,6 +27,16 @@ if not exist "%APP%" (
 "%APP%"
 
 echo.
+echo Building the plot for this run...
+where python >nul 2>nul
+if errorlevel 1 (
+    echo [i] Python not found, plot skipped.
+) else (
+    python tools\plot_results.py >nul 2>&1
+    if exist "doc\figures\result_run.png" start "" "doc\figures\result_run.png"
+)
+
+echo.
 pause
 exit /b 0
 

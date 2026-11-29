@@ -37,6 +37,10 @@ if errorlevel 1 (
 )
 
 echo.
+echo Opening figures...
+for %%F in ("doc\figures\*.png") do start "" "%%~fF"
+
+echo.
 echo Done. Figures: doc\figures
 pause
 exit /b 0

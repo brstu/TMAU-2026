@@ -62,6 +62,10 @@ def main() -> None:
             continue
         draw(csv_name, title, png_name)
 
+    # Результат интерактивного прогона (файл result.csv).
+    if (BASE / "result.csv").exists():
+        draw("result.csv", "Интерактивный прогон", "result_run.png")
+
 
 if __name__ == "__main__":
     main()

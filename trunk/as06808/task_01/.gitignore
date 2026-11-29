@@ -5,3 +5,4 @@ build-*/
 *.obj
 *.pdb
 *.ilk
+doc/figures/result_run.png
