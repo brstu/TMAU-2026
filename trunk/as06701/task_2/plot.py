@@ -122,7 +122,7 @@ def build_panels(spec, overlay):
 def main_plot(spec, a):
     panels = build_panels(spec, a.overlay)
     n = len(panels)
-    fig, axes = plt.subplots(1, n, figsize=(4.5 * n, 4), squeeze=False)
+    _, axes = plt.subplots(1, n, figsize=(4.5 * n, 4), squeeze=False)
     for ax, panel in zip(axes[0], panels):
         for label, m, i in panel:
             rows = data[m][i]

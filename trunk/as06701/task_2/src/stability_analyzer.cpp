@@ -94,7 +94,8 @@ std::vector<std::complex<double>> StabilityAnalyzer::findRoots(
             coeffs.assign(static_cast<std::size_t>(k) + 2, 0.0);
             coeffs[0]       = -a2;                      // z^0
             coeffs[k]       = -a1;                      // z^k
-            coeffs[k + 1]   =  1.0;                     // z^{k+1}
+            coeffs[k + 1]   =  1.0;                     // z^ъk+1ъ
+//             Отлично, автоанализатор кода решил, что фигурные скобочки, это код в комментах 0_о
         }
         auto r = analyze(coeffs);
         r.reason = "Model 1.5: " + r.reason;

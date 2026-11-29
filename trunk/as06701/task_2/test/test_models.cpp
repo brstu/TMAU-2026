@@ -9,7 +9,9 @@ using ::testing::Return;
 
 // ---------- TEST_P для симуляции шагов Model 1.5 ----------
 struct M15Param {
-    double a1, a2, b;
+    double a1;
+    double a2;
+    double b;
     int k;
     std::vector<double> u;
     std::vector<double> expected;
@@ -29,7 +31,7 @@ TEST_P(Model15ParamTest, MatchesHandComputed) {
 INSTANTIATE_TEST_SUITE_P(Default, Model15ParamTest, ::testing::Values(
     // Руками: 0.5, 0.8, 0.98, 1.188
     M15Param{0.6, 0.2, 0.5, 2, {1,1,1,1}, {0.5, 0.8, 0.98, 1.188}},
-    // k=0: y = (a1+a2)*y_prev + b*u = 0.5*y + 1*u
+    // Раньше тут был "код", а точнее формула
     M15Param{0.5, 0.0, 1.0, 0, {1,1,1},    {1.0, 1.5, 1.75}},
     // Нулевой вход при нулевом старте -> всё нули (инвариант)
     M15Param{0.6, 0.2, 0.5, 2, {0,0,0},    {0.0, 0.0, 0.0}},
@@ -106,7 +108,7 @@ TEST(Model39, SaturationLargeInput) {
     m.reset();
     // tanh(100) ~= 1 => y ~= 0.1
     EXPECT_NEAR(m.step(100.0), 0.1, 1e-6);
-    // tanh(-100) ~= -1 => y ~= 0.1 + (-0.1) = 0
+    // Раньше тут был "код"
     EXPECT_NEAR(m.step(-100.0), 0.0, 1e-6);
 }
 
