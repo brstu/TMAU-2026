@@ -5,15 +5,23 @@ cd /d "%~dp0"
 
 where cmake >nul 2>nul
 if errorlevel 1 (
-    echo [ERROR] CMake not found in PATH.
+    echo [ERROR] CMake not found.
+    echo Install it from https://cmake.org/download/ and enable
+    echo "Add CMake to the system PATH" during setup.
+    echo Russian guide: trunk\as06808\SETUP_AND_RUN.md
     goto :fail
 )
 
-echo [1/4] Configure...
+echo [1/4] Building...
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-if errorlevel 1 goto :fail
-
-echo [2/4] Build...
+if errorlevel 1 (
+    echo.
+    echo [ERROR] CMake configuration failed. C++ compiler is probably missing.
+    echo Install Visual Studio Build Tools with the
+    echo "Desktop development with C++" workload.
+    echo Russian guide: trunk\as06808\SETUP_AND_RUN.md
+    goto :fail
+)
 cmake --build build --config Release --parallel
 if errorlevel 1 goto :fail
 
@@ -24,29 +32,33 @@ if not exist "%APP%" (
     goto :fail
 )
 
-echo [3/4] Demo scenarios...
+echo.
+echo [2/4] Demo scenarios...
 "%APP%" --demo
 if errorlevel 1 goto :fail
 
-echo [4/4] Plots...
+echo.
+echo [3/4] Building plots...
 where python >nul 2>nul
 if errorlevel 1 (
     echo [i] Python not found, plots skipped.
-) else (
-    python tools\plot_results.py
+    echo     Install Python with "Add python.exe to PATH".
+    goto :skip
 )
+python tools\plot_results.py
 
 echo.
-echo Opening figures...
+echo [4/4] Opening figures...
 for %%F in ("doc\figures\*.png") do start "" "%%~fF"
 
+:skip
 echo.
-echo Done. Figures: doc\figures
+echo Done. Figures are in doc\figures
 pause
 exit /b 0
 
 :fail
 echo.
-echo FAILED: see messages above.
+echo Failed. Russian guide: trunk\as06808\SETUP_AND_RUN.md
 pause
 exit /b 1
