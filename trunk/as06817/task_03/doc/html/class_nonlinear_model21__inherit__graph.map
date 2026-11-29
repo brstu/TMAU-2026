@@ -1,0 +1,5 @@
+<map id="NonlinearModel21" name="NonlinearModel21">
+<area shape="rect" id="Node000001" title="Нелинейная модель 2.1: y[t+1] = a*y[t] &#45; b*y[t&#45;1]^2 + c*u[t] + d*sin(u[t&#45;1])." alt="" coords="5,80,131,107"/>
+<area shape="rect" id="Node000002" href="$class_model.html" title="Интерфейс объекта управления, доставшегося по варианту 17 из ЛР №1." alt="" coords="40,5,96,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,46,71,80,65,79,66,50"/>
+</map>
