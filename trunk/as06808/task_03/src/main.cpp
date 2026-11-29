@@ -156,9 +156,9 @@ int runInteractive() {
     const std::unique_ptr<IPlant> plant = makePlant(plantKind);
 
     PidGains gains;
-    gains.kp = readDouble("Kp", 2.0);
+    gains.kp = readDouble("Kp", 0.8);
     gains.ki = readDouble("Ki", 0.6);
-    gains.kd = readDouble("Kd", 0.02);
+    gains.kd = readDouble("Kd", 0.1);
 
     SimulationConfig config;
     config.setpoint = readDouble("Заданное значение y*", 1.0);

@@ -73,6 +73,19 @@ echo  Tests:   build\test_report.txt
 echo  Docs:    doc\html\index.html
 echo  Figures: doc\figures
 echo ============================================================
+
+echo.
+echo [6/6] Launching the application...
+set "APP=build\src\Debug\as06808_task03_app.exe"
+if not exist "%APP%" set "APP=build\src\as06808_task03_app.exe"
+if not exist "%APP%" (
+    echo [i] Application not found, skipping launch.
+) else (
+    "%APP%"
+)
+
+echo.
+pause
 exit /b 0
 
 :fail
