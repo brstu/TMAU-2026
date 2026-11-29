@@ -10,6 +10,9 @@ echo ============================================================
 where cmake >nul 2>nul
 if errorlevel 1 (
     echo [ERROR] CMake not found in PATH.
+    echo Install it from https://cmake.org/download/ and enable
+    echo "Add CMake to the system PATH" during setup.
+    echo Russian guide: trunk\as06808\SETUP_AND_RUN.md
     goto :fail
 )
 
@@ -92,5 +95,6 @@ exit /b 0
 echo.
 echo ============================================================
 echo  FAILED: see messages above
+echo  Russian guide: trunk\as06808\SETUP_AND_RUN.md
 echo ============================================================
 exit /b 1
