@@ -3,7 +3,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ========================================
-echo LAB 2 - AUTOMATED TESTING
+echo PR 2 - AUTOMATED TESTING
 echo ========================================
 
 echo.
