@@ -5,7 +5,7 @@
 // ---------------------------------------------------------------- LinearPlant
 
 LinearPlant::LinearPlant(double a1, double a2, double b1, double b2)
-    : a1_(a1), a2_(a2), b1_(b1), b2_(b2), y_(0.0), yPrev_(0.0), uPrev_(0.0) {}
+    : a1_(a1), a2_(a2), b1_(b1), b2_(b2) {}
 
 void LinearPlant::reset(double y0) {
     y_ = y0;
@@ -40,7 +40,7 @@ double LinearPlant::staticGain() const {
 // ------------------------------------------------------------ SaturationPlant
 
 SaturationPlant::SaturationPlant(double a, double b, double uMin, double uMax)
-    : a_(a), b_(b), uMin_(uMin), uMax_(uMax), y_(0.0) {}
+    : a_(a), b_(b), uMin_(uMin), uMax_(uMax) {}
 
 void SaturationPlant::reset(double y0) {
     y_ = y0;
@@ -71,7 +71,7 @@ double SaturationPlant::saturate(double u, double uMin, double uMax) {
 
 // ----------------------------------------------------------------- CubicPlant
 
-CubicPlant::CubicPlant(double a, double b, double dt) : a_(a), b_(b), dt_(dt), y_(0.0) {}
+CubicPlant::CubicPlant(double a, double b, double dt) : a_(a), b_(b), dt_(dt) {}
 
 void CubicPlant::reset(double y0) {
     y_ = y0;

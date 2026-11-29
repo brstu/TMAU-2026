@@ -27,9 +27,9 @@ private:
     double b1_;
     double b2_;
 
-    double y_;
-    double yPrev_;
-    double uPrev_;
+    double y_ = 0.0;
+    double yPrev_ = 0.0;
+    double uPrev_ = 0.0;
 };
 
 /**
@@ -54,7 +54,7 @@ private:
     double uMin_;
     double uMax_;
 
-    double y_;
+    double y_ = 0.0;
 };
 
 /**
@@ -77,5 +77,5 @@ private:
     double b_;
     double dt_;
 
-    double y_;
+    double y_ = 0.0;
 };

@@ -1,8 +1,7 @@
 #include "PidController.h"
 
 PidController::PidController(PidGains gains, double dt, double uMin, double uMax)
-    : gains_(gains), dt_(dt), uMin_(uMin), uMax_(uMax),
-      integral_(0.0), previousError_(0.0), lastOutput_(0.0), hasPrevious_(false) {}
+    : gains_(gains), dt_(dt), uMin_(uMin), uMax_(uMax) {}
 
 void PidController::reset() {
     integral_ = 0.0;

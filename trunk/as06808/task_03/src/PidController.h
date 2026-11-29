@@ -60,8 +60,8 @@ private:
     double uMin_;
     double uMax_;
 
-    double integral_;
-    double previousError_;
-    double lastOutput_;
-    bool hasPrevious_;
+    double integral_ = 0.0;
+    double previousError_ = 0.0;
+    double lastOutput_ = 0.0;
+    bool hasPrevious_ = false;
 };

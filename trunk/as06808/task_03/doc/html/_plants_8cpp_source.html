@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_plants_8cpp_s
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
 <div class="foldopen" id="foldopen00007" data-start="{" data-end="}">
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="class_linear_plant.html#a682ac7e29474cb00254e76f716ed7fc6">    7</a></span><a class="code hl_function" href="class_linear_plant.html#a682ac7e29474cb00254e76f716ed7fc6">LinearPlant::LinearPlant</a>(<span class="keywordtype">double</span> a1, <span class="keywordtype">double</span> a2, <span class="keywordtype">double</span> b1, <span class="keywordtype">double</span> b2)</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    : a1_(a1), a2_(a2), b1_(b1), b2_(b2), y_(0.0), yPrev_(0.0), uPrev_(0.0) {}</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    : a1_(a1), a2_(a2), b1_(b1), b2_(b2) {}</div>
 </div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
 <div class="foldopen" id="foldopen00010" data-start="{" data-end="}">
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_plants_8cpp_s
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
 <div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="class_saturation_plant.html#a756d8d372cbfd1b361162a3a66208859">   42</a></span><a class="code hl_function" href="class_saturation_plant.html#a756d8d372cbfd1b361162a3a66208859">SaturationPlant::SaturationPlant</a>(<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b, <span class="keywordtype">double</span> uMin, <span class="keywordtype">double</span> uMax)</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    : a_(a), b_(b), uMin_(uMin), uMax_(uMax), y_(0.0) {}</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    : a_(a), b_(b), uMin_(uMin), uMax_(uMax) {}</div>
 </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
 <div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_plants_8cpp_s
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="comment">// ----------------------------------------------------------------- CubicPlant</span></div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="class_cubic_plant.html#a75a9a11cc2daa7c44fb7220ffa97e5c9">   74</a></span><a class="code hl_function" href="class_cubic_plant.html#a75a9a11cc2daa7c44fb7220ffa97e5c9">CubicPlant::CubicPlant</a>(<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b, <span class="keywordtype">double</span> dt) : a_(a), b_(b), dt_(dt), y_(0.0) {}</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="class_cubic_plant.html#a75a9a11cc2daa7c44fb7220ffa97e5c9">   74</a></span><a class="code hl_function" href="class_cubic_plant.html#a75a9a11cc2daa7c44fb7220ffa97e5c9">CubicPlant::CubicPlant</a>(<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b, <span class="keywordtype">double</span> dt) : a_(a), b_(b), dt_(dt) {}</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
 <div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="class_cubic_plant.html#ac9642a90f9a1178c5142d6de24e6cee0">   76</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_cubic_plant.html#ac9642a90f9a1178c5142d6de24e6cee0">CubicPlant::reset</a>(<span class="keywordtype">double</span> y0) {</div>

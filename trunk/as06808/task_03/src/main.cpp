@@ -1,8 +1,9 @@
+#include <cerrno>
 #include <cstddef>
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <memory>
-#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -126,24 +127,55 @@ std::string readLine(const std::string& prompt, const std::string& fallback) {
     return line;
 }
 
+/// Разобрать число с плавающей точкой без исключений.
+bool parseDouble(const std::string& text, double& result) {
+    if (text.empty()) {
+        return false;
+    }
+
+    errno = 0;
+    char* end = nullptr;
+    const double value = std::strtod(text.c_str(), &end);
+    if (errno == ERANGE || end == text.c_str() || *end != '\0') {
+        return false;
+    }
+
+    result = value;
+    return true;
+}
+
+/// Разобрать целое число без исключений.
+bool parseInteger(const std::string& text, long long& result) {
+    if (text.empty()) {
+        return false;
+    }
+
+    errno = 0;
+    char* end = nullptr;
+    const long long value = std::strtoll(text.c_str(), &end, 10);
+    if (errno == ERANGE || end == text.c_str() || *end != '\0') {
+        return false;
+    }
+
+    result = value;
+    return true;
+}
+
 double readDouble(const std::string& prompt, double fallback) {
     const std::string line = readLine(prompt, std::to_string(fallback));
-    try {
-        return std::stod(line);
-    } catch (const std::exception&) {
-        std::cout << "Некорректное число, использую " << fallback << '\n';
-        return fallback;
+    double value = 0.0;
+    if (parseDouble(line, value)) {
+        return value;
     }
+    std::cout << "Некорректное число, использую " << fallback << '\n';
+    return fallback;
 }
 
 int readInt(const std::string& prompt, int fallback, int low, int high) {
     const std::string line = readLine(prompt, std::to_string(fallback));
-    try {
-        const int value = std::stoi(line);
-        if (value >= low && value <= high) {
-            return value;
-        }
-    } catch (const std::exception&) {
+    long long value = 0;
+    if (parseInteger(line, value) && value >= low && value <= high) {
+        return static_cast<int>(value);
     }
     std::cout << "Некорректный выбор, использую " << fallback << '\n';
     return fallback;
@@ -164,8 +196,8 @@ int runInteractive() {
     config.setpoint = readDouble("Заданное значение y*", 1.0);
     config.initialOutput = readDouble("Начальное значение y0", 0.0);
 
-    const int mode = readInt("Режим: 1 - фиксированное n, 2 - до |e| <= eps", 1, 1, 2);
-    if (mode == 1) {
+    if (const int mode = readInt("Режим: 1 - фиксированное n, 2 - до |e| <= eps", 1, 1, 2);
+        mode == 1) {
         config.maxSteps = static_cast<std::size_t>(readInt("Число шагов n", 100, 1, 100000));
     } else {
         config.stopWhenSettled = true;
@@ -180,8 +212,7 @@ int runInteractive() {
     printTable(result);
     printSummary("Результат", result);
 
-    const std::string path = "result_control.csv";
-    if (CsvLogger::save(path, result.samples)) {
+    if (const std::string path = "result_control.csv"; CsvLogger::save(path, result.samples)) {
         std::cout << "Протокол сохранён: " << path << '\n';
     }
 
