@@ -141,7 +141,7 @@ static void parseModelsArg(Config& c, std::string_view v) {
         tok = tok.substr(first, last - first + 1);
 
         if (tok != "15" && tok != "27" && tok != "39") {
-            std::cerr << "Unknown model: " << tok << "\n";
+            std::cerr << "Unknown model: " << "\n";
             std::exit(1);
         }
 
@@ -150,6 +150,43 @@ static void parseModelsArg(Config& c, std::string_view v) {
 
     if (c.models.empty()) {
         std::cerr << "--models list is empty\n";
+        std::exit(1);
+    }
+}
+
+/**
+ * @brief ...
+ *
+ * @param c p_c:...
+ * @param v p_v:...
+ */
+static void parseInputArg(Config& c, std::string_view v) {
+    c.inputs.clear();
+    std::stringstream ss{std::string(v)};
+    std::string tok;
+    while (std::getline(ss, tok, ',')) {
+        const auto first = tok.find_first_not_of(" \t");
+        const auto last  = tok.find_last_not_of(" \t");
+        if (first == std::string::npos) continue;
+        tok = tok.substr(first, last - first + 1);
+
+        if (tok == "all") {
+            c.inputs.insert(InputType::Step);
+            c.inputs.insert(InputType::Impulse);
+            c.inputs.insert(InputType::Harmonic);
+        } else if (tok == "step") {
+            c.inputs.insert(InputType::Step);
+        } else if (tok == "impulse") {
+            c.inputs.insert(InputType::Impulse);
+        } else if (tok == "harmonic") {
+            c.inputs.insert(InputType::Harmonic);
+        } else {
+            std::cerr << "Unknown --input value.\n";
+            std::exit(1);
+        }
+    }
+    if (c.inputs.empty()) {
+        std::cerr << "--input list is empty\n";
         std::exit(1);
     }
 }
@@ -217,39 +254,7 @@ static Config parseArgs(int argc, char** argv) {
                 parseModelsArg(c, v);
             } else if (a == "--input") {
                 // Разбираем список входов через запятую.
-                c.inputs.clear();
-
-                std::stringstream ss{std::string(v)};
-                std::string tok;
-
-                while (std::getline(ss, tok, ',')) {
-                    const auto first = tok.find_first_not_of(" \t");
-                    const auto last  = tok.find_last_not_of(" \t");
-                    if (first == std::string::npos) {
-                        continue;
-                    }
-                    tok = tok.substr(first, last - first + 1);
-
-                    if (tok == "all") {
-                        c.inputs.insert(InputType::Step);
-                        c.inputs.insert(InputType::Impulse);
-                        c.inputs.insert(InputType::Harmonic);
-                    } else if (tok == "step") {
-                        c.inputs.insert(InputType::Step);
-                    } else if (tok == "impulse") {
-                        c.inputs.insert(InputType::Impulse);
-                    } else if (tok == "harmonic") {
-                        c.inputs.insert(InputType::Harmonic);
-                    } else {
-                        std::cerr << "Unknown --input value: " << tok << "\n";
-                        std::exit(1);
-                    }
-                }
-
-                if (c.inputs.empty()) {
-                    std::cerr << "--input list is empty\n";
-                    std::exit(1);
-                }
+                parseInputArg(c, v);
             } else {
                 const auto it = setters.find(a);
                 if (it == setters.end()) {
@@ -330,20 +335,15 @@ int main(int argc, char** argv) {
     // Декартово произведение: для каждого входа - независимый прогон
     // всех выбранных моделей. Модели не связаны друг с другом.
     for (InputType inputType : cfg.inputs) {
-        std::vector<std::unique_ptr<Model>> models;
+        auto createModels = [&]() {
+            std::vector<std::unique_ptr<Model>> m;
+            if (cfg.models.count("15")) m.push_back(std::make_unique<Model15>(cfg.m15_a1, cfg.m15_a2, cfg.m15_b, cfg.m15_k));
+            if (cfg.models.count("27")) m.push_back(std::make_unique<Model27>(cfg.m27_a, cfg.m27_b, cfg.m27_eps));
+            if (cfg.models.count("39")) m.push_back(std::make_unique<Model39>(cfg.m39_b, cfg.m39_dt));
+            return m;
+        };
 
-        if (cfg.models.count("15")) {
-            models.push_back(std::make_unique<Model15>(
-                cfg.m15_a1, cfg.m15_a2, cfg.m15_b, cfg.m15_k));
-        }
-        if (cfg.models.count("27")) {
-            models.push_back(std::make_unique<Model27>(
-                cfg.m27_a, cfg.m27_b, cfg.m27_eps));
-        }
-        if (cfg.models.count("39")) {
-            models.push_back(std::make_unique<Model39>(
-                cfg.m39_b, cfg.m39_dt));
-        }
+        auto models = createModels();
 
         for (const auto& m : models) {
             m->reset();

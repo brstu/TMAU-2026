@@ -9,11 +9,11 @@ CPP_ARGS=()
 PY_ARGS=()
 SEP="cpp"
 for arg in "$@"; do
-    if [ "$SEP" = "cpp" ] && [ "$arg" = "--" ]; then
+    if [[ "$SEP" = "cpp" ]] && [[ "$arg" = "--" ]]; then
         SEP="py"
         continue
     fi
-    if [ "$SEP" = "cpp" ]; then
+    if [[ "$SEP" = "cpp" ]]; then
         CPP_ARGS+=("$arg")
     else
         PY_ARGS+=("$arg")
@@ -24,7 +24,7 @@ done
 # и запускать plot.py на старом output.csv смысла нет.
 
 for arg in ${CPP_ARGS[@]+"${CPP_ARGS[@]}"}; do
-    if [ "$arg" = "--help" ] || [ "$arg" = "-h" ]; then
+    if [[ "$arg" = "--help" ]] || [[ "$arg" = "-h" ]]; then
         echo ">>> --help/-h detected in C++ args; building and showing help only."
         mkdir -p build
         cd build
@@ -62,7 +62,7 @@ echo ">>> C++ args: ${CPP_ARGS[*]:-<none>}"
 CSV="output.csv"
 prev=""
 for arg in ${CPP_ARGS[@]+"${CPP_ARGS[@]}"}; do
-    if [ "$prev" = "--out" ]; then
+    if [[ "$prev" = "--out" ]]; then
         CSV="$arg"
     fi
     prev="$arg"

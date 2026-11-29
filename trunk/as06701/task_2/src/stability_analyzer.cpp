@@ -15,7 +15,7 @@ namespace {
         }
         return result;
                                   }
-} // namespace
+}
 
 std::vector<std::complex<double>> StabilityAnalyzer::findRoots(
     const std::vector<double>& coeffs) {
@@ -37,14 +37,21 @@ std::vector<std::complex<double>> StabilityAnalyzer::findRoots(
         z[i] = std::pow(base, i + 1);
     }
 
+
+// Вынес. чтобы не жаловалось на вложенностиь
+    auto computeDenom = [&](int i) {
+        std::complex<double> d = 1.0;
+        for (int j = 0; j < n; ++j) {
+            if (i != j) d *= (z[i] - z[j]);
+        }
+        return d;
+    };
+
     // Итерации Дюрана–Кернера.
     for (int iter = 0; iter < 2000; ++iter) {
         double maxDelta = 0.0;
         for (int i = 0; i < n; ++i) {
-            std::complex<double> denom = 1.0;
-            for (int j = 0; j < n; ++j) {
-                if (i != j) denom *= (z[i] - z[j]);
-            }
+            std::complex<double> denom = computeDenom(i);
             if (std::abs(denom) < 1e-30) continue;
             const std::complex<double> delta = evalPoly(c, z[i]) / denom;
             z[i] -= delta;

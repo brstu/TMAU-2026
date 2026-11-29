@@ -1,4 +1,3 @@
-import csv
 import sys
 import argparse
 from collections import defaultdict
@@ -120,27 +119,7 @@ def build_panels(spec, overlay):
         return [[(f"{m}/{i}", m, i) for m, ins in spec for i in ins]]
     return [[(i, m, i) for i in ins] for m, ins in spec]
 
-
-def main():
-    a = parse_args()
-    data = load(a.csv)
-    if not data:
-        sys.exit(f"No data in {a.csv}")
-
-    if a.plots:
-        spec = build_spec(data, a.plots)
-    else:
-        spec = [(m, [i for i in INPUTS_ORDER if i in data[m]])
-                for m in sorted(data)]
-
-    if not spec:
-        sys.exit("[error] no plots matched")
-
-    if not a.no_tables:
-        for m, ins in spec:
-            for i in ins:
-                print_table(m, i, data[m][i])
-
+def main_plot(spec, a):
     panels = build_panels(spec, a.overlay)
     n = len(panels)
     fig, axes = plt.subplots(1, n, figsize=(4.5 * n, 4), squeeze=False)
@@ -166,6 +145,29 @@ def main():
             plt.show()
         except Exception as e:
             print(f"No window: {e}. See {a.png}")
+
+
+def main():
+    a = parse_args()
+    data = load(a.csv)
+    if not data:
+        sys.exit(f"No data in {a.csv}")
+
+    if a.plots:
+        spec = build_spec(data, a.plots)
+    else:
+        spec = [(m, [i for i in INPUTS_ORDER if i in data[m]])
+                for m in sorted(data)]
+
+    if not spec:
+        sys.exit("[error] no plots matched")
+
+    if not a.no_tables:
+        for m, ins in spec:
+            for i in ins:
+                print_table(m, i, data[m][i])
+    main_plot(spec, a)
+
 
 
 if __name__ == "__main__":
