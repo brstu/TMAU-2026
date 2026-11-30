@@ -80,9 +80,10 @@ private:
     double b1_;
     double b2_;
     double yCurr_;
-    double uPrev1_;
-    double uPrev2_;
+    double uPrev1_{0.0};
+    double uPrev2_{0.0};
 };
+
 
 /**
  * @class NonlinearCosLogPlant24

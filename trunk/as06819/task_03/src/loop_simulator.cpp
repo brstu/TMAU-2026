@@ -35,6 +35,18 @@ void validateConfig(const SimulationConfig& cfg) {
     }
 }
 
+bool isSteadyReached(const SimulationConfig& cfg, double errCurr, int& consecutiveInBand) noexcept {
+    if (cfg.mode != SimulationMode::SteadyTolerance) {
+        return false;
+    }
+    if (std::abs(errCurr) <= cfg.tolerance) {
+        ++consecutiveInBand;
+        return consecutiveInBand >= cfg.steadyHoldSteps;
+    }
+    consecutiveInBand = 0;
+    return false;
+}
+
 } // namespace
 
 ClosedLoopSimulator::ClosedLoopSimulator(IControlledPlant& plant, IncrementalPid& regulator) noexcept
@@ -65,18 +77,7 @@ std::vector<LoopRecord> ClosedLoopSimulator::run(const SimulationConfig& config)
             uCurr
         });
 
-        if (config.mode == SimulationMode::SteadyTolerance) {
-            if (std::abs(errCurr) <= config.tolerance) {
-                ++consecutiveInBand;
-                if (consecutiveInBand >= config.steadyHoldSteps) {
-                    break;
-                }
-            } else {
-                consecutiveInBand = 0;
-            }
-        }
-
-        if (step == config.maxSteps) {
+        if (step == config.maxSteps || isSteadyReached(config, errCurr, consecutiveInBand)) {
             break;
         }
 

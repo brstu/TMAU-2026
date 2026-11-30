@@ -2,6 +2,8 @@ import csv
 from pathlib import Path
 import matplotlib.pyplot as plt
 
+TIME_AXIS_LABEL = "Время t, с"
+
 
 def read_trace(csv_path: Path):
     with csv_path.open("r", encoding="utf-8") as f:
@@ -30,7 +32,7 @@ def plot_tuning_stages(data_dir: Path, img_dir: Path):
     ax1.grid(True)
     ax1.legend()
 
-    ax2.set_xlabel("Время t, с")
+    ax2.set_xlabel(TIME_AXIS_LABEL)
     ax2.set_ylabel("Управление u(t)")
     ax2.grid(True)
     ax2.legend()
@@ -58,7 +60,7 @@ def plot_different_setpoints(data_dir: Path, img_dir: Path):
     ax1.grid(True)
     ax1.legend()
 
-    ax2.set_xlabel("Время t, с")
+    ax2.set_xlabel(TIME_AXIS_LABEL)
     ax2.set_ylabel("Управление u(t)")
     ax2.grid(True)
     ax2.legend()
@@ -71,20 +73,20 @@ def plot_different_setpoints(data_dir: Path, img_dir: Path):
 def plot_plant_comparison(data_dir: Path, img_dir: Path):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
-    t1, w1, y1, u1 = read_trace(data_dir / "model110_mode_b.csv")
+    t1, w1, y1, _ = read_trace(data_dir / "model110_mode_b.csv")
     ax1.plot(t1, y1, label="Выход y(t)", color="#2980b9", linewidth=2)
     ax1.plot(t1, w1, "--", label="Уставка w = 50", color="black")
     ax1.set_title(f"Модель 1.10 (Режим Б: останов на t={t1[-1]:.0f} с, |e|<=0.05)")
-    ax1.set_xlabel("Время t, с")
+    ax1.set_xlabel(TIME_AXIS_LABEL)
     ax1.set_ylabel("y(t)")
     ax1.grid(True)
     ax1.legend()
 
-    t2, w2, y2, u2 = read_trace(data_dir / "model24_pid.csv")
+    t2, w2, y2, _ = read_trace(data_dir / "model24_pid.csv")
     ax2.plot(t2, y2, label="Выход y(t)", color="#8e44ad", linewidth=2)
     ax2.plot(t2, w2, "--", label="Уставка w = 35", color="black")
     ax2.set_title("Нелинейная модель 2.4 с ПИД-регулятором")
-    ax2.set_xlabel("Время t, с")
+    ax2.set_xlabel(TIME_AXIS_LABEL)
     ax2.set_ylabel("y(t)")
     ax2.grid(True)
     ax2.legend()

@@ -7,6 +7,7 @@
 #include "pid_regulator.hpp"
 #include "plant_models.hpp"
 
+#include <array>
 #include <cmath>
 #include <filesystem>
 #include <iomanip>
@@ -109,14 +110,16 @@ int runDemoSuite() {
     // 1. Этапы настройки регулятора (П -> ПИ -> ПИД) на дифференциальном объекте 3.8 (уставка 60 C)
     lab03::DifferentialQuadraticPlant38 thermalPlant(0.15, 0.002, 0.8, 20.0);
 
-    const struct {
+       struct TuningStage {
         const char* file;
         lab03::PidGains gains;
-    } tuningStages[] = {
+    };
+    const std::array<TuningStage, 3> tuningStages{{
         {"data/tune_p.csv",   {1.2, 0.0,  0.0,  0.0, 100.0}},
         {"data/tune_pi.csv",  {1.2, 0.35, 0.0,  0.0, 100.0}},
         {"data/tune_pid.csv", {1.5, 0.45, 0.25, 0.0, 100.0}}
-    };
+    }};
+
 
     for (const auto& stage : tuningStages) {
         lab03::IncrementalPid pid(stage.gains);
