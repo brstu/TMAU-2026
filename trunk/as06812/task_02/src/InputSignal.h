@@ -31,7 +31,7 @@ class FunctionSignal : public ISignalSource
 public:
     using Callback = std::function<double(int)>;
 
-    explicit FunctionSignal(Callback fn);
+    explicit FunctionSignal(const Callback& fn);
     double getValue(int t) const override;
 
 private:
