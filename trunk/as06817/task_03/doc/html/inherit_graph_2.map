@@ -1,0 +1,9 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$class_model.html" title="Интерфейс объекта управления, доставшегося по варианту 17 из ЛР №1." alt="" coords="5,56,62,83"/>
+<area shape="rect" id="Node000001" href="$class_diff_model35.html" title="Модель 3.5 — дифференциальное уравнение с синусоидальной нелинейностью: dy/dt = b*sin(u)." alt="" coords="127,5,218,32"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="75,52,136,30,132,35,77,56"/>
+<area shape="rect" id="Node000002" href="$class_linear_model17.html" title="Линейная модель 1.7 — авторегрессионная со вторым порядком по входу: y[t+1] = a*y[t] + b1*u[t] + b2*u..." alt="" coords="120,56,225,83"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="76,67,122,68,117,71,77,72"/>
+<area shape="rect" id="Node000003" href="$class_nonlinear_model21.html" title="Нелинейная модель 2.1: y[t+1] = a*y[t] &#45; b*y[t&#45;1]^2 + c*u[t] + d*sin(u[t&#45;1])." alt="" coords="110,107,235,133"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="76,82,136,105,132,108,75,87"/>
+</map>
