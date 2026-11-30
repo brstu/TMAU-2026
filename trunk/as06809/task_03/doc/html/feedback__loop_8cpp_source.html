@@ -1,0 +1,259 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 16): Исходный файл src/feedback_loop.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 16)<span id="projectnumber">&#160;as06809</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.6, 2.10, 3.4)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('feedback__loop_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">feedback_loop.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="feedback__loop_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="feedback__loop_8hpp.html">feedback_loop.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;fstream&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;iomanip&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacevar16__sau.html">var16_sau</a> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">constexpr</span> <span class="keywordtype">int</span> kHardIterationCap = 200000;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keywordtype">void</span> checkOptions(<span class="keyword">const</span> <a class="code hl_struct" href="structvar16__sau_1_1_engine_options.html">EngineOptions</a>&amp; opt) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">if</span> (!std::isfinite(opt.setpoint) || !std::isfinite(opt.initialOutput)) {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classvar16__sau_1_1_model_domain_exception.html">ModelDomainException</a>(<span class="stringliteral">&quot;Уставка и начальное значение должны быть конечными числами.&quot;</span>);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    }</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">if</span> (!std::isfinite(opt.timeStep) || opt.timeStep &lt;= 0.0) {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classvar16__sau_1_1_model_domain_exception.html">ModelDomainException</a>(<span class="stringliteral">&quot;Шаг квантования delta_t должен быть строго положительным.&quot;</span>);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    }</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">if</span> (opt.maxIterations &lt; 1 || opt.maxIterations &gt; kHardIterationCap) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classvar16__sau_1_1_model_domain_exception.html">ModelDomainException</a>(<span class="stringliteral">&quot;Число тактов должно находиться в диапазоне [1; 200000].&quot;</span>);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    }</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">if</span> (opt.rule == <a class="code hl_enumvalue" href="namespacevar16__sau.html#a2f3549d4bc8330ed392601f804d960b4aad38b860bd48eb12c1f6736ae4efe73f">TerminationRule::ErrorTolerance</a>) {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keywordflow">if</span> (!std::isfinite(opt.epsilon) || opt.epsilon &lt;= 0.0) {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="classvar16__sau_1_1_model_domain_exception.html">ModelDomainException</a>(<span class="stringliteral">&quot;Допуск установившегося режима epsilon должен быть &gt; 0.&quot;</span>);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        }</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">if</span> (opt.confirmTicks &lt; 1) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="classvar16__sau_1_1_model_domain_exception.html">ModelDomainException</a>(<span class="stringliteral">&quot;Число тактов подтверждения установившегося режима должно быть &gt;= 1.&quot;</span>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        }</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keywordtype">bool</span> reachedSteadyZone(<span class="keyword">const</span> <a class="code hl_struct" href="structvar16__sau_1_1_engine_options.html">EngineOptions</a>&amp; opt, <span class="keywordtype">double</span> errorVal, <span class="keywordtype">int</span>&amp; streakCount) <span class="keyword">noexcept</span> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">if</span> (opt.rule != <a class="code hl_enumvalue" href="namespacevar16__sau.html#a2f3549d4bc8330ed392601f804d960b4aad38b860bd48eb12c1f6736ae4efe73f">TerminationRule::ErrorTolerance</a>) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">if</span> (std::abs(errorVal) &lt;= opt.epsilon) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        ++streakCount;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">return</span> streakCount &gt;= opt.confirmTicks;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    streakCount = 0;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classvar16__sau_1_1_feedback_loop_engine.html#ae0f7b8e792fc4611a0277f58c60cafa1">   52</a></span><a class="code hl_function" href="classvar16__sau_1_1_feedback_loop_engine.html#ae0f7b8e792fc4611a0277f58c60cafa1">FeedbackLoopEngine::FeedbackLoopEngine</a>(<a class="code hl_class" href="classvar16__sau_1_1_dynamic_plant_base.html">DynamicPlantBase</a>&amp; plant, <a class="code hl_class" href="classvar16__sau_1_1_discrete_pid_controller.html">DiscretePidController</a>&amp; pid) noexcept</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    : <a class="code hl_variable" href="classvar16__sau_1_1_feedback_loop_engine.html#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a>(plant), <a class="code hl_variable" href="classvar16__sau_1_1_feedback_loop_engine.html#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">pid_</a>(pid) {}</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classvar16__sau_1_1_feedback_loop_engine.html#ad260f9b4571a4d1e2789941d3e15be91">   55</a></span>std::vector&lt;CycleTelemetry&gt; <a class="code hl_function" href="classvar16__sau_1_1_feedback_loop_engine.html#ad260f9b4571a4d1e2789941d3e15be91">FeedbackLoopEngine::runLoop</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structvar16__sau_1_1_engine_options.html">EngineOptions</a>&amp; options) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    checkOptions(options);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <a class="code hl_variable" href="classvar16__sau_1_1_feedback_loop_engine.html#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a>.<a class="code hl_function" href="classvar16__sau_1_1_dynamic_plant_base.html#af0a9454e3ab785481f4fc402c94f861e">resetState</a>(options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a5f1ab2f90d10e9e56e007faef09879c9">initialOutput</a>);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <a class="code hl_variable" href="classvar16__sau_1_1_feedback_loop_engine.html#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">pid_</a>.<a class="code hl_function" href="classvar16__sau_1_1_discrete_pid_controller.html#a7dda3f54194ff1668a04c8e072a0fd6f">resetMemory</a>();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    std::vector&lt;CycleTelemetry&gt; series;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    series.reserve(<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a0526c002f13b5219c0ee37c43a1a5058">maxIterations</a>) + 1);</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">int</span> streakCount = 0;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> tau = 0; tau &lt;= options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a0526c002f13b5219c0ee37c43a1a5058">maxIterations</a>; ++tau) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> yCurr = <a class="code hl_variable" href="classvar16__sau_1_1_feedback_loop_engine.html#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a>.<a class="code hl_function" href="classvar16__sau_1_1_dynamic_plant_base.html#abb39b182aedc448dca6157c4466e91c7">output</a>();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> errCurr = options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a8e6e59538c195c85d9d04536346fe0cc">setpoint</a> - yCurr;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> uCurr = <a class="code hl_variable" href="classvar16__sau_1_1_feedback_loop_engine.html#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">pid_</a>.<a class="code hl_function" href="classvar16__sau_1_1_discrete_pid_controller.html#a1d7c8e6b5924be242b63b312e2eabfd3">evaluate</a>(options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a8e6e59538c195c85d9d04536346fe0cc">setpoint</a>, yCurr, options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a8fdffbea56e2b645e95a1068e4bc032c">timeStep</a>);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        series.push_back(<a class="code hl_struct" href="structvar16__sau_1_1_cycle_telemetry.html">CycleTelemetry</a>{</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            tau,</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(tau) * options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a8fdffbea56e2b645e95a1068e4bc032c">timeStep</a>,</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a8e6e59538c195c85d9d04536346fe0cc">setpoint</a>,</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            yCurr,</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            errCurr,</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            uCurr</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        });</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordflow">if</span> (tau == options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a0526c002f13b5219c0ee37c43a1a5058">maxIterations</a> || reachedSteadyZone(options, errCurr, streakCount)) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <a class="code hl_variable" href="classvar16__sau_1_1_feedback_loop_engine.html#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a>.<a class="code hl_function" href="classvar16__sau_1_1_dynamic_plant_base.html#abce4c74850f0a9538678833d2f146243">stepForward</a>(uCurr, options.<a class="code hl_variable" href="structvar16__sau_1_1_engine_options.html#a8fdffbea56e2b645e95a1068e4bc032c">timeStep</a>);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordflow">return</span> series;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>}</div>
+</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="}">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classvar16__sau_1_1_feedback_loop_engine.html#aff0c9dd67787f7958974900af7de7492">   90</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classvar16__sau_1_1_feedback_loop_engine.html#aff0c9dd67787f7958974900af7de7492">FeedbackLoopEngine::saveCsv</a>(<span class="keyword">const</span> std::string&amp; path, <span class="keyword">const</span> std::vector&lt;CycleTelemetry&gt;&amp; data) {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    std::ofstream stream(path);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">if</span> (!stream.is_open()) {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classvar16__sau_1_1_model_domain_exception.html">ModelDomainException</a>(<span class="stringliteral">&quot;Не удалось открыть файл для экспорта CSV: &quot;</span> + path);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    stream &lt;&lt; <span class="stringliteral">&quot;tau,t,w,y,e,u\n&quot;</span> &lt;&lt; std::fixed &lt;&lt; std::setprecision(8);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; entry : data) {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        stream &lt;&lt; entry.stepIndex &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>               &lt;&lt; entry.timePoint &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>               &lt;&lt; entry.setpoint &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>               &lt;&lt; entry.output &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>               &lt;&lt; entry.error &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>               &lt;&lt; entry.control &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>} <span class="comment">// namespace var16_sau</span></div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html"><div class="ttname"><a href="classvar16__sau_1_1_discrete_pid_controller.html">var16_sau::DiscretePidController</a></div><div class="ttdoc">Дискретный рекуррентный ПИД-регулятор с ограничением выходного сигнала (clamping anti-windup).</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00040">discrete_pid.hpp:40</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_a1d7c8e6b5924be242b63b312e2eabfd3"><div class="ttname"><a href="classvar16__sau_1_1_discrete_pid_controller.html#a1d7c8e6b5924be242b63b312e2eabfd3">var16_sau::DiscretePidController::evaluate</a></div><div class="ttdeci">double evaluate(double setpoint, double measurement, double timeStep)</div><div class="ttdoc">Вычисляет управляющий сигнал на текущем дискретном шаге.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8cpp_source.html#l00023">discrete_pid.cpp:23</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_a7dda3f54194ff1668a04c8e072a0fd6f"><div class="ttname"><a href="classvar16__sau_1_1_discrete_pid_controller.html#a7dda3f54194ff1668a04c8e072a0fd6f">var16_sau::DiscretePidController::resetMemory</a></div><div class="ttdeci">void resetMemory() noexcept</div><div class="ttdoc">Сбрасывает накопленное управление u(tau-1) и историю ошибок рассогласования.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8cpp_source.html#l00051">discrete_pid.cpp:51</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_dynamic_plant_base_html"><div class="ttname"><a href="classvar16__sau_1_1_dynamic_plant_base.html">var16_sau::DynamicPlantBase</a></div><div class="ttdoc">Абстрактный полиморфный интерфейс объекта управления для замкнутой САУ.</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00026">dynamic_plants.hpp:26</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_dynamic_plant_base_html_abb39b182aedc448dca6157c4466e91c7"><div class="ttname"><a href="classvar16__sau_1_1_dynamic_plant_base.html#abb39b182aedc448dca6157c4466e91c7">var16_sau::DynamicPlantBase::output</a></div><div class="ttdeci">virtual double output() const noexcept=0</div><div class="ttdoc">Возвращает текущее состояние объекта y(tau).</div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_dynamic_plant_base_html_abce4c74850f0a9538678833d2f146243"><div class="ttname"><a href="classvar16__sau_1_1_dynamic_plant_base.html#abce4c74850f0a9538678833d2f146243">var16_sau::DynamicPlantBase::stepForward</a></div><div class="ttdeci">virtual double stepForward(double inputSignal, double timeStep)=0</div><div class="ttdoc">Выполняет расчёт одного дискретного шага объекта управления.</div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_dynamic_plant_base_html_af0a9454e3ab785481f4fc402c94f861e"><div class="ttname"><a href="classvar16__sau_1_1_dynamic_plant_base.html#af0a9454e3ab785481f4fc402c94f861e">var16_sau::DynamicPlantBase::resetState</a></div><div class="ttdeci">virtual void resetState(double startOutput)=0</div><div class="ttdoc">Сбрасывает состояние и внутреннюю историю объекта к начальному значению.</div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_feedback_loop_engine_html_aaf75ac5b5a8d611e97acf87c31579a01"><div class="ttname"><a href="classvar16__sau_1_1_feedback_loop_engine.html#aaf75ac5b5a8d611e97acf87c31579a01">var16_sau::FeedbackLoopEngine::plant_</a></div><div class="ttdeci">DynamicPlantBase &amp; plant_</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00082">feedback_loop.hpp:82</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_feedback_loop_engine_html_ad260f9b4571a4d1e2789941d3e15be91"><div class="ttname"><a href="classvar16__sau_1_1_feedback_loop_engine.html#ad260f9b4571a4d1e2789941d3e15be91">var16_sau::FeedbackLoopEngine::runLoop</a></div><div class="ttdeci">std::vector&lt; CycleTelemetry &gt; runLoop(const EngineOptions &amp;options)</div><div class="ttdoc">Выполняет цикл моделирования в соответствии с настройками режима А или Б.</div><div class="ttdef"><b>Определения</b> <a href="#l00055">feedback_loop.cpp:55</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_feedback_loop_engine_html_ad71cbcf8bfba90e63ab0cee6fa1b1bbf"><div class="ttname"><a href="classvar16__sau_1_1_feedback_loop_engine.html#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">var16_sau::FeedbackLoopEngine::pid_</a></div><div class="ttdeci">DiscretePidController &amp; pid_</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00083">feedback_loop.hpp:83</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_feedback_loop_engine_html_ae0f7b8e792fc4611a0277f58c60cafa1"><div class="ttname"><a href="classvar16__sau_1_1_feedback_loop_engine.html#ae0f7b8e792fc4611a0277f58c60cafa1">var16_sau::FeedbackLoopEngine::FeedbackLoopEngine</a></div><div class="ttdeci">FeedbackLoopEngine(DynamicPlantBase &amp;plant, DiscretePidController &amp;pid) noexcept</div><div class="ttdoc">Создаёт координатор замкнутого контура управления.</div><div class="ttdef"><b>Определения</b> <a href="#l00052">feedback_loop.cpp:52</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_feedback_loop_engine_html_aff0c9dd67787f7958974900af7de7492"><div class="ttname"><a href="classvar16__sau_1_1_feedback_loop_engine.html#aff0c9dd67787f7958974900af7de7492">var16_sau::FeedbackLoopEngine::saveCsv</a></div><div class="ttdeci">static void saveCsv(const std::string &amp;path, const std::vector&lt; CycleTelemetry &gt; &amp;data)</div><div class="ttdoc">Экспортирует массив телеметрии в CSV-файл (tau,t,w,y,e,u).</div><div class="ttdef"><b>Определения</b> <a href="#l00090">feedback_loop.cpp:90</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_model_domain_exception_html"><div class="ttname"><a href="classvar16__sau_1_1_model_domain_exception.html">var16_sau::ModelDomainException</a></div><div class="ttdoc">Исключение при некорректных коэффициентах, шаге времени или переполнении состояния объекта.</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00017">dynamic_plants.hpp:17</a></div></div>
+<div class="ttc" id="afeedback__loop_8hpp_html"><div class="ttname"><a href="feedback__loop_8hpp.html">feedback_loop.hpp</a></div><div class="ttdoc">Объявление структур данных и класса симуляции замкнутой САУ (Вариант 16).</div></div>
+<div class="ttc" id="anamespacevar16__sau_html"><div class="ttname"><a href="namespacevar16__sau.html">var16_sau</a></div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8cpp_source.html#l00011">discrete_pid.cpp:11</a></div></div>
+<div class="ttc" id="anamespacevar16__sau_html_a2f3549d4bc8330ed392601f804d960b4aad38b860bd48eb12c1f6736ae4efe73f"><div class="ttname"><a href="namespacevar16__sau.html#a2f3549d4bc8330ed392601f804d960b4aad38b860bd48eb12c1f6736ae4efe73f">var16_sau::TerminationRule::ErrorTolerance</a></div><div class="ttdeci">@ ErrorTolerance</div><div class="ttdoc">Режим Б: остановка при входе и удержании ошибки в зоне |e(tau)| &lt;= epsilon.</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00022">feedback_loop.hpp:22</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_cycle_telemetry_html"><div class="ttname"><a href="structvar16__sau_1_1_cycle_telemetry.html">var16_sau::CycleTelemetry</a></div><div class="ttdoc">Телеметрия состояния замкнутой САУ на одном такте моделирования tau.</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00029">feedback_loop.hpp:29</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_engine_options_html"><div class="ttname"><a href="structvar16__sau_1_1_engine_options.html">var16_sau::EngineOptions</a></div><div class="ttdoc">Параметры запуска симуляции замкнутой системы.</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00042">feedback_loop.hpp:42</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_engine_options_html_a0526c002f13b5219c0ee37c43a1a5058"><div class="ttname"><a href="structvar16__sau_1_1_engine_options.html#a0526c002f13b5219c0ee37c43a1a5058">var16_sau::EngineOptions::maxIterations</a></div><div class="ttdeci">int maxIterations</div><div class="ttdoc">Число шагов n (Режим А) или защитный лимит (Режим Б).</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00047">feedback_loop.hpp:47</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_engine_options_html_a5f1ab2f90d10e9e56e007faef09879c9"><div class="ttname"><a href="structvar16__sau_1_1_engine_options.html#a5f1ab2f90d10e9e56e007faef09879c9">var16_sau::EngineOptions::initialOutput</a></div><div class="ttdeci">double initialOutput</div><div class="ttdoc">Начальное состояние объекта y0.</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00045">feedback_loop.hpp:45</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_engine_options_html_a8e6e59538c195c85d9d04536346fe0cc"><div class="ttname"><a href="structvar16__sau_1_1_engine_options.html#a8e6e59538c195c85d9d04536346fe0cc">var16_sau::EngineOptions::setpoint</a></div><div class="ttdeci">double setpoint</div><div class="ttdoc">Целевое значение уставки w.</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00044">feedback_loop.hpp:44</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_engine_options_html_a8fdffbea56e2b645e95a1068e4bc032c"><div class="ttname"><a href="structvar16__sau_1_1_engine_options.html#a8fdffbea56e2b645e95a1068e4bc032c">var16_sau::EngineOptions::timeStep</a></div><div class="ttdeci">double timeStep</div><div class="ttdoc">Шаг дискретизации delta_t (&gt; 0).</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00046">feedback_loop.hpp:46</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="feedback__loop_8cpp.html">feedback_loop.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

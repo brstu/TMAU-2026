@@ -1,0 +1,465 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 16): Класс var16_sau::TanhCubicPlant210</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 16)<span id="projectnumber">&#160;as06809</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.6, 2.10, 3.4)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classvar16__sau_1_1_tanh_cubic_plant210.html','','classvar16__sau_1_1_tanh_cubic_plant210-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс var16_sau::TanhCubicPlant210<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Нелинейная модель с гиперболическим тангенсом и кубическим входом (Вариант 16, Модель 2.10).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:var16_sau::TanhCubicPlant210:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classvar16__sau_1_1_tanh_cubic_plant210.png" usemap="#var16_5Fsau_3A_3ATanhCubicPlant210_map" alt=""/>
+  <map id="var16_5Fsau_3A_3ATanhCubicPlant210_map" name="var16_5Fsau_3A_3ATanhCubicPlant210_map">
+<area href="classvar16__sau_1_1_dynamic_plant_base.html" title="Абстрактный полиморфный интерфейс объекта управления для замкнутой САУ." alt="var16_sau::DynamicPlantBase" shape="rect" coords="0,0,188,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:aeb1e1a666997979b8f70fbf4e600ded7" id="r_aeb1e1a666997979b8f70fbf4e600ded7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aeb1e1a666997979b8f70fbf4e600ded7">TanhCubicPlant210</a> (double a, double b, double startOutput=0.0)</td></tr>
+<tr class="memdesc:aeb1e1a666997979b8f70fbf4e600ded7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт объект модели 2.10.  <br /></td></tr>
+<tr class="memitem:a1732ecbead5bb9fba9621d1a7036d6c8" id="r_a1732ecbead5bb9fba9621d1a7036d6c8"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1732ecbead5bb9fba9621d1a7036d6c8">stepForward</a> (double inputSignal, double timeStep) override</td></tr>
+<tr class="memdesc:a1732ecbead5bb9fba9621d1a7036d6c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет расчёт одного дискретного шага объекта управления.  <br /></td></tr>
+<tr class="memitem:a41d7c227a46690110655ce8a3319ea66" id="r_a41d7c227a46690110655ce8a3319ea66"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a41d7c227a46690110655ce8a3319ea66">output</a> () const noexcept override</td></tr>
+<tr class="memdesc:a41d7c227a46690110655ce8a3319ea66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее состояние объекта y(tau).  <br /></td></tr>
+<tr class="memitem:af7bb1046a305390e3adc3c0236c6c476" id="r_af7bb1046a305390e3adc3c0236c6c476"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af7bb1046a305390e3adc3c0236c6c476">resetState</a> (double startOutput) override</td></tr>
+<tr class="memdesc:af7bb1046a305390e3adc3c0236c6c476"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает состояние и внутреннюю историю объекта к начальному значению.  <br /></td></tr>
+<tr class="memitem:aa79b7da8a234bce64c524afcc36027e9" id="r_aa79b7da8a234bce64c524afcc36027e9"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#aa79b7da8a234bce64c524afcc36027e9">title</a> () const noexcept override</td></tr>
+<tr class="memdesc:aa79b7da8a234bce64c524afcc36027e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текстовое описание математической модели объекта.  <br /></td></tr>
+<tr class="inherit_header pub_methods_classvar16__sau_1_1_dynamic_plant_base"><td colspan="2">Открытые члены унаследованные от <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html">var16_sau::DynamicPlantBase</a></td></tr>
+<tr class="memitem:aff75bf59071789143da3ed82cdfbee88 pub_methods_classvar16__sau_1_1_dynamic_plant_base" id="r_aff75bf59071789143da3ed82cdfbee88"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#aff75bf59071789143da3ed82cdfbee88">~DynamicPlantBase</a> ()=default</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:adbfa8b6302f4182050c1df44565e2db6" id="r_adbfa8b6302f4182050c1df44565e2db6"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#adbfa8b6302f4182050c1df44565e2db6">a_</a></td></tr>
+<tr class="memitem:ab494987682f7785fd7c33aa4c7d4e21b" id="r_ab494987682f7785fd7c33aa4c7d4e21b"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ab494987682f7785fd7c33aa4c7d4e21b">b_</a></td></tr>
+<tr class="memitem:a4a231fca494ac8799fd522943f12ac5b" id="r_a4a231fca494ac8799fd522943f12ac5b"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4a231fca494ac8799fd522943f12ac5b">y0_</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Нелинейная модель с гиперболическим тангенсом и кубическим входом (Вариант 16, Модель 2.10). </p>
+<p>Реализует уравнение: y(tau+1) = a * tanh(y(tau)) + b * u(tau)^3. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00094">94</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="aeb1e1a666997979b8f70fbf4e600ded7" name="aeb1e1a666997979b8f70fbf4e600ded7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb1e1a666997979b8f70fbf4e600ded7">&#9670;&#160;</a></span>TanhCubicPlant210()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">var16_sau::TanhCubicPlant210::TanhCubicPlant210 </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>startOutput</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт объект модели 2.10. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>Коэффициент нелинейной обратной связи tanh(y). </td></tr>
+    <tr><td class="paramname">b</td><td>Коэффициент усиления по кубическому входу u^3. </td></tr>
+    <tr><td class="paramname">startOutput</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00066">66</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   67</span>    : <a class="code hl_variable" href="#adbfa8b6302f4182050c1df44565e2db6">a_</a>(a), <a class="code hl_variable" href="#ab494987682f7785fd7c33aa4c7d4e21b">b_</a>(b), <a class="code hl_variable" href="#a4a231fca494ac8799fd522943f12ac5b">y0_</a>(startOutput) {</div>
+<div class="line"><span class="lineno">   68</span>    ensureFinite(a, <span class="stringliteral">&quot;a&quot;</span>);</div>
+<div class="line"><span class="lineno">   69</span>    ensureFinite(b, <span class="stringliteral">&quot;b&quot;</span>);</div>
+<div class="line"><span class="lineno">   70</span>    ensureFinite(startOutput, <span class="stringliteral">&quot;startOutput&quot;</span>);</div>
+<div class="line"><span class="lineno">   71</span>}</div>
+<div class="ttc" id="aclassvar16__sau_1_1_tanh_cubic_plant210_html_a4a231fca494ac8799fd522943f12ac5b"><div class="ttname"><a href="#a4a231fca494ac8799fd522943f12ac5b">var16_sau::TanhCubicPlant210::y0_</a></div><div class="ttdeci">double y0_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00112">dynamic_plants.hpp:112</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_tanh_cubic_plant210_html_ab494987682f7785fd7c33aa4c7d4e21b"><div class="ttname"><a href="#ab494987682f7785fd7c33aa4c7d4e21b">var16_sau::TanhCubicPlant210::b_</a></div><div class="ttdeci">double b_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00111">dynamic_plants.hpp:111</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_tanh_cubic_plant210_html_adbfa8b6302f4182050c1df44565e2db6"><div class="ttname"><a href="#adbfa8b6302f4182050c1df44565e2db6">var16_sau::TanhCubicPlant210::a_</a></div><div class="ttdeci">double a_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00110">dynamic_plants.hpp:110</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a41d7c227a46690110655ce8a3319ea66" name="a41d7c227a46690110655ce8a3319ea66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41d7c227a46690110655ce8a3319ea66">&#9670;&#160;</a></span>output()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::TanhCubicPlant210::output </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее состояние объекта y(tau). </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущая регулируемая величина. </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#abb39b182aedc448dca6157c4466e91c7">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00085">85</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   85</span>                                                {</div>
+<div class="line"><span class="lineno">   86</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a4a231fca494ac8799fd522943f12ac5b">y0_</a>;</div>
+<div class="line"><span class="lineno">   87</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="af7bb1046a305390e3adc3c0236c6c476" name="af7bb1046a305390e3adc3c0236c6c476"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7bb1046a305390e3adc3c0236c6c476">&#9670;&#160;</a></span>resetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void var16_sau::TanhCubicPlant210::resetState </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>startOutput</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает состояние и внутреннюю историю объекта к начальному значению. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">startOutput</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#af0a9454e3ab785481f4fc402c94f861e">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00089">89</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   89</span>                                                     {</div>
+<div class="line"><span class="lineno">   90</span>    ensureFinite(startOutput, <span class="stringliteral">&quot;startOutput&quot;</span>);</div>
+<div class="line"><span class="lineno">   91</span>    <a class="code hl_variable" href="#a4a231fca494ac8799fd522943f12ac5b">y0_</a> = startOutput;</div>
+<div class="line"><span class="lineno">   92</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a1732ecbead5bb9fba9621d1a7036d6c8" name="a1732ecbead5bb9fba9621d1a7036d6c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1732ecbead5bb9fba9621d1a7036d6c8">&#9670;&#160;</a></span>stepForward()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::TanhCubicPlant210::stepForward </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>inputSignal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет расчёт одного дискретного шага объекта управления. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inputSignal</td><td>Управляющее воздействие u(tau). </td></tr>
+    <tr><td class="paramname">timeStep</td><td>Шаг дискретизации времени delta_t (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое выходное значение y(tau + 1). </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#abce4c74850f0a9538678833d2f146243">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00073">73</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   73</span>                                                                         {</div>
+<div class="line"><span class="lineno">   74</span>    ensureFinite(inputSignal, <span class="stringliteral">&quot;inputSignal&quot;</span>);</div>
+<div class="line"><span class="lineno">   75</span>    ensureValidDt(timeStep);</div>
+<div class="line"><span class="lineno">   76</span> </div>
+<div class="line"><span class="lineno">   77</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> uCubed = inputSignal * inputSignal * inputSignal;</div>
+<div class="line"><span class="lineno">   78</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> nextY = <a class="code hl_variable" href="#adbfa8b6302f4182050c1df44565e2db6">a_</a> * std::tanh(<a class="code hl_variable" href="#a4a231fca494ac8799fd522943f12ac5b">y0_</a>) + <a class="code hl_variable" href="#ab494987682f7785fd7c33aa4c7d4e21b">b_</a> * uCubed;</div>
+<div class="line"><span class="lineno">   79</span>    ensureFinite(nextY, <span class="stringliteral">&quot;nextY&quot;</span>);</div>
+<div class="line"><span class="lineno">   80</span> </div>
+<div class="line"><span class="lineno">   81</span>    <a class="code hl_variable" href="#a4a231fca494ac8799fd522943f12ac5b">y0_</a> = nextY;</div>
+<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a4a231fca494ac8799fd522943f12ac5b">y0_</a>;</div>
+<div class="line"><span class="lineno">   83</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="aa79b7da8a234bce64c524afcc36027e9" name="aa79b7da8a234bce64c524afcc36027e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa79b7da8a234bce64c524afcc36027e9">&#9670;&#160;</a></span>title()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view var16_sau::TanhCubicPlant210::title </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текстовое описание математической модели объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строковое представление названия модели. </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#ae443f9e8c7dbac663c0907e10c959cb6">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00094">94</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   94</span>                                                       {</div>
+<div class="line"><span class="lineno">   95</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;Model 2.10: Hyperbolic Tangent and Cubic Control Plant&quot;</span>;</div>
+<div class="line"><span class="lineno">   96</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="adbfa8b6302f4182050c1df44565e2db6" name="adbfa8b6302f4182050c1df44565e2db6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbfa8b6302f4182050c1df44565e2db6">&#9670;&#160;</a></span>a_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::TanhCubicPlant210::a_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00110">110</a></p>
+
+</div>
+</div>
+<a id="ab494987682f7785fd7c33aa4c7d4e21b" name="ab494987682f7785fd7c33aa4c7d4e21b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab494987682f7785fd7c33aa4c7d4e21b">&#9670;&#160;</a></span>b_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::TanhCubicPlant210::b_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00111">111</a></p>
+
+</div>
+</div>
+<a id="a4a231fca494ac8799fd522943f12ac5b" name="a4a231fca494ac8799fd522943f12ac5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a231fca494ac8799fd522943f12ac5b">&#9670;&#160;</a></span>y0_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::TanhCubicPlant210::y0_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00112">112</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a></li>
+<li>src/<a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacevar16__sau.html">var16_sau</a></li><li class="navelem"><a href="classvar16__sau_1_1_tanh_cubic_plant210.html">TanhCubicPlant210</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
