@@ -8,7 +8,6 @@
 #include "Model_3_6.h"
 #include "Simulator.h"
 #include "StabilityAnalyzer.h"
-#include <windows.h>
 
 using namespace std;
 
@@ -53,8 +52,6 @@ double readDouble(const string& prompt)
 
 int main()
 {
-    SetConsoleOutputCP(CP_UTF8);
-    
     cout << "--- Интерактивная настройка модели (вариант 2) ---\n";
 
     // Ввод количества шагов
