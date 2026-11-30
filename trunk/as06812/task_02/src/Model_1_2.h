@@ -27,6 +27,6 @@ private:
     double a;
     double b;
     int k;
-    double y;
+    double y = 0.0;
     std::queue<double> u_history;
 };

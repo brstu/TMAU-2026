@@ -10,7 +10,7 @@ Simulator::Simulator(int steps_val)
 {
 }
 
-SimulationResult Simulator::run(Model& model, const ISignalSource& signal)
+SimulationResult Simulator::run(Model& model, const ISignalSource& signal) const
 {
     model.resetState();
 

@@ -5,7 +5,7 @@
 using namespace std;
 
 Model_1_2::Model_1_2(double a_val, double b_val, int k_val)
-    : a(a_val), b(b_val), k(k_val), y(0.0)
+    : a(a_val), b(b_val), k(k_val)
 {
 }
 

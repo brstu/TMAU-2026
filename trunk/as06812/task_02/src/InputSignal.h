@@ -2,6 +2,7 @@
 
 #include "Model.h"
 #include <string>
+#include <functional>
 
 class InputSignal : public ISignalSource
 {
@@ -28,11 +29,11 @@ private:
 class FunctionSignal : public ISignalSource
 {
 public:
-    using Function = double (*)(int);
+    using Callback = std::function<double(int)>;
 
-    explicit FunctionSignal(Function fn);
+    explicit FunctionSignal(Callback fn);
     double getValue(int t) const override;
 
 private:
-    Function fn_;
+    Callback fn_;
 };

@@ -55,7 +55,7 @@ double InputSignal::getAmplitude() const
     return amplitude_;
 }
 
-FunctionSignal::FunctionSignal(Function fn)
+FunctionSignal::FunctionSignal(std::function<double(int)> fn)
     : fn_(fn)
 {
 }

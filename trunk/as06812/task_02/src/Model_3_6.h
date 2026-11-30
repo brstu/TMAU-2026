@@ -28,5 +28,5 @@ private:
     double a;
     double b;
     double dt;
-    double y;
+    double y = 0.0;
 };

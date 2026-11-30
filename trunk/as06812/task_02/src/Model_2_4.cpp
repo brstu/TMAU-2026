@@ -6,7 +6,7 @@
 using namespace std;
 
 Model_2_4::Model_2_4(double a_val, double b_val)
-    : a(a_val), b(b_val), y(0.0)
+    : a(a_val), b(b_val)
 {
 }
 

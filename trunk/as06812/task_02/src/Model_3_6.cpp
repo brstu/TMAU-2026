@@ -5,7 +5,7 @@
 using namespace std;
 
 Model_3_6::Model_3_6(double a_val, double b_val, double dt_val)
-    : a(a_val), b(b_val), dt(dt_val), y(0.0)
+    : a(a_val), b(b_val), dt(dt_val)
 {
 }
 

@@ -24,5 +24,5 @@ public:
 private:
     double a;
     double b;
-    double y;
+    double y = 0.0;
 };

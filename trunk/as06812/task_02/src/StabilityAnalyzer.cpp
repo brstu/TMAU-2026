@@ -55,8 +55,7 @@ StabilityResult StabilityAnalyzer::analyzeLinear12(double a)
     StabilityResult result;
     result.root = a;
 
-    double modulus = abs(a);
-    if (modulus < 1.0 - kEps)
+    if (double modulus = abs(a); modulus < 1.0 - kEps)
     {
         result.classification = Stability::Stable;
     }
