@@ -1,0 +1,226 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 17): Члены классов - Переменные</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 17)<span id="projectnumber">&#160;as06802</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.7, 2.1, 3.5)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_vars.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Список всех переменных со ссылками на классы, к которым они относятся:</div><br/>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="#index_y">Y</a></div>
+
+
+<h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>a_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_multi_delay_linear_plant17.html#a00cb44a366ff6dd0102d8dbdc1c47ffc">var17_pid::MultiDelayLinearPlant17</a>, <a class="el" href="classvar17__pid_1_1_quadratic_sine_plant21.html#acc5ccae691ba6cd74a4d955dffbf8c63">var17_pid::QuadraticSinePlant21</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
+<li>b1_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_multi_delay_linear_plant17.html#a018149c272c33a03fad4394e36b1bc1a">var17_pid::MultiDelayLinearPlant17</a></li>
+<li>b2_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_multi_delay_linear_plant17.html#adf5aafe608eb56ad28914caff22ce398">var17_pid::MultiDelayLinearPlant17</a></li>
+<li>b3_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_multi_delay_linear_plant17.html#afdc8a526441038583207ddc729b24af5">var17_pid::MultiDelayLinearPlant17</a></li>
+<li>b_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_harmonic_drive_euler_plant35.html#a24424c4deb649ff12c1c1537352f1022">var17_pid::HarmonicDriveEulerPlant35</a>, <a class="el" href="classvar17__pid_1_1_quadratic_sine_plant21.html#aab5526a99d3f8061675f4ed3c0a96fe2">var17_pid::QuadraticSinePlant21</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>c_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_quadratic_sine_plant21.html#ac89ac6d0a517824831fc47d4ba30141d">var17_pid::QuadraticSinePlant21</a></li>
+<li>control&#160;:&#160;<a class="el" href="structvar17__pid_1_1_step_snapshot.html#a588eebd87ecadb730dd6255646afcac6">var17_pid::StepSnapshot</a></li>
+<li>controller_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_control_loop_runner.html#a526d4662aec338d5875f36ab65f72fe4">var17_pid::ControlLoopRunner</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_d" name="index_d"></a>- d -</h3><ul>
+<li>d_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_quadratic_sine_plant21.html#a0d3357f3afe383efde195d1ffe800e2f">var17_pid::QuadraticSinePlant21</a></li>
+<li>deltaT&#160;:&#160;<a class="el" href="structvar17__pid_1_1_loop_settings.html#a40e6035b50589ae5d50b8c3fce238778">var17_pid::LoopSettings</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_e" name="index_e"></a>- e -</h3><ul>
+<li>epsilon&#160;:&#160;<a class="el" href="structvar17__pid_1_1_loop_settings.html#aec6f1b2ff2e19dce01f1449b346a0b58">var17_pid::LoopSettings</a></li>
+<li>error&#160;:&#160;<a class="el" href="structvar17__pid_1_1_step_snapshot.html#aa8756897a514b4ee09c6439b776e98e2">var17_pid::StepSnapshot</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_h" name="index_h"></a>- h -</h3><ul>
+<li>holdTicks&#160;:&#160;<a class="el" href="structvar17__pid_1_1_loop_settings.html#a442df115383d870c5dfb1eb5f55bd7b3">var17_pid::LoopSettings</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
+<li>initialized_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_recurrent_pid_controller.html#a720ec17a3fe3f0a4be2a28a3dc7a5062">var17_pid::RecurrentPidController</a></li>
+<li>initialOutput&#160;:&#160;<a class="el" href="structvar17__pid_1_1_loop_settings.html#a8e2e71a6f2b44902cc4f2136fc3ee91f">var17_pid::LoopSettings</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_k" name="index_k"></a>- k -</h3><ul>
+<li>kd&#160;:&#160;<a class="el" href="structvar17__pid_1_1_controller_tuning.html#ad64cd09d1fa546fb649d2826d904873b">var17_pid::ControllerTuning</a></li>
+<li>ki&#160;:&#160;<a class="el" href="structvar17__pid_1_1_controller_tuning.html#af8ee0b5c8cb3106eccb3e081869a87ca">var17_pid::ControllerTuning</a></li>
+<li>kp&#160;:&#160;<a class="el" href="structvar17__pid_1_1_controller_tuning.html#a8fad44ccf5d81f61a9e39277414b5f55">var17_pid::ControllerTuning</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>lastOutput_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_recurrent_pid_controller.html#a9e4ca5af8ea1a288a84290d7c5d1b638">var17_pid::RecurrentPidController</a></li>
+<li>lowerLimit&#160;:&#160;<a class="el" href="structvar17__pid_1_1_controller_tuning.html#ad5dd76baaa08675d2b53260bdde73e31">var17_pid::ControllerTuning</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
+<li>mode&#160;:&#160;<a class="el" href="structvar17__pid_1_1_loop_settings.html#ab3899b3576fbdb9ac2b93d9f0dcb658a">var17_pid::LoopSettings</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>object_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_control_loop_runner.html#a3c58288b3e4b95b104a8c97488399ef0">var17_pid::ControlLoopRunner</a></li>
+<li>output&#160;:&#160;<a class="el" href="structvar17__pid_1_1_step_snapshot.html#a3de39b59fb2ca7794ae1e5c684b90002">var17_pid::StepSnapshot</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_p" name="index_p"></a>- p -</h3><ul>
+<li>prevError1_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_recurrent_pid_controller.html#aadb986a02eac2986ec34da49ec7b64f6">var17_pid::RecurrentPidController</a></li>
+<li>prevError2_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_recurrent_pid_controller.html#ac2dd41568d6eca6044da8e17f961c0b7">var17_pid::RecurrentPidController</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>stepLimit&#160;:&#160;<a class="el" href="structvar17__pid_1_1_loop_settings.html#a5f7eae7c74167cd536ad0009bdb01282">var17_pid::LoopSettings</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_t" name="index_t"></a>- t -</h3><ul>
+<li>target&#160;:&#160;<a class="el" href="structvar17__pid_1_1_step_snapshot.html#a9acd09d7c51ee42d3c9424cc8f5c1ac9">var17_pid::StepSnapshot</a></li>
+<li>targetValue&#160;:&#160;<a class="el" href="structvar17__pid_1_1_loop_settings.html#a1f404da49dab5c71072278021d57fbe0">var17_pid::LoopSettings</a></li>
+<li>tau&#160;:&#160;<a class="el" href="structvar17__pid_1_1_step_snapshot.html#a1049fb870b2490fd1fd14fe4518b6847">var17_pid::StepSnapshot</a></li>
+<li>timeSec&#160;:&#160;<a class="el" href="structvar17__pid_1_1_step_snapshot.html#adee4d22c2888c6908ba4a911cfdb6c35">var17_pid::StepSnapshot</a></li>
+<li>tuning_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_recurrent_pid_controller.html#aeb83e62ad0a6a4db036608c4f604c032">var17_pid::RecurrentPidController</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_u" name="index_u"></a>- u -</h3><ul>
+<li>uHist1_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_multi_delay_linear_plant17.html#aaf812d2320df718cb153dcc74eb82300">var17_pid::MultiDelayLinearPlant17</a></li>
+<li>uHist2_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_multi_delay_linear_plant17.html#a6cc297d76dbcbc29103642e1671ebf16">var17_pid::MultiDelayLinearPlant17</a></li>
+<li>upperLimit&#160;:&#160;<a class="el" href="structvar17__pid_1_1_controller_tuning.html#aaade99da3712d6dd32588411c15ee938">var17_pid::ControllerTuning</a></li>
+<li>uPrev_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_quadratic_sine_plant21.html#aa8f48b20ec3d2482af2536b0cf8e71b5">var17_pid::QuadraticSinePlant21</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_y" name="index_y"></a>- y -</h3><ul>
+<li>yCurr_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_harmonic_drive_euler_plant35.html#a795a3cfda6736b44765f351b5bc6f21a">var17_pid::HarmonicDriveEulerPlant35</a>, <a class="el" href="classvar17__pid_1_1_multi_delay_linear_plant17.html#ab8f3192017d843bf36d47ddcc2a6deb9">var17_pid::MultiDelayLinearPlant17</a>, <a class="el" href="classvar17__pid_1_1_quadratic_sine_plant21.html#aeabedd54c015652a87ac485d2ffd547d">var17_pid::QuadraticSinePlant21</a></li>
+<li>yPrev_&#160;:&#160;<a class="el" href="classvar17__pid_1_1_quadratic_sine_plant21.html#a45ac5ab93eab544792cb18af873fda80">var17_pid::QuadraticSinePlant21</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
