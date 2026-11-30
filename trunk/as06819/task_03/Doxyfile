@@ -1,4 +1,4 @@
-PROJECT_NAME           = "TMAU-2026: Лабораторная работа №3 (Вариант 20)"
+PROJECT_NAME           = "TMAU-2026: Практическая работа №3 (Вариант 20)"
 PROJECT_NUMBER         = "as06819"
 PROJECT_BRIEF          = "Дискретный ПИД-регулятор и модели объектов управления (1.10, 2.4, 3.8)"
 OUTPUT_DIRECTORY       = doc
