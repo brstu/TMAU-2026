@@ -27,7 +27,11 @@ void validateTimeStep(double timeStep) {
 
 LinearDelayPlant110::LinearDelayPlant110(double a1, double b1, double b2, double initialOutput)
     : a1_(a1), b1_(b1), b2_(b2), yCurr_(initialOutput) {
-
+    validateFiniteValue(a1, "a1");
+    validateFiniteValue(b1, "b1");
+    validateFiniteValue(b2, "b2");
+    validateFiniteValue(initialOutput, "initialOutput");
+}
 
 double LinearDelayPlant110::step(double controlSignal, double timeStep) {
     validateFiniteValue(controlSignal, "controlSignal");
