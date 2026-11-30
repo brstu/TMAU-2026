@@ -73,7 +73,7 @@ if %TEST_STATUS% neq 0 (
 if "%COVERAGE%"=="ON" (
     echo.
     echo Generating coverage report...
-    python -m gcovr --root . --filter "src/" --exclude ".*main\.cpp" --html-details doc/coverage.html --txt doc/coverage.txt %BUILD_DIR%
+    python -m gcovr --root . --filter "src/" --exclude ".*main\.cpp" --exclude-unreachable-branches --html-details doc/coverage.html --txt doc/coverage.txt %BUILD_DIR%
     if errorlevel 1 (
         echo [ERROR] gcovr failed. Make sure it is installed: pip install gcovr
     ) else (
