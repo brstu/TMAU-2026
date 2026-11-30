@@ -1,0 +1,291 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 20): Структура lab03::SimulationConfig</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 20)<span id="projectnumber">&#160;as06819</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.10, 2.4, 3.8)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structlab03_1_1_simulation_config.html','','structlab03_1_1_simulation_config-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура lab03::SimulationConfig</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Конфигурация параметров запуска симуляции замкнутого контура.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:abff236fe92a950bb2aaab6a9ea1e164e" id="r_abff236fe92a950bb2aaab6a9ea1e164e"><td class="memItemLeft"><a class="el" href="namespacelab03.html#ad054516dd671addbff799d945c13d2d5">SimulationMode</a>&#160;</td><td class="memItemRight"><a class="el" href="#abff236fe92a950bb2aaab6a9ea1e164e">mode</a> {<a class="el" href="namespacelab03.html#ad054516dd671addbff799d945c13d2d5a14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a>}</td></tr>
+<tr class="memdesc:abff236fe92a950bb2aaab6a9ea1e164e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выбранный режим симуляции (А или Б).  <br /></td></tr>
+<tr class="memitem:ade9c922b06b183100e445046141afe04" id="r_ade9c922b06b183100e445046141afe04"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ade9c922b06b183100e445046141afe04">setpoint</a> {50.0}</td></tr>
+<tr class="memdesc:ade9c922b06b183100e445046141afe04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Целевое значение уставки w.  <br /></td></tr>
+<tr class="memitem:a446ba23666930317b81f3207851e1fe4" id="r_a446ba23666930317b81f3207851e1fe4"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a446ba23666930317b81f3207851e1fe4">initialOutput</a> {20.0}</td></tr>
+<tr class="memdesc:a446ba23666930317b81f3207851e1fe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Начальное состояние объекта y0.  <br /></td></tr>
+<tr class="memitem:a8bc88c923ff7b87d94f4d38caed3958e" id="r_a8bc88c923ff7b87d94f4d38caed3958e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8bc88c923ff7b87d94f4d38caed3958e">timeStep</a> {0.5}</td></tr>
+<tr class="memdesc:a8bc88c923ff7b87d94f4d38caed3958e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Шаг дискретизации delta_t (&gt; 0).  <br /></td></tr>
+<tr class="memitem:ad33ec3d1220d3a99d83595a41501d83c" id="r_ad33ec3d1220d3a99d83595a41501d83c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ad33ec3d1220d3a99d83595a41501d83c">maxSteps</a> {100}</td></tr>
+<tr class="memdesc:ad33ec3d1220d3a99d83595a41501d83c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Число шагов n (для Режима А) или защитный предел шагов (для Режима Б).  <br /></td></tr>
+<tr class="memitem:ac59c9716aa8478f935c0cfaac2f655bb" id="r_ac59c9716aa8478f935c0cfaac2f655bb"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ac59c9716aa8478f935c0cfaac2f655bb">tolerance</a> {0.05}</td></tr>
+<tr class="memdesc:ac59c9716aa8478f935c0cfaac2f655bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Допустимая абсолютная ошибка epsilon (для Режима Б).  <br /></td></tr>
+<tr class="memitem:a9012d425fd79e54f570dde0fa8f8e86a" id="r_a9012d425fd79e54f570dde0fa8f8e86a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9012d425fd79e54f570dde0fa8f8e86a">steadyHoldSteps</a> {3}</td></tr>
+<tr class="memdesc:a9012d425fd79e54f570dde0fa8f8e86a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Число подряд идущих тактов удержания внутри зоны |e| &lt;= epsilon.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Конфигурация параметров запуска симуляции замкнутого контура. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a> строка <a class="el" href="loop__simulator_8hpp_source.html#l00042">42</a></p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a446ba23666930317b81f3207851e1fe4" name="a446ba23666930317b81f3207851e1fe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a446ba23666930317b81f3207851e1fe4">&#9670;&#160;</a></span>initialOutput</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::SimulationConfig::initialOutput {20.0}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Начальное состояние объекта y0. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a> строка <a class="el" href="loop__simulator_8hpp_source.html#l00045">45</a></p>
+
+</div>
+</div>
+<a id="ad33ec3d1220d3a99d83595a41501d83c" name="ad33ec3d1220d3a99d83595a41501d83c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad33ec3d1220d3a99d83595a41501d83c">&#9670;&#160;</a></span>maxSteps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int lab03::SimulationConfig::maxSteps {100}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Число шагов n (для Режима А) или защитный предел шагов (для Режима Б). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a> строка <a class="el" href="loop__simulator_8hpp_source.html#l00047">47</a></p>
+
+</div>
+</div>
+<a id="abff236fe92a950bb2aaab6a9ea1e164e" name="abff236fe92a950bb2aaab6a9ea1e164e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abff236fe92a950bb2aaab6a9ea1e164e">&#9670;&#160;</a></span>mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacelab03.html#ad054516dd671addbff799d945c13d2d5">SimulationMode</a> lab03::SimulationConfig::mode {<a class="el" href="namespacelab03.html#ad054516dd671addbff799d945c13d2d5a14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Выбранный режим симуляции (А или Б). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a> строка <a class="el" href="loop__simulator_8hpp_source.html#l00043">43</a></p>
+
+</div>
+</div>
+<a id="ade9c922b06b183100e445046141afe04" name="ade9c922b06b183100e445046141afe04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade9c922b06b183100e445046141afe04">&#9670;&#160;</a></span>setpoint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::SimulationConfig::setpoint {50.0}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Целевое значение уставки w. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a> строка <a class="el" href="loop__simulator_8hpp_source.html#l00044">44</a></p>
+
+</div>
+</div>
+<a id="a9012d425fd79e54f570dde0fa8f8e86a" name="a9012d425fd79e54f570dde0fa8f8e86a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9012d425fd79e54f570dde0fa8f8e86a">&#9670;&#160;</a></span>steadyHoldSteps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int lab03::SimulationConfig::steadyHoldSteps {3}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Число подряд идущих тактов удержания внутри зоны |e| &lt;= epsilon. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a> строка <a class="el" href="loop__simulator_8hpp_source.html#l00049">49</a></p>
+
+</div>
+</div>
+<a id="a8bc88c923ff7b87d94f4d38caed3958e" name="a8bc88c923ff7b87d94f4d38caed3958e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bc88c923ff7b87d94f4d38caed3958e">&#9670;&#160;</a></span>timeStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::SimulationConfig::timeStep {0.5}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Шаг дискретизации delta_t (&gt; 0). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a> строка <a class="el" href="loop__simulator_8hpp_source.html#l00046">46</a></p>
+
+</div>
+</div>
+<a id="ac59c9716aa8478f935c0cfaac2f655bb" name="ac59c9716aa8478f935c0cfaac2f655bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac59c9716aa8478f935c0cfaac2f655bb">&#9670;&#160;</a></span>tolerance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::SimulationConfig::tolerance {0.05}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Допустимая абсолютная ошибка epsilon (для Режима Б). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a> строка <a class="el" href="loop__simulator_8hpp_source.html#l00048">48</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов структуры находятся в файле:<ul>
+<li>src/<a class="el" href="loop__simulator_8hpp_source.html">loop_simulator.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacelab03.html">lab03</a></li><li class="navelem"><a href="structlab03_1_1_simulation_config.html">SimulationConfig</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
