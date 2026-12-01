@@ -43,3 +43,4 @@ inline void saveResultToCsv(const SimulationResult& result,
                << result.y[index] << '\n';
     }
 }
+#endif // TASK02_RESULTS_CSV_HPP
