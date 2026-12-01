@@ -7,12 +7,12 @@ namespace input_signals
 {
 std::vector<double> makeStep(int count)
 {
-    return std::vector<double>(static_cast<std::size_t>(count), 1.0);
+    return std::vector(static_cast<std::size_t>(count), 1.0);
 }
 
 std::vector<double> makeImpulse(int count)
 {
-    std::vector<double> samples(static_cast<std::size_t>(count), 0.0);
+    std::vector samples(static_cast<std::size_t>(count), 0.0);
     if (!samples.empty())
         samples.front() = 1.0;
     return samples;
@@ -20,7 +20,7 @@ std::vector<double> makeImpulse(int count)
 
 std::vector<double> makeHarmonic(int count)
 {
-    std::vector<double> samples(static_cast<std::size_t>(count));
+    std::vector samples(static_cast<std::size_t>(count), 0.0);
     for (int index = 0; index < count; ++index)
         samples[static_cast<std::size_t>(index)] =
             std::sin(static_cast<double>(index));
@@ -43,5 +43,5 @@ std::vector<double> getInput(int steps, InputType type)
         return input_signals::makeHarmonic(steps);
     }
 
-    return std::vector<double>(static_cast<std::size_t>(steps), 0.0);
+    return std::vector(static_cast<std::size_t>(steps), 0.0);
 }

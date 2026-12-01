@@ -9,7 +9,7 @@ SquareRootModel::SquareRootModel(double a, double b)
 
 std::vector<double> SquareRootModel::calculate(const std::vector<double>& u)
 {
-    std::vector<double> y(u.size(), 0.0);
+    std::vector y(u.size(), 0.0);
 
     for (std::size_t index = 0; index < u.size(); ++index)
     {

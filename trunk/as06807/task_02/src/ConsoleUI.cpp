@@ -31,8 +31,7 @@ int ConsoleUI::readChoice(int min, int max) const
     for (;;)
     {
         std::cout << "> ";
-        int value = 0;
-        if (std::cin >> value && value >= min && value <= max)
+        if (int value = 0; std::cin >> value && value >= min && value <= max)
             return value;
 
         dropLine();
@@ -45,8 +44,7 @@ double ConsoleUI::readDouble(const std::string& prompt) const
     for (;;)
     {
         std::cout << prompt;
-        double value = 0.0;
-        if (std::cin >> value)
+        if (double value = 0.0; std::cin >> value)
             return value;
 
         dropLine();
@@ -67,7 +65,7 @@ InputType ConsoleUI::selectImpact() const
                  "  2 - Impulse\n"
                  "  3 - Harmonic\n";
 
-    const int choice = readChoice(1, 3);
+    const auto choice = readChoice(1, 3);
     if (choice == 1)
         return InputType::Step;
     if (choice == 2)
@@ -82,15 +80,15 @@ std::unique_ptr<Model> ConsoleUI::selectModel(std::string& name)
                  "  2 - Square root: y(j) = a*y(j-1) + b*sign(u)*sqrt(|u|)\n"
                  "  3 - Linear decay: y(j+1) = y(j) - h*a*y(j)\n";
 
-    const int choice = readChoice(1, 3);
+    const auto choice = readChoice(1, 3);
 
     if (choice == 1)
     {
         name = "LinearModel";
-        const double coefficientA = readDouble("a  = ");
-        const double coefficientB1 = readDouble("b1 = ");
-        const double coefficientB2 = readDouble("b2 = ");
-        const double coefficientB3 = readDouble("b3 = ");
+        const auto coefficientA = readDouble("a  = ");
+        const auto coefficientB1 = readDouble("b1 = ");
+        const auto coefficientB2 = readDouble("b2 = ");
+        const auto coefficientB3 = readDouble("b3 = ");
         return std::make_unique<LinearModel>(coefficientA, coefficientB1,
                                              coefficientB2, coefficientB3);
     }
@@ -98,15 +96,15 @@ std::unique_ptr<Model> ConsoleUI::selectModel(std::string& name)
     if (choice == 2)
     {
         name = "SquareRootModel";
-        const double coefficientA = readDouble("a = ");
-        const double coefficientB = readDouble("b = ");
+        const auto coefficientA = readDouble("a = ");
+        const auto coefficientB = readDouble("b = ");
         return std::make_unique<SquareRootModel>(coefficientA, coefficientB);
     }
 
     name = "PureLinearDecayModel";
-    const double decayRate = readDouble("a  = ");
-    const double integrationStep = readDouble("h  = ");
-    const double initialState = readDouble("y0 = ");
+    const auto decayRate = readDouble("a  = ");
+    const auto integrationStep = readDouble("h  = ");
+    const auto initialState = readDouble("y0 = ");
     return std::make_unique<PureLinearDecayModel>(decayRate,
                                                   integrationStep,
                                                   initialState);
@@ -114,23 +112,22 @@ std::unique_ptr<Model> ConsoleUI::selectModel(std::string& name)
 
 void ConsoleUI::run()
 {
-    const int steps = readSteps();
+    const auto steps = readSteps();
 
     std::string modelName;
     auto model = selectModel(modelName);
 
     // Анализ устойчивости выполняется до начала симуляции.
-    const auto roots = model->characteristicRoots();
-    if (!roots.empty())
+    if (const auto roots = model->characteristicRoots(); !roots.empty())
     {
-        const std::string warning = stabilityWarning(analyzeRoots(roots));
+        const auto warning = stabilityWarning(analyzeRoots(roots));
         if (!warning.empty())
             std::cout << '\n' << warning << "\n\n";
     }
 
-    const InputType signalType = selectImpact();
+    const auto signalType = selectImpact();
     Simulation simulation(steps, signalType, modelName, std::move(model));
-    const SimulationResult result = simulation.run();
+    const auto result = simulation.run();
 
     saveResultToCsv(result, "results.csv");
     std::cout << "Results saved to results.csv\n";

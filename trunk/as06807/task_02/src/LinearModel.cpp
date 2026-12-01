@@ -16,7 +16,7 @@ LinearModel::LinearModel(double a, double b1, double b2, double b3)
 
 std::vector<double> LinearModel::calculate(const std::vector<double>& u)
 {
-    std::vector<double> response(u.size(), 0.0);
+    std::vector response(u.size(), 0.0);
 
     for (std::size_t index = 0; index < u.size(); ++index)
     {
