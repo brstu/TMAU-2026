@@ -9,14 +9,15 @@ SquareRootModel::SquareRootModel(double a, double b)
 
 std::vector<double> SquareRootModel::calculate(const std::vector<double>& u)
 {
-    std::vector<double> y(u.size());
+    std::vector<double> y(u.size(), 0.0);
 
-    for (std::size_t j = 0; j < u.size(); ++j)
+    for (std::size_t index = 0; index < u.size(); ++index)
     {
-        const double yPrev = (j >= 1) ? y[j - 1] : 0.0;
-        const double sign = (u[j] > 0.0) ? 1.0 : (u[j] < 0.0 ? -1.0 : 0.0);
+        const double previousOutput = index == 0 ? 0.0 : y[index - 1];
+        const double magnitude = std::sqrt(std::abs(u[index]));
+        const double signedMagnitude = std::copysign(magnitude, u[index]);
 
-        y[j] = a * yPrev + b * std::sqrt(std::abs(u[j])) * sign;
+        y[index] = a * previousOutput + b * signedMagnitude;
     }
 
     return y;

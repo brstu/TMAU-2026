@@ -1,34 +1,45 @@
-#pragma once
-#include "SimulationResult.h"
+#ifndef TASK02_RESULTS_CSV_HPP
+#define TASK02_RESULTS_CSV_HPP
+
+#include <cstddef>
 #include <fstream>
 #include <stdexcept>
 #include <string>
 
+#include "SimulationResult.h"
+
 class CsvFileError : public std::runtime_error
 {
 public:
-    using std::runtime_error::runtime_error;
+    explicit CsvFileError(const std::string& message)
+        : std::runtime_error(message)
+    {
+    }
 };
 
 inline std::string inputTypeToString(InputType type)
 {
-    switch (type)
-    {
-    case InputType::Step:     return "Step";
-    case InputType::Impulse:  return "Impulse";
-    case InputType::Harmonic: return "Harmonic";
-    }
+    static const char* const labels[] = {"Step", "Impulse", "Harmonic"};
+    const unsigned value = static_cast<unsigned>(type);
+    if (value >= 1 && value <= 3)
+        return labels[value - 1];
     return "Unknown";
 }
 
-inline void saveResultToCsv(const SimulationResult& r, const std::string& filename)
+inline void saveResultToCsv(const SimulationResult& result,
+                            const std::string& filename)
 {
-    std::ofstream file(filename);
-    if (!file.is_open())
+    std::ofstream stream(filename, std::ios::out | std::ios::trunc);
+    if (!stream)
         throw CsvFileError("Cannot create CSV file");
 
-    file << "Model,InputType,Step,U,Y\n";
-    for (std::size_t i = 0; i < r.y.size(); ++i)
-        file << r.modelName << "," << inputTypeToString(r.type) << ","
-             << i << "," << r.u[i] << "," << r.y[i] << "\n";
+    stream << "Model,InputType,Step,U,Y\n";
+
+    const std::string typeName = inputTypeToString(result.type);
+    for (std::size_t index = 0; index < result.y.size(); ++index)
+    {
+        stream << result.modelName << ',' << typeName << ','
+               << index << ',' << result.u[index] << ','
+               << result.y[index] << '\n';
+    }
 }

@@ -1,18 +1,25 @@
 #include "simulation.h"
+
 #include "impact.h"
+
 #include <utility>
 
-Simulation::Simulation(int numberOfSteps, InputType type,
-                       std::string modelName, std::unique_ptr<Model> model)
-    : numberOfSteps(numberOfSteps), type(type),
-      modelName(std::move(modelName)), model(std::move(model)) {}
+Simulation::Simulation(int stepCount, InputType signalType,
+                       std::string modelLabel,
+                       std::unique_ptr<Model> modelInstance)
+    : stepCount_(stepCount),
+      signalType_(signalType),
+      modelLabel_(std::move(modelLabel)),
+      modelInstance_(std::move(modelInstance))
+{
+}
 
 SimulationResult Simulation::run() const
 {
-    SimulationResult r;
-    r.modelName = modelName;
-    r.type = type;
-    r.u = getInput(numberOfSteps, type);
-    r.y = model->calculate(r.u);
-    return r;
+    SimulationResult outcome;
+    outcome.modelName = modelLabel_;
+    outcome.type = signalType_;
+    outcome.u = getInput(stepCount_, signalType_);
+    outcome.y = modelInstance_->calculate(outcome.u);
+    return outcome;
 }

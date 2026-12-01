@@ -1,5 +1,14 @@
 #include "LinearModel.h"
 
+namespace
+{
+double lagged(const std::vector<double>& samples, std::size_t index,
+              std::size_t delay)
+{
+    return index >= delay ? samples[index - delay] : 0.0;
+}
+} // namespace
+
 LinearModel::LinearModel(double a, double b1, double b2, double b3)
     : a(a), b1(b1), b2(b2), b3(b3)
 {
@@ -7,22 +16,27 @@ LinearModel::LinearModel(double a, double b1, double b2, double b3)
 
 std::vector<double> LinearModel::calculate(const std::vector<double>& u)
 {
-    std::vector<double> y(u.size());
+    std::vector<double> response(u.size(), 0.0);
 
-    for (std::size_t j = 0; j < u.size(); ++j)
+    for (std::size_t index = 0; index < u.size(); ++index)
     {
-        const double yPrev = (j >= 1) ? y[j - 1] : 0.0;
-        const double u0 = u[j];
-        const double u1 = (j >= 1) ? u[j - 1] : 0.0;
-        const double u2 = (j >= 2) ? u[j - 2] : 0.0;
+        const double previousOutput = lagged(response, index, 1);
+        const double inputNow = u[index];
+        const double inputBefore = lagged(u, index, 1);
+        const double inputEarlier = lagged(u, index, 2);
 
-        y[j] = a * yPrev + b1 * u0 + b2 * u1 + b3 * u2;
+        response[index] = a * previousOutput
+                        + b1 * inputNow
+                        + b2 * inputBefore
+                        + b3 * inputEarlier;
     }
 
-    return y;
+    return response;
 }
 
 std::vector<std::complex<double>> LinearModel::characteristicRoots() const
 {
-    return {std::complex<double>(a, 0.0)};
+    std::vector<std::complex<double>> roots;
+    roots.emplace_back(a, 0.0);
+    return roots;
 }

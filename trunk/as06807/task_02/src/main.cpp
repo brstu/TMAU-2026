@@ -1,8 +1,10 @@
 #include "ConsoleUI.h"
 
+#include <cstdlib>
+
 int main()
 {
-    ConsoleUI ui;
-    ui.run();
-    return 0;
+    ConsoleUI application{};
+    application.run();
+    return EXIT_SUCCESS;
 }

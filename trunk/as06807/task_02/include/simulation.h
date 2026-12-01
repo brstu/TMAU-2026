@@ -1,20 +1,27 @@
-#pragma once
+#ifndef TASK02_SIMULATION_HPP
+#define TASK02_SIMULATION_HPP
+
 #include <memory>
 #include <string>
-#include "model.h"
-#include "SimulationResult.h"
+
 #include "InputType.h"
+#include "SimulationResult.h"
+#include "model.h"
 
-class Simulation {
-private:
-    int numberOfSteps;
-    InputType type;
-    std::string modelName;
-    std::unique_ptr<Model> model;
-
+// Связывает модель, входное воздействие и число шагов расчёта.
+class Simulation
+{
 public:
-    Simulation(int numberOfSteps, InputType type,
-               std::string modelName, std::unique_ptr<Model> model);
+    Simulation(int stepCount, InputType signalType,
+               std::string modelLabel, std::unique_ptr<Model> modelInstance);
 
-    SimulationResult run() const;
+    [[nodiscard]] SimulationResult run() const;
+
+private:
+    int stepCount_;
+    InputType signalType_;
+    std::string modelLabel_;
+    std::unique_ptr<Model> modelInstance_;
 };
+
+#endif // TASK02_SIMULATION_HPP
