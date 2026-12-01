@@ -11,7 +11,7 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(googletest)
 
-add_executable(task02_tests
+add_executable(as06807_task02_tests
     test_console_ui.cpp
     test_models.cpp
     test_signals.cpp
@@ -19,13 +19,13 @@ add_executable(task02_tests
     test_stability.cpp
 )
 
-target_link_libraries(task02_tests
+target_link_libraries(as06807_task02_tests
     PRIVATE
-        task02_core
+        as06807_task02_core
         GTest::gtest
         GTest::gmock
         GTest::gtest_main
 )
 
 include(GoogleTest)
-gtest_discover_tests(task02_tests)
+gtest_discover_tests(as06807_task02_tests)
