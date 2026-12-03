@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Список членов класса</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1control_1_1_friction_plant.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">tmau::control::FrictionPlant Список членов класса</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Полный список членов класса <a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a>, включая наследуемые из базового класса</p>
+<table class="directory">
+  <tr class="even"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a165384fff29546ede1260f8d0eeec2ba">a</a>() const noexcept</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a762565830cef0173b8e3df68e50d7e4c">b</a>() const noexcept</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a48036d792f9c8f3ced5868f9686d5132">description</a>() const override</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a4c2cdb7a0a4e381b08541103a668b9d6">friction</a>(double control)</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">static</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#af42e3bec368fcb7efe0e48052599856c">FrictionPlant</a>(double a, double b, double sampleTime=1.0)</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a759370479841b6ed22cce7e74f3ca1b8">kind</a>() const override</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a5b0964be9fc0e9cb93b12f0002cff274">output</a>() const override</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a809ab0c37c7bb7ec54e368603ee11294">reset</a>() override</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#ac684cc6a878f5929476300f93bcc93e6">sampleTime</a>() const override</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a29fd435e44fba9974bae44a2648ac857">setState</a>(double value)</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a5c0241878e0904c9214193f0ec698ae4">step</a>(double control) override</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">tmau::control::FrictionPlant</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="classtmau_1_1control_1_1_i_plant.html#ab961eac66791a71e35a32af3547157e9">~IPlant</a>()=default</td><td class="entry"><a class="el" href="classtmau_1_1control_1_1_i_plant.html">tmau::control::IPlant</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+</table></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

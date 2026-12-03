@@ -1,0 +1,318 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Структура tmau::control::Sample</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structtmau_1_1control_1_1_sample.html','','structtmau_1_1control_1_1_sample-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура tmau::control::Sample</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Одна строка журнала симуляции.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_metrics_8h_source.html">Metrics.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:a631b3481e4d7e7d7bd9f577db854e0a5" id="r_a631b3481e4d7e7d7bd9f577db854e0a5"><td class="memItemLeft">long long&#160;</td><td class="memItemRight"><a class="el" href="#a631b3481e4d7e7d7bd9f577db854e0a5">index</a> = 0</td></tr>
+<tr class="memdesc:a631b3481e4d7e7d7bd9f577db854e0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Номер шага, начиная с 1.  <br /></td></tr>
+<tr class="memitem:a035bb7d3293b7bfab85c01c6eebd7110" id="r_a035bb7d3293b7bfab85c01c6eebd7110"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a035bb7d3293b7bfab85c01c6eebd7110">time</a> = 0.0</td></tr>
+<tr class="memdesc:a035bb7d3293b7bfab85c01c6eebd7110"><td class="mdescLeft">&#160;</td><td class="mdescRight">Время окончания шага, с.  <br /></td></tr>
+<tr class="memitem:a2601476236caa9aec0468a384a8bf53b" id="r_a2601476236caa9aec0468a384a8bf53b"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a2601476236caa9aec0468a384a8bf53b">setpoint</a> = 0.0</td></tr>
+<tr class="memdesc:a2601476236caa9aec0468a384a8bf53b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Задание w[k].  <br /></td></tr>
+<tr class="memitem:aac2569705a0eec52c68047fb287b4acd" id="r_aac2569705a0eec52c68047fb287b4acd"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aac2569705a0eec52c68047fb287b4acd">output</a> = 0.0</td></tr>
+<tr class="memdesc:aac2569705a0eec52c68047fb287b4acd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выход объекта y[k] после шага.  <br /></td></tr>
+<tr class="memitem:a8dd14b9165fb461eac7888ffd719a828" id="r_a8dd14b9165fb461eac7888ffd719a828"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8dd14b9165fb461eac7888ffd719a828">control</a> = 0.0</td></tr>
+<tr class="memdesc:a8dd14b9165fb461eac7888ffd719a828"><td class="mdescLeft">&#160;</td><td class="mdescRight">Управляющее воздействие u[k].  <br /></td></tr>
+<tr class="memitem:af4cbcf0a66be0eafe9de7c6bcf3d168e" id="r_af4cbcf0a66be0eafe9de7c6bcf3d168e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af4cbcf0a66be0eafe9de7c6bcf3d168e">error</a> = 0.0</td></tr>
+<tr class="memdesc:af4cbcf0a66be0eafe9de7c6bcf3d168e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ошибка e[k] = w[k] - y[k].  <br /></td></tr>
+<tr class="memitem:ab916d9fb165d5a3a44a32d5028efe09f" id="r_ab916d9fb165d5a3a44a32d5028efe09f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab916d9fb165d5a3a44a32d5028efe09f">saturated</a> = false</td></tr>
+<tr class="memdesc:ab916d9fb165d5a3a44a32d5028efe09f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Признак насыщения регулятора на шаге.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Одна строка журнала симуляции. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8h_source.html">Metrics.h</a> строка <a class="el" href="_metrics_8h_source.html#l00016">16</a></p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a8dd14b9165fb461eac7888ffd719a828" name="a8dd14b9165fb461eac7888ffd719a828"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dd14b9165fb461eac7888ffd719a828">&#9670;&#160;</a></span>control</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::Sample::control = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Управляющее воздействие u[k]. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8h_source.html">Metrics.h</a> строка <a class="el" href="_metrics_8h_source.html#l00021">21</a></p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00047">tmau::control::writeSimulationCsv()</a>.</p>
+
+</div>
+</div>
+<a id="af4cbcf0a66be0eafe9de7c6bcf3d168e" name="af4cbcf0a66be0eafe9de7c6bcf3d168e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4cbcf0a66be0eafe9de7c6bcf3d168e">&#9670;&#160;</a></span>error</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::Sample::error = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ошибка e[k] = w[k] - y[k]. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8h_source.html">Metrics.h</a> строка <a class="el" href="_metrics_8h_source.html#l00022">22</a></p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00047">tmau::control::writeSimulationCsv()</a>.</p>
+
+</div>
+</div>
+<a id="a631b3481e4d7e7d7bd9f577db854e0a5" name="a631b3481e4d7e7d7bd9f577db854e0a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a631b3481e4d7e7d7bd9f577db854e0a5">&#9670;&#160;</a></span>index</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">long long tmau::control::Sample::index = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Номер шага, начиная с 1. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8h_source.html">Metrics.h</a> строка <a class="el" href="_metrics_8h_source.html#l00017">17</a></p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00047">tmau::control::writeSimulationCsv()</a>.</p>
+
+</div>
+</div>
+<a id="aac2569705a0eec52c68047fb287b4acd" name="aac2569705a0eec52c68047fb287b4acd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac2569705a0eec52c68047fb287b4acd">&#9670;&#160;</a></span>output</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::Sample::output = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Выход объекта y[k] после шага. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8h_source.html">Metrics.h</a> строка <a class="el" href="_metrics_8h_source.html#l00020">20</a></p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00047">tmau::control::writeSimulationCsv()</a>.</p>
+
+</div>
+</div>
+<a id="ab916d9fb165d5a3a44a32d5028efe09f" name="ab916d9fb165d5a3a44a32d5028efe09f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab916d9fb165d5a3a44a32d5028efe09f">&#9670;&#160;</a></span>saturated</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tmau::control::Sample::saturated = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Признак насыщения регулятора на шаге. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8h_source.html">Metrics.h</a> строка <a class="el" href="_metrics_8h_source.html#l00023">23</a></p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00047">tmau::control::writeSimulationCsv()</a>.</p>
+
+</div>
+</div>
+<a id="a2601476236caa9aec0468a384a8bf53b" name="a2601476236caa9aec0468a384a8bf53b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2601476236caa9aec0468a384a8bf53b">&#9670;&#160;</a></span>setpoint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::Sample::setpoint = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Задание w[k]. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8h_source.html">Metrics.h</a> строка <a class="el" href="_metrics_8h_source.html#l00019">19</a></p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00047">tmau::control::writeSimulationCsv()</a>.</p>
+
+</div>
+</div>
+<a id="a035bb7d3293b7bfab85c01c6eebd7110" name="a035bb7d3293b7bfab85c01c6eebd7110"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a035bb7d3293b7bfab85c01c6eebd7110">&#9670;&#160;</a></span>time</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::Sample::time = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Время окончания шага, с. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8h_source.html">Metrics.h</a> строка <a class="el" href="_metrics_8h_source.html#l00018">18</a></p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00047">tmau::control::writeSimulationCsv()</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов структуры находятся в файле:<ul>
+<li>src/<a class="el" href="_metrics_8h_source.html">Metrics.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacetmau.html">tmau</a></li><li class="navelem"><a href="namespacetmau_1_1control.html">control</a></li><li class="navelem"><a href="structtmau_1_1control_1_1_sample.html">Sample</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

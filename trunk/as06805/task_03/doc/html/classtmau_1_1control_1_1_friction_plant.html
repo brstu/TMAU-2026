@@ -1,0 +1,580 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Класс tmau::control::FrictionPlant</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1control_1_1_friction_plant.html','','classtmau_1_1control_1_1_friction_plant-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс tmau::control::FrictionPlant<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Нелинейный объект с знаковой экспоненциальной характеристикой.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_friction_plant_8h_source.html">FrictionPlant.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:tmau::control::FrictionPlant:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classtmau_1_1control_1_1_friction_plant.png" usemap="#tmau_3A_3Acontrol_3A_3AFrictionPlant_map" alt=""/>
+  <map id="tmau_3A_3Acontrol_3A_3AFrictionPlant_map" name="tmau_3A_3Acontrol_3A_3AFrictionPlant_map">
+<area href="classtmau_1_1control_1_1_i_plant.html" title="Базовый интерфейс дискретного объекта управления." alt="tmau::control::IPlant" shape="rect" coords="0,0,160,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:af42e3bec368fcb7efe0e48052599856c" id="r_af42e3bec368fcb7efe0e48052599856c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af42e3bec368fcb7efe0e48052599856c">FrictionPlant</a> (double a, double b, double sampleTime=1.0)</td></tr>
+<tr class="memdesc:af42e3bec368fcb7efe0e48052599856c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создать нелинейную модель.  <br /></td></tr>
+<tr class="memitem:a5c0241878e0904c9214193f0ec698ae4" id="r_a5c0241878e0904c9214193f0ec698ae4"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a5c0241878e0904c9214193f0ec698ae4">step</a> (double control) override</td></tr>
+<tr class="memdesc:a5c0241878e0904c9214193f0ec698ae4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполнить один шаг модели.  <br /></td></tr>
+<tr class="memitem:a809ab0c37c7bb7ec54e368603ee11294" id="r_a809ab0c37c7bb7ec54e368603ee11294"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a809ab0c37c7bb7ec54e368603ee11294">reset</a> () override</td></tr>
+<tr class="memdesc:a809ab0c37c7bb7ec54e368603ee11294"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вернуть объект в начальное состояние (нулевой выход).  <br /></td></tr>
+<tr class="memitem:a5b0964be9fc0e9cb93b12f0002cff274" id="r_a5b0964be9fc0e9cb93b12f0002cff274"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a5b0964be9fc0e9cb93b12f0002cff274">output</a> () const override</td></tr>
+<tr class="memdesc:a5b0964be9fc0e9cb93b12f0002cff274"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текущий выход объекта.  <br /></td></tr>
+<tr class="memitem:a759370479841b6ed22cce7e74f3ca1b8" id="r_a759370479841b6ed22cce7e74f3ca1b8"><td class="memItemLeft"><a class="el" href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#a759370479841b6ed22cce7e74f3ca1b8">kind</a> () const override</td></tr>
+<tr class="memdesc:a759370479841b6ed22cce7e74f3ca1b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вид объекта.  <br /></td></tr>
+<tr class="memitem:ac684cc6a878f5929476300f93bcc93e6" id="r_ac684cc6a878f5929476300f93bcc93e6"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ac684cc6a878f5929476300f93bcc93e6">sampleTime</a> () const override</td></tr>
+<tr class="memdesc:ac684cc6a878f5929476300f93bcc93e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Шаг квантования объекта.  <br /></td></tr>
+<tr class="memitem:a48036d792f9c8f3ced5868f9686d5132" id="r_a48036d792f9c8f3ced5868f9686d5132"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a48036d792f9c8f3ced5868f9686d5132">description</a> () const override</td></tr>
+<tr class="memdesc:a48036d792f9c8f3ced5868f9686d5132"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текстовое описание разностного уравнения.  <br /></td></tr>
+<tr class="memitem:a165384fff29546ede1260f8d0eeec2ba" id="r_a165384fff29546ede1260f8d0eeec2ba"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a165384fff29546ede1260f8d0eeec2ba">a</a> () const noexcept</td></tr>
+<tr class="memitem:a762565830cef0173b8e3df68e50d7e4c" id="r_a762565830cef0173b8e3df68e50d7e4c"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a762565830cef0173b8e3df68e50d7e4c">b</a> () const noexcept</td></tr>
+<tr class="memitem:a29fd435e44fba9974bae44a2648ac857" id="r_a29fd435e44fba9974bae44a2648ac857"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a29fd435e44fba9974bae44a2648ac857">setState</a> (double value)</td></tr>
+<tr class="memdesc:a29fd435e44fba9974bae44a2648ac857"><td class="mdescLeft">&#160;</td><td class="mdescRight">Задать начальное состояние.  <br /></td></tr>
+<tr class="inherit_header pub_methods_classtmau_1_1control_1_1_i_plant"><td colspan="2">Открытые члены унаследованные от <a class="el" href="classtmau_1_1control_1_1_i_plant.html">tmau::control::IPlant</a></td></tr>
+<tr class="memitem:ab961eac66791a71e35a32af3547157e9 pub_methods_classtmau_1_1control_1_1_i_plant" id="r_ab961eac66791a71e35a32af3547157e9"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_i_plant.html#ab961eac66791a71e35a32af3547157e9">~IPlant</a> ()=default</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Открытые статические члены</h2></td></tr>
+<tr class="memitem:a4c2cdb7a0a4e381b08541103a668b9d6" id="r_a4c2cdb7a0a4e381b08541103a668b9d6"><td class="memItemLeft">static double&#160;</td><td class="memItemRight"><a class="el" href="#a4c2cdb7a0a4e381b08541103a668b9d6">friction</a> (double control)</td></tr>
+<tr class="memdesc:a4c2cdb7a0a4e381b08541103a668b9d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Статическая нелинейность трения.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Нелинейный объект с знаковой экспоненциальной характеристикой. </p>
+<p>Разностное уравнение:    </p><p class="formulaDsp">
+\[  y_{k+1} = a y_k + b\,\operatorname{sign}(u_k)
+            \left(1 - e^{-|u_k|}\right).
+\]
+</p>
+<p> Нелинейность ограничивает выход при больших |u|, поэтому для точного выхода на задание необходим интегральный канал регулятора. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8h_source.html">FrictionPlant.h</a> строка <a class="el" href="_friction_plant_8h_source.html#l00025">25</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="af42e3bec368fcb7efe0e48052599856c" name="af42e3bec368fcb7efe0e48052599856c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af42e3bec368fcb7efe0e48052599856c">&#9670;&#160;</a></span>FrictionPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">tmau::control::FrictionPlant::FrictionPlant </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>sampleTime</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создать нелинейную модель. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>Коэффициент инерции. </td></tr>
+    <tr><td class="paramname">b</td><td>Коэффициент передачи нелинейности. </td></tr>
+    <tr><td class="paramname">sampleTime</td><td>Шаг квантования T0, с. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>Если параметры не конечны или T0 &lt;= 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00020">20</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_friction_plant_8h_source.html#l00044">a()</a>, <a class="el" href="_friction_plant_8h_source.html#l00046">b()</a> и <a class="el" href="_friction_plant_8cpp_source.html#l00060">sampleTime()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a165384fff29546ede1260f8d0eeec2ba" name="a165384fff29546ede1260f8d0eeec2ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a165384fff29546ede1260f8d0eeec2ba">&#9670;&#160;</a></span>a()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::FrictionPlant::a </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>Коэффициент a. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8h_source.html">FrictionPlant.h</a> строка <a class="el" href="_friction_plant_8h_source.html#l00044">44</a></p>
+
+<p class="reference">Используется в <a class="el" href="_friction_plant_8cpp_source.html#l00020">FrictionPlant()</a>.</p>
+
+</div>
+</div>
+<a id="a762565830cef0173b8e3df68e50d7e4c" name="a762565830cef0173b8e3df68e50d7e4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a762565830cef0173b8e3df68e50d7e4c">&#9670;&#160;</a></span>b()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::FrictionPlant::b </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>Коэффициент b. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8h_source.html">FrictionPlant.h</a> строка <a class="el" href="_friction_plant_8h_source.html#l00046">46</a></p>
+
+<p class="reference">Используется в <a class="el" href="_friction_plant_8cpp_source.html#l00020">FrictionPlant()</a>.</p>
+
+</div>
+</div>
+<a id="a48036d792f9c8f3ced5868f9686d5132" name="a48036d792f9c8f3ced5868f9686d5132"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48036d792f9c8f3ced5868f9686d5132">&#9670;&#160;</a></span>description()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tmau::control::FrictionPlant::description </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текстовое описание разностного уравнения. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка с коэффициентами модели. </dd></dl>
+
+<p>Замещает <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a31d56d90091dd2054a2b1e01388ad0b9">tmau::control::IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00064">64</a></p>
+
+</div>
+</div>
+<a id="a4c2cdb7a0a4e381b08541103a668b9d6" name="a4c2cdb7a0a4e381b08541103a668b9d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c2cdb7a0a4e381b08541103a668b9d6">&#9670;&#160;</a></span>friction()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::FrictionPlant::friction </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>control</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Статическая нелинейность трения. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">control</td><td>Вход нелинейности. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>sign(control) * (1 - exp(-|control|)). </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00030">30</a></p>
+
+<p class="reference">Используется в <a class="el" href="_friction_plant_8cpp_source.html#l00043">step()</a>.</p>
+
+</div>
+</div>
+<a id="a759370479841b6ed22cce7e74f3ca1b8" name="a759370479841b6ed22cce7e74f3ca1b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a759370479841b6ed22cce7e74f3ca1b8">&#9670;&#160;</a></span>kind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a> tmau::control::FrictionPlant::kind </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вид объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Одно из значений <a class="el" href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1" title="Объект управления, взятый из лабораторной работы №1 (вариант 3).">PlantKind</a>. </dd></dl>
+
+<p>Замещает <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a1a07313b1d977e1dc942a27c3d1d35f3">tmau::control::IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00056">56</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00021">tmau::control::Friction</a>.</p>
+
+</div>
+</div>
+<a id="a5b0964be9fc0e9cb93b12f0002cff274" name="a5b0964be9fc0e9cb93b12f0002cff274"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b0964be9fc0e9cb93b12f0002cff274">&#9670;&#160;</a></span>output()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::FrictionPlant::output </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текущий выход объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Значение y[k] после последнего шага. </dd></dl>
+
+<p>Замещает <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a781e982a591b002066cc88dd8c0f7d19">tmau::control::IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00052">52</a></p>
+
+</div>
+</div>
+<a id="a809ab0c37c7bb7ec54e368603ee11294" name="a809ab0c37c7bb7ec54e368603ee11294"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a809ab0c37c7bb7ec54e368603ee11294">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::control::FrictionPlant::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вернуть объект в начальное состояние (нулевой выход). </p>
+
+<p>Замещает <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a2aa48672309ca41cad2f0dd6ff5d6244">tmau::control::IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00048">48</a></p>
+
+</div>
+</div>
+<a id="ac684cc6a878f5929476300f93bcc93e6" name="ac684cc6a878f5929476300f93bcc93e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac684cc6a878f5929476300f93bcc93e6">&#9670;&#160;</a></span>sampleTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::FrictionPlant::sampleTime </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Шаг квантования объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>T0 в секундах. </dd></dl>
+
+<p>Замещает <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a296e76a427393cdea052309009e9289b">tmau::control::IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00060">60</a></p>
+
+<p class="reference">Используется в <a class="el" href="_friction_plant_8cpp_source.html#l00020">FrictionPlant()</a>.</p>
+
+</div>
+</div>
+<a id="a29fd435e44fba9974bae44a2648ac857" name="a29fd435e44fba9974bae44a2648ac857"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29fd435e44fba9974bae44a2648ac857">&#9670;&#160;</a></span>setState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::control::FrictionPlant::setState </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Задать начальное состояние. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>y[0]. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00071">71</a></p>
+
+</div>
+</div>
+<a id="a5c0241878e0904c9214193f0ec698ae4" name="a5c0241878e0904c9214193f0ec698ae4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c0241878e0904c9214193f0ec698ae4">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::control::FrictionPlant::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>control</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполнить один шаг модели. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">control</td><td>Управляющее воздействие u[k]. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Выход объекта y[k+1]. </dd></dl>
+
+<p>Замещает <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a36e4e9aaaf7299059176369e72e77a61">tmau::control::IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a> строка <a class="el" href="_friction_plant_8cpp_source.html#l00043">43</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_friction_plant_8cpp_source.html#l00030">friction()</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="_friction_plant_8h_source.html">FrictionPlant.h</a></li>
+<li>src/<a class="el" href="_friction_plant_8cpp_source.html">FrictionPlant.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacetmau.html">tmau</a></li><li class="navelem"><a href="namespacetmau_1_1control.html">control</a></li><li class="navelem"><a href="classtmau_1_1control_1_1_friction_plant.html">FrictionPlant</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

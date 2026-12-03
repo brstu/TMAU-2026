@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Члены классов - Функции</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_func.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Список всех функций со ссылками на классы, к которым они относятся:</div><br/>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="#index_~">~</a></div>
+
+
+<h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>a()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a165384fff29546ede1260f8d0eeec2ba">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#a3997a19c82d16bf3963c8a8210287958">tmau::control::OdePlant</a></li>
+<li>a1()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_linear_plant.html#af063a362fd06cc568d0450f1c31e0ea0">tmau::control::LinearPlant</a></li>
+<li>a2()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_linear_plant.html#ad710dc431ddb05513e93e09bb2ef092c">tmau::control::LinearPlant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
+<li>b()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a762565830cef0173b8e3df68e50d7e4c">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#ab0936577e921f66f41a0571535167f98">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#a87791d6fa6d22d43c448a54b48982413">tmau::control::OdePlant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>ClosedLoopSimulator()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_closed_loop_simulator.html#a640c4020584dcb3ee399bac4cf536098">tmau::control::ClosedLoopSimulator</a></li>
+<li>config()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_pid_regulator.html#aaf2ce838d467f1f65064b22443945d19">tmau::control::PidRegulator</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_d" name="index_d"></a>- d -</h3><ul>
+<li>decay()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_ode_plant.html#aeb815ddd9cabd0ff500bd1de5d3e6dec">tmau::control::OdePlant</a></li>
+<li>DemoRunner()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_demo_runner.html#a6e785e4951fe19d91b16e27f6554801d">tmau::control::DemoRunner</a></li>
+<li>description()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a48036d792f9c8f3ced5868f9686d5132">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a31d56d90091dd2054a2b1e01388ad0b9">tmau::control::IPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#ad14bd4eb3116933851c445843dce4200">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#ab913fbe279ba679793103960f41a17a8">tmau::control::OdePlant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_f" name="index_f"></a>- f -</h3><ul>
+<li>friction()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a4c2cdb7a0a4e381b08541103a668b9d6">tmau::control::FrictionPlant</a></li>
+<li>FrictionPlant()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#af42e3bec368fcb7efe0e48052599856c">tmau::control::FrictionPlant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_k" name="index_k"></a>- k -</h3><ul>
+<li>kind()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a759370479841b6ed22cce7e74f3ca1b8">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a1a07313b1d977e1dc942a27c3d1d35f3">tmau::control::IPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#ad6fdbf1f3b6d067e3da14658ec1c7c72">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#ab8c85d7a80659de0b594f5cb51294035">tmau::control::OdePlant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>LinearPlant()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_linear_plant.html#ab60c9f9eef26a6c1c13e219f3369e893">tmau::control::LinearPlant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>OdePlant()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_ode_plant.html#a5a291c216035e96747a8709ba21fd732">tmau::control::OdePlant</a></li>
+<li>output()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a5b0964be9fc0e9cb93b12f0002cff274">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a781e982a591b002066cc88dd8c0f7d19">tmau::control::IPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#af3373c2efcf4135a7910f1865ec7dd51">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#aedbf55484668ca9f6e21b91c431ac9d5">tmau::control::OdePlant</a>, <a class="el" href="classtmau_1_1control_1_1_pid_regulator.html#a23bc9ecc6379ab855221318265466bb3">tmau::control::PidRegulator</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_p" name="index_p"></a>- p -</h3><ul>
+<li>PidRegulator()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_pid_regulator.html#a0016997d9f1bd491d3718daa8a2fa0ce">tmau::control::PidRegulator</a></li>
+<li>pole()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_ode_plant.html#a795fc697b220b77d77bb84876067d684">tmau::control::OdePlant</a></li>
+<li>poles()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_linear_plant.html#a7b288ea00f3c87ae1b4e3fa49d769497">tmau::control::LinearPlant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>reset()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a809ab0c37c7bb7ec54e368603ee11294">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a2aa48672309ca41cad2f0dd6ff5d6244">tmau::control::IPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#a9fe0253f29d569b22135424a462e8e72">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#a3afc61a3a58c629cbe5b2160877ffb6d">tmau::control::OdePlant</a>, <a class="el" href="classtmau_1_1control_1_1_pid_regulator.html#adf878d4fa3e2072eb377aeb868cae22b">tmau::control::PidRegulator</a></li>
+<li>run()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_closed_loop_simulator.html#a4dee7d3137ad82fca4ab50cb979bd24c">tmau::control::ClosedLoopSimulator</a>, <a class="el" href="classtmau_1_1control_1_1_demo_runner.html#a2b5ad15ef60553057e36ebc250387321">tmau::control::DemoRunner</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>sampleTime()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#ac684cc6a878f5929476300f93bcc93e6">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a296e76a427393cdea052309009e9289b">tmau::control::IPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#a1b8712f2dbbcced99f4200e69fa8116c">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#aca62ccbf45357f12fcec0774b39a932c">tmau::control::OdePlant</a></li>
+<li>saturated()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_pid_regulator.html#a6a4896ef4d760df94d521e4e3b9f4340">tmau::control::PidRegulator</a></li>
+<li>saturationCount()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_pid_regulator.html#afb64ecefd96d39ba1c3d57fba23493d1">tmau::control::PidRegulator</a></li>
+<li>setState()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a29fd435e44fba9974bae44a2648ac857">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#acaed6ebd4208e62484a391252825f475">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#abb09a9124d125d03e5d7efe9cc2e7959">tmau::control::OdePlant</a></li>
+<li>step()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a5c0241878e0904c9214193f0ec698ae4">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_i_plant.html#a36e4e9aaaf7299059176369e72e77a61">tmau::control::IPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#add372a85ac2904d02a26d95345e538cf">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#acbefb5704804323f974879ddf6ab9016">tmau::control::OdePlant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_u" name="index_u"></a>- u -</h3><ul>
+<li>update()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_pid_regulator.html#aaf30f02e7c333f2126778d1299fcddf7">tmau::control::PidRegulator</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index__7E" name="index__7E"></a>- ~ -</h3><ul>
+<li>~IPlant()&#160;:&#160;<a class="el" href="classtmau_1_1control_1_1_i_plant.html#ab961eac66791a71e35a32af3547157e9">tmau::control::IPlant</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

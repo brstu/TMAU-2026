@@ -1,0 +1,72 @@
+\documentclass{article}
+\usepackage{iftex}
+\usepackage{ifthen}
+\usepackage{epsfig}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\ifPDFTeX
+\usepackage{newunicodechar}
+  \makeatletter
+    \def\doxynewunicodechar#1#2{%
+    \@tempswafalse
+    \edef\nuc@tempa{\detokenize{#1}}%
+    \if\relax\nuc@tempa\relax
+      \nuc@emptyargerr
+    \else
+      \edef\@tempb{\expandafter\@car\nuc@tempa\@nil}%
+      \nuc@check
+      \if@tempswa
+        \@namedef{u8:\nuc@tempa}{#2}%
+      \fi
+    \fi
+  }
+  \makeatother
+  \doxynewunicodechar{⁻}{${}^{-}$}% Superscript minus
+  \doxynewunicodechar{²}{${}^{2}$}% Superscript two
+  \doxynewunicodechar{³}{${}^{3}$}% Superscript three
+
+\fi
+\pagestyle{empty}
+\begin{document}
+\[  y_{k+1} = a y_k + b\,\operatorname{sign}(u_k)
+            \left(1 - e^{-|u_k|}\right).
+\]
+\pagebreak
+
+\[  y_{k+1} = a_1 y_k + a_2 y_{k-1} + b u_k.
+\]
+\pagebreak
+
+$z^2 - a_1 z - a_2 = 0$
+\pagebreak
+
+\[  \frac{dy}{dt} = -e^{a} y + b u, \qquad
+  y_{k+1} = y_k + \Delta t\left(-e^{a} y_k + b u_k\right).
+\]
+\pagebreak
+
+\[  \Delta u_k = K_p(e_k-e_{k-1}) + K_i T_0 e_k
+             + \frac{K_d}{T_0}(e_k-2e_{k-1}+e_{k-2}),
+\]
+\pagebreak
+
+\[  u_k = \operatorname{clamp}(u_{k-1} + \Delta u_k, u_{\min}, u_{\max}).
+\]
+\pagebreak
+
+\[\Delta u_k = K_p (e_k - e_{k-1}) + K_i T_0 e_k
+           + \frac{K_d}{T_0}(e_k - 2e_{k-1} + e_{k-2}),
+\]
+\pagebreak
+
+\[u_k = \operatorname{clamp}(u_{k-1} + \Delta u_k,\ u_{\min},\ u_{\max}).
+\]
+\pagebreak
+
+$n$
+\pagebreak
+
+$|e| \le \varepsilon$
+\pagebreak
+
+\end{document}

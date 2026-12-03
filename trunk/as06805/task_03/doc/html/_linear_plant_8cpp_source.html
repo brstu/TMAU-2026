@@ -1,0 +1,250 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Исходный файл src/LinearPlant.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_linear_plant_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">LinearPlant.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_linear_plant_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="_linear_plant_8h.html">LinearPlant.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;sstream&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetmau_1_1control.html">tmau::control</a> {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keywordtype">void</span> requireFinite(<span class="keywordtype">double</span> value, <span class="keyword">const</span> <span class="keywordtype">char</span>* name) {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keywordflow">if</span> (!std::isfinite(value)) {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        <span class="keywordflow">throw</span> std::invalid_argument(std::string(<span class="stringliteral">&quot;LinearPlant: parameter &#39;&quot;</span>) + name +</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>                                    <span class="stringliteral">&quot;&#39; must be finite&quot;</span>);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    }</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>}</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>}  <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="}">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#ab60c9f9eef26a6c1c13e219f3369e893">   20</a></span><a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#ab60c9f9eef26a6c1c13e219f3369e893">LinearPlant::LinearPlant</a>(<span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#af063a362fd06cc568d0450f1c31e0ea0">a1</a>, <span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#ad710dc431ddb05513e93e09bb2ef092c">a2</a>, <span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#ab0936577e921f66f41a0571535167f98">b</a>, <span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#a1b8712f2dbbcced99f4200e69fa8116c">sampleTime</a>)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    : a1_(<a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#af063a362fd06cc568d0450f1c31e0ea0">a1</a>), a2_(<a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#ad710dc431ddb05513e93e09bb2ef092c">a2</a>), b_(<a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#ab0936577e921f66f41a0571535167f98">b</a>), sampleTime_(<a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#a1b8712f2dbbcced99f4200e69fa8116c">sampleTime</a>) {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    requireFinite(a1_, <span class="stringliteral">&quot;a1&quot;</span>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    requireFinite(a2_, <span class="stringliteral">&quot;a2&quot;</span>);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    requireFinite(b_, <span class="stringliteral">&quot;b&quot;</span>);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    requireFinite(sampleTime_, <span class="stringliteral">&quot;sampleTime&quot;</span>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">if</span> (!(sampleTime_ &gt; 0.0)) {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;LinearPlant: sampleTime must be positive&quot;</span>);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>}</div>
+</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#add372a85ac2904d02a26d95345e538cf">   31</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#add372a85ac2904d02a26d95345e538cf">LinearPlant::step</a>(<span class="keywordtype">double</span> <a class="code hl_namespace" href="namespacetmau_1_1control.html">control</a>) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">if</span> (!std::isfinite(<a class="code hl_namespace" href="namespacetmau_1_1control.html">control</a>)) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;LinearPlant: control must be finite&quot;</span>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    }</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> next = a1_ * current_ + a2_ * previous_ + b_ * <a class="code hl_namespace" href="namespacetmau_1_1control.html">control</a>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    previous_ = current_;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    current_ = next;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">return</span> current_;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#a9fe0253f29d569b22135424a462e8e72">   41</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#a9fe0253f29d569b22135424a462e8e72">LinearPlant::reset</a>() {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    current_ = 0.0;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    previous_ = 0.0;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
+</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#af3373c2efcf4135a7910f1865ec7dd51">   46</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#af3373c2efcf4135a7910f1865ec7dd51">LinearPlant::output</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">return</span> current_;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
+</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#ad6fdbf1f3b6d067e3da14658ec1c7c72">   50</a></span><a class="code hl_enumeration" href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#ad6fdbf1f3b6d067e3da14658ec1c7c72">LinearPlant::kind</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1a4bbf3731ebccf7a8f88d8589f8814f9b">PlantKind::LinearSecondOrder</a>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
+</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#a1b8712f2dbbcced99f4200e69fa8116c">   54</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#a1b8712f2dbbcced99f4200e69fa8116c">LinearPlant::sampleTime</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> sampleTime_;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
+</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#ad14bd4eb3116933851c445843dce4200">   58</a></span>std::string <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#ad14bd4eb3116933851c445843dce4200">LinearPlant::description</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    std::ostringstream out;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    out &lt;&lt; <span class="stringliteral">&quot;y[k+1] = &quot;</span> &lt;&lt; a1_ &lt;&lt; <span class="stringliteral">&quot;*y[k] + &quot;</span> &lt;&lt; a2_ &lt;&lt; <span class="stringliteral">&quot;*y[k-1] + &quot;</span> &lt;&lt; b_ &lt;&lt; <span class="stringliteral">&quot;*u[k]&quot;</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordflow">return</span> out.str();</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#a7b288ea00f3c87ae1b4e3fa49d769497">   64</a></span>std::pair&lt;double, double&gt; <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#a7b288ea00f3c87ae1b4e3fa49d769497">LinearPlant::poles</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> discriminant = a1_ * a1_ + 4.0 * a2_;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">if</span> (discriminant &gt;= 0.0) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> root = std::sqrt(discriminant);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">return</span> {0.5 * (a1_ + root), 0.5 * (a1_ - root)};</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="comment">// Для комплексных корней возвращаем вещественную часть пары.</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> real = 0.5 * a1_;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">return</span> {real, real};</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>}</div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="foldopen" id="foldopen00075" data-start="{" data-end="}">
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_linear_plant.html#acaed6ebd4208e62484a391252825f475">   75</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classtmau_1_1control_1_1_linear_plant.html#acaed6ebd4208e62484a391252825f475">LinearPlant::setState</a>(<span class="keywordtype">double</span> current, <span class="keywordtype">double</span> previous) {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">if</span> (!std::isfinite(current) || !std::isfinite(previous)) {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;LinearPlant: state must be finite&quot;</span>);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    current_ = current;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    previous_ = previous;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}</div>
+</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>}  <span class="comment">// namespace tmau::control</span></div>
+<div class="ttc" id="a_linear_plant_8h_html"><div class="ttname"><a href="_linear_plant_8h.html">LinearPlant.h</a></div><div class="ttdoc">Линейная дискретная модель второго порядка (Model 1.3).</div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_a1b8712f2dbbcced99f4200e69fa8116c"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#a1b8712f2dbbcced99f4200e69fa8116c">tmau::control::LinearPlant::sampleTime</a></div><div class="ttdeci">double sampleTime() const override</div><div class="ttdoc">Шаг квантования объекта.</div><div class="ttdef"><b>Определения</b> <a href="#l00054">LinearPlant.cpp:54</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_a7b288ea00f3c87ae1b4e3fa49d769497"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#a7b288ea00f3c87ae1b4e3fa49d769497">tmau::control::LinearPlant::poles</a></div><div class="ttdeci">std::pair&lt; double, double &gt; poles() const</div><div class="ttdoc">Корни характеристического уравнения.</div><div class="ttdef"><b>Определения</b> <a href="#l00064">LinearPlant.cpp:64</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_a9fe0253f29d569b22135424a462e8e72"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#a9fe0253f29d569b22135424a462e8e72">tmau::control::LinearPlant::reset</a></div><div class="ttdeci">void reset() override</div><div class="ttdoc">Вернуть объект в начальное состояние (нулевой выход).</div><div class="ttdef"><b>Определения</b> <a href="#l00041">LinearPlant.cpp:41</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_ab0936577e921f66f41a0571535167f98"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#ab0936577e921f66f41a0571535167f98">tmau::control::LinearPlant::b</a></div><div class="ttdeci">double b() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="_linear_plant_8h_source.html#l00049">LinearPlant.h:49</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_ab60c9f9eef26a6c1c13e219f3369e893"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#ab60c9f9eef26a6c1c13e219f3369e893">tmau::control::LinearPlant::LinearPlant</a></div><div class="ttdeci">LinearPlant(double a1, double a2, double b, double sampleTime=1.0)</div><div class="ttdoc">Создать линейную модель.</div><div class="ttdef"><b>Определения</b> <a href="#l00020">LinearPlant.cpp:20</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_acaed6ebd4208e62484a391252825f475"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#acaed6ebd4208e62484a391252825f475">tmau::control::LinearPlant::setState</a></div><div class="ttdeci">void setState(double current, double previous)</div><div class="ttdoc">Задать начальное состояние.</div><div class="ttdef"><b>Определения</b> <a href="#l00075">LinearPlant.cpp:75</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_ad14bd4eb3116933851c445843dce4200"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#ad14bd4eb3116933851c445843dce4200">tmau::control::LinearPlant::description</a></div><div class="ttdeci">std::string description() const override</div><div class="ttdoc">Текстовое описание разностного уравнения.</div><div class="ttdef"><b>Определения</b> <a href="#l00058">LinearPlant.cpp:58</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_ad6fdbf1f3b6d067e3da14658ec1c7c72"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#ad6fdbf1f3b6d067e3da14658ec1c7c72">tmau::control::LinearPlant::kind</a></div><div class="ttdeci">PlantKind kind() const override</div><div class="ttdoc">Вид объекта.</div><div class="ttdef"><b>Определения</b> <a href="#l00050">LinearPlant.cpp:50</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_ad710dc431ddb05513e93e09bb2ef092c"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#ad710dc431ddb05513e93e09bb2ef092c">tmau::control::LinearPlant::a2</a></div><div class="ttdeci">double a2() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="_linear_plant_8h_source.html#l00047">LinearPlant.h:47</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_add372a85ac2904d02a26d95345e538cf"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#add372a85ac2904d02a26d95345e538cf">tmau::control::LinearPlant::step</a></div><div class="ttdeci">double step(double control) override</div><div class="ttdoc">Выполнить один шаг модели.</div><div class="ttdef"><b>Определения</b> <a href="#l00031">LinearPlant.cpp:31</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_af063a362fd06cc568d0450f1c31e0ea0"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#af063a362fd06cc568d0450f1c31e0ea0">tmau::control::LinearPlant::a1</a></div><div class="ttdeci">double a1() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="_linear_plant_8h_source.html#l00045">LinearPlant.h:45</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_linear_plant_html_af3373c2efcf4135a7910f1865ec7dd51"><div class="ttname"><a href="classtmau_1_1control_1_1_linear_plant.html#af3373c2efcf4135a7910f1865ec7dd51">tmau::control::LinearPlant::output</a></div><div class="ttdeci">double output() const override</div><div class="ttdoc">Текущий выход объекта.</div><div class="ttdef"><b>Определения</b> <a href="#l00046">LinearPlant.cpp:46</a></div></div>
+<div class="ttc" id="anamespacetmau_1_1control_html"><div class="ttname"><a href="namespacetmau_1_1control.html">tmau::control</a></div><div class="ttdef"><b>Определения</b> <a href="_command_line_8cpp_source.html#l00011">CommandLine.cpp:11</a></div></div>
+<div class="ttc" id="anamespacetmau_1_1control_html_a318c092a41e35058d21c2f9c2d718ee1"><div class="ttname"><a href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1">tmau::control::PlantKind</a></div><div class="ttdeci">PlantKind</div><div class="ttdoc">Объект управления, взятый из лабораторной работы №1 (вариант 3).</div><div class="ttdef"><b>Определения</b> <a href="_control_types_8h_source.html#l00019">ControlTypes.h:19</a></div></div>
+<div class="ttc" id="anamespacetmau_1_1control_html_a318c092a41e35058d21c2f9c2d718ee1a4bbf3731ebccf7a8f88d8589f8814f9b"><div class="ttname"><a href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1a4bbf3731ebccf7a8f88d8589f8814f9b">tmau::control::PlantKind::LinearSecondOrder</a></div><div class="ttdeci">@ LinearSecondOrder</div><div class="ttdoc">Model 1.3 — линейное инерционное звено второго порядка.</div><div class="ttdef"><b>Определения</b> <a href="_control_types_8h_source.html#l00020">ControlTypes.h:20</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_linear_plant_8cpp.html">LinearPlant.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

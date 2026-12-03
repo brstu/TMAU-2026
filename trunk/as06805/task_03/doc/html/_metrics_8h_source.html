@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Исходный файл src/Metrics.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_metrics_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Metrics.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_metrics_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetmau_1_1control.html">tmau::control</a> {</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"></span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> * @file Metrics.h</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * @brief Показатели качества переходного процесса.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"></span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * @brief Одна строка журнала симуляции.</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_sample.html">   16</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1control_1_1_sample.html">Sample</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_sample.html#a631b3481e4d7e7d7bd9f577db854e0a5">   17</a></span>    <span class="keywordtype">long</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_sample.html#a631b3481e4d7e7d7bd9f577db854e0a5">index</a> = 0;      <span class="comment">///&lt; Номер шага, начиная с 1.</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_sample.html#a035bb7d3293b7bfab85c01c6eebd7110">   18</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_sample.html#a035bb7d3293b7bfab85c01c6eebd7110">time</a> = 0.0;        <span class="comment">///&lt; Время окончания шага, с.</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_sample.html#a2601476236caa9aec0468a384a8bf53b">   19</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_sample.html#a2601476236caa9aec0468a384a8bf53b">setpoint</a> = 0.0;    <span class="comment">///&lt; Задание w[k].</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_sample.html#aac2569705a0eec52c68047fb287b4acd">   20</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_sample.html#aac2569705a0eec52c68047fb287b4acd">output</a> = 0.0;      <span class="comment">///&lt; Выход объекта y[k] после шага.</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_sample.html#a8dd14b9165fb461eac7888ffd719a828">   21</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_sample.html#a8dd14b9165fb461eac7888ffd719a828">control</a> = 0.0;     <span class="comment">///&lt; Управляющее воздействие u[k].</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_sample.html#af4cbcf0a66be0eafe9de7c6bcf3d168e">   22</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_sample.html#af4cbcf0a66be0eafe9de7c6bcf3d168e">error</a> = 0.0;       <span class="comment">///&lt; Ошибка e[k] = w[k] - y[k].</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_sample.html#ab916d9fb165d5a3a44a32d5028efe09f">   23</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_sample.html#ab916d9fb165d5a3a44a32d5028efe09f">saturated</a> = <span class="keyword">false</span>;   <span class="comment">///&lt; Признак насыщения регулятора на шаге.</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>};</div>
+</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"></span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * @brief Численные показатели качества.</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html">   29</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#a9b6e79d57319d2069344d7c6ca751aed">   30</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a9b6e79d57319d2069344d7c6ca751aed">overshootPercent</a> = 0.0;   <span class="comment">///&lt; Перерегулирование, %.</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#a15958cb7aadc87a62a8248e8e5554666">   31</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a15958cb7aadc87a62a8248e8e5554666">settlingTime</a> = 0.0;       <span class="comment">///&lt; Время установления в 2 %-й зоне, с.</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#aeebf75ea7c6d48bae141d8ee304ac0f5">   32</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#aeebf75ea7c6d48bae141d8ee304ac0f5">settled</a> = <span class="keyword">false</span>;            <span class="comment">///&lt; Достигнута ли 2 %-я зона к концу окна.</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#af681f7e6e486e29d79dcde5d5b57f1cf">   33</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#af681f7e6e486e29d79dcde5d5b57f1cf">steadyStateError</a> = 0.0;   <span class="comment">///&lt; Средняя ошибка в последних 10 % шагов.</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#ac56e56093face8d10e128b40c320f77d">   34</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#ac56e56093face8d10e128b40c320f77d">iae</a> = 0.0;                <span class="comment">///&lt; Интеграл абсолютной ошибки.</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#a38b62eab193be3eec38d5ef47eb75869">   35</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a38b62eab193be3eec38d5ef47eb75869">ise</a> = 0.0;                <span class="comment">///&lt; Интеграл квадрата ошибки.</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#a9ec8f692fc7829b35cb12cc0d508546e">   36</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a9ec8f692fc7829b35cb12cc0d508546e">maxAbsControl</a> = 0.0;      <span class="comment">///&lt; Максимум |u|.</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#a9dbbe0ef9ae161f75a240762e3f11fa8">   37</a></span>    std::size_t <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a9dbbe0ef9ae161f75a240762e3f11fa8">saturatedSteps</a> = 0;  <span class="comment">///&lt; Число шагов с насыщением.</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_quality_metrics.html#a10d37403bd230216803c78537b8bfdcc">   38</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a10d37403bd230216803c78537b8bfdcc">finalOutput</a> = 0.0;        <span class="comment">///&lt; Последнее значение y.</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment"></span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment"> * @brief Рассчитать показатели качества по журналу симуляции.</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment"> * @param samples Журнал шагов.</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment"> * @param sampleTime Шаг квантования T0, с.</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * @param setpoint Задание, относительно которого считаются метрики.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> * @param bandFraction Полуширина зоны установления как доля |w| (по умолчанию 0.02).</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment"> * @return Структура с метриками; для пустого журнала возвращаются нули.</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><a class="code hl_struct" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a> <a class="code hl_function" href="namespacetmau_1_1control.html#aad16f8130a2e9b196a0a8795b6457b5a">evaluateMetrics</a>(<span class="keyword">const</span> std::vector&lt;Sample&gt;&amp; samples,</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                               <span class="keywordtype">double</span> sampleTime,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                               <span class="keywordtype">double</span> setpoint,</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                               <span class="keywordtype">double</span> bandFraction = 0.02);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>}  <span class="comment">// namespace tmau::control</span></div>
+<div class="ttc" id="anamespacetmau_1_1control_html"><div class="ttname"><a href="namespacetmau_1_1control.html">tmau::control</a></div><div class="ttdef"><b>Определения</b> <a href="_command_line_8cpp_source.html#l00011">CommandLine.cpp:11</a></div></div>
+<div class="ttc" id="anamespacetmau_1_1control_html_aad16f8130a2e9b196a0a8795b6457b5a"><div class="ttname"><a href="namespacetmau_1_1control.html#aad16f8130a2e9b196a0a8795b6457b5a">tmau::control::evaluateMetrics</a></div><div class="ttdeci">QualityMetrics evaluateMetrics(const std::vector&lt; Sample &gt; &amp;samples, double sampleTime, double setpoint, double bandFraction)</div><div class="ttdoc">Рассчитать показатели качества по журналу симуляции.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8cpp_source.html#l00010">Metrics.cpp:10</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html">tmau::control::QualityMetrics</a></div><div class="ttdoc">Численные показатели качества.</div><div class="ttdef"><b>Определения</b> <a href="#l00029">Metrics.h:29</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a10d37403bd230216803c78537b8bfdcc"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a10d37403bd230216803c78537b8bfdcc">tmau::control::QualityMetrics::finalOutput</a></div><div class="ttdeci">double finalOutput</div><div class="ttdoc">Последнее значение y.</div><div class="ttdef"><b>Определения</b> <a href="#l00038">Metrics.h:38</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a15958cb7aadc87a62a8248e8e5554666"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a15958cb7aadc87a62a8248e8e5554666">tmau::control::QualityMetrics::settlingTime</a></div><div class="ttdeci">double settlingTime</div><div class="ttdoc">Время установления в 2 %-й зоне, с.</div><div class="ttdef"><b>Определения</b> <a href="#l00031">Metrics.h:31</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a38b62eab193be3eec38d5ef47eb75869"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a38b62eab193be3eec38d5ef47eb75869">tmau::control::QualityMetrics::ise</a></div><div class="ttdeci">double ise</div><div class="ttdoc">Интеграл квадрата ошибки.</div><div class="ttdef"><b>Определения</b> <a href="#l00035">Metrics.h:35</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a9b6e79d57319d2069344d7c6ca751aed"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a9b6e79d57319d2069344d7c6ca751aed">tmau::control::QualityMetrics::overshootPercent</a></div><div class="ttdeci">double overshootPercent</div><div class="ttdoc">Перерегулирование, %.</div><div class="ttdef"><b>Определения</b> <a href="#l00030">Metrics.h:30</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a9dbbe0ef9ae161f75a240762e3f11fa8"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a9dbbe0ef9ae161f75a240762e3f11fa8">tmau::control::QualityMetrics::saturatedSteps</a></div><div class="ttdeci">std::size_t saturatedSteps</div><div class="ttdoc">Число шагов с насыщением.</div><div class="ttdef"><b>Определения</b> <a href="#l00037">Metrics.h:37</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a9ec8f692fc7829b35cb12cc0d508546e"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a9ec8f692fc7829b35cb12cc0d508546e">tmau::control::QualityMetrics::maxAbsControl</a></div><div class="ttdeci">double maxAbsControl</div><div class="ttdoc">Максимум |u|.</div><div class="ttdef"><b>Определения</b> <a href="#l00036">Metrics.h:36</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_ac56e56093face8d10e128b40c320f77d"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#ac56e56093face8d10e128b40c320f77d">tmau::control::QualityMetrics::iae</a></div><div class="ttdeci">double iae</div><div class="ttdoc">Интеграл абсолютной ошибки.</div><div class="ttdef"><b>Определения</b> <a href="#l00034">Metrics.h:34</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_aeebf75ea7c6d48bae141d8ee304ac0f5"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#aeebf75ea7c6d48bae141d8ee304ac0f5">tmau::control::QualityMetrics::settled</a></div><div class="ttdeci">bool settled</div><div class="ttdoc">Достигнута ли 2 %-я зона к концу окна.</div><div class="ttdef"><b>Определения</b> <a href="#l00032">Metrics.h:32</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_af681f7e6e486e29d79dcde5d5b57f1cf"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#af681f7e6e486e29d79dcde5d5b57f1cf">tmau::control::QualityMetrics::steadyStateError</a></div><div class="ttdeci">double steadyStateError</div><div class="ttdoc">Средняя ошибка в последних 10 % шагов.</div><div class="ttdef"><b>Определения</b> <a href="#l00033">Metrics.h:33</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html">tmau::control::Sample</a></div><div class="ttdoc">Одна строка журнала симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00016">Metrics.h:16</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html_a035bb7d3293b7bfab85c01c6eebd7110"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html#a035bb7d3293b7bfab85c01c6eebd7110">tmau::control::Sample::time</a></div><div class="ttdeci">double time</div><div class="ttdoc">Время окончания шага, с.</div><div class="ttdef"><b>Определения</b> <a href="#l00018">Metrics.h:18</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html_a2601476236caa9aec0468a384a8bf53b"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html#a2601476236caa9aec0468a384a8bf53b">tmau::control::Sample::setpoint</a></div><div class="ttdeci">double setpoint</div><div class="ttdoc">Задание w[k].</div><div class="ttdef"><b>Определения</b> <a href="#l00019">Metrics.h:19</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html_a631b3481e4d7e7d7bd9f577db854e0a5"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html#a631b3481e4d7e7d7bd9f577db854e0a5">tmau::control::Sample::index</a></div><div class="ttdeci">long long index</div><div class="ttdoc">Номер шага, начиная с 1.</div><div class="ttdef"><b>Определения</b> <a href="#l00017">Metrics.h:17</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html_a8dd14b9165fb461eac7888ffd719a828"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html#a8dd14b9165fb461eac7888ffd719a828">tmau::control::Sample::control</a></div><div class="ttdeci">double control</div><div class="ttdoc">Управляющее воздействие u[k].</div><div class="ttdef"><b>Определения</b> <a href="#l00021">Metrics.h:21</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html_aac2569705a0eec52c68047fb287b4acd"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html#aac2569705a0eec52c68047fb287b4acd">tmau::control::Sample::output</a></div><div class="ttdeci">double output</div><div class="ttdoc">Выход объекта y[k] после шага.</div><div class="ttdef"><b>Определения</b> <a href="#l00020">Metrics.h:20</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html_ab916d9fb165d5a3a44a32d5028efe09f"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html#ab916d9fb165d5a3a44a32d5028efe09f">tmau::control::Sample::saturated</a></div><div class="ttdeci">bool saturated</div><div class="ttdoc">Признак насыщения регулятора на шаге.</div><div class="ttdef"><b>Определения</b> <a href="#l00023">Metrics.h:23</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html_af4cbcf0a66be0eafe9de7c6bcf3d168e"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html#af4cbcf0a66be0eafe9de7c6bcf3d168e">tmau::control::Sample::error</a></div><div class="ttdeci">double error</div><div class="ttdoc">Ошибка e[k] = w[k] - y[k].</div><div class="ttdef"><b>Определения</b> <a href="#l00022">Metrics.h:22</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_metrics_8h.html">Metrics.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
