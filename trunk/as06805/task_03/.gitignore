@@ -1,0 +1,21 @@
+# Каталоги сборки
+build/
+build_*/
+out/
+
+# Результаты демонстрационных прогонов
+results/
+
+# Служебные файлы Visual Studio / CMake
+.vs/
+CMakeUserPresets.json
+*.user
+*.suo
+
+# Python
+__pycache__/
+*.pyc
+
+# Локальные временные файлы
+*.tmp
+doxygen*.log

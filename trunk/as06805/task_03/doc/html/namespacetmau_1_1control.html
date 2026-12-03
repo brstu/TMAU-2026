@@ -1,0 +1,948 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Пространство имен tmau::control</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_1_1control.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">Пространство имен tmau::control</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:ActuatorLimits" id="r_ActuatorLimits"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_actuator_limits.html">ActuatorLimits</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Физические ограничения управляющего сигнала.  <a href="structtmau_1_1control_1_1_actuator_limits.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:CliError" id="r_CliError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_cli_error.html">CliError</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ошибка разбора аргументов или ввода пользователя.  <a href="classtmau_1_1control_1_1_cli_error.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:CliOptions" id="r_CliOptions"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_cli_options.html">CliOptions</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Результат разбора командной строки.  <a href="structtmau_1_1control_1_1_cli_options.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:ClosedLoopSimulator" id="r_ClosedLoopSimulator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_closed_loop_simulator.html">ClosedLoopSimulator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Симулятор замкнутой системы.  <a href="classtmau_1_1control_1_1_closed_loop_simulator.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:DemoRunner" id="r_DemoRunner"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_demo_runner.html">DemoRunner</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполнить демонстрационные сценарии и сохранить CSV.  <a href="classtmau_1_1control_1_1_demo_runner.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:DemoScenario" id="r_DemoScenario"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_demo_scenario.html">DemoScenario</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Описание одного демонстрационного прогона.  <a href="structtmau_1_1control_1_1_demo_scenario.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:FrictionPlant" id="r_FrictionPlant"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_friction_plant.html">FrictionPlant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Нелинейный объект с знаковой экспоненциальной характеристикой.  <a href="classtmau_1_1control_1_1_friction_plant.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:IPlant" id="r_IPlant"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_i_plant.html">IPlant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Базовый интерфейс дискретного объекта управления.  <a href="classtmau_1_1control_1_1_i_plant.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:LinearPlant" id="r_LinearPlant"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_linear_plant.html">LinearPlant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Линейное инерционное звено второго порядка.  <a href="classtmau_1_1control_1_1_linear_plant.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:OdePlant" id="r_OdePlant"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_ode_plant.html">OdePlant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Модель дифференциального уравнения (Model 3.7).  <a href="classtmau_1_1control_1_1_ode_plant.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:PidConfig" id="r_PidConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конфигурация регулятора.  <a href="structtmau_1_1control_1_1_pid_config.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:PidGains" id="r_PidGains"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_pid_gains.html">PidGains</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Коэффициенты ПИД-регулятора.  <a href="structtmau_1_1control_1_1_pid_gains.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:PidRegulator" id="r_PidRegulator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_pid_regulator.html">PidRegulator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Дискретный ПИД-регулятор с анти-windup.  <a href="classtmau_1_1control_1_1_pid_regulator.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:PlantDefaults" id="r_PlantDefaults"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_plant_defaults.html">PlantDefaults</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Набор параметров, рекомендуемых для конкретного объекта.  <a href="structtmau_1_1control_1_1_plant_defaults.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:QualityMetrics" id="r_QualityMetrics"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Численные показатели качества.  <a href="structtmau_1_1control_1_1_quality_metrics.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Sample" id="r_Sample"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_sample.html">Sample</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Одна строка журнала симуляции.  <a href="structtmau_1_1control_1_1_sample.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:SimulationConfig" id="r_SimulationConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_simulation_config.html">SimulationConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Полная конфигурация одного прогона.  <a href="structtmau_1_1control_1_1_simulation_config.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:SimulationResult" id="r_SimulationResult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_simulation_result.html">SimulationResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Результат одного прогона.  <a href="structtmau_1_1control_1_1_simulation_result.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:SummaryRecord" id="r_SummaryRecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_summary_record.html">SummaryRecord</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сводная запись об одном сценарии.  <a href="structtmau_1_1control_1_1_summary_record.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a318c092a41e35058d21c2f9c2d718ee1" id="r_a318c092a41e35058d21c2f9c2d718ee1"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a> { <a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1a4bbf3731ebccf7a8f88d8589f8814f9b">LinearSecondOrder</a>
+, <a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1a6513892a7d1f1a327b2d4de2b8f69b89">Friction</a>
+, <a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1adb43b84d7df7e83cab16689755b33cc7">FirstOrderOde</a>
+ }</td></tr>
+<tr class="memdesc:a318c092a41e35058d21c2f9c2d718ee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Объект управления, взятый из лабораторной работы №1 (вариант 3).  <a href="#a318c092a41e35058d21c2f9c2d718ee1">Подробнее...</a><br /></td></tr>
+<tr class="memitem:ae6133d5c996d849b812aa39744536c50" id="r_ae6133d5c996d849b812aa39744536c50"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ae6133d5c996d849b812aa39744536c50">SimulationMode</a> { <a class="el" href="#ae6133d5c996d849b812aa39744536c50a14dea9c73b8771143699cd59f2f7b4bc">FixedSteps</a>
+, <a class="el" href="#ae6133d5c996d849b812aa39744536c50af72c8d82921b238fdc90036aa9b4bf4d">UntilSettled</a>
+ }</td></tr>
+<tr class="memdesc:ae6133d5c996d849b812aa39744536c50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Режим проведения симуляции.  <a href="#ae6133d5c996d849b812aa39744536c50">Подробнее...</a><br /></td></tr>
+<tr class="memitem:a8b6cf95f101de6e41f89b4b36aab6202" id="r_a8b6cf95f101de6e41f89b4b36aab6202"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a8b6cf95f101de6e41f89b4b36aab6202">ControllerLaw</a> { <a class="el" href="#a8b6cf95f101de6e41f89b4b36aab6202a44c29edb103a2872f519ad0c9a0fdaaa">P</a>
+, <a class="el" href="#a8b6cf95f101de6e41f89b4b36aab6202a3a372b04b95323b72c2b2f9a5d24e67b">PI</a>
+, <a class="el" href="#a8b6cf95f101de6e41f89b4b36aab6202a2d73559f294204a42bda2e926d094612">PID</a>
+ }</td></tr>
+<tr class="memdesc:a8b6cf95f101de6e41f89b4b36aab6202"><td class="mdescLeft">&#160;</td><td class="mdescRight">Используемый закон регулирования.  <a href="#a8b6cf95f101de6e41f89b4b36aab6202">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:acee8e05f5f1b0404f04e2239f146f905" id="r_acee8e05f5f1b0404f04e2239f146f905"><td class="memItemLeft"><a class="el" href="structtmau_1_1control_1_1_cli_options.html">CliOptions</a>&#160;</td><td class="memItemRight"><a class="el" href="#acee8e05f5f1b0404f04e2239f146f905">parseCommandLine</a> (int argc, char **argv)</td></tr>
+<tr class="memdesc:acee8e05f5f1b0404f04e2239f146f905"><td class="mdescLeft">&#160;</td><td class="mdescRight">Разобрать аргументы <a class="el" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main()</a>.  <br /></td></tr>
+<tr class="memitem:ae9a72b0eed893748ab90dc478e120c18" id="r_ae9a72b0eed893748ab90dc478e120c18"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae9a72b0eed893748ab90dc478e120c18">printHelp</a> (std::ostream &amp;out)</td></tr>
+<tr class="memdesc:ae9a72b0eed893748ab90dc478e120c18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Напечатать справку по программе.  <br /></td></tr>
+<tr class="memitem:ad84eaf4b1fc7c878076e1ec5420fc815" id="r_ad84eaf4b1fc7c878076e1ec5420fc815"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad84eaf4b1fc7c878076e1ec5420fc815">printPlantList</a> (std::ostream &amp;out)</td></tr>
+<tr class="memdesc:ad84eaf4b1fc7c878076e1ec5420fc815"><td class="mdescLeft">&#160;</td><td class="mdescRight">Напечатать таблицу доступных объектов и их параметры.  <br /></td></tr>
+<tr class="memitem:a418a1457a1e76b7bfa35e131d62c1d67" id="r_a418a1457a1e76b7bfa35e131d62c1d67"><td class="memItemLeft"><a class="el" href="structtmau_1_1control_1_1_simulation_config.html">SimulationConfig</a>&#160;</td><td class="memItemRight"><a class="el" href="#a418a1457a1e76b7bfa35e131d62c1d67">promptSimulation</a> (std::istream &amp;in, std::ostream &amp;out)</td></tr>
+<tr class="memdesc:a418a1457a1e76b7bfa35e131d62c1d67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Интерактивный мастер настройки прогона.  <br /></td></tr>
+<tr class="memitem:a49f4ecfbf384f9bb5103effaa608ed3a" id="r_a49f4ecfbf384f9bb5103effaa608ed3a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a49f4ecfbf384f9bb5103effaa608ed3a">printSimulationTable</a> (std::ostream &amp;out, const <a class="el" href="structtmau_1_1control_1_1_simulation_result.html">SimulationResult</a> &amp;result, std::size_t maxRows=0)</td></tr>
+<tr class="memdesc:a49f4ecfbf384f9bb5103effaa608ed3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вывести журнал симуляции в виде таблицы.  <br /></td></tr>
+<tr class="memitem:a118a54733cfa2b736206437bb67cdf32" id="r_a118a54733cfa2b736206437bb67cdf32"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a118a54733cfa2b736206437bb67cdf32">printMetrics</a> (std::ostream &amp;out, const <a class="el" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a> &amp;metrics)</td></tr>
+<tr class="memdesc:a118a54733cfa2b736206437bb67cdf32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вывести показатели качества.  <br /></td></tr>
+<tr class="memitem:ae3a9778ed14252a85e7b28b89489ee4e" id="r_ae3a9778ed14252a85e7b28b89489ee4e"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ae3a9778ed14252a85e7b28b89489ee4e">toString</a> (<a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a> kind)</td></tr>
+<tr class="memdesc:ae3a9778ed14252a85e7b28b89489ee4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Строковое имя объекта управления.  <br /></td></tr>
+<tr class="memitem:a3c59f405c982a6a23243cdc0896d7aaf" id="r_a3c59f405c982a6a23243cdc0896d7aaf"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a3c59f405c982a6a23243cdc0896d7aaf">toString</a> (<a class="el" href="#ae6133d5c996d849b812aa39744536c50">SimulationMode</a> mode)</td></tr>
+<tr class="memdesc:a3c59f405c982a6a23243cdc0896d7aaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Строковое имя режима симуляции.  <br /></td></tr>
+<tr class="memitem:ac5c5ee5f63034af52d5dd19fd06e256b" id="r_ac5c5ee5f63034af52d5dd19fd06e256b"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ac5c5ee5f63034af52d5dd19fd06e256b">toString</a> (<a class="el" href="#a8b6cf95f101de6e41f89b4b36aab6202">ControllerLaw</a> law)</td></tr>
+<tr class="memdesc:ac5c5ee5f63034af52d5dd19fd06e256b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Строковое имя закона регулирования.  <br /></td></tr>
+<tr class="memitem:a0614514e1d619573a723ec46ec5e4f87" id="r_a0614514e1d619573a723ec46ec5e4f87"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a0614514e1d619573a723ec46ec5e4f87">plantDisplayName</a> (<a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a> kind)</td></tr>
+<tr class="memdesc:a0614514e1d619573a723ec46ec5e4f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Человекочитаемое название объекта для консоли и отчёта.  <br /></td></tr>
+<tr class="memitem:a0688018698a035dd00292498e73df004" id="r_a0688018698a035dd00292498e73df004"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a0688018698a035dd00292498e73df004">formatCsvNumber</a> (double value, int precision=6)</td></tr>
+<tr class="memdesc:a0688018698a035dd00292498e73df004"><td class="mdescLeft">&#160;</td><td class="mdescRight">Отформатировать число для CSV (фиксированная точность).  <br /></td></tr>
+<tr class="memitem:a182890089d8b63e977ff2374ac8e3c5b" id="r_a182890089d8b63e977ff2374ac8e3c5b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a182890089d8b63e977ff2374ac8e3c5b">writeSimulationCsv</a> (const std::filesystem::path &amp;path, const <a class="el" href="structtmau_1_1control_1_1_simulation_result.html">SimulationResult</a> &amp;result)</td></tr>
+<tr class="memdesc:a182890089d8b63e977ff2374ac8e3c5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записать журнал симуляции в CSV.  <br /></td></tr>
+<tr class="memitem:a0839538eaf930b7c394aaebc9914b558" id="r_a0839538eaf930b7c394aaebc9914b558"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0839538eaf930b7c394aaebc9914b558">writeSummaryCsv</a> (const std::filesystem::path &amp;path, const std::vector&lt; <a class="el" href="structtmau_1_1control_1_1_summary_record.html">SummaryRecord</a> &gt; &amp;records)</td></tr>
+<tr class="memdesc:a0839538eaf930b7c394aaebc9914b558"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записать сводную таблицу сценариев.  <br /></td></tr>
+<tr class="memitem:ad74c0c8ec1b7720680c1b7891a6e849c" id="r_ad74c0c8ec1b7720680c1b7891a6e849c"><td class="memItemLeft">std::vector&lt; <a class="el" href="structtmau_1_1control_1_1_demo_scenario.html">DemoScenario</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad74c0c8ec1b7720680c1b7891a6e849c">buildDemoScenarios</a> ()</td></tr>
+<tr class="memdesc:ad74c0c8ec1b7720680c1b7891a6e849c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сформировать полный список сценариев для отчёта.  <br /></td></tr>
+<tr class="memitem:aad16f8130a2e9b196a0a8795b6457b5a" id="r_aad16f8130a2e9b196a0a8795b6457b5a"><td class="memItemLeft"><a class="el" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a>&#160;</td><td class="memItemRight"><a class="el" href="#aad16f8130a2e9b196a0a8795b6457b5a">evaluateMetrics</a> (const std::vector&lt; <a class="el" href="structtmau_1_1control_1_1_sample.html">Sample</a> &gt; &amp;samples, double sampleTime, double setpoint, double bandFraction=0.02)</td></tr>
+<tr class="memdesc:aad16f8130a2e9b196a0a8795b6457b5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рассчитать показатели качества по журналу симуляции.  <br /></td></tr>
+<tr class="memitem:a56d8406d5a5c1c1ea6ba9a139b55ee44" id="r_a56d8406d5a5c1c1ea6ba9a139b55ee44"><td class="memItemLeft">const <a class="el" href="structtmau_1_1control_1_1_plant_defaults.html">PlantDefaults</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a56d8406d5a5c1c1ea6ba9a139b55ee44">defaultsFor</a> (<a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a> kind)</td></tr>
+<tr class="memdesc:a56d8406d5a5c1c1ea6ba9a139b55ee44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Получить параметры по умолчанию для объекта.  <br /></td></tr>
+<tr class="memitem:acada944453a71d0765ee9131f55909a2" id="r_acada944453a71d0765ee9131f55909a2"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="classtmau_1_1control_1_1_i_plant.html">IPlant</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acada944453a71d0765ee9131f55909a2">createPlant</a> (<a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a> kind, double sampleTime=0.0)</td></tr>
+<tr class="memdesc:acada944453a71d0765ee9131f55909a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создать объект управления с параметрами варианта 3.  <br /></td></tr>
+</table>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Перечисления</h2>
+<a id="a8b6cf95f101de6e41f89b4b36aab6202" name="a8b6cf95f101de6e41f89b4b36aab6202"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b6cf95f101de6e41f89b4b36aab6202">&#9670;&#160;</a></span>ControllerLaw</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a8b6cf95f101de6e41f89b4b36aab6202">tmau::control::ControllerLaw</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Используемый закон регулирования. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a8b6cf95f101de6e41f89b4b36aab6202a44c29edb103a2872f519ad0c9a0fdaaa" name="a8b6cf95f101de6e41f89b4b36aab6202a44c29edb103a2872f519ad0c9a0fdaaa"></a>P&#160;</td><td class="fielddoc"><p>Пропорциональный регулятор. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8b6cf95f101de6e41f89b4b36aab6202a3a372b04b95323b72c2b2f9a5d24e67b" name="a8b6cf95f101de6e41f89b4b36aab6202a3a372b04b95323b72c2b2f9a5d24e67b"></a>PI&#160;</td><td class="fielddoc"><p>Пропорционально-интегральный регулятор. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8b6cf95f101de6e41f89b4b36aab6202a2d73559f294204a42bda2e926d094612" name="a8b6cf95f101de6e41f89b4b36aab6202a2d73559f294204a42bda2e926d094612"></a>PID&#160;</td><td class="fielddoc"><p>Пропорционально-интегрально-дифференциальный регулятор. </p>
+</td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="_control_types_8h_source.html">ControlTypes.h</a> строка <a class="el" href="_control_types_8h_source.html#l00036">36</a></p>
+
+</div>
+</div>
+<a id="a318c092a41e35058d21c2f9c2d718ee1" name="a318c092a41e35058d21c2f9c2d718ee1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a318c092a41e35058d21c2f9c2d718ee1">&#9670;&#160;</a></span>PlantKind</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">tmau::control::PlantKind</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Объект управления, взятый из лабораторной работы №1 (вариант 3). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a318c092a41e35058d21c2f9c2d718ee1a4bbf3731ebccf7a8f88d8589f8814f9b" name="a318c092a41e35058d21c2f9c2d718ee1a4bbf3731ebccf7a8f88d8589f8814f9b"></a>LinearSecondOrder&#160;</td><td class="fielddoc"><p>Model 1.3 — линейное инерционное звено второго порядка. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a318c092a41e35058d21c2f9c2d718ee1a6513892a7d1f1a327b2d4de2b8f69b89" name="a318c092a41e35058d21c2f9c2d718ee1a6513892a7d1f1a327b2d4de2b8f69b89"></a>Friction&#160;</td><td class="fielddoc"><p>Model 2.5 — нелинейный объект с экспоненциальным трением. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a318c092a41e35058d21c2f9c2d718ee1adb43b84d7df7e83cab16689755b33cc7" name="a318c092a41e35058d21c2f9c2d718ee1adb43b84d7df7e83cab16689755b33cc7"></a>FirstOrderOde&#160;</td><td class="fielddoc"><p>Model 3.7 — дифференциальное уравнение, метод Эйлера. </p>
+</td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="_control_types_8h_source.html">ControlTypes.h</a> строка <a class="el" href="_control_types_8h_source.html#l00019">19</a></p>
+
+</div>
+</div>
+<a id="ae6133d5c996d849b812aa39744536c50" name="ae6133d5c996d849b812aa39744536c50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6133d5c996d849b812aa39744536c50">&#9670;&#160;</a></span>SimulationMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ae6133d5c996d849b812aa39744536c50">tmau::control::SimulationMode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Режим проведения симуляции. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="ae6133d5c996d849b812aa39744536c50a14dea9c73b8771143699cd59f2f7b4bc" name="ae6133d5c996d849b812aa39744536c50a14dea9c73b8771143699cd59f2f7b4bc"></a>FixedSteps&#160;</td><td class="fielddoc"><p>Режим А: строго заданное число шагов n. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ae6133d5c996d849b812aa39744536c50af72c8d82921b238fdc90036aa9b4bf4d" name="ae6133d5c996d849b812aa39744536c50af72c8d82921b238fdc90036aa9b4bf4d"></a>UntilSettled&#160;</td><td class="fielddoc"><p>Режим Б: остановка по |e| &lt;= epsilon с подтверждением. </p>
+</td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="_control_types_8h_source.html">ControlTypes.h</a> строка <a class="el" href="_control_types_8h_source.html#l00028">28</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="ad74c0c8ec1b7720680c1b7891a6e849c" name="ad74c0c8ec1b7720680c1b7891a6e849c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad74c0c8ec1b7720680c1b7891a6e849c">&#9670;&#160;</a></span>buildDemoScenarios()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structtmau_1_1control_1_1_demo_scenario.html">DemoScenario</a> &gt; tmau::control::buildDemoScenarios </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Сформировать полный список сценариев для отчёта. </p>
+<p>Включает переходные процессы при трёх заданиях для каждого объекта, сравнение P/PI/PID, примеры режима Б и серии шагов настройки Kp, Ki, Kd. </p><dl class="section return"><dt>Возвращает</dt><dd>Вектор сценариев в порядке выполнения. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_demo_runner_8cpp_source.html">DemoRunner.cpp</a> строка <a class="el" href="_demo_runner_8cpp_source.html#l00045">45</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_control_types_8h_source.html#l00037">P</a>, <a class="el" href="_control_types_8h_source.html#l00038">PI</a>, <a class="el" href="_control_types_8h_source.html#l00039">PID</a> и <a class="el" href="_control_types_8h_source.html#l00030">UntilSettled</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+
+</div>
+</div>
+<a id="acada944453a71d0765ee9131f55909a2" name="acada944453a71d0765ee9131f55909a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acada944453a71d0765ee9131f55909a2">&#9670;&#160;</a></span>createPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classtmau_1_1control_1_1_i_plant.html">IPlant</a> &gt; tmau::control::createPlant </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>sampleTime</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создать объект управления с параметрами варианта 3. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>Вид объекта. </td></tr>
+    <tr><td class="paramname">sampleTime</td><td>Шаг квантования; 0 — взять значение по умолчанию. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Указатель на конкретную реализацию <a class="el" href="classtmau_1_1control_1_1_i_plant.html" title="Базовый интерфейс дискретного объекта управления.">IPlant</a>. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>Для неизвестного вида или неположительного T0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_factory_8cpp_source.html">PlantFactory.cpp</a> строка <a class="el" href="_plant_factory_8cpp_source.html#l00031">31</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a> и <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00048">main()</a> и <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+
+</div>
+</div>
+<a id="a56d8406d5a5c1c1ea6ba9a139b55ee44" name="a56d8406d5a5c1c1ea6ba9a139b55ee44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56d8406d5a5c1c1ea6ba9a139b55ee44">&#9670;&#160;</a></span>defaultsFor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structtmau_1_1control_1_1_plant_defaults.html">PlantDefaults</a> &amp; tmau::control::defaultsFor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Получить параметры по умолчанию для объекта. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>Вид объекта. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Ссылка на статическую структуру с параметрами. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_factory_8cpp_source.html">PlantFactory.cpp</a> строка <a class="el" href="_plant_factory_8cpp_source.html#l00012">12</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a> и <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00045">buildDemoScenarios()</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00031">createPlant()</a>, <a class="el" href="_command_line_8cpp_source.html#l00172">parseCommandLine()</a>, <a class="el" href="_command_line_8cpp_source.html#l00306">printPlantList()</a> и <a class="el" href="_command_line_8cpp_source.html#l00328">promptSimulation()</a>.</p>
+
+</div>
+</div>
+<a id="aad16f8130a2e9b196a0a8795b6457b5a" name="aad16f8130a2e9b196a0a8795b6457b5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad16f8130a2e9b196a0a8795b6457b5a">&#9670;&#160;</a></span>evaluateMetrics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a> tmau::control::evaluateMetrics </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structtmau_1_1control_1_1_sample.html">Sample</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>samples</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>sampleTime</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>setpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>bandFraction</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.02</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Рассчитать показатели качества по журналу симуляции. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">samples</td><td>Журнал шагов. </td></tr>
+    <tr><td class="paramname">sampleTime</td><td>Шаг квантования T0, с. </td></tr>
+    <tr><td class="paramname">setpoint</td><td>Задание, относительно которого считаются метрики. </td></tr>
+    <tr><td class="paramname">bandFraction</td><td>Полуширина зоны установления как доля |w| (по умолчанию 0.02). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Структура с метриками; для пустого журнала возвращаются нули. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_metrics_8cpp_source.html">Metrics.cpp</a> строка <a class="el" href="_metrics_8cpp_source.html#l00010">10</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_metrics_8h_source.html#l00038">tmau::control::QualityMetrics::finalOutput</a>, <a class="el" href="_metrics_8h_source.html#l00034">tmau::control::QualityMetrics::iae</a>, <a class="el" href="_metrics_8h_source.html#l00035">tmau::control::QualityMetrics::ise</a>, <a class="el" href="_metrics_8h_source.html#l00036">tmau::control::QualityMetrics::maxAbsControl</a>, <a class="el" href="_metrics_8h_source.html#l00030">tmau::control::QualityMetrics::overshootPercent</a>, <a class="el" href="_metrics_8h_source.html#l00037">tmau::control::QualityMetrics::saturatedSteps</a>, <a class="el" href="_metrics_8h_source.html#l00032">tmau::control::QualityMetrics::settled</a>, <a class="el" href="_metrics_8h_source.html#l00031">tmau::control::QualityMetrics::settlingTime</a> и <a class="el" href="_metrics_8h_source.html#l00033">tmau::control::QualityMetrics::steadyStateError</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a>.</p>
+
+</div>
+</div>
+<a id="a0688018698a035dd00292498e73df004" name="a0688018698a035dd00292498e73df004"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0688018698a035dd00292498e73df004">&#9670;&#160;</a></span>formatCsvNumber()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tmau::control::formatCsvNumber </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>precision</em></span><span class="paramdefsep"> = </span><span class="paramdefval">6</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Отформатировать число для CSV (фиксированная точность). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Значение. </td></tr>
+    <tr><td class="paramname">precision</td><td>Число знаков после запятой. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка с десятичной точкой. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00041">41</a></p>
+
+<p class="reference">Используется в <a class="el" href="_csv_exporter_8cpp_source.html#l00047">writeSimulationCsv()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00070">writeSummaryCsv()</a>.</p>
+
+</div>
+</div>
+<a id="acee8e05f5f1b0404f04e2239f146f905" name="acee8e05f5f1b0404f04e2239f146f905"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acee8e05f5f1b0404f04e2239f146f905">&#9670;&#160;</a></span>parseCommandLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtmau_1_1control_1_1_cli_options.html">CliOptions</a> tmau::control::parseCommandLine </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>argc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char **</td>          <td class="paramname"><span class="paramname"><em>argv</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Разобрать аргументы <a class="el" href="main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main()</a>. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">argc</td><td>Количество аргументов. </td></tr>
+    <tr><td class="paramname">argv</td><td>Массив аргументов. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Заполненные опции. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">CliError</td><td>При неизвестной опции или некорректном значении. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00172">172</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00024">tmau::control::SimulationConfig::controller</a>, <a class="el" href="_command_line_8h_source.html#l00036">tmau::control::CliOptions::csvPath</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_command_line_8h_source.html#l00031">tmau::control::CliOptions::demo</a>, <a class="el" href="_command_line_8h_source.html#l00035">tmau::control::CliOptions::demoDirectory</a>, <a class="el" href="_simulation_8h_source.html#l00027">tmau::control::SimulationConfig::epsilon</a>, <a class="el" href="_pid_regulator_8h_source.html#l00018">tmau::control::PidConfig::gains</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_command_line_8h_source.html#l00032">tmau::control::CliOptions::interactive</a>, <a class="el" href="_control_types_8h_source.html#l00048">tmau::control::PidGains::kd</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_pid_regulator_8h_source.html#l00020">tmau::control::PidConfig::limits</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_command_line_8h_source.html#l00030">tmau::control::CliOptions::listPlants</a>, <a class="el" href="_control_types_8h_source.html#l00056">tmau::control::ActuatorLimits::max</a>, <a class="el" href="_simulation_8h_source.html#l00029">tmau::control::SimulationConfig::maxSteps</a>, <a class="el" href="_control_types_8h_source.html#l00055">tmau::control::ActuatorLimits::min</a>, <a class="el" href="_simulation_8h_source.html#l00023">tmau::control::SimulationConfig::mode</a>, <a class="el" href="_control_types_8h_source.html#l00037">P</a>, <a class="el" href="_control_types_8h_source.html#l00038">PI</a>, <a class="el" href="_control_types_8h_source.html#l00039">PID</a>, <a class="el" href="_simulation_8h_source.html#l00022">tmau::control::SimulationConfig::plant</a>, <a class="el" href="_command_line_8h_source.html#l00033">tmau::control::CliOptions::printTable</a>, <a class="el" href="_command_line_8h_source.html#l00034">tmau::control::CliOptions::quiet</a>, <a class="el" href="_pid_regulator_8h_source.html#l00019">tmau::control::PidConfig::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00023">tmau::control::PlantDefaults::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00025">tmau::control::SimulationConfig::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00028">tmau::control::SimulationConfig::settleHold</a>, <a class="el" href="_command_line_8h_source.html#l00029">tmau::control::CliOptions::showHelp</a>, <a class="el" href="_command_line_8h_source.html#l00037">tmau::control::CliOptions::simulation</a> и <a class="el" href="_simulation_8h_source.html#l00026">tmau::control::SimulationConfig::steps</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00048">main()</a>.</p>
+
+</div>
+</div>
+<a id="a0614514e1d619573a723ec46ec5e4f87" name="a0614514e1d619573a723ec46ec5e4f87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0614514e1d619573a723ec46ec5e4f87">&#9670;&#160;</a></span>plantDisplayName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tmau::control::plantDisplayName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Человекочитаемое название объекта для консоли и отчёта. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>Вид объекта. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Название модели из ЛР №1. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_control_types_8h_source.html">ControlTypes.h</a> строка <a class="el" href="_control_types_8h_source.html#l00107">107</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a> и <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>.</p>
+
+</div>
+</div>
+<a id="ae9a72b0eed893748ab90dc478e120c18" name="ae9a72b0eed893748ab90dc478e120c18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9a72b0eed893748ab90dc478e120c18">&#9670;&#160;</a></span>printHelp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::control::printHelp </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Напечатать справку по программе. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Поток вывода. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00276">276</a></p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00048">main()</a>.</p>
+
+</div>
+</div>
+<a id="a118a54733cfa2b736206437bb67cdf32" name="a118a54733cfa2b736206437bb67cdf32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a118a54733cfa2b736206437bb67cdf32">&#9670;&#160;</a></span>printMetrics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::control::printMetrics </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>metrics</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Вывести показатели качества. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Поток вывода. </td></tr>
+    <tr><td class="paramname">metrics</td><td>Метрики. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_console_table_8cpp_source.html">ConsoleTable.cpp</a> строка <a class="el" href="_console_table_8cpp_source.html#l00042">42</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_metrics_8h_source.html#l00038">tmau::control::QualityMetrics::finalOutput</a>, <a class="el" href="_metrics_8h_source.html#l00034">tmau::control::QualityMetrics::iae</a>, <a class="el" href="_metrics_8h_source.html#l00035">tmau::control::QualityMetrics::ise</a>, <a class="el" href="_metrics_8h_source.html#l00036">tmau::control::QualityMetrics::maxAbsControl</a>, <a class="el" href="_metrics_8h_source.html#l00030">tmau::control::QualityMetrics::overshootPercent</a>, <a class="el" href="_metrics_8h_source.html#l00037">tmau::control::QualityMetrics::saturatedSteps</a>, <a class="el" href="_metrics_8h_source.html#l00032">tmau::control::QualityMetrics::settled</a>, <a class="el" href="_metrics_8h_source.html#l00031">tmau::control::QualityMetrics::settlingTime</a> и <a class="el" href="_metrics_8h_source.html#l00033">tmau::control::QualityMetrics::steadyStateError</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00048">main()</a>.</p>
+
+</div>
+</div>
+<a id="ad84eaf4b1fc7c878076e1ec5420fc815" name="ad84eaf4b1fc7c878076e1ec5420fc815"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad84eaf4b1fc7c878076e1ec5420fc815">&#9670;&#160;</a></span>printPlantList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::control::printPlantList </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Напечатать таблицу доступных объектов и их параметры. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Поток вывода. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00306">306</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_control_types_8h_source.html#l00048">tmau::control::PidGains::kd</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00023">tmau::control::PlantDefaults::setpoint</a> и <a class="el" href="_control_types_8h_source.html#l00064">toString()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00048">main()</a>.</p>
+
+</div>
+</div>
+<a id="a49f4ecfbf384f9bb5103effaa608ed3a" name="a49f4ecfbf384f9bb5103effaa608ed3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49f4ecfbf384f9bb5103effaa608ed3a">&#9670;&#160;</a></span>printSimulationTable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::control::printSimulationTable </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1control_1_1_simulation_result.html">SimulationResult</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>maxRows</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Вывести журнал симуляции в виде таблицы. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>Поток вывода. </td></tr>
+    <tr><td class="paramname">result</td><td>Результат прогона. </td></tr>
+    <tr><td class="paramname">maxRows</td><td>Максимальное число строк; 0 — вывести все строки. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_console_table_8cpp_source.html">ConsoleTable.cpp</a> строка <a class="el" href="_console_table_8cpp_source.html#l00008">8</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00036">tmau::control::SimulationResult::samples</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00048">main()</a>.</p>
+
+</div>
+</div>
+<a id="a418a1457a1e76b7bfa35e131d62c1d67" name="a418a1457a1e76b7bfa35e131d62c1d67"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a418a1457a1e76b7bfa35e131d62c1d67">&#9670;&#160;</a></span>promptSimulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtmau_1_1control_1_1_simulation_config.html">SimulationConfig</a> tmau::control::promptSimulation </td>
+          <td>(</td>
+          <td class="paramtype">std::istream &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Интерактивный мастер настройки прогона. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">in</td><td>Поток ввода. </td></tr>
+    <tr><td class="paramname">out</td><td>Поток вывода. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Конфигурация, введённая пользователем. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">CliError</td><td>При завершении ввода или ошибке чтения. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00328">328</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00024">tmau::control::SimulationConfig::controller</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_simulation_8h_source.html#l00027">tmau::control::SimulationConfig::epsilon</a>, <a class="el" href="_control_types_8h_source.html#l00029">FixedSteps</a>, <a class="el" href="_pid_regulator_8h_source.html#l00018">tmau::control::PidConfig::gains</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_control_types_8h_source.html#l00048">tmau::control::PidGains::kd</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_pid_regulator_8h_source.html#l00020">tmau::control::PidConfig::limits</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_control_types_8h_source.html#l00056">tmau::control::ActuatorLimits::max</a>, <a class="el" href="_simulation_8h_source.html#l00029">tmau::control::SimulationConfig::maxSteps</a>, <a class="el" href="_control_types_8h_source.html#l00055">tmau::control::ActuatorLimits::min</a>, <a class="el" href="_simulation_8h_source.html#l00023">tmau::control::SimulationConfig::mode</a>, <a class="el" href="_control_types_8h_source.html#l00037">P</a>, <a class="el" href="_control_types_8h_source.html#l00038">PI</a>, <a class="el" href="_control_types_8h_source.html#l00039">PID</a>, <a class="el" href="_simulation_8h_source.html#l00022">tmau::control::SimulationConfig::plant</a>, <a class="el" href="_pid_regulator_8h_source.html#l00019">tmau::control::PidConfig::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00023">tmau::control::PlantDefaults::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00025">tmau::control::SimulationConfig::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00028">tmau::control::SimulationConfig::settleHold</a> и <a class="el" href="_simulation_8h_source.html#l00026">tmau::control::SimulationConfig::steps</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00048">main()</a>.</p>
+
+</div>
+</div>
+<a id="ac5c5ee5f63034af52d5dd19fd06e256b" name="ac5c5ee5f63034af52d5dd19fd06e256b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5c5ee5f63034af52d5dd19fd06e256b">&#9670;&#160;</a></span>toString() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tmau::control::toString </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a8b6cf95f101de6e41f89b4b36aab6202">ControllerLaw</a></td>          <td class="paramname"><span class="paramname"><em>law</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Строковое имя закона регулирования. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">law</td><td>Закон. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>"P", "PI" или "PID". </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_control_types_8h_source.html">ControlTypes.h</a> строка <a class="el" href="_control_types_8h_source.html#l00090">90</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00037">P</a>, <a class="el" href="_control_types_8h_source.html#l00038">PI</a> и <a class="el" href="_control_types_8h_source.html#l00039">PID</a>.</p>
+
+</div>
+</div>
+<a id="ae3a9778ed14252a85e7b28b89489ee4e" name="ae3a9778ed14252a85e7b28b89489ee4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3a9778ed14252a85e7b28b89489ee4e">&#9670;&#160;</a></span>toString() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tmau::control::toString </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a></td>          <td class="paramname"><span class="paramname"><em>kind</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Строковое имя объекта управления. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">kind</td><td>Вид объекта. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Короткое имя для CSV и интерфейса командной строки. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_control_types_8h_source.html">ControlTypes.h</a> строка <a class="el" href="_control_types_8h_source.html#l00064">64</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a> и <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_command_line_8cpp_source.html#l00306">printPlantList()</a> и <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+
+</div>
+</div>
+<a id="a3c59f405c982a6a23243cdc0896d7aaf" name="a3c59f405c982a6a23243cdc0896d7aaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c59f405c982a6a23243cdc0896d7aaf">&#9670;&#160;</a></span>toString() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string tmau::control::toString </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ae6133d5c996d849b812aa39744536c50">SimulationMode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Строковое имя режима симуляции. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>Режим. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>"A" или "B". </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_control_types_8h_source.html">ControlTypes.h</a> строка <a class="el" href="_control_types_8h_source.html#l00081">81</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00029">FixedSteps</a>.</p>
+
+</div>
+</div>
+<a id="a182890089d8b63e977ff2374ac8e3c5b" name="a182890089d8b63e977ff2374ac8e3c5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a182890089d8b63e977ff2374ac8e3c5b">&#9670;&#160;</a></span>writeSimulationCsv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::control::writeSimulationCsv </td>
+          <td>(</td>
+          <td class="paramtype">const std::filesystem::path &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1control_1_1_simulation_result.html">SimulationResult</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Записать журнал симуляции в CSV. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Путь к файлу; родительские каталоги создаются автоматически. </td></tr>
+    <tr><td class="paramname">result</td><td>Результат прогона. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>Если файл не удалось открыть. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00047">47</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_metrics_8h_source.html#l00021">tmau::control::Sample::control</a>, <a class="el" href="_metrics_8h_source.html#l00022">tmau::control::Sample::error</a>, <a class="el" href="_csv_exporter_8cpp_source.html#l00041">formatCsvNumber()</a>, <a class="el" href="_metrics_8h_source.html#l00017">tmau::control::Sample::index</a>, <a class="el" href="_metrics_8h_source.html#l00020">tmau::control::Sample::output</a>, <a class="el" href="_simulation_8h_source.html#l00036">tmau::control::SimulationResult::samples</a>, <a class="el" href="_metrics_8h_source.html#l00023">tmau::control::Sample::saturated</a>, <a class="el" href="_metrics_8h_source.html#l00019">tmau::control::Sample::setpoint</a> и <a class="el" href="_metrics_8h_source.html#l00018">tmau::control::Sample::time</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00048">main()</a> и <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+
+</div>
+</div>
+<a id="a0839538eaf930b7c394aaebc9914b558" name="a0839538eaf930b7c394aaebc9914b558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0839538eaf930b7c394aaebc9914b558">&#9670;&#160;</a></span>writeSummaryCsv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::control::writeSummaryCsv </td>
+          <td>(</td>
+          <td class="paramtype">const std::filesystem::path &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structtmau_1_1control_1_1_summary_record.html">SummaryRecord</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>records</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Записать сводную таблицу сценариев. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Путь к summary.csv. </td></tr>
+    <tr><td class="paramname">records</td><td>Записи сценариев. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>Если файл не удалось открыть. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00070">70</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_csv_exporter_8cpp_source.html#l00041">formatCsvNumber()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacetmau.html">tmau</a></li><li class="navelem"><a href="namespacetmau_1_1control.html">control</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

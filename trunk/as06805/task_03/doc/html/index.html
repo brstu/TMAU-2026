@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Обзор проекта</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<div><div class="header">
+  <div class="headertitle"><div class="title">Обзор проекта </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_doc_2doxygen__main"></a></p>
+<p>Данный раздел сгенерирован Doxygen из исходного кода лабораторной работы №3 по дисциплине «Теория и моделирование автоматического управления».</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Назначение</h1>
+<p>Программа моделирует замкнутую систему «объект управления + ПИД-регулятор». Объекты взяты из лабораторной работы №1 (вариант 3):</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Объект  </th><th class="markdownTableHeadLeft">Класс  </th><th class="markdownTableHeadLeft">Уравнение  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">Model 1.3  </td><td class="markdownTableBodyLeft"><a class="el" href="classtmau_1_1control_1_1_linear_plant.html" title="Линейное инерционное звено второго порядка.">tmau::control::LinearPlant</a>  </td><td class="markdownTableBodyLeft">y[k+1] = 0.5 y[k] + 0.1 y[k-1] + u[k]  </td></tr>
+</table>
+<p>| Model 2.5 | <a class="el" href="classtmau_1_1control_1_1_friction_plant.html" title="Нелинейный объект с знаковой экспоненциальной характеристикой.">tmau::control::FrictionPlant</a> | y[k+1] = 0.8 y[k] + 0.5 sign(u)(1 - exp(-|u|)) | | Model 3.7 | <a class="el" href="classtmau_1_1control_1_1_ode_plant.html" title="Модель дифференциального уравнения (Model 3.7).">tmau::control::OdePlant</a> | dy/dt = -exp(0.1) y + u, dt = 0.1 |</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Структура модулей</h1>
+<ul>
+<li><a class="el" href="classtmau_1_1control_1_1_i_plant.html" title="Базовый интерфейс дискретного объекта управления.">tmau::control::IPlant</a> — общий интерфейс объекта управления;</li>
+<li><a class="el" href="classtmau_1_1control_1_1_linear_plant.html" title="Линейное инерционное звено второго порядка.">tmau::control::LinearPlant</a>, <a class="el" href="classtmau_1_1control_1_1_friction_plant.html" title="Нелинейный объект с знаковой экспоненциальной характеристикой.">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_ode_plant.html" title="Модель дифференциального уравнения (Model 3.7).">tmau::control::OdePlant</a> — конкретные модели;</li>
+<li><a class="el" href="namespacetmau_1_1control.html#acada944453a71d0765ee9131f55909a2" title="Создать объект управления с параметрами варианта 3.">tmau::control::createPlant</a> — фабрика объектов;</li>
+<li><a class="el" href="classtmau_1_1control_1_1_pid_regulator.html" title="Дискретный ПИД-регулятор с анти-windup.">tmau::control::PidRegulator</a> — дискретный ПИД-регулятор в инкрементной форме с ограничением управления;</li>
+<li><a class="el" href="classtmau_1_1control_1_1_closed_loop_simulator.html" title="Симулятор замкнутой системы.">tmau::control::ClosedLoopSimulator</a> — симулятор замкнутой системы;</li>
+<li><a class="el" href="namespacetmau_1_1control.html#aad16f8130a2e9b196a0a8795b6457b5a" title="Рассчитать показатели качества по журналу симуляции.">tmau::control::evaluateMetrics</a> — показатели качества переходного процесса;</li>
+<li><a class="el" href="namespacetmau_1_1control.html#a182890089d8b63e977ff2374ac8e3c5b" title="Записать журнал симуляции в CSV.">tmau::control::writeSimulationCsv</a>, <a class="el" href="namespacetmau_1_1control.html#a0839538eaf930b7c394aaebc9914b558" title="Записать сводную таблицу сценариев.">tmau::control::writeSummaryCsv</a> — экспорт журналов и сводной таблицы;</li>
+<li><a class="el" href="classtmau_1_1control_1_1_demo_runner.html" title="Выполнить демонстрационные сценарии и сохранить CSV.">tmau::control::DemoRunner</a> — набор демонстрационных сценариев для отчёта;</li>
+<li><a class="el" href="namespacetmau_1_1control.html#acee8e05f5f1b0404f04e2239f146f905" title="Разобрать аргументы main().">tmau::control::parseCommandLine</a>, <a class="el" href="namespacetmau_1_1control.html#a418a1457a1e76b7bfa35e131d62c1d67" title="Интерактивный мастер настройки прогона.">tmau::control::promptSimulation</a> — командная строка и интерактивный режим.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Алгоритм регулирования</h1>
+<p>Используется инкрементная (скоростная) форма ПИД-закона:</p>
+<p class="formulaDsp">
+\[\Delta u_k = K_p (e_k - e_{k-1}) + K_i T_0 e_k
+           + \frac{K_d}{T_0}(e_k - 2e_{k-1} + e_{k-2}),
+\]
+</p>
+<p class="formulaDsp">
+\[u_k = \operatorname{clamp}(u_{k-1} + \Delta u_k,\ u_{\min},\ u_{\max}).
+\]
+</p>
+<p>Ограничение выхода одновременно является простейшим анти-windup: пока исполнительное устройство насыщено, интегральная составляющая не может увеличить выход за пределы диапазона.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Режимы симуляции</h1>
+<ul>
+<li><b>Режим А</b> — фиксированное число шагов \(n\), задаваемое параметром <span class="tt">--steps</span> (по умолчанию 150).</li>
+<li><b>Режим Б</b> — моделирование продолжается до тех пор, пока ошибка \(|e| \le \varepsilon\) не подтвердится <span class="tt">--hold</span> раз подряд (по умолчанию 5), но не более <span class="tt">--max-steps</span> шагов.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Сборка и тесты</h1>
+<div class="fragment"><div class="line">cmake -S . -B build -G &quot;Visual Studio 17 2022&quot; -A x64 -DTMAU_BUILD_TESTS=ON</div>
+<div class="line">cmake --build build --config Release</div>
+<div class="line">ctest --test-dir build -C Release --output-on-failure</div>
+</div><!-- fragment --><p>Модульные тесты расположены в каталоге <span class="tt">test</span> и используют Google Test. Полный прогон включает 74 теста.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Документация и отчёт</h1>
+<ul>
+<li>Подробный отчёт: <span class="tt">doc/readme.md</span>;</li>
+<li>HTML-документация: <span class="tt">doc/html/index.html</span>;</li>
+<li>Демонстрационные данные: <span class="tt">results/</span>;</li>
+<li>Графики для отчёта: <span class="tt">doc/images/</span>. </li>
+</ul>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

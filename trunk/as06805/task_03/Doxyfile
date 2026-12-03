@@ -1,0 +1,57 @@
+# Конфигурация Doxygen для лабораторной работы №3.
+# Запуск: doxygen Doxyfile
+# Результат: doc/html/index.html
+
+PROJECT_NAME           = "ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1"
+PROJECT_BRIEF          = "Вариант 3: линейная модель, трение, ОДУ"
+PROJECT_NUMBER         = "1.0"
+OUTPUT_DIRECTORY       = doc
+CREATE_SUBDIRS         = NO
+OUTPUT_LANGUAGE        = Russian
+DOXYFILE_ENCODING      = UTF-8
+MARKDOWN_SUPPORT       = YES
+AUTOLINK_SUPPORT       = YES
+BUILTIN_STL_SUPPORT    = YES
+USE_MATHJAX            = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = NO
+INPUT                  = src doc/doxygen_main.md
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.h *.hpp *.cpp *.md
+RECURSIVE              = YES
+EXCLUDE                = build results
+EXCLUDE_PATTERNS       = */build/* */results/*
+EXAMPLE_PATH           =
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+USE_MDFILE_AS_MAINPAGE = doc/doxygen_main.md
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_COLORSTYLE        = LIGHT
+GENERATE_TREEVIEW      = YES
+SEARCHENGINE           = NO
+GENERATE_LATEX         = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO
+GENERATE_XML           = NO
+GENERATE_DOCBOOK       = NO
+GENERATE_AUTOGEN_DEF   = NO
+GENERATE_PERLMOD       = NO
+
+HAVE_DOT               = NO
+UML_LOOK               = NO
+
+QUIET                  = NO
+WARNINGS               = YES
+WARN_LOGFILE           =
