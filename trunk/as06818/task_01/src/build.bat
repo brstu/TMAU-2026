@@ -29,18 +29,6 @@ if exist Release\task_01_as06818.exe (
     task_01_as06818.exe
 ) else (
     echo [ERROR] Executable not found!
-    pause
-    exit /b 1
-)
-
-echo ========================================
-echo Построение графиков...
-echo ========================================
-
-python ..\..\doc\plot.py
-if %ERRORLEVEL% NEQ 0 (
-    echo [ERROR] Графики не построены. Нужен Python с библиотекой matplotlib:
-    echo          python -m pip install matplotlib
 )
 
 cd ..

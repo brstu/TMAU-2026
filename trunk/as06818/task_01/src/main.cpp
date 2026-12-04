@@ -5,7 +5,68 @@
 #include <string>
 #include <limits>
 #include <cstdlib>
+#include <filesystem>
+#ifndef _WIN32
+#include <sys/wait.h>
+#endif
 #include "models.hpp"
+
+namespace fs = std::filesystem;
+
+#ifdef _WIN32
+constexpr int COMMAND_NOT_FOUND = 9009;
+#else
+constexpr int COMMAND_NOT_FOUND = 127;
+#endif
+
+int run_command(const std::string& command) {
+    int status = std::system(command.c_str());
+#ifdef _WIN32
+    return status;
+#else
+    return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+#endif
+}
+
+fs::path find_plot_dir(const char* argv0) {
+    std::error_code error;
+    fs::path exe_dir = fs::absolute(argv0, error).parent_path();
+    for (const fs::path& start : {exe_dir, fs::current_path(error)}) {
+        fs::path dir = start;
+        for (int level = 0; level < 5 && !dir.empty(); ++level) {
+            if (fs::exists(dir / "doc" / "plot.py", error)) {
+                return dir / "doc";
+            }
+            dir = dir.parent_path();
+        }
+    }
+    return {};
+}
+
+void build_plots(const char* argv0) {
+    std::cout << "Построение графиков..." << std::endl;
+
+    std::error_code error;
+    fs::path work_dir = fs::current_path(error);
+    fs::path plot_dir = find_plot_dir(argv0);
+    bool built = false;
+
+    if (!plot_dir.empty()) {
+        fs::current_path(plot_dir, error);
+        for (const char* command : {"python3 plot.py", "python plot.py", "py plot.py"}) {
+            if (int code = run_command(command); code != COMMAND_NOT_FOUND) {
+                built = (code == 0);
+                break;
+            }
+        }
+    }
+    fs::current_path(work_dir, error);
+
+    if (!built) {
+        std::cout << "Не найден doc/plot.py или Python с библиотекой matplotlib, графики не построены."
+                  << std::endl;
+    }
+}
 
 template <typename T>
 T read_number(const std::string& prompt) {
@@ -64,7 +125,7 @@ void run_and_export(Model& model, const std::string& model_name, int steps, cons
     std::cout << "Данные сохранены в файл: " << filename << std::endl;
 }
 
-int main() {
+int main(int, char* argv[]) {
     std::cout << "Выберите задание:\n"
               << "  1 - Задание 1. Линейная модель\n"
               << "  2 - Задание 2. Нелинейная модель с насыщением\n"
@@ -100,6 +161,8 @@ int main() {
         Model3_6 m3(a, b, dt);
         run_and_export(m3, "Model 3.6 (Cubic Growth)", steps, "model3_6_results.csv");
     }
+
+    build_plots(argv[0]);
 
     return 0;
 }

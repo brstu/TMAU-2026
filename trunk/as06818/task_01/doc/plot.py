@@ -7,9 +7,9 @@ try:
 except ImportError:
     sys.exit("Нет библиотеки matplotlib. Установите: python -m pip install matplotlib")
 
-script_dir = os.path.dirname(os.path.abspath(__file__))
-build_dir = os.path.abspath(os.path.join(script_dir, '..', 'src', 'build'))
-images_dir = os.path.join(script_dir, 'images')
+task_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+build_dir = os.path.join(task_dir, 'src', 'build')
+images_dir = os.path.join(task_dir, 'images')
 
 models = [
     ('model1_8_results.csv', 'Model 1.8 (Generalized Autoregressive Linear)', 'model1_8.png'),
@@ -25,12 +25,13 @@ def read_csv(path):
 
 
 os.makedirs(images_dir, exist_ok=True)
+built = 0
 
 for csv_name, title, output_img in models:
     csv_path = os.path.join(build_dir, csv_name)
 
     if not os.path.exists(csv_path):
-        print(f"Файл {csv_name} не найден, сначала запустите симуляцию")
+        print(f"Файл {csv_name} не найден, график не построен")
         continue
 
     data = read_csv(csv_path)
@@ -46,7 +47,9 @@ for csv_name, title, output_img in models:
     plt.legend(fontsize=11)
     plt.tight_layout()
 
-    save_path = os.path.join(images_dir, output_img)
-    plt.savefig(save_path)
+    plt.savefig(os.path.join(images_dir, output_img))
     plt.close()
-    print(f"График сохранен в doc/images: {output_img}")
+    built += 1
+    print(f"График сохранен в images: {output_img}")
+
+sys.exit(0 if built else 1)
