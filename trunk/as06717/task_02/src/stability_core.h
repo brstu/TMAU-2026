@@ -19,12 +19,13 @@ struct Roots
 
 Roots findRoots(double a1, double a2);
 
-
+// Устойчиво, если оба корня строго внутри единичного круга
 Stability checkStability(double a1, double a2);
 
 bool isStable(double a1, double a2);
 
+// Возвращает true, если было выведено предупреждение
 bool warnIfUnstable(double a1, double a2, std::ostream& out);
 
-// FIX: утилита санитизации для защиты от logging injection
+// Утилита санитизации для защиты от logging injection
 std::string sanitizeLog(const std::string& input);
