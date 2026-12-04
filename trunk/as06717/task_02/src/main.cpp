@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -12,6 +13,15 @@
 #include "model2-10.h"
 #include "model3-2.h"
 #include "stability_core.h"
+
+
+static std::string sanitizeLog(const std::string& input)
+{
+    std::string result = input;
+    result.erase(std::remove(result.begin(), result.end(), '\n'), result.end());
+    result.erase(std::remove(result.begin(), result.end(), '\r'), result.end());
+    return result;
+}
 
 static double readNumber(const std::string& msg)
 {
@@ -32,12 +42,14 @@ int main()
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
 #endif
-    std::cout << "TMAU-2026 | Лабораторная работа №2 | Вариант 8/10/2\n";
+    std::cout << "TMAU-2026 | Лабораторная работа №2 | 8/10/2\n";
 
     const auto pick = static_cast<int>(
         readNumber("\nМодель (1 - ArModel, 2 - TanhModel, 3 - IntegratorModel): "));
     std::unique_ptr<Model> mdl;
-    double a1 = 0.0, a2 = 0.0;
+    // FIX: каждое объявление — отдельная строка
+    double a1 = 0.0;
+    double a2 = 0.0;
 
     switch (pick)
     {
@@ -81,12 +93,14 @@ int main()
         warnIfUnstable(a1, a2, std::cout);
 
     mdl->setInitial(y0);
-    std::cout << "\nМодель: " << mdl->getName() << "\n";
+    // FIX: санитизация имени модели перед выводом
+    std::cout << "\nМодель: " << sanitizeLog(mdl->getName()) << "\n";
     std::cout << std::setw(6)  << "tau"
               << std::setw(14) << "u"
               << std::setw(14) << "y" << "\n";
     std::cout << std::fixed << std::setprecision(6);
 
+    // FIX: каждое объявление — отдельная строка
     double u_prev1 = 0.0;
     double u_prev2 = 0.0;
 
