@@ -1,74 +1,90 @@
-#include "stability_core.h"
-#include <algorithm>
+#include <gtest/gtest.h>
 #include <cmath>
 #include <sstream>
+#include <string>
+#include "model1-8.h"
+#include "stability_core.h"
 
-// FIX: реализация санитизации (перенесена сюда, чтобы использовать в warnIfUnstable)
-std::string sanitizeLog(const std::string& input)
+namespace
 {
-    std::string result = input;
-    result.erase(std::remove(result.begin(), result.end(), '\n'), result.end());
-    result.erase(std::remove(result.begin(), result.end(), '\r'), result.end());
-    return result;
-}
-
-Roots findRoots(double a1, double a2)
-{
-    const std::complex<double> disc(a1 * a1 + 4.0 * a2, 0.0);
-    const std::complex<double> sq = std::sqrt(disc);
-    return { (a1 + sq) / 2.0, (a1 - sq) / 2.0 };
-}
-
-// FIX: вложенный тернарный оператор заменён на if/else if/else
-static Stability verdictFor(double mod)
-{
-    if (!std::isfinite(mod)) return Stability::Unstable;
-
-    if (mod < 1.0) {
-        return Stability::Stable;
-    } else if (mod == 1.0) {
-        return Stability::Boundary;
-    } else {
-        return Stability::Unstable;
+    template <class T>
+    std::string labelOf(const testing::TestParamInfo<T>& info)
+    {
+        return "case" + std::to_string(info.index);
     }
-}
 
-Stability checkStability(double a1, double a2)
-{
-    const Roots r = findRoots(a1, a2);
-    const Stability s1 = verdictFor(std::abs(r.z1));
-    const Stability s2 = verdictFor(std::abs(r.z2));
+    struct StabilityCase
+    {
+        // FIX: каждое объявление — отдельная строка
+        double a1;
+        double a2;
+        bool expectedStable;
+    };
+    class RootTest : public testing::TestWithParam<StabilityCase> {};
+    TEST_P(RootTest, IsStableMatchesRootPosition)
+    {
+        EXPECT_EQ(isStable(GetParam().a1, GetParam().a2),
+                  GetParam().expectedStable);
+    }
+    INSTANTIATE_TEST_SUITE_P(Roots, RootTest, testing::Values(
+        StabilityCase{0.5, 0.2,  true},
+        StabilityCase{0.0, 0.0,  true},
+        StabilityCase{0.0, -0.5, true},
+        StabilityCase{1.0, 0.0,  false},
+        StabilityCase{-1.0, 0.0, false},
+        StabilityCase{2.0, 0.0,  false},
+        StabilityCase{0.0, 1.0,  false},
+        StabilityCase{0.0, 2.0,  false}
+    ), labelOf<StabilityCase>);
 
-    // берём худший из двух
-    if (s1 == Stability::Unstable || s2 == Stability::Unstable)
-        return Stability::Unstable;
-    if (s1 == Stability::Boundary || s2 == Stability::Boundary)
-        return Stability::Boundary;
-    return Stability::Stable;
-}
+    TEST(VerdictTest, CheckStabilityGivesThreeVerdicts)
+    {
+        EXPECT_TRUE(checkStability(0.5, 0.2) == Stability::Stable);
+        EXPECT_TRUE(checkStability(1.0, 0.0) == Stability::Boundary);
+        EXPECT_TRUE(checkStability(2.0, 0.0) == Stability::Unstable);
+    }
 
-bool isStable(double a1, double a2)
-{
-    return checkStability(a1, a2) == Stability::Stable;
-}
+    TEST(WarningTest, NoWarningWhenStable)
+    {
+        std::ostringstream out;
+        EXPECT_FALSE(warnIfUnstable(0.5, 0.2, out));
+        EXPECT_TRUE(out.str().empty());
+    }
+    TEST(WarningTest, WarningWhenUnstable)
+    {
+        std::ostringstream out;
+        EXPECT_TRUE(warnIfUnstable(2.0, 0.0, out));
+        EXPECT_NE(out.str().find("ПРЕДУПРЕЖДЕНИЕ"), std::string::npos);
+    }
+    TEST(WarningTest, WarningOnBoundary)
+    {
+        std::ostringstream out;
+        EXPECT_TRUE(warnIfUnstable(1.0, 0.0, out));
+        EXPECT_NE(out.str().find("границе"), std::string::npos);
+    }
 
-bool warnIfUnstable(double a1, double a2, std::ostream& out)
-{
-    const Stability v = checkStability(a1, a2);
-    if (v == Stability::Stable)
-        return false;
-
-    const Roots r = findRoots(a1, a2);
-    // FIX: комплексные числа преобразуются в строку и санитизируются
-    std::ostringstream oss1;
-    std::ostringstream oss2;
-    oss1 << r.z1;
-    oss2 << r.z2;
-    out << "ПРЕДУПРЕЖДЕНИЕ: корни z1 = " << sanitizeLog(oss1.str())
-        << ", z2 = " << sanitizeLog(oss2.str()) << ". ";
-    if (v == Stability::Boundary)
-        out << "Система на границе устойчивости, процесс не затухает.\n";
-    else
-        out << "Система неустойчива, процесс будет расходиться.\n";
-    return true;
+    TEST(BehaviourTest, StableModelDecays)
+    {
+        ArModel m(0.5, 0.2, 0.0, 0.0);
+        m.setInitial(1.0);
+        // FIX: каждое объявление — отдельная строка
+        double y = 1.0;
+        double up1 = 0.0;
+        double up2 = 0.0;
+        for (int i = 0; i < 200; ++i)
+            y = m.calculateStep(0.0, up1, up2);
+        EXPECT_LT(std::abs(y), 1e-6);
+    }
+    TEST(BehaviourTest, UnstableModelGrows)
+    {
+        ArModel m(2.0, 0.0, 0.0, 0.0);
+        m.setInitial(1.0);
+        // FIX: каждое объявление — отдельная строка
+        double y = 1.0;
+        double up1 = 0.0;
+        double up2 = 0.0;
+        for (int i = 0; i < 20; ++i)
+            y = m.calculateStep(0.0, up1, up2);
+        EXPECT_GT(std::abs(y), 1000.0);
+    }
 }
