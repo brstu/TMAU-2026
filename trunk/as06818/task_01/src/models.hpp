@@ -5,14 +5,12 @@
 #include <algorithm>
 #include <vector>
 
-// Типы входных воздействий
 enum class InputType {
-    Step,       
-    Impulse,   
-    Harmonic    
+    Step,
+    Impulse,
+    Harmonic
 };
 
-// Функция для генерации входа u_tau
 inline double get_input(InputType type, int tau) {
     switch (type) {
         case InputType::Step:
@@ -25,14 +23,12 @@ inline double get_input(InputType type, int tau) {
     return 0.0;
 }
 
-//  один шаг симуляции
 struct StepResult {
     int tau;
     double u;
     double y;
 };
 
-// базовый абстрактный класс
 class Model {
 public:
     virtual ~Model() = default;
@@ -41,7 +37,6 @@ public:
 
     virtual void reset() = 0;
 
-    // Запуск полной симуляции
     std::vector<StepResult> simulate(int n, InputType input_type) {
         reset();
         std::vector<StepResult> results;
@@ -67,7 +62,7 @@ private:
     double u_prev = 0.0;
 
 public:
-    explicit Model1_8(double a1 = 0.5, double a2 = 0.2, double b1 = 0.3, double b2 = 0.1)
+    explicit Model1_8(double a1, double a2, double b1, double b2)
         : a1(a1), a2(a2), b1(b1), b2(b2) {}
 
     void reset() override {
@@ -78,8 +73,7 @@ public:
 
     double step(double u) override {
         double y_next = a1 * y_curr + a2 * y_prev + b1 * u + b2 * u_prev;
-        
-        // Сдвиг состояний
+
         y_prev = y_curr;
         y_curr = y_next;
         u_prev = u;
@@ -102,7 +96,7 @@ private:
     }
 
 public:
-    explicit Model2_2(double a = 0.7, double b = 0.5, double u_min = -0.5, double u_max = 0.5)
+    explicit Model2_2(double a, double b, double u_min, double u_max)
         : a(a), b(b), u_min(u_min), u_max(u_max) {}
 
     void reset() override {
@@ -125,7 +119,7 @@ private:
     double y_curr = 0.0;
 
 public:
-    explicit Model3_6(double a = -0.1, double b = 0.5, double dt = 0.1)
+    explicit Model3_6(double a, double b, double dt)
         : a(a), b(b), dt(dt) {}
 
     void reset() override {

@@ -3,7 +3,34 @@
 #include <memory>
 #include <vector>
 #include <string>
+#include <limits>
+#include <cstdlib>
 #include "models.hpp"
+
+template <typename T>
+T read_number(const std::string& prompt) {
+    while (true) {
+        std::cout << prompt;
+        if (T value{}; std::cin >> value) {
+            return value;
+        }
+        if (std::cin.eof()) {
+            std::cout << std::endl << "Ввод прерван." << std::endl;
+            std::exit(EXIT_FAILURE);
+        }
+        std::cout << "Некорректный ввод, введите число." << std::endl;
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+}
+
+int read_int(const std::string& prompt, int min_value, int max_value) {
+    while (true) {
+        if (int value = read_number<int>(prompt); value >= min_value && value <= max_value) {
+            return value;
+        }
+    }
+}
 
 void run_and_export(Model& model, const std::string& model_name, int steps, const std::string& filename) {
     std::ofstream csv(filename);
@@ -19,7 +46,6 @@ void run_and_export(Model& model, const std::string& model_name, int steps, cons
     std::cout << "----------------------------------------------------------------------" << std::endl;
 
     for (int i = 0; i < steps; ++i) {
-        // Консольный вывод первых 10 шагов для наглядности
         if (i < 10 || i == steps - 1) {
             std::cout << i << "\t| "
                       << res_step[i].u << "\t" << res_step[i].y << "\t| "
@@ -29,7 +55,6 @@ void run_and_export(Model& model, const std::string& model_name, int steps, cons
             std::cout << "...\t| ...\t\t...\t| ...\t\t...\t| ...\t\t..." << std::endl;
         }
 
-        // Запись в CSV
         csv << i << ","
             << res_step[i].u << "," << res_step[i].y << ","
             << res_imp[i].u  << "," << res_imp[i].y  << ","
@@ -40,19 +65,41 @@ void run_and_export(Model& model, const std::string& model_name, int steps, cons
 }
 
 int main() {
-    int steps = 30;
-    std::cout << "Введите количество шагов симуляции N (по умолчанию 30): ";
-    if (!(std::cin >> steps) || steps <= 0) {
-        steps = 30;
+    std::cout << "Выберите задание:\n"
+              << "  1 - Задание 1. Линейная модель\n"
+              << "  2 - Задание 2. Нелинейная модель с насыщением\n"
+              << "  3 - Задание 3. Дифференциальное уравнение\n"
+              << "  0 - Все задания подряд\n";
+
+    int choice = read_int("Номер задания: ", 0, 3);
+    int steps = read_int("Количество шагов симуляции N: ", 1, std::numeric_limits<int>::max());
+
+    if (choice == 0 || choice == 1) {
+        std::cout << "Параметры Model 1.8" << std::endl;
+        double a1 = read_number<double>("a1: ");
+        double a2 = read_number<double>("a2: ");
+        double b1 = read_number<double>("b1: ");
+        double b2 = read_number<double>("b2: ");
+        Model1_8 m1(a1, a2, b1, b2);
+        run_and_export(m1, "Model 1.8 (Autoregressive Linear)", steps, "model1_8_results.csv");
     }
-
-    Model1_8 m1;
-    Model2_2 m2;
-    Model3_6 m3;
-
-    run_and_export(m1, "Model 1.8 (Autoregressive Linear)", steps, "model1_8_results.csv");
-    run_and_export(m2, "Model 2.2 (Actuator Saturation)", steps, "model2_2_results.csv");
-    run_and_export(m3, "Model 3.6 (Cubic Growth)", steps, "model3_6_results.csv");
+    if (choice == 0 || choice == 2) {
+        std::cout << "Параметры Model 2.2" << std::endl;
+        double a = read_number<double>("a: ");
+        double b = read_number<double>("b: ");
+        double u_min = read_number<double>("u_min: ");
+        double u_max = read_number<double>("u_max: ");
+        Model2_2 m2(a, b, u_min, u_max);
+        run_and_export(m2, "Model 2.2 (Actuator Saturation)", steps, "model2_2_results.csv");
+    }
+    if (choice == 0 || choice == 3) {
+        std::cout << "Параметры Model 3.6" << std::endl;
+        double a = read_number<double>("a: ");
+        double b = read_number<double>("b: ");
+        double dt = read_number<double>("dt: ");
+        Model3_6 m3(a, b, dt);
+        run_and_export(m3, "Model 3.6 (Cubic Growth)", steps, "model3_6_results.csv");
+    }
 
     return 0;
 }
