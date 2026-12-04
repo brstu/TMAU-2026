@@ -33,7 +33,7 @@ fs::path find_plot_dir(const char* argv0) {
     fs::path exe_dir = fs::absolute(argv0, error).parent_path();
     for (const fs::path& start : {exe_dir, fs::current_path(error)}) {
         fs::path dir = start;
-        for (int level = 0; level < 5 && !dir.empty(); ++level) {
+        while (dir != dir.root_path()) {
             if (fs::exists(dir / "doc" / "plot.py", error)) {
                 return dir / "doc";
             }
