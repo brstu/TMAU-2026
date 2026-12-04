@@ -3,7 +3,7 @@
 #include <cmath>
 #include <sstream>
 
-// FIX: реализация санитизации (перенесена сюда, чтобы использовать в warnIfUnstable)
+// FIX: реализация санитизации (без static — доступна из других .cpp)
 std::string sanitizeLog(const std::string& input)
 {
     std::string result = input;
@@ -59,7 +59,7 @@ bool warnIfUnstable(double a1, double a2, std::ostream& out)
         return false;
 
     const Roots r = findRoots(a1, a2);
-    // FIX: комплексные числа преобразуются в строку и санитизируются
+    // FIX: комплексные числа -> строка -> санитизация
     std::ostringstream oss1;
     std::ostringstream oss2;
     oss1 << r.z1;
