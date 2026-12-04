@@ -4,6 +4,8 @@
 #include <vector>
 #include <string>
 #include <limits>
+#include <iomanip>
+#include <sstream>
 #include <cstdlib>
 #include <filesystem>
 #ifndef _WIN32
@@ -68,6 +70,25 @@ void build_plots(const char* argv0) {
     }
 }
 
+constexpr int TAU_WIDTH = 4;
+constexpr int VALUE_WIDTH = 9;
+constexpr int ROW_WIDTH = TAU_WIDTH + 3 * (2 * VALUE_WIDTH + 4);
+
+std::string format_value(double value) {
+    std::ostringstream out;
+    out << std::fixed << std::setprecision(4) << value;
+    return out.str();
+}
+
+void print_row(const std::vector<std::string>& cells) {
+    std::cout << std::setw(TAU_WIDTH) << cells[0];
+    for (std::size_t i = 1; i < cells.size(); i += 2) {
+        std::cout << " | " << std::setw(VALUE_WIDTH) << cells[i]
+                  << " " << std::setw(VALUE_WIDTH) << cells[i + 1];
+    }
+    std::cout << std::endl;
+}
+
 template <typename T>
 T read_number(const std::string& prompt) {
     while (true) {
@@ -103,17 +124,17 @@ void run_and_export(Model& model, const std::string& model_name, int steps, cons
 
     std::cout << "Результаты симуляции: " << model_name << std::endl;
     std::cout << "==========================================" << std::endl;
-    std::cout << "tau\t| u(Step)\ty(Step)\t| u(Imp)\ty(Imp)\t| u(Harm)\ty(Harm)" << std::endl;
-    std::cout << "----------------------------------------------------------------------" << std::endl;
+    print_row({"tau", "u(Step)", "y(Step)", "u(Imp)", "y(Imp)", "u(Harm)", "y(Harm)"});
+    std::cout << std::string(ROW_WIDTH, '-') << std::endl;
 
     for (int i = 0; i < steps; ++i) {
         if (i < 10 || i == steps - 1) {
-            std::cout << i << "\t| "
-                      << res_step[i].u << "\t" << res_step[i].y << "\t| "
-                      << res_imp[i].u  << "\t" << res_imp[i].y  << "\t| "
-                      << res_harm[i].u << "\t" << res_harm[i].y << std::endl;
+            print_row({std::to_string(i),
+                       format_value(res_step[i].u), format_value(res_step[i].y),
+                       format_value(res_imp[i].u), format_value(res_imp[i].y),
+                       format_value(res_harm[i].u), format_value(res_harm[i].y)});
         } else if (i == 10) {
-            std::cout << "...\t| ...\t\t...\t| ...\t\t...\t| ...\t\t..." << std::endl;
+            print_row({"...", "...", "...", "...", "...", "...", "..."});
         }
 
         csv << i << ","
