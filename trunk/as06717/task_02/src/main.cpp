@@ -13,7 +13,7 @@
 #include "model3-2.h"
 #include "stability_core.h"   // sanitizeLog объявлена здесь
 
-
+// FIX: определение sanitizeLog убрано — используется общая из stability_core.cpp
 
 static double readNumber(const std::string& msg)
 {
@@ -85,7 +85,7 @@ int main()
         warnIfUnstable(a1, a2, std::cout);
 
     mdl->setInitial(y0);
-
+    // FIX: санитизация имени модели перед выводом
     std::cout << "\nМодель: " << sanitizeLog(mdl->getName()) << "\n";
     std::cout << std::setw(6)  << "tau"
               << std::setw(14) << "u"
