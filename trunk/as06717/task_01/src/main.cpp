@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iostream>
 #include <vector>
 #include <fstream>
@@ -15,6 +16,14 @@
 
 using namespace std;
 
+// FIX: санитизация для защиты от logging injection
+static string sanitizeLog(const string& input) {
+    string result = input;
+    result.erase(remove(result.begin(), result.end(), '\n'), result.end());
+    result.erase(remove(result.begin(), result.end(), '\r'), result.end());
+    return result;
+}
+
 static int readChoice(const string& prompt) {
     int val = 0;
     cout << prompt;
@@ -31,7 +40,11 @@ static unique_ptr<Model> pickModel() {
     int id = readChoice("Your choice: ");
 
     if (id == 1) {
-        double a1, a2, b1, b2;
+        // FIX: каждое объявление — отдельная строка
+        double a1;
+        double a2;
+        double b1;
+        double b2;
         cout << "\nCoefficients:\n";
         cout << "  b1 = "; cin >> b1;
         cout << "  b2 = "; cin >> b2;
@@ -40,7 +53,9 @@ static unique_ptr<Model> pickModel() {
         return make_unique<ArModel>(a1, a2, b1, b2);
     }
     if (id == 2) {
-        double alpha, beta;
+        // FIX: каждое объявление — отдельная строка
+        double alpha;
+        double beta;
         cout << "\nCoefficients:\n";
         cout << "  alpha = "; cin >> alpha;
         cout << "  beta  = "; cin >> beta;
@@ -93,7 +108,8 @@ int main() {
     cout << "  initial y0    = "; cin >> y0;
 
     sim->setInitial(y0);
-    cout << "\nSelected model: " << sim->getName() << "\n\n";
+    // FIX: санитизация имени модели
+    cout << "\nSelected model: " << sanitizeLog(sim->getName()) << "\n\n";
 
     auto row = [](auto col1, auto col2, auto col3) {
         cout << left
