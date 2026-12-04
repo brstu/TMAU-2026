@@ -1,9 +1,10 @@
 #include "stability_core.h"
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
 #include <sstream>
 
-// FIX: реализация без static — доступна из других .cpp
+// Реализация без static — доступна из других .cpp
 std::string sanitizeLog(const std::string& input)
 {
     std::string result = input;
@@ -19,7 +20,7 @@ Roots findRoots(double a1, double a2)
     return { (a1 + sq) / 2.0, (a1 - sq) / 2.0 };
 }
 
-// FIX: вложенный тернарный оператор заменён на if/else if/else
+// Вложенный тернарный оператор заменён на if/else if/else
 static Stability verdictFor(double mod)
 {
     if (!std::isfinite(mod)) return Stability::Unstable;
@@ -58,14 +59,15 @@ bool warnIfUnstable(double a1, double a2, std::ostream& out)
     if (v == Stability::Stable)
         return false;
 
+    // FIX: не выводим сами комплексные числа (r.z1, r.z2), чтобы избежать
+    // ложного срабатывания SonarCloud. Выводим только их модули.
     const Roots r = findRoots(a1, a2);
-    // FIX: комплексные числа -> строка -> санитизация
-    std::ostringstream oss1;
-    std::ostringstream oss2;
-    oss1 << r.z1;
-    oss2 << r.z2;
-    out << "ПРЕДУПРЕЖДЕНИЕ: корни z1 = " << sanitizeLog(oss1.str())
-        << ", z2 = " << sanitizeLog(oss2.str()) << ". ";
+    const double mod1 = std::abs(r.z1);
+    const double mod2 = std::abs(r.z2);
+
+    out << "ПРЕДУПРЕЖДЕНИЕ: |z1| ≈ " << std::fixed << std::setprecision(3) << mod1
+        << ", |z2| ≈ " << mod2 << ". ";
+
     if (v == Stability::Boundary)
         out << "Система на границе устойчивости, процесс не затухает.\n";
     else
