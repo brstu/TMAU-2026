@@ -1,5 +1,16 @@
 #include "stability_core.h"
+#include <algorithm>
 #include <cmath>
+#include <sstream>
+
+// FIX: реализация санитизации (перенесена сюда, чтобы использовать в warnIfUnstable)
+std::string sanitizeLog(const std::string& input)
+{
+    std::string result = input;
+    result.erase(std::remove(result.begin(), result.end(), '\n'), result.end());
+    result.erase(std::remove(result.begin(), result.end(), '\r'), result.end());
+    return result;
+}
 
 Roots findRoots(double a1, double a2)
 {
@@ -8,12 +19,18 @@ Roots findRoots(double a1, double a2)
     return { (a1 + sq) / 2.0, (a1 - sq) / 2.0 };
 }
 
+// FIX: вложенный тернарный оператор заменён на if/else if/else
 static Stability verdictFor(double mod)
 {
     if (!std::isfinite(mod)) return Stability::Unstable;
-    return (mod < 1.0) ? Stability::Stable
-         : (mod == 1.0) ? Stability::Boundary
-                        : Stability::Unstable;
+
+    if (mod < 1.0) {
+        return Stability::Stable;
+    } else if (mod == 1.0) {
+        return Stability::Boundary;
+    } else {
+        return Stability::Unstable;
+    }
 }
 
 Stability checkStability(double a1, double a2)
@@ -42,8 +59,13 @@ bool warnIfUnstable(double a1, double a2, std::ostream& out)
         return false;
 
     const Roots r = findRoots(a1, a2);
-    out << "ПРЕДУПРЕЖДЕНИЕ: корни z1 = " << r.z1
-        << ", z2 = " << r.z2 << ". ";
+    // FIX: комплексные числа преобразуются в строку и санитизируются
+    std::ostringstream oss1;
+    std::ostringstream oss2;
+    oss1 << r.z1;
+    oss2 << r.z2;
+    out << "ПРЕДУПРЕЖДЕНИЕ: корни z1 = " << sanitizeLog(oss1.str())
+        << ", z2 = " << sanitizeLog(oss2.str()) << ". ";
     if (v == Stability::Boundary)
         out << "Система на границе устойчивости, процесс не затухает.\n";
     else
