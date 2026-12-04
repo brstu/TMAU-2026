@@ -3,7 +3,7 @@
 #include <cmath>
 #include <sstream>
 
-// FIX: реализация санитизации (без static — доступна из других .cpp)
+// FIX: реализация без static — доступна из других .cpp
 std::string sanitizeLog(const std::string& input)
 {
     std::string result = input;
