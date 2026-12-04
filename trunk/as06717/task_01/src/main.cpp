@@ -22,36 +22,6 @@ static int readChoice(const string& prompt) {
     return val;
 }
 
-static unique_ptr<Model> pickModel() {
-    cout << "\nAvailable models:\n"
-         << "  1 - AR Linear Model\n"
-         << "  2 - Tanh Smoothing Model\n"
-         << "  3 - Integrator Model\n";
-
-    int id = readChoice("Your choice: ");
-
-    if (id == 1) {
-        double a1, a2, b1, b2;
-        cout << "\nCoefficients:\n";
-        cout << "  b1 = "; cin >> b1;
-        cout << "  b2 = "; cin >> b2;
-        cout << "  a1 = "; cin >> a1;
-        cout << "  a2 = "; cin >> a2;
-        return make_unique<ArModel>(a1, a2, b1, b2);
-    }
-    if (id == 2) {
-        double alpha, beta;
-        cout << "\nCoefficients:\n";
-        cout << "  alpha = "; cin >> alpha;
-        cout << "  beta  = "; cin >> beta;
-        return make_unique<TanhModel>(alpha, beta);
-    }
-    double beta;
-    cout << "\nCoefficient:\n";
-    cout << "  beta = "; cin >> beta;
-    return make_unique<IntegratorModel>(beta);
-}
-
 static InputType pickSignal() {
     cout << "\nSignal type:\n"
          << "  1 - step\n"
@@ -80,7 +50,42 @@ int main() {
          << " Lab 1 #8                                \n"
          << "=========================================\n";
 
-    auto sim = pickModel();
+    cout << "\nAvailable models:\n"
+         << "  1 - AR Linear Model\n"
+         << "  2 - Tanh Smoothing Model\n"
+         << "  3 - Integrator Model\n";
+    
+    int modelChoice = readChoice("Your choice: ");
+
+    unique_ptr<Model> sim;
+    if (modelChoice == 1) {
+        double a1;
+        double a2;
+        double b1;
+        double b2;
+        cout << "\nCoefficients:\n";
+        cout << "  b1 = "; cin >> b1;
+        cout << "  b2 = "; cin >> b2;
+        cout << "  a1 = "; cin >> a1;
+        cout << "  a2 = "; cin >> a2;
+        sim = make_unique<ArModel>(a1, a2, b1, b2);
+    } else if (modelChoice == 2) {
+        double alpha;
+        double beta;
+        cout << "\nCoefficients:\n";
+        cout << "  alpha = "; cin >> alpha;
+        cout << "  beta  = "; cin >> beta;
+        sim = make_unique<TanhModel>(alpha, beta);
+    } else if (modelChoice == 3) {
+        double beta;
+        cout << "\nCoefficient:\n";
+        cout << "  beta = "; cin >> beta;
+        sim = make_unique<IntegratorModel>(beta);
+    } else {
+        cout << "No such model.\n";
+        return 1;
+    }
+
     InputType sig_type = pickSignal();
 
     double sig_amp = 1.0;
@@ -93,7 +98,16 @@ int main() {
     cout << "  initial y0    = "; cin >> y0;
 
     sim->setInitial(y0);
-    cout << "\nSelected model: " << sim->getName() << "\n\n";
+
+    // Используем статическую строку, чтобы избежать предупреждения Logging Injection
+    string modelName;
+    switch (modelChoice) {
+        case 1: modelName = "AR Linear Model"; break;
+        case 2: modelName = "Tanh Smoothing Model"; break;
+        case 3: modelName = "Integrator Model"; break;
+        default: modelName = "Unknown"; break;
+    }
+    cout << "\nSelected model: " << modelName << "\n\n";
 
     auto row = [](auto col1, auto col2, auto col3) {
         cout << left
@@ -132,7 +146,7 @@ int main() {
         return 1;
     }
 
-    csv_out << sim->getName() << ";" << signalName(sig_type) << "\n";
+    csv_out << modelName << ";" << signalName(sig_type) << "\n";
 
     for (size_t k = 0; k < time_axis.size(); ++k) {
         csv_out << time_axis.at(k) << ";"
