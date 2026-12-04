@@ -9,7 +9,7 @@ except ImportError:
 
 task_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 build_dir = os.path.join(task_dir, 'src', 'build')
-images_dir = os.path.join(task_dir, 'images')
+images_dir = os.path.join(task_dir, 'doc', 'images')
 
 models = [
     ('model1_8_results.csv', 'Model 1.8 (Generalized Autoregressive Linear)', 'model1_8.png'),
@@ -24,10 +24,15 @@ def read_csv(path):
     return {column: [float(row[column]) for row in rows] for column in rows[0]}
 
 
+choice = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+
 os.makedirs(images_dir, exist_ok=True)
 built = 0
 
-for csv_name, title, output_img in models:
+for number, (csv_name, title, output_img) in enumerate(models, start=1):
+    if choice not in (0, number):
+        continue
+
     csv_path = os.path.join(build_dir, csv_name)
 
     if not os.path.exists(csv_path):
@@ -50,6 +55,6 @@ for csv_name, title, output_img in models:
     plt.savefig(os.path.join(images_dir, output_img))
     plt.close()
     built += 1
-    print(f"График сохранен в images: {output_img}")
+    print(f"График сохранен в doc/images: {output_img}")
 
 sys.exit(0 if built else 1)

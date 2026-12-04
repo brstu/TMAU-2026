@@ -45,9 +45,10 @@ fs::path find_plot_dir(const char* argv0) {
     return {};
 }
 
-void build_plots(const char* argv0) {
+void build_plots(const char* argv0, int choice) {
     std::cout << "Построение графиков..." << std::endl;
 
+    std::string script = std::string(" plot.py ") + std::to_string(choice);
     std::error_code error;
     fs::path work_dir = fs::current_path(error);
     fs::path plot_dir = find_plot_dir(argv0);
@@ -55,8 +56,8 @@ void build_plots(const char* argv0) {
 
     if (!plot_dir.empty()) {
         fs::current_path(plot_dir, error);
-        for (const char* command : {"python3 plot.py", "python plot.py", "py plot.py"}) {
-            if (int code = run_command(command); code != COMMAND_NOT_FOUND) {
+        for (const std::string& python : {"python3", "python", "py"}) {
+            if (int code = run_command(python + script); code != COMMAND_NOT_FOUND) {
                 built = (code == 0);
                 break;
             }
@@ -183,7 +184,7 @@ int main(int, char* argv[]) {
         run_and_export(m3, "Model 3.6 (Cubic Growth)", steps, "model3_6_results.csv");
     }
 
-    build_plots(argv[0]);
+    build_plots(argv[0], choice);
 
     return 0;
 }
