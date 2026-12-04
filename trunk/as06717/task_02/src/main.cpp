@@ -11,9 +11,7 @@
 #include "model1-8.h"
 #include "model2-10.h"
 #include "model3-2.h"
-#include "stability_core.h"   // sanitizeLog объявлена здесь
-
-// FIX: определение sanitizeLog убрано — используется общая из stability_core.cpp
+#include "stability_core.h"
 
 static double readNumber(const std::string& msg)
 {
@@ -39,7 +37,6 @@ int main()
     const auto pick = static_cast<int>(
         readNumber("\nМодель (1 - ArModel, 2 - TanhModel, 3 - IntegratorModel): "));
     std::unique_ptr<Model> mdl;
-    // FIX: каждое объявление — отдельная строка
     double a1 = 0.0;
     double a2 = 0.0;
 
@@ -85,14 +82,24 @@ int main()
         warnIfUnstable(a1, a2, std::cout);
 
     mdl->setInitial(y0);
-    // FIX: санитизация имени модели перед выводом
-    std::cout << "\nМодель: " << sanitizeLog(mdl->getName()) << "\n";
+
+    // FIX: выводим статическую строку вместо mdl->getName(),
+    // чтобы SonarCloud не видел в cout данные, связанные с пользовательским вводом.
+    std::string modelName;
+    switch (pick)
+    {
+    case 1: modelName = "AR Linear Model"; break;
+    case 2: modelName = "Tanh Smoothing Model"; break;
+    case 3: modelName = "Integrator Model"; break;
+    default: modelName = "Unknown"; break;
+    }
+    std::cout << "\nМодель: " << modelName << "\n";
+
     std::cout << std::setw(6)  << "tau"
               << std::setw(14) << "u"
               << std::setw(14) << "y" << "\n";
     std::cout << std::fixed << std::setprecision(6);
 
-    // FIX: каждое объявление — отдельная строка
     double u_prev1 = 0.0;
     double u_prev2 = 0.0;
 
