@@ -1,4 +1,3 @@
-#include <algorithm>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -12,16 +11,9 @@
 #include "model1-8.h"
 #include "model2-10.h"
 #include "model3-2.h"
-#include "stability_core.h"
+#include "stability_core.h"   // sanitizeLog объявлена здесь
 
 
-static std::string sanitizeLog(const std::string& input)
-{
-    std::string result = input;
-    result.erase(std::remove(result.begin(), result.end(), '\n'), result.end());
-    result.erase(std::remove(result.begin(), result.end(), '\r'), result.end());
-    return result;
-}
 
 static double readNumber(const std::string& msg)
 {
@@ -42,7 +34,7 @@ int main()
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
 #endif
-    std::cout << "TMAU-2026 | Лабораторная работа №2 | 8/10/2\n";
+    std::cout << "TMAU-2026 | Лабораторная работа №2 | Вариант 8/10/2\n";
 
     const auto pick = static_cast<int>(
         readNumber("\nМодель (1 - ArModel, 2 - TanhModel, 3 - IntegratorModel): "));
@@ -93,7 +85,7 @@ int main()
         warnIfUnstable(a1, a2, std::cout);
 
     mdl->setInitial(y0);
-    // FIX: санитизация имени модели перед выводом
+
     std::cout << "\nМодель: " << sanitizeLog(mdl->getName()) << "\n";
     std::cout << std::setw(6)  << "tau"
               << std::setw(14) << "u"
