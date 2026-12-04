@@ -1,163 +1,114 @@
-#include <algorithm>
-#include <iostream>
-#include <vector>
-#include <fstream>
 #include <iomanip>
+#include <iostream>
 #include <memory>
 #include <string>
-#include "input_signal.h"
-#include "model1-8.h"
-#include "model2-10.h"
-#include "model3-2.h"
-
+#include <vector>
 #ifdef _WIN32
 #include <windows.h>
 #endif
+#include "input_signal.h"
+#include "model.h"
+#include "model1-8.h"
+#include "model2-10.h"
+#include "model3-2.h"
+#include "stability_core.h"   // sanitizeLog объявлена здесь
 
-using namespace std;
+// FIX: определение sanitizeLog убрано — используется общая из stability_core.cpp
 
-// FIX: санитизация для защиты от logging injection
-static string sanitizeLog(const string& input) {
-    string result = input;
-    result.erase(remove(result.begin(), result.end(), '\n'), result.end());
-    result.erase(remove(result.begin(), result.end(), '\r'), result.end());
-    return result;
-}
-
-static int readChoice(const string& prompt) {
-    int val = 0;
-    cout << prompt;
-    cin >> val;
+static double readNumber(const std::string& msg)
+{
+    double val;
+    std::cout << msg;
+    while (!(std::cin >> val))
+    {
+        std::cin.clear();
+        std::cin.ignore(10000, '\n');
+        std::cout << "Ошибка ввода, повторите: ";
+    }
     return val;
 }
 
-static unique_ptr<Model> pickModel() {
-    cout << "\nAvailable models:\n"
-         << "  1 - AR Linear Model\n"
-         << "  2 - Tanh Smoothing Model\n"
-         << "  3 - Integrator Model\n";
-
-    int id = readChoice("Your choice: ");
-
-    if (id == 1) {
-        // FIX: каждое объявление — отдельная строка
-        double a1;
-        double a2;
-        double b1;
-        double b2;
-        cout << "\nCoefficients:\n";
-        cout << "  b1 = "; cin >> b1;
-        cout << "  b2 = "; cin >> b2;
-        cout << "  a1 = "; cin >> a1;
-        cout << "  a2 = "; cin >> a2;
-        return make_unique<ArModel>(a1, a2, b1, b2);
-    }
-    if (id == 2) {
-        // FIX: каждое объявление — отдельная строка
-        double alpha;
-        double beta;
-        cout << "\nCoefficients:\n";
-        cout << "  alpha = "; cin >> alpha;
-        cout << "  beta  = "; cin >> beta;
-        return make_unique<TanhModel>(alpha, beta);
-    }
-    double beta;
-    cout << "\nCoefficient:\n";
-    cout << "  beta = "; cin >> beta;
-    return make_unique<IntegratorModel>(beta);
-}
-
-static InputType pickSignal() {
-    cout << "\nSignal type:\n"
-         << "  1 - step\n"
-         << "  2 - impulse\n"
-         << "  3 - harmonic\n";
-
-    int id = readChoice("Your choice: ");
-    if (id == 2) return InputType::Impulse;
-    if (id == 3) return InputType::Harmonic;
-    return InputType::Step;
-}
-
-static string signalName(InputType t) {
-    if (t == InputType::Step)     return "Ступенчатое";
-    if (t == InputType::Impulse)  return "Импульсное";
-    return "Гармоническое";
-}
-
-int main() {
+int main()
+{
 #ifdef _WIN32
-    SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
+    SetConsoleOutputCP(65001);
 #endif
+    std::cout << "TMAU-2026 | Лабораторная работа №2 | Вариант 8/10/2\n";
 
-    cout << "=========================================\n"
-         << " Lab 1 #8                                \n"
-         << "=========================================\n";
+    const auto pick = static_cast<int>(
+        readNumber("\nМодель (1 - ArModel, 2 - TanhModel, 3 - IntegratorModel): "));
+    std::unique_ptr<Model> mdl;
+    // FIX: каждое объявление — отдельная строка
+    double a1 = 0.0;
+    double a2 = 0.0;
 
-    auto sim = pickModel();
-    InputType sig_type = pickSignal();
-
-    double sig_amp = 1.0;
-    int    n_steps = 10;
-    double y0      = 0.0;
-
-    cout << "\nSimulation settings:\n";
-    cout << "  amplitude A   = "; cin >> sig_amp;
-    cout << "  iterations n  = "; cin >> n_steps;
-    cout << "  initial y0    = "; cin >> y0;
-
-    sim->setInitial(y0);
-    // FIX: санитизация имени модели
-    cout << "\nSelected model: " << sanitizeLog(sim->getName()) << "\n\n";
-
-    auto row = [](auto col1, auto col2, auto col3) {
-        cout << left
-             << setw(10) << col1
-             << setw(14) << col2
-             << setw(14) << col3 << "\n";
-    };
-
-    row("step", "input", "output");
-    cout << "------------------------------------\n";
-
-    vector<int>    time_axis;
-    vector<double> input_arr;
-    vector<double> output_arr;
-
-    double prev_in_a = 0.0;
-    double prev_in_b = 0.0;
-
-    for (int step = 1; step <= n_steps; ++step) {
-        double in_now  = InputSignal::getSignal(sig_type, step, sig_amp);
-        double out_now = sim->calculateStep(in_now, prev_in_a, prev_in_b);
-
-        prev_in_b = prev_in_a;
-        prev_in_a = in_now;
-
-        time_axis.push_back(step);
-        input_arr.push_back(in_now);
-        output_arr.push_back(out_now);
-
-        row(step, in_now, out_now);
+    switch (pick)
+    {
+    case 1:
+    {
+        std::cout << "Коэффициенты AR:\n";
+        a1 = readNumber("  a1 = ");
+        a2 = readNumber("  a2 = ");
+        const double b1 = readNumber("  b1 = ");
+        const double b2 = readNumber("  b2 = ");
+        mdl = std::make_unique<ArModel>(a1, a2, b1, b2);
+        break;
     }
-
-    ofstream csv_out("doc/results.csv");
-    if (!csv_out.is_open()) {
-        cout << "\n[error] cannot open doc/results.csv — create the 'doc' folder!\n";
+    case 2:
+    {
+        std::cout << "Коэффициенты Tanh:\n";
+        const double alpha = readNumber("  alpha = ");
+        const double beta  = readNumber("  beta  = ");
+        mdl = std::make_unique<TanhModel>(alpha, beta);
+        break;
+    }
+    case 3:
+    {
+        std::cout << "Коэффициент Integrator:\n";
+        const double beta = readNumber("  beta = ");
+        mdl = std::make_unique<IntegratorModel>(beta);
+        break;
+    }
+    default:
+        std::cout << "Нет такой модели.\n";
         return 1;
     }
 
-    csv_out << sim->getName() << ";" << signalName(sig_type) << "\n";
+    const auto kind = static_cast<int>(
+        readNumber("Воздействие (1 - ступень, 2 - импульс, 3 - гармоника): "));
+    const double amp = readNumber("Амплитуда A = ");
+    const auto cnt = static_cast<int>(readNumber("Количество шагов n = "));
+    const double y0 = readNumber("Начальное значение y0 = ");
 
-    for (size_t k = 0; k < time_axis.size(); ++k) {
-        csv_out << time_axis.at(k) << ";"
-                << input_arr.at(k)  << ";"
-                << output_arr.at(k) << "\n";
+    if (pick == 1)
+        warnIfUnstable(a1, a2, std::cout);
+
+    mdl->setInitial(y0);
+    // FIX: санитизация имени модели перед выводом
+    std::cout << "\nМодель: " << sanitizeLog(mdl->getName()) << "\n";
+    std::cout << std::setw(6)  << "tau"
+              << std::setw(14) << "u"
+              << std::setw(14) << "y" << "\n";
+    std::cout << std::fixed << std::setprecision(6);
+
+    // FIX: каждое объявление — отдельная строка
+    double u_prev1 = 0.0;
+    double u_prev2 = 0.0;
+
+    for (int tau = 1; tau <= cnt; ++tau)
+    {
+        const double u_now = InputSignal::getSignal(
+            static_cast<InputType>(kind), tau, amp);
+
+        const double y_now = mdl->calculateStep(u_now, u_prev1, u_prev2);
+
+        std::cout << std::setw(6)  << tau
+                  << std::setw(14) << u_now
+                  << std::setw(14) << y_now << "\n";
+
+        u_prev2 = u_prev1;
+        u_prev1 = u_now;
     }
-    csv_out.close();
-
-    cout << "\nResults saved to doc/results.csv\n"
-         << "Plot generation started...\n";
     return 0;
 }
