@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['ultimateparams_0',['UltimateParams',['../structUltimateParams.html',1,'']]]
+  ['simconfig_0',['SimConfig',['../structSimConfig.html',1,'']]],
+  ['simresult_1',['SimResult',['../structSimResult.html',1,'']]]
 ];

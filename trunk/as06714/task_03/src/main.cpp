@@ -7,16 +7,17 @@
  * наборов данных для отчёта в каталог doc/data.
  */
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
-#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <memory>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "ClosedLoop.h"
@@ -206,10 +207,18 @@ namespace {
         return out.str();
     }
 
+    /// Куда пишутся результаты прогона: журнал в консоль и индекс для plot.py
+    struct ReportSink {
+        std::ostream& log;
+        std::ostream& index;
+    };
+
     /// Симуляция в режиме А с записью CSV и строкой показателей
     SimResult runAndSave(PlantKind kind, const PlantParams& params, const PidGains& g,
                          double setpoint, int steps, const std::string& file,
-                         std::ostream& log, std::ostream& index) {
+                         const ReportSink& sink) {
+        std::ostream& log = sink.log;
+        std::ostream& index = sink.index;
         auto plant = makePlant(kind, params);
         PIDController pid(g, plantTimeStep(kind, params), kUMin, kUMax);
         SimConfig config;
@@ -241,7 +250,8 @@ namespace {
 
     /// Model 3.1 без входа: регулятор работает, но выход от него не зависит
     void reportUncontrollable(const PlantParams& params, std::ostream& index) {
-        const PlantKind kind = PlantKind::Decay31;
+        const ReportSink sink{ std::cout, index };
+        constexpr PlantKind kind = PlantKind::Decay31;
         const std::string name = plantName(kind);
         const double dt = plantTimeStep(kind, params);
         const int n = defaultSteps(kind);
@@ -250,7 +260,7 @@ namespace {
         makePlant(kind, params)->isStable(details);
         std::cout << "Plant: " << details << ", y0 = " << params.y0Decay << '\n';
 
-        auto factory = [kind, params] { return makePlant(kind, params); };
+        auto factory = [params] { return makePlant(kind, params); };
         const UltimateParams u = findUltimateGain(factory, 20.0, dt);
         std::cout << "Ziegler-Nichols: " << (u.found ? "found" : "no sustained oscillations up to Kp = 1000")
                   << '\n';
@@ -258,15 +268,15 @@ namespace {
         // тот же ПИД, что для модели 3.1 с нагревателем
         const PidGains g = tunedGains(PlantKind::Driven31);
         std::cout << "PID of the driven model applied to model 3.1 (w = 20):\n";
-        const SimResult pidRun = runAndSave(kind, params, g, 20.0, n, name + "_PID.csv", std::cout, index);
-        runAndSave(kind, params, { 0, 0, 0 }, 20.0, n, name + "_off.csv", std::cout, index);
+        const SimResult pidRun = runAndSave(kind, params, g, 20.0, n, name + "_PID.csv", sink);
+        runAndSave(kind, params, { 0, 0, 0 }, 20.0, n, name + "_off.csv", sink);
         double maxDiff = 0.0;
         auto open = makePlant(kind, params);
-        const auto free = simulateOpenLoop(*open, 0.0, n, dt);
-        for (size_t i = 0; i < free.size(); ++i) {
-            maxDiff = std::max(maxDiff, std::fabs(free[i].y - pidRun.samples[i].y));
+        const auto freeRun = simulateOpenLoop(*open, 0.0, n, dt);
+        for (size_t i = 0; i < freeRun.size(); ++i) {
+            maxDiff = std::max(maxDiff, std::fabs(freeRun[i].y - pidRun.samples[i].y));
         }
-        writeCsvFile(kDataDir + name + "_open.csv", free);
+        writeCsvFile(kDataDir + name + "_open.csv", freeRun);
         std::cout << "  max |y(PID) - y(no controller)| = " << maxDiff
                   << ", u at the end = " << pidRun.samples.back().u << " (actuator limit)\n";
 
@@ -284,11 +294,12 @@ namespace {
 
     void generateReport() {
         const PlantParams params;
-        const std::vector<double> setpoints = { 10.0, 20.0, 30.0 };
+        constexpr std::array setpoints{ 10.0, 20.0, 30.0 };
         std::filesystem::create_directories(kDataDir);
         // индекс прогонов: по нему plot.py подписывает кривые
         std::ofstream index(kDataDir + "index.csv");
         index << "file,plant,kp,ki,kd,w\n";
+        const ReportSink sink{ std::cout, index };
         for (int item = 1; item <= kPlantCount; ++item) {
             PlantKind kind = PlantKind::Linear17;
             plantFromMenu(item, kind);
@@ -306,25 +317,24 @@ namespace {
             auto factory = [kind, params] { return makePlant(kind, params); };
             const UltimateParams u = findUltimateGain(factory, 20.0, dt);
             std::cout << "Ziegler-Nichols: Ku = " << u.ku << ", Tu = " << u.tu << '\n';
-            const char* znNames[] = { "P", "PI", "PID" };
-            for (int t = 0; t < 3; ++t) {
+            constexpr std::array znNames{ "P", "PI", "PID" };
+            for (size_t t = 0; t < znNames.size(); ++t) {
                 const PidGains g = zieglerNicholsGains(u, static_cast<ZnType>(t));
-                runAndSave(kind, params, g, 20.0, n, name + "_zn_" + znNames[t] + ".csv", std::cout, index);
+                runAndSave(kind, params, g, 20.0, n, name + "_zn_" + znNames[t] + ".csv", sink);
             }
 
             // 2. Последовательный подбор
             std::cout << "Sequential tuning (w = 20):\n";
             int step = 1;
             for (const auto& g : tuningSteps(kind)) {
-                runAndSave(kind, params, g, 20.0, n, name + "_tune" + std::to_string(step++) + ".csv",
-                           std::cout, index);
+                runAndSave(kind, params, g, 20.0, n, name + "_tune" + std::to_string(step++) + ".csv", sink);
             }
 
             // 3. П, ПИ и ПИД с подобранными коэффициентами + объект без регулятора
             std::cout << "P / PI / PID with tuned gains (w = 20):\n";
-            runAndSave(kind, params, { tuned.kp, 0, 0 }, 20.0, n, name + "_P.csv", std::cout, index);
-            runAndSave(kind, params, { tuned.kp, tuned.ki, 0 }, 20.0, n, name + "_PI.csv", std::cout, index);
-            const SimResult pidRun = runAndSave(kind, params, tuned, 20.0, n, name + "_PID.csv", std::cout, index);
+            runAndSave(kind, params, { tuned.kp, 0, 0 }, 20.0, n, name + "_P.csv", sink);
+            runAndSave(kind, params, { tuned.kp, tuned.ki, 0 }, 20.0, n, name + "_PI.csv", sink);
+            const SimResult pidRun = runAndSave(kind, params, tuned, 20.0, n, name + "_PID.csv", sink);
             auto openPlant = makePlant(kind, params);
             const double uSteady = pidRun.samples.back().u;
             writeCsvFile(kDataDir + name + "_open.csv", simulateOpenLoop(*openPlant, uSteady, n, dt));
@@ -333,7 +343,7 @@ namespace {
             // 4. Разные уставки температуры
             std::cout << "Tuned PID for different setpoints:\n";
             for (double w : setpoints) {
-                runAndSave(kind, params, tuned, w, n, name + "_w" + tag(w) + ".csv", std::cout, index);
+                runAndSave(kind, params, tuned, w, n, name + "_w" + tag(w) + ".csv", sink);
             }
 
             // 5. Режим Б
@@ -362,7 +372,7 @@ namespace {
 } // namespace
 
 int main(int argc, char* argv[]) {
-    if (argc > 1 && std::strcmp(argv[1], "--report") == 0) {
+    if (argc > 1 && std::string_view(argv[1]) == "--report") {
         generateReport();
         return 0;
     }

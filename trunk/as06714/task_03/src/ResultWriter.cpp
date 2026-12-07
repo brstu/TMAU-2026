@@ -13,6 +13,7 @@
 #endif
 #include <fstream>
 #include <iomanip>
+#include <string_view>
 
 namespace {
 
@@ -27,6 +28,15 @@ namespace {
 
     void printLine(std::ostream& out) {
         out << std::string(71, '-') << '\n';
+    }
+
+    /// Печатает показатель или "n/a", если он не определён (отрицательное значение)
+    void printOptional(std::ostream& out, double value) {
+        if (value >= 0.0) {
+            out << value;
+        } else {
+            out << "n/a";
+        }
     }
 
 } // namespace
@@ -81,7 +91,7 @@ namespace {
             return true;
         }
 #else
-        if (mkdir(dir.c_str(), 0755) == 0) {
+        if (mkdir(dir.c_str(), 0750) == 0) {
             return true;
         }
 #endif
@@ -93,15 +103,15 @@ namespace {
     }
 
     /// Создаёт все каталоги, ведущие к файлу path (аналог mkdir -p для родителя).
-    bool makeParentDirs(const std::string& path) {
+    bool makeParentDirs(std::string_view path) {
         const size_t last = path.find_last_of("/\\");
-        if (last == std::string::npos || last == 0) {
+        if (last == std::string_view::npos || last == 0) {
             return true;
         }
-        const std::string parent = path.substr(0, last);
+        const std::string_view parent = path.substr(0, last);
         for (size_t i = 0; i <= parent.size(); ++i) {
             if (i == parent.size() || parent[i] == '/' || parent[i] == '\\') {
-                const std::string part = parent.substr(0, i);
+                const std::string part(parent.substr(0, i));
                 // пропускаем пустой корень и букву диска вида "C:"
                 if (part.empty() || (part.size() == 2 && part[1] == ':')) {
                     continue;
@@ -117,8 +127,7 @@ namespace {
 } // namespace
 
 bool writeCsvFile(const std::string& path, const std::vector<LoopSample>& samples) {
-    struct stat st {};
-    if (stat(path.c_str(), &st) == 0 && (st.st_mode & S_IFDIR) != 0) {
+    if (struct stat st {}; stat(path.c_str(), &st) == 0 && (st.st_mode & S_IFDIR) != 0) {
         return false;  // путь указывает на каталог
     }
     if (!makeParentDirs(path)) {
@@ -139,9 +148,9 @@ void printMetrics(std::ostream& out, const QualityMetrics& m) {
     out << std::fixed << std::setprecision(3)
         << "overshoot = " << m.overshoot << " %, "
         << "rise time = ";
-    if (m.riseTime >= 0.0) out << m.riseTime; else out << "n/a";
+    printOptional(out, m.riseTime);
     out << ", settling time (2%) = ";
-    if (m.settlingTime >= 0.0) out << m.settlingTime; else out << "n/a";
+    printOptional(out, m.settlingTime);
     out << ", |e_end| = " << m.steadyError
         << ", IAE = " << m.iae
         << ", max|u| = " << m.maxControl << '\n';

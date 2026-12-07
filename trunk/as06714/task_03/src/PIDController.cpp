@@ -8,17 +8,29 @@
 #include <cmath>
 #include <stdexcept>
 
-PIDController::PIDController(const PidGains& gains, double dt, double uMin, double uMax)
-    : gains_(gains), dt_(dt), uMin_(uMin), uMax_(uMax) {
-    if (!(dt > 0.0) || !std::isfinite(dt)) {
-        throw std::invalid_argument("PIDController: dt must be positive");
+namespace {
+
+    /// Проверяет такт квантования до расчёта коэффициентов q0, q1, q2
+    double checkedStep(double dt) {
+        if (!(dt > 0.0) || !std::isfinite(dt)) {
+            throw std::invalid_argument("PIDController: dt must be positive");
+        }
+        return dt;
     }
+
+} // namespace
+
+PIDController::PIDController(const PidGains& gains, double dt, double uMin, double uMax)
+    : gains_(gains),
+      dt_(checkedStep(dt)),
+      uMin_(uMin),
+      uMax_(uMax),
+      q0_(gains.kp + gains.ki * dt_ + gains.kd / dt_),
+      q1_(-gains.kp - 2.0 * gains.kd / dt_),
+      q2_(gains.kd / dt_) {
     if (std::isnan(uMin) || std::isnan(uMax) || uMin > uMax) {
         throw std::invalid_argument("PIDController: uMin must not exceed uMax");
     }
-    q0_ = gains.kp + gains.ki * dt + gains.kd / dt;
-    q1_ = -gains.kp - 2.0 * gains.kd / dt;
-    q2_ = gains.kd / dt;
     reset();
 }
 
@@ -38,8 +50,8 @@ double PIDController::clamp(double value) const {
 double PIDController::update(double error) {
     const double delta = q0_ * error + q1_ * e1_ + q2_ * e2_;
     const double raw = u_ + delta;
+    saturated_ = (raw < uMin_ || raw > uMax_);
     u_ = clamp(raw);
-    saturated_ = (u_ != raw);
     e2_ = e1_;
     e1_ = error;
     return u_;

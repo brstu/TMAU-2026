@@ -100,6 +100,7 @@ $(document).ready(function(){initNavTree('main_8cpp.html',''); initResizable(); 
 
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Классы</a> &#124;
 <a href="#namespaces">Пространства имен</a> &#124;
 <a href="#func-members">Функции</a> &#124;
 <a href="#var-members">Переменные</a>  </div>
@@ -110,16 +111,17 @@ $(document).ready(function(){initNavTree('main_8cpp.html',''); initResizable(); 
 <p>Практическая работа №3, вариант 7: САУ с ПИД-регулятором.  
 <a href="#details">Подробнее...</a></p>
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
 <code>#include &lt;cstdio&gt;</code><br />
 <code>#include &lt;cstdlib&gt;</code><br />
-<code>#include &lt;cstring&gt;</code><br />
 <code>#include &lt;filesystem&gt;</code><br />
 <code>#include &lt;fstream&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;sstream&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="ClosedLoop_8h_source.html">ClosedLoop.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="PIDController_8h_source.html">PIDController.h</a>&quot;</code><br />
@@ -129,6 +131,12 @@ $(document).ready(function(){initNavTree('main_8cpp.html',''); initResizable(); 
 </div>
 <p><a href="main_8cpp_source.html">См. исходные тексты.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structanonymous__namespace_02main_8cpp_03_1_1ReportSink.html">anonymous_namespace{main.cpp}::ReportSink</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Куда пишутся результаты прогона: журнал в консоль и индекс для plot.py.  <a href="structanonymous__namespace_02main_8cpp_03_1_1ReportSink.html#details">Подробнее...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
 Пространства имен</h2></td></tr>
 <tr class="memitem:namespaceanonymous__namespace_02main_8cpp_03" id="r_namespaceanonymous__namespace_02main_8cpp_03"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html">anonymous_namespace{main.cpp}</a></td></tr>
@@ -160,9 +168,9 @@ $(document).ready(function(){initNavTree('main_8cpp.html',''); initResizable(); 
 <tr class="separator:ad7aba3eb76ef16983e7662859ccb3d38"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab4f7a69abce18324dde4b449ff516448" id="r_ab4f7a69abce18324dde4b449ff516448"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#ab4f7a69abce18324dde4b449ff516448">anonymous_namespace{main.cpp}::tag</a> (double value)</td></tr>
 <tr class="separator:ab4f7a69abce18324dde4b449ff516448"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a60ffb95820b396c3aa857f8abbebdfc5" id="r_a60ffb95820b396c3aa857f8abbebdfc5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSimResult.html">SimResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a60ffb95820b396c3aa857f8abbebdfc5">anonymous_namespace{main.cpp}::runAndSave</a> (<a class="el" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind, const <a class="el" href="structPlantParams.html">PlantParams</a> &amp;params, const <a class="el" href="structPidGains.html">PidGains</a> &amp;g, double setpoint, int steps, const std::string &amp;file, std::ostream &amp;log, std::ostream &amp;index)</td></tr>
-<tr class="memdesc:a60ffb95820b396c3aa857f8abbebdfc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Симуляция в режиме А с записью CSV и строкой показателей  <br /></td></tr>
-<tr class="separator:a60ffb95820b396c3aa857f8abbebdfc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a081db406d440025aac14bb611adb7d96" id="r_a081db406d440025aac14bb611adb7d96"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structSimResult.html">SimResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a081db406d440025aac14bb611adb7d96">anonymous_namespace{main.cpp}::runAndSave</a> (<a class="el" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind, const <a class="el" href="structPlantParams.html">PlantParams</a> &amp;params, const <a class="el" href="structPidGains.html">PidGains</a> &amp;g, double setpoint, int steps, const std::string &amp;file, const <a class="el" href="structanonymous__namespace_02main_8cpp_03_1_1ReportSink.html">ReportSink</a> &amp;sink)</td></tr>
+<tr class="memdesc:a081db406d440025aac14bb611adb7d96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Симуляция в режиме А с записью CSV и строкой показателей  <br /></td></tr>
+<tr class="separator:a081db406d440025aac14bb611adb7d96"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5edbdf82219d9af59ed6bcb4a713f37c" id="r_a5edbdf82219d9af59ed6bcb4a713f37c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structPidGains.html">PidGains</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a5edbdf82219d9af59ed6bcb4a713f37c">anonymous_namespace{main.cpp}::tuningSteps</a> (<a class="el" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind)</td></tr>
 <tr class="memdesc:a5edbdf82219d9af59ed6bcb4a713f37c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Шаги последовательного подбора для каждой модели  <br /></td></tr>
 <tr class="separator:a5edbdf82219d9af59ed6bcb4a713f37c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -219,7 +227,7 @@ $(document).ready(function(){initNavTree('main_8cpp.html',''); initResizable(); 
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00364">364</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00374">374</a></p>
 
 </div>
 </div>

@@ -25,11 +25,13 @@ namespace {
     // Наибольший модуль корня замкнутого контура Model 1.7 с П-регулятором:
     // z^2 (z - a) + Kp (b1 z^2 + b2 z + b3) = 0  (метод Дюрана–Кернера)
     double maxRootLinear17(double kp) {
-        const std::vector<double> c = { 1.0, kParams.b1 * kp - kParams.a17, kParams.b2 * kp,
-                                        kParams.b3 * kp };
+        const std::vector c{ 1.0, kParams.b1 * kp - kParams.a17, kParams.b2 * kp,
+                             kParams.b3 * kp };
         auto eval = [&c](std::complex<double> z) {
             std::complex<double> r = 0.0;
-            for (double v : c) r = r * z + v;
+            for (double v : c) {
+                r = r * z + v;
+            }
             return r;
         };
         std::vector<std::complex<double>> z = { { 1.0, 0.0 }, { 0.4, 0.9 }, { -0.65, 0.72 } };
@@ -37,13 +39,17 @@ namespace {
             for (size_t i = 0; i < z.size(); ++i) {
                 std::complex<double> d = 1.0;
                 for (size_t j = 0; j < z.size(); ++j) {
-                    if (j != i) d *= z[i] - z[j];
+                    if (j != i) {
+                        d *= z[i] - z[j];
+                    }
                 }
                 z[i] -= eval(z[i]) / d;
             }
         }
         double best = 0.0;
-        for (const auto& r : z) best = std::max(best, std::abs(r));
+        for (const auto& r : z) {
+            best = std::max(best, std::abs(r));
+        }
         return best;
     }
 

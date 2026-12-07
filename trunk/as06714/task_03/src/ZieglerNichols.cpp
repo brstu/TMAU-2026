@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
 #include <vector>
 
 #include "ClosedLoop.h"
@@ -13,7 +14,8 @@
 namespace {
 
     /// Выход контура с П-регулятором без ограничений
-    std::vector<double> runProportional(const PlantFactory& factory, double kp,
+    template <typename Factory>
+    std::vector<double> runProportional(const Factory& factory, double kp,
                                         double setpoint, double dt, int steps) {
         auto plant = factory();
         PIDController pid(PidGains{ kp, 0.0, 0.0 }, dt);
@@ -29,8 +31,8 @@ namespace {
     }
 
     double swing(const std::vector<double>& y, size_t from, size_t to) {
-        const auto [lo, hi] = std::minmax_element(y.begin() + static_cast<long>(from),
-                                                  y.begin() + static_cast<long>(to));
+        const auto [lo, hi] = std::minmax_element(y.begin() + static_cast<std::ptrdiff_t>(from),
+                                                  y.begin() + static_cast<std::ptrdiff_t>(to));
         return *hi - *lo;
     }
 
@@ -38,7 +40,9 @@ namespace {
     double oscillationPeriod(const std::vector<double>& y, double dt) {
         const size_t from = y.size() * 3 / 4;
         double mean = 0.0;
-        for (size_t i = from; i < y.size(); ++i) mean += y[i];
+        for (size_t i = from; i < y.size(); ++i) {
+            mean += y[i];
+        }
         mean /= static_cast<double>(y.size() - from);
 
         int crossings = 0;
@@ -46,7 +50,9 @@ namespace {
         size_t last = 0;
         for (size_t i = from + 1; i < y.size(); ++i) {
             if ((y[i - 1] >= mean) != (y[i] >= mean)) {
-                if (crossings == 0) first = i;
+                if (crossings == 0) {
+                    first = i;
+                }
                 last = i;
                 ++crossings;
             }
@@ -87,7 +93,10 @@ UltimateParams findUltimateGain(const PlantFactory& factory, double setpoint, do
             return result;
         }
     }
-    for (int i = 0; i < 60 && (high - low) > 1e-6 * high; ++i) {
+    for (int i = 0; i < 60; ++i) {
+        if (high - low <= 1e-6 * high) {
+            break; // граница найдена с нужной точностью
+        }
         const double mid = 0.5 * (low + high);
         if (isSustained(factory, mid, setpoint, dt, steps)) {
             high = mid;

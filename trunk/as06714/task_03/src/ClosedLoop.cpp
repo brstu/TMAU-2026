@@ -59,13 +59,13 @@ SimResult simulateClosedLoop(Model& plant, PIDController& pid, double setpoint,
     for (int k = 0; k < config.maxSteps; ++k) {
         result.samples.push_back(loopStep(plant, pid, setpoint, k));
         const double e = result.samples.back().e;
-        if (!std::isfinite(e)) {
-            break; // процесс разошёлся
-        }
-        inside = (std::fabs(e) <= config.epsilon) ? inside + 1 : 0;
+        const bool diverged = !std::isfinite(e); // процесс разошёлся
+        inside = (!diverged && std::fabs(e) <= config.epsilon) ? inside + 1 : 0;
         if (inside >= config.holdSteps) {
             result.settled = true;
             result.settledAt = k;
+        }
+        if (diverged || result.settled) {
             break;
         }
     }
@@ -105,9 +105,13 @@ QualityMetrics computeMetrics(const std::vector<LoopSample>& samples, double ban
         yMax = std::max(yMax, s.y);
         m.iae += std::fabs(s.e) * dt;
         m.maxControl = std::max(m.maxControl, std::fabs(s.u));
-        const double part = (span != 0.0) ? (s.y - y0) / span : 0.0;
-        if (t10 < 0.0 && part >= 0.1) t10 = s.t;
-        if (t90 < 0.0 && part >= 0.9) t90 = s.t;
+        const double part = (std::fabs(span) > 0.0) ? (s.y - y0) / span : 0.0;
+        if (t10 < 0.0 && part >= 0.1) {
+            t10 = s.t;
+        }
+        if (t90 < 0.0 && part >= 0.9) {
+            t90 = s.t;
+        }
     }
     if (t10 >= 0.0 && t90 >= 0.0) {
         m.riseTime = t90 - t10;

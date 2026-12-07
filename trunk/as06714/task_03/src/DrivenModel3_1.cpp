@@ -9,8 +9,8 @@ DrivenModel3_1::DrivenModel3_1(double coeffA, double coeffB, double timeStep, do
 
 double DrivenModel3_1::calculateNext(double input) {
     // свободное затухание — из ПР №1, вход Model3_1 не использует
-    const double free = Model3_1::calculateNext(input);
-    const double next = free + dt_ * b_ * input;
+    const double decayed = Model3_1::calculateNext(input);
+    const double next = decayed + dt_ * b_ * input;
     setY(next);
     return next;
 }

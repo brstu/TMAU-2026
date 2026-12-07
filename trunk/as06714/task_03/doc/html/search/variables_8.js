@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['maxcontrol_0',['maxControl',['../structQualityMetrics.html#a1519e071a66b05e1af8027edcc0ede7b',1,'QualityMetrics']]],
-  ['maxsteps_1',['maxSteps',['../structSimConfig.html#aefe2a35977f43148ec17a58c4b500130',1,'SimConfig']]],
-  ['mode_2',['mode',['../structSimConfig.html#ab13150a2fd149bfddad1f8fc56011155',1,'SimConfig']]]
+  ['log_0',['log',['../structanonymous__namespace_02main_8cpp_03_1_1ReportSink.html#ab630c102d85e4a49a304cd3bfa73e80e',1,'anonymous_namespace{main.cpp}::ReportSink']]]
 ];

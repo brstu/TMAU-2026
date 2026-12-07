@@ -12,6 +12,7 @@ var hierarchy =
     [ "PidGains", "structPidGains.html", null ],
     [ "PlantParams", "structPlantParams.html", null ],
     [ "QualityMetrics", "structQualityMetrics.html", null ],
+    [ "anonymous_namespace{main.cpp}::ReportSink", "structanonymous__namespace_02main_8cpp_03_1_1ReportSink.html", null ],
     [ "SimConfig", "structSimConfig.html", null ],
     [ "SimResult", "structSimResult.html", null ],
     [ "UltimateParams", "structUltimateParams.html", null ]

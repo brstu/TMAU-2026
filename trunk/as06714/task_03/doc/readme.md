@@ -40,12 +40,12 @@
 что исследовалась в ПР №1. Выход $y$ трактуется как температура,
 вход $u$ — как мощность нагревателя.
 
-| № | Модель | Уравнение | Параметры | Усиление в статике |
-| :---: | :--- | :--- | :--- | :---: |
-| 1 | Model 1.7, линейная с историей управления | $y_{\tau+1} = a y_\tau + b_1 u_\tau + b_2 u_{\tau-1} + b_3 u_{\tau-2}$ | $a = 0.6,\ b_1 = 0.5,\ b_2 = 0.3,\ b_3 = 0.2$ | $\frac{b_1+b_2+b_3}{1-a} = 2.5$ |
-| 2 | Model 2.9, нелинейная | $y_{\tau+1} = a y_\tau + b\sqrt{\lvert u_\tau\rvert}\,\mathrm{sign}\,u_\tau$ | $a = 0.7,\ b = 1$ | зависит от $u$ |
-| 3 | Model 3.1, чистое затухание | $y_{\tau+1} = y_\tau - \Delta t\,a y_\tau$ | $a = 1,\ \Delta t = 0.1,\ y_0 = 30$ | вход не влияет |
-| 4 | Model 3.1 с нагревателем | $y_{\tau+1} = y_\tau + \Delta t(-a y_\tau + b u_\tau)$ | $a = 1,\ b = 1,\ \Delta t = 0.1,\ y_0 = 0$ | $\frac{b}{a} = 1$ |
+№ | Модель | Уравнение | Параметры | Усиление в статике
+:---: | :--- | :--- | :--- | :---:
+1 | Model 1.7, линейная с историей управления | $y_{\tau+1} = a y_\tau + b_1 u_\tau + b_2 u_{\tau-1} + b_3 u_{\tau-2}$ | $a = 0.6,\ b_1 = 0.5,\ b_2 = 0.3,\ b_3 = 0.2$ | $\frac{b_1+b_2+b_3}{1-a} = 2.5$
+2 | Model 2.9, нелинейная | $y_{\tau+1} = a y_\tau + b\sqrt{\lvert u_\tau\rvert}\,\mathrm{sign}\,u_\tau$ | $a = 0.7,\ b = 1$ | зависит от $u$
+3 | Model 3.1, чистое затухание | $y_{\tau+1} = y_\tau - \Delta t\,a y_\tau$ | $a = 1,\ \Delta t = 0.1,\ y_0 = 30$ | вход не влияет
+4 | Model 3.1 с нагревателем | $y_{\tau+1} = y_\tau + \Delta t(-a y_\tau + b u_\tau)$ | $a = 1,\ b = 1,\ \Delta t = 0.1,\ y_0 = 0$ | $\frac{b}{a} = 1$
 
 Такт регулятора $\Delta t$: для моделей 1.7 и 2.9 — один шаг разностного
 уравнения ($\Delta t = 1$), для модели 3.1 — шаг метода Эйлера ($\Delta t = 0.1$).
@@ -182,18 +182,19 @@ classDiagram
     Plant ..> Model
 ```
 
-| Файл | Назначение |
-| :--- | :--- |
-| `src/PIDController.h/.cpp` | ПИД-регулятор, ограничение сигнала, $q_0, q_1, q_2$ |
-| `src/Plant.h/.cpp` | выбор объекта управления (переключение моделей ПР №1) |
-| `src/DrivenModel3_1.h/.cpp` | модель 3.1 из ПР №1 с каналом нагревателя |
-| `src/ClosedLoop.h/.cpp` | замкнутый контур, режимы А и Б, объект без регулятора, показатели качества |
-| `src/ZieglerNichols.h/.cpp` | поиск $K_u$, $T_u$ и правила Зиглера–Никольса |
-| `src/ResultWriter.h/.cpp` | таблица в консоли и CSV |
-| `src/main.cpp` | интерактивное меню и режим `--report` |
-| `src/plot.py` | графики по CSV (Matplotlib) |
-| `Doxyfile`, `doc/mainpage.md` | настройка Doxygen |
-| `run_all.bat` | сборка, тесты, симуляция, графики, документация |
+<table>
+<tr><th align="left">Файл</th><th align="left">Назначение</th></tr>
+<tr><td align="left"><code>src/PIDController.h/.cpp</code></td><td align="left">ПИД-регулятор, ограничение сигнала, <i>q</i><sub>0</sub>, <i>q</i><sub>1</sub>, <i>q</i><sub>2</sub></td></tr>
+<tr><td align="left"><code>src/Plant.h/.cpp</code></td><td align="left">выбор объекта управления (переключение моделей ПР №1)</td></tr>
+<tr><td align="left"><code>src/DrivenModel3_1.h/.cpp</code></td><td align="left">модель 3.1 из ПР №1 с каналом нагревателя</td></tr>
+<tr><td align="left"><code>src/ClosedLoop.h/.cpp</code></td><td align="left">замкнутый контур, режимы А и Б, объект без регулятора, показатели качества</td></tr>
+<tr><td align="left"><code>src/ZieglerNichols.h/.cpp</code></td><td align="left">поиск <i>K</i><sub><i>u</i></sub>, <i>T</i><sub><i>u</i></sub> и правила Зиглера–Никольса</td></tr>
+<tr><td align="left"><code>src/ResultWriter.h/.cpp</code></td><td align="left">таблица в консоли и CSV</td></tr>
+<tr><td align="left"><code>src/main.cpp</code></td><td align="left">интерактивное меню и режим <code>--report</code></td></tr>
+<tr><td align="left"><code>src/plot.py</code></td><td align="left">графики по CSV (Matplotlib)</td></tr>
+<tr><td align="left"><code>Doxyfile</code>, <code>doc/mainpage.md</code></td><td align="left">настройка Doxygen</td></tr>
+<tr><td align="left"><code>run_all.bat</code></td><td align="left">сборка, тесты, симуляция, графики, документация</td></tr>
+</table>
 
 ### 4.2. Работа с программой
 
@@ -285,12 +286,12 @@ $u \in [0, 100]$, 60 тактов для моделей 1.7 и 2.9 и 15 с (150
 
 **Шаг 3. Измерить период $T_u$** по пересечениям среднего уровня.
 
-| Модель | $K_u$ (программа) | Проверка | $T_u$ |
-| :--- | :---: | :--- | :---: |
-| 1.7 | 3.999 | корень $z = -1$ уравнения $z^2(z - a) + K_p(b_1 z^2 + b_2 z + b_3) = 0$: $-1.6 + 0.4K_p = 0 \Rightarrow K_u = 4$ | 2 такта |
-| 2.9 | 18.58 | только численно (нелинейная модель) | 2 такта |
-| 3.1 | не найден | выход не зависит от $K_p$ | — |
-| 3.1 + нагреватель | 19.00 | корень $z = 1 - \Delta t(a + bK_p) = -1 \Rightarrow K_u = \frac{2/\Delta t - a}{b} = 19$ | 0.2 с (2 такта) |
+Модель | $K_u$ (программа) | Проверка | $T_u$
+:--- | :---: | :--- | :---:
+1.7 | 3.999 | корень $z = -1$ уравнения $z^2(z - a) + K_p(b_1 z^2 + b_2 z + b_3) = 0$: $-1.6 + 0.4K_p = 0 \Rightarrow K_u = 4$ | 2 такта
+2.9 | 18.58 | только численно (нелинейная модель) | 2 такта
+3.1 | не найден | выход не зависит от $K_p$ | —
+3.1 + нагреватель | 19.00 | корень $z = 1 - \Delta t(a + bK_p) = -1 \Rightarrow K_u = \frac{2/\Delta t - a}{b} = 19$ | 0.2 с (2 такта)
 
 Найденные значения проверяются в тестах: для модели 1.7 — по корням
 характеристического уравнения замкнутого контура, для модели 3.1 с
@@ -303,17 +304,18 @@ $0.95K_u$ он даёт «сходится», при $1.05K_u$ — «расхо�
 П: $K_p = 0.5K_u$; ПИ: $K_p = 0.45K_u$, $K_i = 0.54K_u/T_u$;
 ПИД: $K_p = 0.6K_u$, $K_i = 1.2K_u/T_u$, $K_d = 0.075K_uT_u$.
 
-| Модель | Регулятор | $K_p$ | $K_i$ | $K_d$ | $\sigma$, % | $t_s$ | $\lvert e_{end}\rvert$ |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1.7 | П | 2.00 | 0 | 0 | 20.0 | 18 | 0 (см. п. 3.2) |
-| 1.7 | ПИ | 1.80 | 1.08 | 0 | 72.8 | — | колебания |
-| 1.7 | ПИД | 2.40 | 2.40 | 0.600 | 200 | — | колебания |
-| 2.9 | П | 9.29 | 0 | 0 | 0 | — | 10.17 |
-| 2.9 | ПИ | 8.36 | 5.02 | 0 | 0 | 7 | 0 |
-| 2.9 | ПИД | 11.15 | 11.15 | 2.79 | 9.7 | — | колебания |
-| 3.1 + нагр. | П | 9.50 | 0 | 0 | 0 | — | 10.48 |
-| 3.1 + нагр. | ПИ | 8.55 | 51.3 | 0 | 0 | 0.5 | 0 |
-| 3.1 + нагр. | ПИД | 11.40 | 114.0 | 0.285 | 19.6 | — | колебания |
+<table>
+<tr><th align="left">Модель</th><th align="left">Регулятор</th><th align="center"><i>K</i><sub><i>p</i></sub></th><th align="center"><i>K</i><sub><i>i</i></sub></th><th align="center"><i>K</i><sub><i>d</i></sub></th><th align="center">σ, %</th><th align="center"><i>t</i><sub><i>s</i></sub></th><th align="center">| <i>e</i><sub>end</sub>|</th></tr>
+<tr><td align="left">1.7</td><td align="left">П</td><td align="center">2.00</td><td align="center">0</td><td align="center">0</td><td align="center">20.0</td><td align="center">18</td><td align="center">0 (см. п. 3.2)</td></tr>
+<tr><td align="left">1.7</td><td align="left">ПИ</td><td align="center">1.80</td><td align="center">1.08</td><td align="center">0</td><td align="center">72.8</td><td align="center">—</td><td align="center">колебания</td></tr>
+<tr><td align="left">1.7</td><td align="left">ПИД</td><td align="center">2.40</td><td align="center">2.40</td><td align="center">0.600</td><td align="center">200</td><td align="center">—</td><td align="center">колебания</td></tr>
+<tr><td align="left">2.9</td><td align="left">П</td><td align="center">9.29</td><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">—</td><td align="center">10.17</td></tr>
+<tr><td align="left">2.9</td><td align="left">ПИ</td><td align="center">8.36</td><td align="center">5.02</td><td align="center">0</td><td align="center">0</td><td align="center">7</td><td align="center">0</td></tr>
+<tr><td align="left">2.9</td><td align="left">ПИД</td><td align="center">11.15</td><td align="center">11.15</td><td align="center">2.79</td><td align="center">9.7</td><td align="center">—</td><td align="center">колебания</td></tr>
+<tr><td align="left">3.1 + нагр.</td><td align="left">П</td><td align="center">9.50</td><td align="center">0</td><td align="center">0</td><td align="center">0</td><td align="center">—</td><td align="center">10.48</td></tr>
+<tr><td align="left">3.1 + нагр.</td><td align="left">ПИ</td><td align="center">8.55</td><td align="center">51.3</td><td align="center">0</td><td align="center">0</td><td align="center">0.5</td><td align="center">0</td></tr>
+<tr><td align="left">3.1 + нагр.</td><td align="left">ПИД</td><td align="center">11.40</td><td align="center">114.0</td><td align="center">0.285</td><td align="center">19.6</td><td align="center">—</td><td align="center">колебания</td></tr>
+</table>
 
 ![ZN 1.7](images/Linear_1_7_zn.png)
 
@@ -348,14 +350,14 @@ $K_i = 1.08$ в пять раз больше подобранного ниже, 
 
 #### Model 1.7
 
-| Шаг | $K_p$ | $K_i$ | $K_d$ | $\sigma$, % | $t_s$, тактов | $\lvert e_{end}\rvert$ | IAE | Решение |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | 2 | 0 | 0 | 20.0 | 18 | 0 | 45 | старт ($0.5K_u$): сильные колебания; нулевая ошибка — эффект насыщения (п. 3.2) |
-| 2 | 0.5 | 0 | 0 | 0 | — | 8.89 | 549 | колебаний нет, ошибка $\frac{w}{1 + 2.5K_p} = 8.89$, как в теории |
-| 3 | 0.5 | 0.3 | 0 | 23.2 | 12 | 0 | 50 | ошибка устранена, но $\sigma > 5\%$ |
-| 4 | 0.5 | 0.2 | 0 | 8.3 | 10 | 0 | 45 | $K_i$ уменьшен, $\sigma$ всё ещё больше 5 % |
-| 5 | 0.5 | 0.2 | 0.1 | 2.4 | 9 | 0 | 42 | Д-составляющая гасит перерегулирование |
-| 6 | **0.5** | **0.2** | **0.2** | 0 | 8 | 0 | 40 | **итог** |
+Шаг | $K_p$ | $K_i$ | $K_d$ | $\sigma$, % | $t_s$, тактов | $\lvert e_{end}\rvert$ | IAE | Решение
+:---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---
+1 | 2 | 0 | 0 | 20.0 | 18 | 0 | 45 | старт ($0.5K_u$): сильные колебания; нулевая ошибка — эффект насыщения (п. 3.2)
+2 | 0.5 | 0 | 0 | 0 | — | 8.89 | 549 | колебаний нет, ошибка $\frac{w}{1 + 2.5K_p} = 8.89$, как в теории
+3 | 0.5 | 0.3 | 0 | 23.2 | 12 | 0 | 50 | ошибка устранена, но $\sigma > 5\%$
+4 | 0.5 | 0.2 | 0 | 8.3 | 10 | 0 | 45 | $K_i$ уменьшен, $\sigma$ всё ещё больше 5 %
+5 | 0.5 | 0.2 | 0.1 | 2.4 | 9 | 0 | 42 | Д-составляющая гасит перерегулирование
+6 | **0.5** | **0.2** | **0.2** | 0 | 8 | 0 | 40 | **итог**
 
 ![Tuning 1.7](images/Linear_1_7_tuning.png)
 
@@ -369,14 +371,14 @@ $K_i = 1.08$ в пять раз больше подобранного ниже, 
 
 #### Model 2.9
 
-| Шаг | $K_p$ | $K_i$ | $K_d$ | $\sigma$, % | $t_s$, тактов | $\lvert e_{end}\rvert$ | IAE | Решение |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | 9.29 | 0 | 0 | 0 | — | 10.17 | 620 | старт ($0.5K_u$): насыщение на первом такте, большая ошибка (п. 3.2) |
-| 2 | 4 | 0 | 0 | 0 | — | 5.04 | 326 | без насыщения ошибка меньше |
-| 3 | 4 | 2.5 | 0 | 8.7 | 10 | 0 | 42 | ошибка устранена, но перерегулирование |
-| 4 | 4 | 1.5 | 0 | 3.8 | 11 | 0 | 41 | $\sigma < 5\%$ |
-| 5 | 4 | 1.5 | 1 | 0.2 | 7 | 0 | 44 | колебаний нет, но нарастание медленнее ($t_r = 4$) |
-| 6 | **4** | **1.5** | **0.6** | 0.9 | 6 | 0 | 41 | **итог** |
+Шаг | $K_p$ | $K_i$ | $K_d$ | $\sigma$, % | $t_s$, тактов | $\lvert e_{end}\rvert$ | IAE | Решение
+:---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---
+1 | 9.29 | 0 | 0 | 0 | — | 10.17 | 620 | старт ($0.5K_u$): насыщение на первом такте, большая ошибка (п. 3.2)
+2 | 4 | 0 | 0 | 0 | — | 5.04 | 326 | без насыщения ошибка меньше
+3 | 4 | 2.5 | 0 | 8.7 | 10 | 0 | 42 | ошибка устранена, но перерегулирование
+4 | 4 | 1.5 | 0 | 3.8 | 11 | 0 | 41 | $\sigma < 5\%$
+5 | 4 | 1.5 | 1 | 0.2 | 7 | 0 | 44 | колебаний нет, но нарастание медленнее ($t_r = 4$)
+6 | **4** | **1.5** | **0.6** | 0.9 | 6 | 0 | 41 | **итог**
 
 ![Tuning 2.9](images/Nonlinear_2_9_tuning.png)
 
@@ -389,14 +391,14 @@ $K_i = 1.08$ в пять раз больше подобранного ниже, 
 
 #### Model 3.1 с нагревателем
 
-| Шаг | $K_p$ | $K_i$ | $K_d$ | $\sigma$, % | $t_s$, с | $\lvert e_{end}\rvert$ | IAE | Решение |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| 1 | 9.5 | 0 | 0 | 0 | — | 10.48 | 158 | старт ($0.5K_u$): насыщение, ошибка 10.5 вместо 1.9 (п. 3.2) |
-| 2 | 2 | 0 | 0 | 0 | — | 6.67 | 104 | ошибка $\frac{a}{a + bK_p}w = 6.67$, как в теории |
-| 3 | 2 | 3 | 0 | 2.9 | 2.3 | 0 | 8.3 | ошибка устранена |
-| 4 | 2.5 | 3 | 0 | 0.5 | 1.1 | 0 | 7.0 | $K_p$ увеличен: $t_s$ уменьшилось вдвое |
-| 5 | 2.5 | 3 | 0.05 | 0.6 | 1.1 | 0 | 7.1 | бросок $u_0$ вырос с 56 до 66, улучшения нет |
-| 6 | **2.5** | **3** | **0.02** | 0.6 | 1.1 | 0 | 7.0 | **итог** |
+Шаг | $K_p$ | $K_i$ | $K_d$ | $\sigma$, % | $t_s$, с | $\lvert e_{end}\rvert$ | IAE | Решение
+:---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---
+1 | 9.5 | 0 | 0 | 0 | — | 10.48 | 158 | старт ($0.5K_u$): насыщение, ошибка 10.5 вместо 1.9 (п. 3.2)
+2 | 2 | 0 | 0 | 0 | — | 6.67 | 104 | ошибка $\frac{a}{a + bK_p}w = 6.67$, как в теории
+3 | 2 | 3 | 0 | 2.9 | 2.3 | 0 | 8.3 | ошибка устранена
+4 | 2.5 | 3 | 0 | 0.5 | 1.1 | 0 | 7.0 | $K_p$ увеличен: $t_s$ уменьшилось вдвое
+5 | 2.5 | 3 | 0.05 | 0.6 | 1.1 | 0 | 7.1 | бросок $u_0$ вырос с 56 до 66, улучшения нет
+6 | **2.5** | **3** | **0.02** | 0.6 | 1.1 | 0 | 7.0 | **итог**
 
 ![Tuning 3.1](images/DiffEquation_3_1_driven_tuning.png)
 
@@ -406,11 +408,12 @@ $K_i = 1.08$ в пять раз больше подобранного ниже, 
 
 ### 5.3. Итоговые коэффициенты
 
-| Модель | $K_p$ | $K_i$ | $K_d$ | $q_0$ | $q_1$ | $q_2$ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1.7 ($\Delta t = 1$) | 0.5 | 0.2 | 0.2 | 0.9 | −0.9 | 0.2 |
-| 2.9 ($\Delta t = 1$) | 4 | 1.5 | 0.6 | 6.1 | −5.2 | 0.6 |
-| 3.1 + нагреватель ($\Delta t = 0.1$) | 2.5 | 3 | 0.02 | 3.0 | −2.9 | 0.2 |
+<table>
+<tr><th align="left">Модель</th><th align="center"><i>K</i><sub><i>p</i></sub></th><th align="center"><i>K</i><sub><i>i</i></sub></th><th align="center"><i>K</i><sub><i>d</i></sub></th><th align="center"><i>q</i><sub>0</sub></th><th align="center"><i>q</i><sub>1</sub></th><th align="center"><i>q</i><sub>2</sub></th></tr>
+<tr><td align="left">1.7 (Δt = 1)</td><td align="center">0.5</td><td align="center">0.2</td><td align="center">0.2</td><td align="center">0.9</td><td align="center">−0.9</td><td align="center">0.2</td></tr>
+<tr><td align="left">2.9 (Δt = 1)</td><td align="center">4</td><td align="center">1.5</td><td align="center">0.6</td><td align="center">6.1</td><td align="center">−5.2</td><td align="center">0.6</td></tr>
+<tr><td align="left">3.1 + нагреватель (Δt = 0.1)</td><td align="center">2.5</td><td align="center">3</td><td align="center">0.02</td><td align="center">3.0</td><td align="center">−2.9</td><td align="center">0.2</td></tr>
+</table>
 
 Эти значения выбираются в программе пунктом «tuned PID». Для модели 3.1
 без входа используется тот же набор, что для модели с нагревателем.
@@ -449,11 +452,12 @@ $y(t)$ замкнутой системы; **красный** (правая ос�
 
 ## 6. Переходные процессы при разных уставках температуры
 
-| Модель | $w$ | $\sigma$, % | $t_s$ | IAE | $\max u$ |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| 1.7 | 10 / 20 / 30 | 0 / 0 / 0 | 8 / 8 / 8 тактов | 20 / 40 / 60 | 9 / 18 / 27 |
-| 2.9 | 10 / 20 / 30 | 11.4 / 0.9 / 0 | 11 / 6 / 14 тактов | 18.4 / 41.2 / 109.3 | 61 / 100 / 100 |
-| 3.1 + нагр. | 10 / 20 / 30 | 0.6 / 0.6 / 0.6 | 1.1 / 1.1 / 1.1 с | 3.5 / 7.0 / 10.5 | 30 / 60 / 90 |
+<table>
+<tr><th align="left">Модель</th><th align="center"><i>w</i></th><th align="center">σ, %</th><th align="center"><i>t</i><sub><i>s</i></sub></th><th align="center">IAE</th><th align="center">max <i>u</i></th></tr>
+<tr><td align="left">1.7</td><td align="center">10 / 20 / 30</td><td align="center">0 / 0 / 0</td><td align="center">8 / 8 / 8 тактов</td><td align="center">20 / 40 / 60</td><td align="center">9 / 18 / 27</td></tr>
+<tr><td align="left">2.9</td><td align="center">10 / 20 / 30</td><td align="center">11.4 / 0.9 / 0</td><td align="center">11 / 6 / 14 тактов</td><td align="center">18.4 / 41.2 / 109.3</td><td align="center">61 / 100 / 100</td></tr>
+<tr><td align="left">3.1 + нагр.</td><td align="center">10 / 20 / 30</td><td align="center">0.6 / 0.6 / 0.6</td><td align="center">1.1 / 1.1 / 1.1 с</td><td align="center">3.5 / 7.0 / 10.5</td><td align="center">30 / 60 / 90</td></tr>
+</table>
 
 ![Setpoints 1.7](images/Linear_1_7_setpoints.png)
 
@@ -476,12 +480,13 @@ $y(t)$ замкнутой системы; **красный** (правая ос�
 Режим Б для подобранных коэффициентов ($w = 20$, $\varepsilon = 0.01$,
 5 тактов подряд):
 
-| Модель | Первое попадание в $\varepsilon$ | Остановка на такте | Время |
-| :--- | :---: | :---: | :---: |
-| 1.7 | 19 | 23 | 23 |
-| 2.9 | 21 | 25 | 25 |
-| 3.1 + нагреватель | 14 | 48 | 4.8 с |
-| 3.1 без входа | — | не достигнут за 1000 тактов | — |
+<table>
+<tr><th align="left">Модель</th><th align="center">Первое попадание в ε</th><th align="center">Остановка на такте</th><th align="center">Время</th></tr>
+<tr><td align="left">1.7</td><td align="center">19</td><td align="center">23</td><td align="center">23</td></tr>
+<tr><td align="left">2.9</td><td align="center">21</td><td align="center">25</td><td align="center">25</td></tr>
+<tr><td align="left">3.1 + нагреватель</td><td align="center">14</td><td align="center">48</td><td align="center">4.8 с</td></tr>
+<tr><td align="left">3.1 без входа</td><td align="center">—</td><td align="center">не достигнут за 1000 тактов</td><td align="center">—</td></tr>
+</table>
 
 ![Mode B 1.7](images/Linear_1_7_modeB.png)
 
@@ -500,24 +505,24 @@ $\varepsilon$, но это лишь пересечение уставки. Из-
 (`FetchContent`). Для сверки критического коэффициента подключён
 анализ полюсов `PoleAnalysis` из ПР №2.
 
-| Файл | Группа | Что проверяется | Кол-во |
-| :--- | :--- | :--- | :---: |
-| `test_pid.cpp` | `PidCoefficientsTest` | $q_0, q_1, q_2$; `fromClassic`; $T \le 0$; ошибки аргументов | 4 |
-| | `PidSequenceTest` (`TEST_P`) | П, И (два шага), Д и ПИД по ручному расчёту | 5 |
-| | `PidPositionalTest` (`TEST_P`) | инкрементная форма совпадает с позиционной | 6 |
-| | `PidSaturationTest`, `PidResetTest` | ограничение сигнала, anti-windup, сброс | 5 |
-| `test_closed_loop.cpp` | `PlantTest` | переключение четырёх объектов, фабрика моделей ПР №1, имена и такты | 3 |
-| | `Model31Test` | модель 3.1 не реагирует на регулятор; модель с нагревателем сохраняет свободное движение `Model3_1` | 2 |
-| | `ModeATest` | ровно $n$ шагов; ручной расчёт контура для 1.7, 2.9, 3.1; переключение объекта; повторный запуск | 6 |
-| | `StaticErrorTest` (`TEST_P`) | статическая ошибка П-регулятора по формулам | 5 |
-| | `TunedLoopTest` (`TEST_P`) | ПИД устраняет ошибку при $w = 10$ и $30$, $u \in [0, 100]$ | 6 |
-| | `ModeBTest`, `ModeConfigTest` | остановка по $\varepsilon$, `hold`, недостижимая точность, расходимость, ошибки параметров | 6 |
-| | `LoopMockTest` (Google Mock) | `reset()` перед расчётом, на объект подаётся выход регулятора | 2 |
-| | `OpenLoopTest`, `MetricsTest` | объект без регулятора; $\sigma$, $t_r$, $t_s$, IAE | 5 |
-| `test_ziegler_nichols.cpp` | `UltimateGainTest` | $K_u = 19$, $T_u = 0.2$ для 3.1; сверка с `inspectModel3_1` (ПР №2); $K_u = 4$ и корни для 1.7; модель 2.9; 3.1 без входа; поиск без результата | 6 |
-| | `SustainedTest` (`TEST_P`), `ZieglerNicholsTableTest` | граница колебательности, таблица коэффициентов | 7 |
-| `test_writer.cpp` | `CsvTest`, `TableTest`, `MetricsPrintTest` | формат CSV и таблицы, сокращение длинной таблицы, создание каталогов | 7 |
-| | | **Итого** | **75** |
+Файл | Группа | Что проверяется | Кол-во
+:--- | :--- | :--- | :---:
+`test_pid.cpp` | `PidCoefficientsTest` | $q_0, q_1, q_2$; `fromClassic`; $T \le 0$; ошибки аргументов | 4
+| `PidSequenceTest` (`TEST_P`) | П, И (два шага), Д и ПИД по ручному расчёту | 5
+| `PidPositionalTest` (`TEST_P`) | инкрементная форма совпадает с позиционной | 6
+| `PidSaturationTest`, `PidResetTest` | ограничение сигнала, anti-windup, сброс | 5
+`test_closed_loop.cpp` | `PlantTest` | переключение четырёх объектов, фабрика моделей ПР №1, имена и такты | 3
+| `Model31Test` | модель 3.1 не реагирует на регулятор; модель с нагревателем сохраняет свободное движение `Model3_1` | 2
+| `ModeATest` | ровно $n$ шагов; ручной расчёт контура для 1.7, 2.9, 3.1; переключение объекта; повторный запуск | 6
+| `StaticErrorTest` (`TEST_P`) | статическая ошибка П-регулятора по формулам | 5
+| `TunedLoopTest` (`TEST_P`) | ПИД устраняет ошибку при $w = 10$ и $30$, $u \in [0, 100]$ | 6
+| `ModeBTest`, `ModeConfigTest` | остановка по $\varepsilon$, `hold`, недостижимая точность, расходимость, ошибки параметров | 6
+| `LoopMockTest` (Google Mock) | `reset()` перед расчётом, на объект подаётся выход регулятора | 2
+| `OpenLoopTest`, `MetricsTest` | объект без регулятора; $\sigma$, $t_r$, $t_s$, IAE | 5
+`test_ziegler_nichols.cpp` | `UltimateGainTest` | $K_u = 19$, $T_u = 0.2$ для 3.1; сверка с `inspectModel3_1` (ПР №2); $K_u = 4$ и корни для 1.7; модель 2.9; 3.1 без входа; поиск без результата | 6
+| `SustainedTest` (`TEST_P`), `ZieglerNicholsTableTest` | граница колебательности, таблица коэффициентов | 7
+`test_writer.cpp` | `CsvTest`, `TableTest`, `MetricsPrintTest` | формат CSV и таблицы, сокращение длинной таблицы, создание каталогов | 7
+| | **Итого** | **75**
 
 Пример ручного расчёта (тест `ModeATest.HandCalculatedLinear17Loop`):
 Model 1.7, $K_p = 0.5$, $w = 10$: $u_0 = 5$, $y_1 = b_1 u_0 = 2.5$;
@@ -560,18 +565,39 @@ doxygen Doxyfile
 Скрипт находит CMake, генератор (Ninja / MinGW / Visual Studio), Python
 и Doxygen и по шагам выводит в консоль:
 
-| Шаг | Действие |
-| :---: | :--- |
-| 1/5 | конфигурация и сборка (Google Test скачивается CMake) |
-| 2/5 | `ctest --output-on-failure`, отчёт JUnit `test_report.xml` |
-| 3/5 | `as06714_task_03 --report` → `doc/data/*.csv`, `doc/report_output.txt` |
-| 4/5 | `src/plot.py` → `doc/images/*.png` |
-| 5/5 | `doxygen Doxyfile` → `doc/html` |
+<table>
+<tr><th align="center">Шаг</th><th align="left">Действие</th></tr>
+<tr><td align="center">1/5</td><td align="left">конфигурация и сборка (Google Test скачивается CMake)</td></tr>
+<tr><td align="center">2/5</td><td align="left"><code>ctest --output-on-failure</code>, отчёт JUnit <code>test_report.xml</code></td></tr>
+<tr><td align="center">3/5</td><td align="left"><code>as06714_task_03 --report</code> → <code>doc/data/*.csv</code>, <code>doc/report_output.txt</code></td></tr>
+<tr><td align="center">4/5</td><td align="left"><code>src/plot.py</code> → <code>doc/images/*.png</code></td></tr>
+<tr><td align="center">5/5</td><td align="left"><code>doxygen Doxyfile</code> → <code>doc/html</code></td></tr>
+</table>
 
 На любой ошибке скрипт останавливается с кодом 1. В конце он предлагает
 запустить интерактивную симуляцию и показать её график.
 
-## 10. Структура проекта
+## 10. Качество кода (SonarCloud)
+
+Pull request проверяется SonarCloud. Все замечания анализатора исправлены,
+поведение программы при этом не изменилось: вывод `--report`, CSV-файлы и
+графики побайтно совпадают с прежними, все тесты проходят.
+
+<table>
+<tr><th align="left">Файл</th><th align="left">Замечание</th><th align="left">Исправление</th></tr>
+<tr><td align="left"><code>main.cpp</code></td><td align="left">массив в стиле C, явные аргументы шаблона</td><td align="left"><code>constexpr std::array</code> с выводом типа (CTAD)</td></tr>
+<tr><td align="left"><code>main.cpp</code></td><td align="left">у функции 8 параметров (допустимо 7)</td><td align="left">потоки журнала и индекса объединены в структуру <code>ReportSink</code></td></tr>
+<tr><td align="left"><code>main.cpp</code></td><td align="left">лишний захват в лямбде</td><td align="left">константа <code>kind</code> объявлена <code>constexpr</code> и не захватывается</td></tr>
+<tr><td align="left"><code>main.cpp</code></td><td align="left">сравнение C-строк через <code>strcmp</code></td><td align="left"><code>std::string_view</code></td></tr>
+<tr><td align="left"><code>ResultWriter.cpp</code></td><td align="left">права доступа для «остальных» у создаваемых каталогов</td><td align="left">режим <code>0750</code> вместо <code>0755</code></td></tr>
+<tr><td align="left"><code>ResultWriter.cpp</code></td><td align="left">параметр <code>const std::string&amp;</code>, init-statement в <code>if</code>, <code>if</code> без фигурных скобок</td><td align="left"><code>std::string_view</code>, <code>if (struct stat st{}; ...)</code>, функция <code>printOptional</code></td></tr>
+<tr><td align="left"><code>ZieglerNichols.cpp</code></td><td align="left"><code>std::function</code> вместо параметра шаблона; сложное условие цикла <code>for</code></td><td align="left">шаблонная <code>runProportional</code>; проверка точности перенесена в тело цикла</td></tr>
+<tr><td align="left"><code>ClosedLoop.cpp</code></td><td align="left">два <code>break</code> в одном цикле</td><td align="left">выход по расходимости и по точности объединён в один <code>break</code></td></tr>
+<tr><td align="left"><code>PIDController.cpp</code></td><td align="left">сравнение чисел с плавающей точкой на равенство; члены класса инициализируются в теле конструктора</td><td align="left">насыщение определяется сравнением с пределами; <i>q</i><sub>0</sub>, <i>q</i><sub>1</sub>, <i>q</i><sub>2</sub> — в списке инициализации</td></tr>
+<tr><td align="left"><code>plot.py</code></td><td align="left">строковые литералы повторяются 3–4 раза</td><td align="left">константы <code>LABEL_TEMPERATURE</code>, <code>LEGEND_LOWER_RIGHT</code></td></tr>
+</table>
+
+## 11. Структура проекта
 
 ```text
 task_03/
@@ -603,7 +629,7 @@ task_03/
     └── test_writer.cpp
 ```
 
-## 11. Выводы
+## 12. Выводы
 
 - Реализован дискретный ПИД-регулятор в рекуррентной форме. Ограничение
   управляющего сигнала встроено в алгоритм, и интегральная составляющая

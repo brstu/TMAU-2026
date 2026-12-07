@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['simconfig_0',['SimConfig',['../structSimConfig.html',1,'']]],
-  ['simresult_1',['SimResult',['../structSimResult.html',1,'']]]
+  ['reportsink_0',['ReportSink',['../structanonymous__namespace_02main_8cpp_03_1_1ReportSink.html',1,'anonymous_namespace{main.cpp}']]]
 ];

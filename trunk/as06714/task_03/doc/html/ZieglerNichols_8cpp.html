@@ -111,6 +111,7 @@ $(document).ready(function(){initNavTree('ZieglerNichols_8cpp.html',''); initRes
 <div class="textblock"><code>#include &quot;<a class="el" href="ZieglerNichols_8h_source.html">ZieglerNichols.h</a>&quot;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="ClosedLoop_8h_source.html">ClosedLoop.h</a>&quot;</code><br />
 </div>
@@ -123,9 +124,10 @@ $(document).ready(function(){initNavTree('ZieglerNichols_8cpp.html',''); initRes
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
-<tr class="memitem:a5625e887987504e56fd1d7c1bdc22a6f" id="r_a5625e887987504e56fd1d7c1bdc22a6f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02ZieglerNichols_8cpp_03.html#a5625e887987504e56fd1d7c1bdc22a6f">anonymous_namespace{ZieglerNichols.cpp}::runProportional</a> (const <a class="el" href="ZieglerNichols_8h.html#a1971fa43d3d9b0e76a244d58bfccc505">PlantFactory</a> &amp;factory, double kp, double setpoint, double dt, int steps)</td></tr>
-<tr class="memdesc:a5625e887987504e56fd1d7c1bdc22a6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выход контура с П-регулятором без ограничений  <br /></td></tr>
-<tr class="separator:a5625e887987504e56fd1d7c1bdc22a6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa72395a2322e93508bd4c764dd17a3a" id="r_afa72395a2322e93508bd4c764dd17a3a"><td class="memTemplParams" colspan="2">template&lt;typename Factory &gt; </td></tr>
+<tr class="memitem:afa72395a2322e93508bd4c764dd17a3a"><td class="memTemplItemLeft" align="right" valign="top">std::vector&lt; double &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02ZieglerNichols_8cpp_03.html#afa72395a2322e93508bd4c764dd17a3a">anonymous_namespace{ZieglerNichols.cpp}::runProportional</a> (const Factory &amp;factory, double kp, double setpoint, double dt, int steps)</td></tr>
+<tr class="memdesc:afa72395a2322e93508bd4c764dd17a3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выход контура с П-регулятором без ограничений  <br /></td></tr>
+<tr class="separator:afa72395a2322e93508bd4c764dd17a3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a86511158723bcfb2f6b566efb2acf1ef" id="r_a86511158723bcfb2f6b566efb2acf1ef"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02ZieglerNichols_8cpp_03.html#a86511158723bcfb2f6b566efb2acf1ef">anonymous_namespace{ZieglerNichols.cpp}::swing</a> (const std::vector&lt; double &gt; &amp;y, size_t from, size_t to)</td></tr>
 <tr class="separator:a86511158723bcfb2f6b566efb2acf1ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c9ecfef887a386b8ab88fce189cbdbf" id="r_a7c9ecfef887a386b8ab88fce189cbdbf"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02ZieglerNichols_8cpp_03.html#a7c9ecfef887a386b8ab88fce189cbdbf">anonymous_namespace{ZieglerNichols.cpp}::oscillationPeriod</a> (const std::vector&lt; double &gt; &amp;y, double dt)</td></tr>
@@ -204,7 +206,7 @@ $(document).ready(function(){initNavTree('ZieglerNichols_8cpp.html',''); initRes
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>true — незатухающие или расходящиеся колебания </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="ZieglerNichols_8cpp_source.html">ZieglerNichols.cpp</a> строка <a class="el" href="ZieglerNichols_8cpp_source.html#l00063">63</a></p>
+<p class="definition">См. определение в файле <a class="el" href="ZieglerNichols_8cpp_source.html">ZieglerNichols.cpp</a> строка <a class="el" href="ZieglerNichols_8cpp_source.html#l00069">69</a></p>
 
 </div>
 </div>
@@ -266,7 +268,7 @@ $(document).ready(function(){initNavTree('ZieglerNichols_8cpp.html',''); initRes
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>критические параметры; found = false, если до kpMax колебаний нет </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="ZieglerNichols_8cpp_source.html">ZieglerNichols.cpp</a> строка <a class="el" href="ZieglerNichols_8cpp_source.html#l00078">78</a></p>
+<p class="definition">См. определение в файле <a class="el" href="ZieglerNichols_8cpp_source.html">ZieglerNichols.cpp</a> строка <a class="el" href="ZieglerNichols_8cpp_source.html#l00084">84</a></p>
 
 </div>
 </div>
@@ -316,7 +318,7 @@ $(document).ready(function(){initNavTree('ZieglerNichols_8cpp.html',''); initRes
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>коэффициенты регулятора </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="ZieglerNichols_8cpp_source.html">ZieglerNichols.cpp</a> строка <a class="el" href="ZieglerNichols_8cpp_source.html#l00104">104</a></p>
+<p class="definition">См. определение в файле <a class="el" href="ZieglerNichols_8cpp_source.html">ZieglerNichols.cpp</a> строка <a class="el" href="ZieglerNichols_8cpp_source.html#l00113">113</a></p>
 
 </div>
 </div>

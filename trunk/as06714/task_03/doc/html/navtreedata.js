@@ -59,7 +59,8 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"ClosedLoop_8cpp.html"
+"ClosedLoop_8cpp.html",
+"structUltimateParams.html#a332d898adc7f9a05d8a99b395086426f"
 ];
 
 var SYNCONMSG = 'нажмите на выключить для синхронизации панелей';

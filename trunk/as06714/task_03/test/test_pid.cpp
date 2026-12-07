@@ -86,7 +86,7 @@ namespace {
         const PidGains g = GetParam();
         const double dt = 0.2;
         PIDController pid(g, dt);
-        const std::vector<double> errors = { 5.0, 3.5, 1.0, -0.4, -1.2, 0.3, 0.8, 0.1 };
+        const std::vector errors{ 5.0, 3.5, 1.0, -0.4, -1.2, 0.3, 0.8, 0.1 };
         double sum = 0.0;
         double previous = 0.0;
         for (double e : errors) {
