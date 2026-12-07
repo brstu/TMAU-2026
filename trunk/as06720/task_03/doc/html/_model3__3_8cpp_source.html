@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU Practical work 3: PID controller (as06720): Исходный файл task_01/src/Model3_3.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU Practical work 3: PID controller (as06720)
+   </div>
+   <div id="projectbrief">Вариант 15: ПИД-регулятор для моделей 1.5, 2.9 и 3.3</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_model3__3_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Model3_3.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_model3__3_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="_model3__3_8h.html">Model3_3.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;sstream&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="foldopen" id="foldopen00005" data-start="{" data-end="}">
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="class_model3__3.html#ae816fb6ebc542883ffd0c025c9821a59">    5</a></span><a class="code hl_function" href="class_model3__3.html#ae816fb6ebc542883ffd0c025c9821a59">Model3_3::Model3_3</a>(<span class="keywordtype">double</span> coeffA, <span class="keywordtype">double</span> coeffB, <span class="keywordtype">double</span> timeStep)</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    : a(coeffA), b(coeffB), dt(timeStep) {}</div>
+</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="}">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="class_model3__3.html#a2320b9e5d37e6d3b19f078c5b4cd1ae4">    8</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="class_model3__3.html#a2320b9e5d37e6d3b19f078c5b4cd1ae4">Model3_3::calculateNext</a>(<span class="keywordtype">double</span> input) {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> y_curr = <a class="code hl_function" href="class_model.html#a214f9442d611d3f5cf5ea73fed44af56">output</a>();</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="comment">// Один шаг явного метода Эйлера</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> y_next = y_curr + dt * (-a * y_curr + b * input);</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <a class="code hl_function" href="class_model.html#a8153543a556475033d2144f19cba3a30">storeOutput</a>(y_next);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">return</span> y_next;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>}</div>
+</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="class_model3__3.html#a82b93f0a99f752c806ae50c2f34e0eae">   18</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_model3__3.html#a82b93f0a99f752c806ae50c2f34e0eae">Model3_3::reset</a>() {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <a class="code hl_function" href="class_model.html#a8153543a556475033d2144f19cba3a30">storeOutput</a>(0.0);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
+</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="}">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="class_model3__3.html#a7566b1a2f20d39f935df234d0343d386">   22</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="class_model3__3.html#a7566b1a2f20d39f935df234d0343d386">Model3_3::isStable</a>(std::string&amp; message)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> z = 1.0 - a * dt;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    std::ostringstream out;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    out.precision(4);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    out &lt;&lt; std::fixed &lt;&lt; <span class="stringliteral">&quot;Euler scheme root z = 1 - a*dt = &quot;</span> &lt;&lt; z</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        &lt;&lt; <span class="stringliteral">&quot;, |z| = &quot;</span> &lt;&lt; std::fabs(z) &lt;&lt; <span class="stringliteral">&quot; (must be &lt; 1)&quot;</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    message = out.str();</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">return</span> std::fabs(z) &lt; 1.0;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
+</div>
+<div class="ttc" id="a_model3__3_8h_html"><div class="ttname"><a href="_model3__3_8h.html">Model3_3.h</a></div></div>
+<div class="ttc" id="aclass_model3__3_html_a2320b9e5d37e6d3b19f078c5b4cd1ae4"><div class="ttname"><a href="class_model3__3.html#a2320b9e5d37e6d3b19f078c5b4cd1ae4">Model3_3::calculateNext</a></div><div class="ttdeci">double calculateNext(double input) override</div><div class="ttdef"><b>Определения</b> <a href="#l00008">Model3_3.cpp:8</a></div></div>
+<div class="ttc" id="aclass_model3__3_html_a7566b1a2f20d39f935df234d0343d386"><div class="ttname"><a href="class_model3__3.html#a7566b1a2f20d39f935df234d0343d386">Model3_3::isStable</a></div><div class="ttdeci">bool isStable(std::string &amp;message) const override</div><div class="ttdef"><b>Определения</b> <a href="#l00022">Model3_3.cpp:22</a></div></div>
+<div class="ttc" id="aclass_model3__3_html_a82b93f0a99f752c806ae50c2f34e0eae"><div class="ttname"><a href="class_model3__3.html#a82b93f0a99f752c806ae50c2f34e0eae">Model3_3::reset</a></div><div class="ttdeci">void reset() override</div><div class="ttdef"><b>Определения</b> <a href="#l00018">Model3_3.cpp:18</a></div></div>
+<div class="ttc" id="aclass_model3__3_html_ae816fb6ebc542883ffd0c025c9821a59"><div class="ttname"><a href="class_model3__3.html#ae816fb6ebc542883ffd0c025c9821a59">Model3_3::Model3_3</a></div><div class="ttdeci">Model3_3(double coeffA, double coeffB, double timeStep)</div><div class="ttdef"><b>Определения</b> <a href="#l00005">Model3_3.cpp:5</a></div></div>
+<div class="ttc" id="aclass_model_html_a214f9442d611d3f5cf5ea73fed44af56"><div class="ttname"><a href="class_model.html#a214f9442d611d3f5cf5ea73fed44af56">Model::output</a></div><div class="ttdeci">double output() const</div><div class="ttdef"><b>Определения</b> <a href="_model_8h_source.html#l00027">Model.h:27</a></div></div>
+<div class="ttc" id="aclass_model_html_a8153543a556475033d2144f19cba3a30"><div class="ttname"><a href="class_model.html#a8153543a556475033d2144f19cba3a30">Model::storeOutput</a></div><div class="ttdeci">void storeOutput(double value)</div><div class="ttdef"><b>Определения</b> <a href="_model_8h_source.html#l00030">Model.h:30</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_b52ddabf7e345d45e0c20f69759e1ffa.html">task_01</a></li><li class="navelem"><a href="dir_5d3561702afec6542c965f16dc0a42c2.html">src</a></li><li class="navelem"><a href="_model3__3_8cpp.html">Model3_3.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
