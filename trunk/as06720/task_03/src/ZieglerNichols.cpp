@@ -13,7 +13,8 @@
 namespace {
 
     /// Выход контура с П-регулятором без ограничений
-    std::vector<double> runProportional(const PlantFactory& factory, double kp,
+    template <typename Factory>
+    std::vector<double> runProportional(const Factory& factory, double kp,
                                         double setpoint, double dt, int steps) {
         auto plant = factory();
         PIDController pid(PidGains{ kp, 0.0, 0.0 }, dt);
@@ -87,7 +88,10 @@ UltimateParams findUltimateGain(const PlantFactory& factory, double setpoint, do
             return result;
         }
     }
-    for (int i = 0; i < 60 && (high - low) > 1e-6 * high; ++i) {
+    const int maxIterations = 60;
+    int iteration = 0;
+    while (iteration < maxIterations && (high - low) > 1e-6 * high) {
+        ++iteration;
         const double mid = 0.5 * (low + high);
         if (isSustained(factory, mid, setpoint, dt, steps)) {
             high = mid;

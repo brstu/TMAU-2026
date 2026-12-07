@@ -34,6 +34,9 @@ PLANTS = {
 COLOR_OPEN = "tab:green"
 COLOR_Y = "tab:blue"
 COLOR_U = "tab:red"
+LABEL_TEMP = "температура y"
+LEGEND_LR = "lower right"
+LEGEND_CR = "center right"
 
 
 def load(name):
@@ -82,9 +85,9 @@ def plot_setpoints(plant, title):
         ax_y.axhline(w, color=color, linestyle="--", linewidth=1)
         ax_u.step(frame["t"], frame["u"], where="post", color=color, label=f"u(t), w = {w}")
     ax_y.set_title(f"{title}: ПИД-регулятор, разные уставки температуры")
-    style(ax_y, "", "температура y")
+    style(ax_y, "", LABEL_TEMP)
     style(ax_u, "t", "управление u")
-    ax_y.legend(loc="lower right")
+    ax_y.legend(loc=LEGEND_LR)
     ax_u.legend(loc="upper right")
     save(fig, f"{plant}_setpoints.png")
 
@@ -108,7 +111,7 @@ def plot_controllers(plant, title, index):
         style(ax)
         lines = ax.get_legend_handles_labels()
         lines_u = ax_u.get_legend_handles_labels()
-        ax.legend(lines[0] + lines_u[0], lines[1] + lines_u[1], fontsize=8, loc="center right")
+        ax.legend(lines[0] + lines_u[0], lines[1] + lines_u[1], fontsize=8, loc=LEGEND_CR)
     fig.suptitle(f"{title}: П-, ПИ- и ПИД-регулятор (w = 20); красная ось — u")
     save(fig, f"{plant}_controllers.png")
 
@@ -127,8 +130,8 @@ def plot_family(plant, title, files, suffix, heading, index):
         top = max(ax.get_ylim()[1], setpoint * 1.2)
         ax.set_ylim(min(ax.get_ylim()[0], 0), min(top, setpoint * 3))
     ax.set_title(f"{title}: {heading}")
-    style(ax, "t", "температура y")
-    ax.legend(fontsize=8, loc="center right")
+    style(ax, "t", LABEL_TEMP)
+    ax.legend(fontsize=8, loc=LEGEND_CR)
     save(fig, f"{plant}_{suffix}.png")
 
 
@@ -141,8 +144,8 @@ def plot_mode_b(plant, title):
     fig, (ax, ax_zoom) = plt.subplots(1, 2, figsize=(13, 4.3))
     ax.plot(frame["t"], frame["y"], color=COLOR_Y, linewidth=2, marker="o", markersize=3, label="y(t)")
     ax.axhline(w, color="gray", linestyle="--", linewidth=1, label="w")
-    style(ax, "t", "температура y")
-    ax.legend(loc="lower right")
+    style(ax, "t", LABEL_TEMP)
+    ax.legend(loc=LEGEND_LR)
     ax.set_title("выход объекта")
     ax_zoom.plot(frame["t"], frame["e"].abs(), color=COLOR_U, marker="o", markersize=3, label="|e(t)|")
     ax_zoom.axhline(eps, color="black", linestyle="--", linewidth=1, label="ε = 0.01")
@@ -168,7 +171,7 @@ def plot_interactive():
     ax.set_title("Последний интерактивный запуск")
     lines = ax.get_legend_handles_labels()
     lines_u = ax_u.get_legend_handles_labels()
-    ax.legend(lines[0] + lines_u[0], lines[1] + lines_u[1], loc="lower right")
+    ax.legend(lines[0] + lines_u[0], lines[1] + lines_u[1], loc=LEGEND_LR)
     if SHOW:
         plt.show()
     save(fig, "interactive.png")

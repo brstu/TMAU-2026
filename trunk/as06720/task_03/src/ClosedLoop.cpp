@@ -55,18 +55,16 @@ SimResult simulateClosedLoop(Model& plant, PIDController& pid, double setpoint,
         return result;
     }
 
-    int inside = 0; // сколько тактов подряд |e| <= epsilon
-    for (int k = 0; k < config.maxSteps; ++k) {
+    int inside = 0;          // сколько тактов подряд |e| <= epsilon
+    bool diverged = false;   // процесс разошёлся (inf / NaN)
+    for (int k = 0; k < config.maxSteps && !result.settled && !diverged; ++k) {
         result.samples.push_back(loopStep(plant, pid, setpoint, k));
         const double e = result.samples.back().e;
-        if (!std::isfinite(e)) {
-            break; // процесс разошёлся
-        }
-        inside = (std::fabs(e) <= config.epsilon) ? inside + 1 : 0;
+        diverged = !std::isfinite(e);
+        inside = (!diverged && std::fabs(e) <= config.epsilon) ? inside + 1 : 0;
         if (inside >= config.holdSteps) {
             result.settled = true;
             result.settledAt = k;
-            break;
         }
     }
     return result;

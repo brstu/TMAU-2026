@@ -13,6 +13,7 @@
 #endif
 #include <fstream>
 #include <iomanip>
+#include <string_view>
 
 namespace {
 
@@ -81,7 +82,7 @@ namespace {
             return true;
         }
 #else
-        if (mkdir(dir.c_str(), 0755) == 0) {
+        if (mkdir(dir.c_str(), S_IRWXU) == 0) {
             return true;
         }
 #endif
@@ -89,16 +90,17 @@ namespace {
             return false;
         }
         struct stat st {};
-        return stat(dir.c_str(), &st) == 0 && (st.st_mode & S_IFDIR) != 0;
+        const bool exists = stat(dir.c_str(), &st) == 0;
+        return exists && (st.st_mode & S_IFDIR) != 0;
     }
 
     /// Создаёт все каталоги, ведущие к файлу path (аналог mkdir -p для родителя).
-    bool makeParentDirs(const std::string& path) {
+    bool makeParentDirs(std::string_view path) {
         const size_t last = path.find_last_of("/\\");
-        if (last == std::string::npos || last == 0) {
+        if (last == std::string_view::npos || last == 0) {
             return true;
         }
-        const std::string parent = path.substr(0, last);
+        const std::string parent(path.substr(0, last));
         for (size_t i = 0; i <= parent.size(); ++i) {
             if (i == parent.size() || parent[i] == '/' || parent[i] == '\\') {
                 const std::string part = parent.substr(0, i);
@@ -117,8 +119,7 @@ namespace {
 } // namespace
 
 bool writeCsvFile(const std::string& path, const std::vector<LoopSample>& samples) {
-    struct stat st {};
-    if (stat(path.c_str(), &st) == 0 && (st.st_mode & S_IFDIR) != 0) {
+    if (struct stat st {}; stat(path.c_str(), &st) == 0 && (st.st_mode & S_IFDIR) != 0) {
         return false;  // путь указывает на каталог
     }
     if (!makeParentDirs(path)) {
