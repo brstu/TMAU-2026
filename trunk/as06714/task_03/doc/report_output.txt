@@ -1,0 +1,129 @@
+
+=============== Linear_1_7 ===============
+Ziegler-Nichols: Ku = 3.99926, Tu = 2
+  Linear_1_7_zn_P.csv: Kp=1.99963 Ki=0 Kd=0, w=20 | overshoot = 19.996 %, rise time = 0.000, settling time (2%) = 18.000, |e_end| = 0.001, IAE = 45.284, max|u| = 39.993
+  Linear_1_7_zn_PI.csv: Kp=1.79967 Ki=1.0798 Kd=0, w=20 | overshoot = 72.768 %, rise time = 0.000, settling time (2%) = n/a, |e_end| = 0.860, IAE = 147.232, max|u| = 57.589
+  Linear_1_7_zn_PID.csv: Kp=2.39956 Ki=2.39956 Kd=0.599889, w=20 | overshoot = 200.000 %, rise time = 0.000, settling time (2%) = n/a, |e_end| = 2.089, IAE = 315.640, max|u| = 100.000
+Sequential tuning (w = 20):
+  Linear_1_7_tune1.csv: Kp=2 Ki=0 Kd=0, w=20 | overshoot = 20.000 %, rise time = 0.000, settling time (2%) = 18.000, |e_end| = 0.000, IAE = 45.274, max|u| = 40.000
+  Linear_1_7_tune2.csv: Kp=0.5 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 8.889, IAE = 549.136, max|u| = 10.000
+  Linear_1_7_tune3.csv: Kp=0.5 Ki=0.3 Kd=0, w=20 | overshoot = 23.230 %, rise time = 2.000, settling time (2%) = 12.000, |e_end| = 0.000, IAE = 50.394, max|u| = 16.000
+  Linear_1_7_tune4.csv: Kp=0.5 Ki=0.2 Kd=0, w=20 | overshoot = 8.287 %, rise time = 2.000, settling time (2%) = 10.000, |e_end| = 0.000, IAE = 45.433, max|u| = 14.000
+  Linear_1_7_tune5.csv: Kp=0.5 Ki=0.2 Kd=0.1, w=20 | overshoot = 2.430 %, rise time = 2.000, settling time (2%) = 9.000, |e_end| = 0.000, IAE = 41.692, max|u| = 16.000
+  Linear_1_7_tune6.csv: Kp=0.5 Ki=0.2 Kd=0.2, w=20 | overshoot = 0.000 %, rise time = 2.000, settling time (2%) = 8.000, |e_end| = 0.000, IAE = 40.000, max|u| = 18.000
+P / PI / PID with tuned gains (w = 20):
+  Linear_1_7_P.csv: Kp=0.5 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 8.889, IAE = 549.136, max|u| = 10.000
+  Linear_1_7_PI.csv: Kp=0.5 Ki=0.2 Kd=0, w=20 | overshoot = 8.287 %, rise time = 2.000, settling time (2%) = 10.000, |e_end| = 0.000, IAE = 45.433, max|u| = 14.000
+  Linear_1_7_PID.csv: Kp=0.5 Ki=0.2 Kd=0.2, w=20 | overshoot = 0.000 %, rise time = 2.000, settling time (2%) = 8.000, |e_end| = 0.000, IAE = 40.000, max|u| = 18.000
+  Linear_1_7_open.csv: plant without controller, u = 8
+Tuned PID for different setpoints:
+  Linear_1_7_w10.csv: Kp=0.5 Ki=0.2 Kd=0.2, w=10 | overshoot = 0.000 %, rise time = 2.000, settling time (2%) = 8.000, |e_end| = 0.000, IAE = 20.000, max|u| = 9.000
+  Linear_1_7_w20.csv: Kp=0.5 Ki=0.2 Kd=0.2, w=20 | overshoot = 0.000 %, rise time = 2.000, settling time (2%) = 8.000, |e_end| = 0.000, IAE = 40.000, max|u| = 18.000
+  Linear_1_7_w30.csv: Kp=0.5 Ki=0.2 Kd=0.2, w=30 | overshoot = 0.000 %, rise time = 2.000, settling time (2%) = 8.000, |e_end| = 0.000, IAE = 60.000, max|u| = 27.000
+Mode B (w = 20, eps = 0.01, hold = 5): settled at step 23, t = 23
+-----------------------------------------------------------------------
+     k |        t |         w |          y |          e |          u
+-----------------------------------------------------------------------
+     0 |   0.0000 |   20.0000 |     0.0000 |    20.0000 |    18.0000
+     1 |   1.0000 |   20.0000 |     9.0000 |    11.0000 |     9.9000
+     2 |   2.0000 |   20.0000 |    15.7500 |     4.2500 |     7.8250
+     3 |   3.0000 |   20.0000 |    19.9325 |     0.0675 |     6.2607
+     4 |   4.0000 |   20.0000 |    19.4174 |     0.5826 |     7.5744
+     5 |   5.0000 |   20.0000 |    18.8808 |     1.1192 |     8.0708
+     6 |   6.0000 |   20.0000 |    18.8883 |     1.1117 |     8.1805
+     7 |   7.0000 |   20.0000 |    19.3594 |     0.6406 |     7.9804
+     8 |   8.0000 |   20.0000 |    19.6741 |     0.3259 |     7.9195
+     9 |   9.0000 |   20.0000 |    19.7945 |     0.2055 |     7.9393
+    10 |  10.0000 |   20.0000 |    19.8183 |     0.1817 |     7.9831
+   ... |
+    23 |  23.0000 |   20.0000 |    19.9973 |     0.0027 |     7.9998
+-----------------------------------------------------------------------
+
+=============== Nonlinear_2_9 ===============
+Ziegler-Nichols: Ku = 18.5821, Tu = 2
+  Nonlinear_2_9_zn_P.csv: Kp=9.29104 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 10.172, IAE = 620.116, max|u| = 100.000
+  Nonlinear_2_9_zn_PI.csv: Kp=8.36193 Ki=5.01716 Kd=0, w=20 | overshoot = 0.000 %, rise time = 3.000, settling time (2%) = 7.000, |e_end| = 0.000, IAE = 40.577, max|u| = 100.000
+  Nonlinear_2_9_zn_PID.csv: Kp=11.1492 Ki=11.1492 Kd=2.78731, w=20 | overshoot = 9.710 %, rise time = 3.000, settling time (2%) = n/a, |e_end| = 1.012, IAE = 181.583, max|u| = 100.000
+Sequential tuning (w = 20):
+  Nonlinear_2_9_tune1.csv: Kp=9.29 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 10.171, IAE = 620.062, max|u| = 100.000
+  Nonlinear_2_9_tune2.csv: Kp=4 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 5.037, IAE = 326.088, max|u| = 80.000
+  Nonlinear_2_9_tune3.csv: Kp=4 Ki=2.5 Kd=0, w=20 | overshoot = 8.741 %, rise time = 2.000, settling time (2%) = 10.000, |e_end| = 0.000, IAE = 41.840, max|u| = 100.000
+  Nonlinear_2_9_tune4.csv: Kp=4 Ki=1.5 Kd=0, w=20 | overshoot = 3.814 %, rise time = 2.000, settling time (2%) = 11.000, |e_end| = 0.000, IAE = 40.743, max|u| = 100.000
+  Nonlinear_2_9_tune5.csv: Kp=4 Ki=1.5 Kd=1, w=20 | overshoot = 0.160 %, rise time = 4.000, settling time (2%) = 7.000, |e_end| = 0.000, IAE = 44.452, max|u| = 100.000
+  Nonlinear_2_9_tune6.csv: Kp=4 Ki=1.5 Kd=0.6, w=20 | overshoot = 0.907 %, rise time = 3.000, settling time (2%) = 6.000, |e_end| = 0.000, IAE = 41.174, max|u| = 100.000
+P / PI / PID with tuned gains (w = 20):
+  Nonlinear_2_9_P.csv: Kp=4 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 5.037, IAE = 326.088, max|u| = 80.000
+  Nonlinear_2_9_PI.csv: Kp=4 Ki=1.5 Kd=0, w=20 | overshoot = 3.814 %, rise time = 2.000, settling time (2%) = 11.000, |e_end| = 0.000, IAE = 40.743, max|u| = 100.000
+  Nonlinear_2_9_PID.csv: Kp=4 Ki=1.5 Kd=0.6, w=20 | overshoot = 0.907 %, rise time = 3.000, settling time (2%) = 6.000, |e_end| = 0.000, IAE = 41.174, max|u| = 100.000
+  Nonlinear_2_9_open.csv: plant without controller, u = 36
+Tuned PID for different setpoints:
+  Nonlinear_2_9_w10.csv: Kp=4 Ki=1.5 Kd=0.6, w=10 | overshoot = 11.443 %, rise time = 1.000, settling time (2%) = 11.000, |e_end| = 0.000, IAE = 18.380, max|u| = 61.000
+  Nonlinear_2_9_w20.csv: Kp=4 Ki=1.5 Kd=0.6, w=20 | overshoot = 0.907 %, rise time = 3.000, settling time (2%) = 6.000, |e_end| = 0.000, IAE = 41.174, max|u| = 100.000
+  Nonlinear_2_9_w30.csv: Kp=4 Ki=1.5 Kd=0.6, w=30 | overshoot = 0.000 %, rise time = 7.000, settling time (2%) = 14.000, |e_end| = 0.000, IAE = 109.333, max|u| = 100.000
+Mode B (w = 20, eps = 0.01, hold = 5): settled at step 25, t = 25
+-----------------------------------------------------------------------
+     k |        t |         w |          y |          e |          u
+-----------------------------------------------------------------------
+     0 |   0.0000 |   20.0000 |     0.0000 |    20.0000 |   100.0000
+     1 |   1.0000 |   20.0000 |    10.0000 |    10.0000 |    57.0000
+     2 |   2.0000 |   20.0000 |    14.5498 |     5.4502 |    50.2460
+     3 |   3.0000 |   20.0000 |    17.2733 |     2.7267 |    44.5379
+     4 |   4.0000 |   20.0000 |    18.7650 |     1.2350 |    41.1628
+     5 |   5.0000 |   20.0000 |    19.5513 |     0.4487 |    39.1137
+     6 |   6.0000 |   20.0000 |    19.9400 |     0.0600 |    37.8875
+     7 |   7.0000 |   20.0000 |    20.1133 |    -0.1133 |    37.1537
+     8 |   8.0000 |   20.0000 |    20.1747 |    -0.1747 |    36.7132
+     9 |   9.0000 |   20.0000 |    20.1814 |    -0.1814 |    36.4469
+    10 |  10.0000 |   20.0000 |    20.1641 |    -0.1641 |    36.2843
+   ... |
+    25 |  25.0000 |   20.0000 |    20.0029 |    -0.0029 |    36.0014
+-----------------------------------------------------------------------
+
+=============== DiffEquation_3_1 (no input) ===============
+Plant: Euler scheme root z = 1 - a*dt = 0.9000, |z| = 0.9000 (must be < 1), y0 = 30
+Ziegler-Nichols: no sustained oscillations up to Kp = 1000
+PID of the driven model applied to model 3.1 (w = 20):
+  DiffEquation_3_1_PID.csv: Kp=2.5 Ki=3 Kd=0.02, w=20 | overshoot = 0.000 %, rise time = 0.300, settling time (2%) = n/a, |e_end| = 20.000, IAE = 274.634, max|u| = 100.000
+  DiffEquation_3_1_off.csv: Kp=0 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = 0.300, settling time (2%) = n/a, |e_end| = 20.000, IAE = 274.634, max|u| = 0.000
+  max |y(PID) - y(no controller)| = 0, u at the end = 100 (actuator limit)
+Mode B (w = 20, eps = 0.01, max 1000 steps): NOT settled, |e| at the end = 20
+
+=============== DiffEquation_3_1_driven ===============
+Ziegler-Nichols: Ku = 18.9979, Tu = 0.2
+  DiffEquation_3_1_driven_zn_P.csv: Kp=9.49895 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 10.475, IAE = 158.036, max|u| = 100.000
+  DiffEquation_3_1_driven_zn_PI.csv: Kp=8.54906 Ki=51.2943 Kd=0, w=20 | overshoot = 0.000 %, rise time = 0.200, settling time (2%) = 0.500, |e_end| = 0.000, IAE = 3.774, max|u| = 100.000
+  DiffEquation_3_1_driven_zn_PID.csv: Kp=11.3987 Ki=113.987 Kd=0.284969, w=20 | overshoot = 19.625 %, rise time = 0.200, settling time (2%) = n/a, |e_end| = 1.818, IAE = 20.610, max|u| = 100.000
+Sequential tuning (w = 20):
+  DiffEquation_3_1_driven_tune1.csv: Kp=9.5 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 10.476, IAE = 158.050, max|u| = 100.000
+  DiffEquation_3_1_driven_tune2.csv: Kp=2 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 6.667, IAE = 104.444, max|u| = 40.000
+  DiffEquation_3_1_driven_tune3.csv: Kp=2 Ki=3 Kd=0, w=20 | overshoot = 2.941 %, rise time = 0.700, settling time (2%) = 2.300, |e_end| = 0.000, IAE = 8.294, max|u| = 46.000
+  DiffEquation_3_1_driven_tune4.csv: Kp=2.5 Ki=3 Kd=0, w=20 | overshoot = 0.513 %, rise time = 0.600, settling time (2%) = 1.100, |e_end| = 0.000, IAE = 6.980, max|u| = 56.000
+  DiffEquation_3_1_driven_tune5.csv: Kp=2.5 Ki=3 Kd=0.05, w=20 | overshoot = 0.629 %, rise time = 0.700, settling time (2%) = 1.100, |e_end| = 0.000, IAE = 7.058, max|u| = 66.000
+  DiffEquation_3_1_driven_tune6.csv: Kp=2.5 Ki=3 Kd=0.02, w=20 | overshoot = 0.562 %, rise time = 0.600, settling time (2%) = 1.100, |e_end| = 0.000, IAE = 7.012, max|u| = 60.000
+P / PI / PID with tuned gains (w = 20):
+  DiffEquation_3_1_driven_P.csv: Kp=2.5 Ki=0 Kd=0, w=20 | overshoot = 0.000 %, rise time = n/a, settling time (2%) = n/a, |e_end| = 5.714, IAE = 89.796, max|u| = 50.000
+  DiffEquation_3_1_driven_PI.csv: Kp=2.5 Ki=3 Kd=0, w=20 | overshoot = 0.513 %, rise time = 0.600, settling time (2%) = 1.100, |e_end| = 0.000, IAE = 6.980, max|u| = 56.000
+  DiffEquation_3_1_driven_PID.csv: Kp=2.5 Ki=3 Kd=0.02, w=20 | overshoot = 0.562 %, rise time = 0.600, settling time (2%) = 1.100, |e_end| = 0.000, IAE = 7.012, max|u| = 60.000
+  DiffEquation_3_1_driven_open.csv: plant without controller, u = 20
+Tuned PID for different setpoints:
+  DiffEquation_3_1_driven_w10.csv: Kp=2.5 Ki=3 Kd=0.02, w=10 | overshoot = 0.562 %, rise time = 0.600, settling time (2%) = 1.100, |e_end| = 0.000, IAE = 3.506, max|u| = 30.000
+  DiffEquation_3_1_driven_w20.csv: Kp=2.5 Ki=3 Kd=0.02, w=20 | overshoot = 0.562 %, rise time = 0.600, settling time (2%) = 1.100, |e_end| = 0.000, IAE = 7.012, max|u| = 60.000
+  DiffEquation_3_1_driven_w30.csv: Kp=2.5 Ki=3 Kd=0.02, w=30 | overshoot = 0.562 %, rise time = 0.600, settling time (2%) = 1.100, |e_end| = 0.000, IAE = 10.518, max|u| = 90.000
+Mode B (w = 20, eps = 0.01, hold = 5): settled at step 48, t = 4.8
+-----------------------------------------------------------------------
+     k |        t |         w |          y |          e |          u
+-----------------------------------------------------------------------
+     0 |   0.0000 |   20.0000 |     0.0000 |    20.0000 |    60.0000
+     1 |   0.1000 |   20.0000 |     6.0000 |    14.0000 |    44.0000
+     2 |   0.2000 |   20.0000 |     9.8000 |    10.2000 |    38.0000
+     3 |   0.3000 |   20.0000 |    12.6200 |     7.3800 |    33.3600
+     4 |   0.4000 |   20.0000 |    14.6940 |     5.3060 |    29.9160
+     5 |   0.5000 |   20.0000 |    16.2162 |     3.7838 |    27.3560
+     6 |   0.6000 |   20.0000 |    17.3302 |     2.6698 |    25.4536
+     7 |   0.7000 |   20.0000 |    18.1425 |     1.8575 |    24.0403
+     8 |   0.8000 |   20.0000 |    18.7323 |     1.2677 |    22.9907
+     9 |   0.9000 |   20.0000 |    19.1581 |     0.8419 |    22.2115
+    10 |   1.0000 |   20.0000 |    19.4635 |     0.5365 |    21.6332
+   ... |
+    48 |   4.8000 |   20.0000 |    20.0057 |    -0.0057 |    19.9992
+-----------------------------------------------------------------------

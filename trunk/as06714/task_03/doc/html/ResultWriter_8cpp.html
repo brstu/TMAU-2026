@@ -1,0 +1,322 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU Practical work 3: PID controller (as06714): Файл src/ResultWriter.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU Practical work 3: PID controller (as06714)
+   </div>
+   <div id="projectbrief">Вариант 7: ПИД-регулятор для моделей 1.7, 2.9 и 3.1</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('ResultWriter_8cpp.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">Пространства имен</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл ResultWriter.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Реализация табличного вывода и экспорта в CSV.  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="ResultWriter_8h_source.html">ResultWriter.h</a>&quot;</code><br />
+<code>#include &lt;filesystem&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;iomanip&gt;</code><br />
+</div>
+<p><a href="ResultWriter_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Пространства имен</h2></td></tr>
+<tr class="memitem:namespaceanonymous__namespace_02ResultWriter_8cpp_03" id="r_namespaceanonymous__namespace_02ResultWriter_8cpp_03"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02ResultWriter_8cpp_03.html">anonymous_namespace{ResultWriter.cpp}</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:ae7a3dd7841bde3e72b1ce46d092504eb" id="r_ae7a3dd7841bde3e72b1ce46d092504eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02ResultWriter_8cpp_03.html#ae7a3dd7841bde3e72b1ce46d092504eb">anonymous_namespace{ResultWriter.cpp}::printRow</a> (std::ostream &amp;out, const <a class="el" href="structLoopSample.html">LoopSample</a> &amp;s)</td></tr>
+<tr class="separator:ae7a3dd7841bde3e72b1ce46d092504eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1fae8c30d9955bfb23153e57deb6e27" id="r_ad1fae8c30d9955bfb23153e57deb6e27"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02ResultWriter_8cpp_03.html#ad1fae8c30d9955bfb23153e57deb6e27">anonymous_namespace{ResultWriter.cpp}::printLine</a> (std::ostream &amp;out)</td></tr>
+<tr class="separator:ad1fae8c30d9955bfb23153e57deb6e27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93a4aca2f8780f419259f84396c5ab4b" id="r_a93a4aca2f8780f419259f84396c5ab4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ResultWriter_8cpp.html#a93a4aca2f8780f419259f84396c5ab4b">printTable</a> (std::ostream &amp;out, const std::vector&lt; <a class="el" href="structLoopSample.html">LoopSample</a> &gt; &amp;samples, size_t maxRows)</td></tr>
+<tr class="memdesc:a93a4aca2f8780f419259f84396c5ab4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Печатает таблицу тактов с фиксированной шириной столбцов.  <br /></td></tr>
+<tr class="separator:a93a4aca2f8780f419259f84396c5ab4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a386b701aba3ecc1b8f2716a6e143893d" id="r_a386b701aba3ecc1b8f2716a6e143893d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ResultWriter_8cpp.html#a386b701aba3ecc1b8f2716a6e143893d">writeCsv</a> (std::ostream &amp;out, const std::vector&lt; <a class="el" href="structLoopSample.html">LoopSample</a> &gt; &amp;samples)</td></tr>
+<tr class="memdesc:a386b701aba3ecc1b8f2716a6e143893d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записывает такты в CSV (разделитель — запятая, заголовок k,t,w,y,e,u).  <br /></td></tr>
+<tr class="separator:a386b701aba3ecc1b8f2716a6e143893d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4368ca66bfc0d5335405b45e2a6c542e" id="r_a4368ca66bfc0d5335405b45e2a6c542e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ResultWriter_8cpp.html#a4368ca66bfc0d5335405b45e2a6c542e">writeCsvFile</a> (const std::string &amp;path, const std::vector&lt; <a class="el" href="structLoopSample.html">LoopSample</a> &gt; &amp;samples)</td></tr>
+<tr class="memdesc:a4368ca66bfc0d5335405b45e2a6c542e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записывает такты в CSV-файл.  <br /></td></tr>
+<tr class="separator:a4368ca66bfc0d5335405b45e2a6c542e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8bbd696b07768072ee5d19f13f22ddaf" id="r_a8bbd696b07768072ee5d19f13f22ddaf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ResultWriter_8cpp.html#a8bbd696b07768072ee5d19f13f22ddaf">printMetrics</a> (std::ostream &amp;out, const <a class="el" href="structQualityMetrics.html">QualityMetrics</a> &amp;m)</td></tr>
+<tr class="memdesc:a8bbd696b07768072ee5d19f13f22ddaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Печатает показатели качества одной строкой.  <br /></td></tr>
+<tr class="separator:a8bbd696b07768072ee5d19f13f22ddaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Реализация табличного вывода и экспорта в CSV. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="ResultWriter_8cpp_source.html">ResultWriter.cpp</a></p>
+</div><h2 class="groupheader">Функции</h2>
+<a id="a93a4aca2f8780f419259f84396c5ab4b" name="a93a4aca2f8780f419259f84396c5ab4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93a4aca2f8780f419259f84396c5ab4b">&#9670;&#160;</a></span>printTable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void printTable </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structLoopSample.html">LoopSample</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>samples</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>maxRows</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Печатает таблицу тактов с фиксированной шириной столбцов. </p>
+<p>Столбцы: k, t, w, y, e, u.</p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>поток вывода </td></tr>
+    <tr><td class="paramname">samples</td><td>такты симуляции </td></tr>
+    <tr><td class="paramname">maxRows</td><td>сколько строк печатать (0 — все); при обрезке печатается начало и последняя строка </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="ResultWriter_8cpp_source.html">ResultWriter.cpp</a> строка <a class="el" href="ResultWriter_8cpp_source.html#l00028">28</a></p>
+
+</div>
+</div>
+<a id="a386b701aba3ecc1b8f2716a6e143893d" name="a386b701aba3ecc1b8f2716a6e143893d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a386b701aba3ecc1b8f2716a6e143893d">&#9670;&#160;</a></span>writeCsv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void writeCsv </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structLoopSample.html">LoopSample</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>samples</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Записывает такты в CSV (разделитель — запятая, заголовок k,t,w,y,e,u). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>поток вывода </td></tr>
+    <tr><td class="paramname">samples</td><td>такты симуляции </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="ResultWriter_8cpp_source.html">ResultWriter.cpp</a> строка <a class="el" href="ResultWriter_8cpp_source.html#l00054">54</a></p>
+
+</div>
+</div>
+<a id="a4368ca66bfc0d5335405b45e2a6c542e" name="a4368ca66bfc0d5335405b45e2a6c542e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4368ca66bfc0d5335405b45e2a6c542e">&#9670;&#160;</a></span>writeCsvFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool writeCsvFile </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structLoopSample.html">LoopSample</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>samples</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Записывает такты в CSV-файл. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>путь к файлу (каталоги создаются автоматически) </td></tr>
+    <tr><td class="paramname">samples</td><td>такты симуляции </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true при успешной записи </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="ResultWriter_8cpp_source.html">ResultWriter.cpp</a> строка <a class="el" href="ResultWriter_8cpp_source.html#l00066">66</a></p>
+
+</div>
+</div>
+<a id="a8bbd696b07768072ee5d19f13f22ddaf" name="a8bbd696b07768072ee5d19f13f22ddaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8bbd696b07768072ee5d19f13f22ddaf">&#9670;&#160;</a></span>printMetrics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void printMetrics </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structQualityMetrics.html">QualityMetrics</a> &amp;&#160;</td>
+          <td class="paramname"><em>metrics</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Печатает показатели качества одной строкой. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">out</td><td>поток вывода </td></tr>
+    <tr><td class="paramname">metrics</td><td>показатели качества </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="ResultWriter_8cpp_source.html">ResultWriter.cpp</a> строка <a class="el" href="ResultWriter_8cpp_source.html#l00080">80</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_3b8f5334fb64880bb41881ce5b78ecce.html">src</a></li><li class="navelem"><a class="el" href="ResultWriter_8cpp.html">ResultWriter.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

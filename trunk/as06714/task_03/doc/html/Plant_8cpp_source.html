@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU Practical work 3: PID controller (as06714): Исходный файл src/Plant.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU Practical work 3: PID controller (as06714)
+   </div>
+   <div id="projectbrief">Вариант 7: ПИД-регулятор для моделей 1.7, 2.9 и 3.1</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('Plant_8cpp_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Plant.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Plant_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="Plant_8h.html">Plant.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="DrivenModel3__1_8h.html">DrivenModel3_1.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="Model1__7_8h.html">Model1_7.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="Model2__9_8h.html">Model2_9.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="Model3__1_8h.html">Model3_1.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="foldopen" id="foldopen00012" data-start="{" data-end="}">
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="Plant_8cpp.html#aced0ff3cf76671844865ccb0e646fc05">   12</a></span>std::unique_ptr&lt;Model&gt; <a class="code hl_function" href="Plant_8cpp.html#aced0ff3cf76671844865ccb0e646fc05">makePlant</a>(<a class="code hl_enumeration" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind, <span class="keyword">const</span> <a class="code hl_struct" href="structPlantParams.html">PlantParams</a>&amp; params) {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keywordflow">switch</span> (kind) {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517ac05ff3030ece657e937b0432d317afe0">PlantKind::Linear17</a>:</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        <span class="keywordflow">return</span> std::make_unique&lt;Model1_7&gt;(params.<a class="code hl_variable" href="structPlantParams.html#ab22fd63ace7fc3e54ca10e0edf6349e6">a17</a>, params.<a class="code hl_variable" href="structPlantParams.html#ae3d77888331e6808f3f025a8039dc6d0">b1</a>, params.<a class="code hl_variable" href="structPlantParams.html#a355d2bd86ace0c1019dae50a8f6510ba">b2</a>, params.<a class="code hl_variable" href="structPlantParams.html#a379a62990f2e86ad2e9a8ca20b6184f6">b3</a>);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517a55cf564cfc928f2b0c2d265b0fef8a5a">PlantKind::Nonlinear29</a>:</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="keywordflow">return</span> std::make_unique&lt;Model2_9&gt;(params.<a class="code hl_variable" href="structPlantParams.html#aee1a54d64e1e37326f4663e04aaf6de9">a29</a>, params.<a class="code hl_variable" href="structPlantParams.html#a8c52226643cfbf821b0ced0156b1794d">b29</a>);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517a9d6caf85264d2b4f09ea5816c2cf311a">PlantKind::Decay31</a>:</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keywordflow">return</span> std::make_unique&lt;Model3_1&gt;(params.<a class="code hl_variable" href="structPlantParams.html#ab4ccc97d08e7c2be9fdea32575f685a5">a31</a>, params.<a class="code hl_variable" href="structPlantParams.html#aaa2a5d56086aaaf966b4bda2b2d00a04">dt31</a>, params.<a class="code hl_variable" href="structPlantParams.html#a9787aef47ea4a759b9fb396e6ab5971f">y0Decay</a>);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">return</span> std::make_unique&lt;DrivenModel3_1&gt;(params.<a class="code hl_variable" href="structPlantParams.html#ab4ccc97d08e7c2be9fdea32575f685a5">a31</a>, params.<a class="code hl_variable" href="structPlantParams.html#a9affb3e6b06795f233949c146b9babdc">b31</a>, params.<a class="code hl_variable" href="structPlantParams.html#aaa2a5d56086aaaf966b4bda2b2d00a04">dt31</a>, params.<a class="code hl_variable" href="structPlantParams.html#a3e21d7308cf1f58d4123e55b67b0b494">y0Driven</a>);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    }</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>}</div>
+</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="Plant_8cpp.html#af035592acb8287ec74048b7b18ba9712">   25</a></span>std::string <a class="code hl_function" href="Plant_8cpp.html#af035592acb8287ec74048b7b18ba9712">plantName</a>(<a class="code hl_enumeration" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">switch</span> (kind) {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517ac05ff3030ece657e937b0432d317afe0">PlantKind::Linear17</a>:    <span class="keywordflow">return</span> <span class="stringliteral">&quot;Linear_1_7&quot;</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517a55cf564cfc928f2b0c2d265b0fef8a5a">PlantKind::Nonlinear29</a>: <span class="keywordflow">return</span> <span class="stringliteral">&quot;Nonlinear_2_9&quot;</span>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517a9d6caf85264d2b4f09ea5816c2cf311a">PlantKind::Decay31</a>:     <span class="keywordflow">return</span> <span class="stringliteral">&quot;DiffEquation_3_1&quot;</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">default</span>:                     <span class="keywordflow">return</span> <span class="stringliteral">&quot;DiffEquation_3_1_driven&quot;</span>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    }</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>}</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="}">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="Plant_8cpp.html#a90fdcb7894632fb49be3673202fd7eb1">   34</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="Plant_8cpp.html#a90fdcb7894632fb49be3673202fd7eb1">plantTimeStep</a>(<a class="code hl_enumeration" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind, <span class="keyword">const</span> <a class="code hl_struct" href="structPlantParams.html">PlantParams</a>&amp; params) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">return</span> (kind == <a class="code hl_enumvalue" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517a9d6caf85264d2b4f09ea5816c2cf311a">PlantKind::Decay31</a> || kind == <a class="code hl_enumvalue" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517acd9e4f9f4cbbf04f2a09d07257d9ad6d">PlantKind::Driven31</a>) ? params.<a class="code hl_variable" href="structPlantParams.html#aaa2a5d56086aaaf966b4bda2b2d00a04">dt31</a> : 1.0;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="Plant_8cpp.html#ab2b3c63a434d79e4a9d1c800a4862e0a">   38</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="Plant_8cpp.html#ab2b3c63a434d79e4a9d1c800a4862e0a">plantFromMenu</a>(<span class="keywordtype">int</span> menuItem, <a class="code hl_enumeration" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a>&amp; kind) {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">if</span> (menuItem &lt; 1 || menuItem &gt; <a class="code hl_variable" href="Plant_8h.html#abd495d118e6765fba132bd272fad2739">kPlantCount</a>) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    kind = <span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a><span class="keyword">&gt;</span>(menuItem);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>}</div>
+</div>
+<div class="ttc" id="aDrivenModel3__1_8h_html"><div class="ttname"><a href="DrivenModel3__1_8h.html">DrivenModel3_1.h</a></div><div class="ttdoc">Model 3.1 из ПР №1 с добавленным каналом управления.</div></div>
+<div class="ttc" id="aModel1__7_8h_html"><div class="ttname"><a href="Model1__7_8h.html">Model1_7.h</a></div></div>
+<div class="ttc" id="aModel2__9_8h_html"><div class="ttname"><a href="Model2__9_8h.html">Model2_9.h</a></div></div>
+<div class="ttc" id="aModel3__1_8h_html"><div class="ttname"><a href="Model3__1_8h.html">Model3_1.h</a></div></div>
+<div class="ttc" id="aPlant_8cpp_html_a90fdcb7894632fb49be3673202fd7eb1"><div class="ttname"><a href="Plant_8cpp.html#a90fdcb7894632fb49be3673202fd7eb1">plantTimeStep</a></div><div class="ttdeci">double plantTimeStep(PlantKind kind, const PlantParams &amp;params)</div><div class="ttdoc">Такт квантования регулятора для данной модели.</div><div class="ttdef"><b>Definition</b> <a href="Plant_8cpp_source.html#l00034">Plant.cpp:34</a></div></div>
+<div class="ttc" id="aPlant_8cpp_html_ab2b3c63a434d79e4a9d1c800a4862e0a"><div class="ttname"><a href="Plant_8cpp.html#ab2b3c63a434d79e4a9d1c800a4862e0a">plantFromMenu</a></div><div class="ttdeci">bool plantFromMenu(int menuItem, PlantKind &amp;kind)</div><div class="ttdoc">Преобразует номер пункта меню в тип модели.</div><div class="ttdef"><b>Definition</b> <a href="Plant_8cpp_source.html#l00038">Plant.cpp:38</a></div></div>
+<div class="ttc" id="aPlant_8cpp_html_aced0ff3cf76671844865ccb0e646fc05"><div class="ttname"><a href="Plant_8cpp.html#aced0ff3cf76671844865ccb0e646fc05">makePlant</a></div><div class="ttdeci">std::unique_ptr&lt; Model &gt; makePlant(PlantKind kind, const PlantParams &amp;params)</div><div class="ttdoc">Создаёт объект управления в начальном состоянии.</div><div class="ttdef"><b>Definition</b> <a href="Plant_8cpp_source.html#l00012">Plant.cpp:12</a></div></div>
+<div class="ttc" id="aPlant_8cpp_html_af035592acb8287ec74048b7b18ba9712"><div class="ttname"><a href="Plant_8cpp.html#af035592acb8287ec74048b7b18ba9712">plantName</a></div><div class="ttdeci">std::string plantName(PlantKind kind)</div><div class="ttdoc">Имя модели, используется в таблицах и именах CSV-файлов.</div><div class="ttdef"><b>Definition</b> <a href="Plant_8cpp_source.html#l00025">Plant.cpp:25</a></div></div>
+<div class="ttc" id="aPlant_8h_html"><div class="ttname"><a href="Plant_8h.html">Plant.h</a></div><div class="ttdoc">Выбор объекта управления (Plant) из моделей практической работы №1.</div></div>
+<div class="ttc" id="aPlant_8h_html_a405258c76214c70c170906f02bdf1517"><div class="ttname"><a href="Plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a></div><div class="ttdeci">PlantKind</div><div class="ttdoc">Объект управления по варианту 7 из ПР №1.</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00017">Plant.h:17</a></div></div>
+<div class="ttc" id="aPlant_8h_html_a405258c76214c70c170906f02bdf1517a55cf564cfc928f2b0c2d265b0fef8a5a"><div class="ttname"><a href="Plant_8h.html#a405258c76214c70c170906f02bdf1517a55cf564cfc928f2b0c2d265b0fef8a5a">PlantKind::Nonlinear29</a></div><div class="ttdeci">@ Nonlinear29</div><div class="ttdoc">нелинейная модель 2.9 (корневая модуляция входа)</div></div>
+<div class="ttc" id="aPlant_8h_html_a405258c76214c70c170906f02bdf1517a9d6caf85264d2b4f09ea5816c2cf311a"><div class="ttname"><a href="Plant_8h.html#a405258c76214c70c170906f02bdf1517a9d6caf85264d2b4f09ea5816c2cf311a">PlantKind::Decay31</a></div><div class="ttdeci">@ Decay31</div><div class="ttdoc">ДУ 3.1  как есть (вход не влияет на выход)</div></div>
+<div class="ttc" id="aPlant_8h_html_a405258c76214c70c170906f02bdf1517ac05ff3030ece657e937b0432d317afe0"><div class="ttname"><a href="Plant_8h.html#a405258c76214c70c170906f02bdf1517ac05ff3030ece657e937b0432d317afe0">PlantKind::Linear17</a></div><div class="ttdeci">@ Linear17</div><div class="ttdoc">линейная модель 1.7 с историей управления</div></div>
+<div class="ttc" id="aPlant_8h_html_a405258c76214c70c170906f02bdf1517acd9e4f9f4cbbf04f2a09d07257d9ad6d"><div class="ttname"><a href="Plant_8h.html#a405258c76214c70c170906f02bdf1517acd9e4f9f4cbbf04f2a09d07257d9ad6d">PlantKind::Driven31</a></div><div class="ttdeci">@ Driven31</div><div class="ttdoc">ДУ 3.1 с каналом нагревателя .</div></div>
+<div class="ttc" id="aPlant_8h_html_abd495d118e6765fba132bd272fad2739"><div class="ttname"><a href="Plant_8h.html#abd495d118e6765fba132bd272fad2739">kPlantCount</a></div><div class="ttdeci">constexpr int kPlantCount</div><div class="ttdoc">Число объектов управления в меню</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00081">Plant.h:81</a></div></div>
+<div class="ttc" id="astructPlantParams_html"><div class="ttname"><a href="structPlantParams.html">PlantParams</a></div><div class="ttdoc">Коэффициенты моделей варианта 7.</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00031">Plant.h:31</a></div></div>
+<div class="ttc" id="astructPlantParams_html_a355d2bd86ace0c1019dae50a8f6510ba"><div class="ttname"><a href="structPlantParams.html#a355d2bd86ace0c1019dae50a8f6510ba">PlantParams::b2</a></div><div class="ttdeci">double b2</div><div class="ttdoc">Model 1.7: коэффициент при .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00034">Plant.h:34</a></div></div>
+<div class="ttc" id="astructPlantParams_html_a379a62990f2e86ad2e9a8ca20b6184f6"><div class="ttname"><a href="structPlantParams.html#a379a62990f2e86ad2e9a8ca20b6184f6">PlantParams::b3</a></div><div class="ttdeci">double b3</div><div class="ttdoc">Model 1.7: коэффициент при .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00035">Plant.h:35</a></div></div>
+<div class="ttc" id="astructPlantParams_html_a3e21d7308cf1f58d4123e55b67b0b494"><div class="ttname"><a href="structPlantParams.html#a3e21d7308cf1f58d4123e55b67b0b494">PlantParams::y0Driven</a></div><div class="ttdeci">double y0Driven</div><div class="ttdoc">Model 3.1 с нагревателем: начальная температура</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00042">Plant.h:42</a></div></div>
+<div class="ttc" id="astructPlantParams_html_a8c52226643cfbf821b0ced0156b1794d"><div class="ttname"><a href="structPlantParams.html#a8c52226643cfbf821b0ced0156b1794d">PlantParams::b29</a></div><div class="ttdeci">double b29</div><div class="ttdoc">Model 2.9: коэффициент при .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00037">Plant.h:37</a></div></div>
+<div class="ttc" id="astructPlantParams_html_a9787aef47ea4a759b9fb396e6ab5971f"><div class="ttname"><a href="structPlantParams.html#a9787aef47ea4a759b9fb396e6ab5971f">PlantParams::y0Decay</a></div><div class="ttdeci">double y0Decay</div><div class="ttdoc">Model 3.1 без управления: начальная температура</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00040">Plant.h:40</a></div></div>
+<div class="ttc" id="astructPlantParams_html_a9affb3e6b06795f233949c146b9babdc"><div class="ttname"><a href="structPlantParams.html#a9affb3e6b06795f233949c146b9babdc">PlantParams::b31</a></div><div class="ttdeci">double b31</div><div class="ttdoc">Model 3.1 с нагревателем: коэффициент .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00041">Plant.h:41</a></div></div>
+<div class="ttc" id="astructPlantParams_html_aaa2a5d56086aaaf966b4bda2b2d00a04"><div class="ttname"><a href="structPlantParams.html#aaa2a5d56086aaaf966b4bda2b2d00a04">PlantParams::dt31</a></div><div class="ttdeci">double dt31</div><div class="ttdoc">Model 3.1: шаг Эйлера .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00039">Plant.h:39</a></div></div>
+<div class="ttc" id="astructPlantParams_html_ab22fd63ace7fc3e54ca10e0edf6349e6"><div class="ttname"><a href="structPlantParams.html#ab22fd63ace7fc3e54ca10e0edf6349e6">PlantParams::a17</a></div><div class="ttdeci">double a17</div><div class="ttdoc">Model 1.7: коэффициент при .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00032">Plant.h:32</a></div></div>
+<div class="ttc" id="astructPlantParams_html_ab4ccc97d08e7c2be9fdea32575f685a5"><div class="ttname"><a href="structPlantParams.html#ab4ccc97d08e7c2be9fdea32575f685a5">PlantParams::a31</a></div><div class="ttdeci">double a31</div><div class="ttdoc">Model 3.1: коэффициент затухания .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00038">Plant.h:38</a></div></div>
+<div class="ttc" id="astructPlantParams_html_ae3d77888331e6808f3f025a8039dc6d0"><div class="ttname"><a href="structPlantParams.html#ae3d77888331e6808f3f025a8039dc6d0">PlantParams::b1</a></div><div class="ttdeci">double b1</div><div class="ttdoc">Model 1.7: коэффициент при .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00033">Plant.h:33</a></div></div>
+<div class="ttc" id="astructPlantParams_html_aee1a54d64e1e37326f4663e04aaf6de9"><div class="ttname"><a href="structPlantParams.html#aee1a54d64e1e37326f4663e04aaf6de9">PlantParams::a29</a></div><div class="ttdeci">double a29</div><div class="ttdoc">Model 2.9: коэффициент при .</div><div class="ttdef"><b>Definition</b> <a href="Plant_8h_source.html#l00036">Plant.h:36</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_3b8f5334fb64880bb41881ce5b78ecce.html">src</a></li><li class="navelem"><a class="el" href="Plant_8cpp.html">Plant.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>
