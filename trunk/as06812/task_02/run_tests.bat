@@ -78,6 +78,12 @@ if "%COVERAGE%"=="ON" (
         echo [ERROR] gcovr failed. Make sure it is installed: pip install gcovr
     ) else (
         echo [OK] Reports saved to doc/coverage.html and doc/coverage.txt
+        echo.
+        if exist doc\coverage.txt (
+            type doc\coverage.txt
+        ) else (
+            echo [WARNING] doc\coverage.txt not found.
+        )
     )
 )
 
