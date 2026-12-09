@@ -4,6 +4,33 @@
 #include <cmath>
 #include <iomanip>
 #include <sstream>
+#include <string_view>
+
+namespace {
+
+const char* resolveWarningTitle(std::string_view modelTitle) {
+    if (modelTitle == "Модель 1.10") {
+        return "Модель 1.10";
+    }
+    if (modelTitle == "Модель 2.2") {
+        return "Модель 2.2";
+    }
+    if (modelTitle == "Модель 3.4") {
+        return "Модель 3.4";
+    }
+    if (modelTitle == "Модель 1.1") {
+        return "Модель 1.1";
+    }
+    if (modelTitle == "Модель 2.3") {
+        return "Модель 2.3";
+    }
+    if (modelTitle == "TestModel") {
+        return "TestModel";
+    }
+    return "Линейная модель";
+}
+
+}  // namespace
 
 StabilityCheckResult StabilityAnalyzer::evaluate(const ControlModel& model) {
     StabilityCheckResult result;
@@ -53,15 +80,17 @@ std::string StabilityAnalyzer::buildWarning(const StabilityCheckResult& result, 
         return {};
     }
 
+    const char* safeTitle = resolveWarningTitle(modelTitle);
     std::ostringstream os;
     os << std::fixed << std::setprecision(6);
     if (result.state == StabilityState::OnBoundary) {
-        os << "ВНИМАНИЕ: " << modelTitle << " находится на границе устойчивости (|z| = 1)!\n";
+        os << "ВНИМАНИЕ: " << safeTitle << " находится на границе устойчивости (|z| = 1)!\n"
+           << "  Спектральный радиус |z|max = " << result.maxPoleRadius << " (граница единичного круга).\n";
     } else {
-        os << "ВНИМАНИЕ: " << modelTitle << " неустойчива — процесс будет расходиться!\n";
+        os << "ВНИМАНИЕ: " << safeTitle << " неустойчива — процесс будет расходиться!\n"
+           << "  Спектральный радиус |z|max = " << result.maxPoleRadius << " (> 1).\n";
     }
-    os << "  " << result.explanation << "\n"
-       << "  Условие устойчивости на Z-плоскости: все корни |z_i| < 1.\n";
+    os << "  Условие устойчивости на Z-плоскости: все корни |z_i| < 1.\n";
 
     if (!result.roots.empty()) {
         os << "  Полюса: ";

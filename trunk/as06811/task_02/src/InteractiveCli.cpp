@@ -5,6 +5,7 @@
 #include <fstream>
 #include <iomanip>
 #include <stdexcept>
+#include <string_view>
 
 #include "DiffEquations.h"
 #include "LinearModels.h"
@@ -12,7 +13,72 @@
 #include "StabilityAnalyzer.h"
 
 namespace {
+
 constexpr int kMaxSteps = 100000;
+
+std::string stripControlChars(std::string_view text) {
+    std::string clean;
+    clean.reserve(text.size());
+    for (const unsigned char ch : text) {
+        if (ch >= 0x20U && ch != 0x7FU) {
+            clean.push_back(static_cast<char>(ch));
+        }
+    }
+    return clean;
+}
+
+const char* resolveModelDisplayTitle(std::string_view rawTitle) {
+    if (rawTitle == "Модель 1.10") {
+        return "Модель 1.10";
+    }
+    if (rawTitle == "Модель 2.2") {
+        return "Модель 2.2";
+    }
+    if (rawTitle == "Модель 3.4") {
+        return "Модель 3.4";
+    }
+    if (rawTitle == "Модель 1.1") {
+        return "Модель 1.1";
+    }
+    if (rawTitle == "Модель 2.3") {
+        return "Модель 2.3";
+    }
+    return "Модель объекта";
+}
+
+const char* resolveModelCsvName(std::string_view rawCsv) {
+    if (rawCsv == "Model 1.10") {
+        return "Model 1.10";
+    }
+    if (rawCsv == "Model 2.2") {
+        return "Model 2.2";
+    }
+    if (rawCsv == "Model 3.4") {
+        return "Model 3.4";
+    }
+    if (rawCsv == "Model 1.1") {
+        return "Model 1.1";
+    }
+    if (rawCsv == "Model 2.3") {
+        return "Model 2.3";
+    }
+    return "CustomModel";
+}
+
+const char* describeStabilityState(StabilityState state) {
+    switch (state) {
+        case StabilityState::Stable:
+            return "Система устойчива: все полюса внутри единичного круга (|z|max < 1).";
+        case StabilityState::OnBoundary:
+            return "Процесс находится на границе устойчивости (|z|max = 1).";
+        case StabilityState::Unstable:
+            return "Система неустойчива: полюс выходит за пределы единичного круга (|z|max > 1).";
+        case StabilityState::NotApplicable:
+        default:
+            return "Z-анализ применим только к линейным дискретным моделям.";
+    }
+}
+
 }  // namespace
 
 InteractiveCli::InteractiveCli(std::istream& in, std::ostream& out)
@@ -25,9 +91,9 @@ bool InteractiveCli::readNumber(const std::string& prompt, double& value) {
         char* end = nullptr;
         const double parsed = std::strtod(line.c_str(), &end);
         const bool hasNumber = end != line.c_str();
-        const bool onlySpacesLeft =
-            std::string(end).find_first_not_of(" \t\r") == std::string::npos;
-        if (hasNumber && onlySpacesLeft && std::isfinite(parsed)) {
+        if (const bool onlySpacesLeft =
+                std::string_view(end).find_first_not_of(" \t\r") == std::string_view::npos;
+            hasNumber && onlySpacesLeft && std::isfinite(parsed)) {
             value = parsed;
             return true;
         }
@@ -39,8 +105,8 @@ bool InteractiveCli::readNumber(const std::string& prompt, double& value) {
 bool InteractiveCli::readInt(const std::string& prompt, int low, int high, int& result) {
     double value = 0.0;
     while (readNumber(prompt, value)) {
-        const bool isWhole = std::abs(value - std::round(value)) < 1e-9;
-        if (isWhole && value >= low && value <= high) {
+        if (const bool isWhole = std::abs(value - std::round(value)) < 1e-9;
+            isWhole && value >= low && value <= high) {
             result = static_cast<int>(std::lround(value));
             return true;
         }
@@ -64,7 +130,9 @@ std::unique_ptr<ControlModel> InteractiveCli::promptModel() {
 
     switch (choice) {
         case 1: {
-            double a1 = 0.0, b1 = 0.0, b2 = 0.0;
+            double a1 = 0.0;
+            double b1 = 0.0;
+            double b2 = 0.0;
             out_ << "\nНастройка модели 1.10\n";
             if (!readNumber("Введите коэффициент a1: ", a1) ||
                 !readNumber("Введите коэффициент b1: ", b1) ||
@@ -74,7 +142,10 @@ std::unique_ptr<ControlModel> InteractiveCli::promptModel() {
             return std::make_unique<Model1_10>(a1, b1, b2);
         }
         case 2: {
-            double a = 0.0, b = 0.0, uMin = 0.0, uMax = 0.0;
+            double a = 0.0;
+            double b = 0.0;
+            double uMin = 0.0;
+            double uMax = 0.0;
             out_ << "\nНастройка модели 2.2\n";
             if (!readNumber("Введите коэффициент a: ", a) ||
                 !readNumber("Введите коэффициент b: ", b) ||
@@ -89,7 +160,9 @@ std::unique_ptr<ControlModel> InteractiveCli::promptModel() {
             return std::make_unique<Model2_2>(a, b, uMin, uMax);
         }
         case 3: {
-            double a = 0.0, deltaT = 0.0, y0 = 0.0;
+            double a = 0.0;
+            double deltaT = 0.0;
+            double y0 = 0.0;
             out_ << "\nНастройка модели 3.4\n";
             if (!readNumber("Введите коэффициент a: ", a) ||
                 !readNumber("Введите шаг времени deltaT: ", deltaT) ||
@@ -103,7 +176,8 @@ std::unique_ptr<ControlModel> InteractiveCli::promptModel() {
             return std::make_unique<Model3_4>(a, deltaT, y0);
         }
         case 4: {
-            double a = 0.0, b = 0.0;
+            double a = 0.0;
+            double b = 0.0;
             out_ << "\nНастройка модели 1.1\n";
             if (!readNumber("Введите коэффициент a: ", a) ||
                 !readNumber("Введите коэффициент b: ", b)) {
@@ -112,7 +186,9 @@ std::unique_ptr<ControlModel> InteractiveCli::promptModel() {
             return std::make_unique<Model1_1>(a, b);
         }
         case 5: {
-            double a = 0.0, b = 0.0, delta = 0.0;
+            double a = 0.0;
+            double b = 0.0;
+            double delta = 0.0;
             out_ << "\nНастройка модели 2.3\n";
             if (!readNumber("Введите коэффициент a: ", a) ||
                 !readNumber("Введите коэффициент b: ", b) ||
@@ -169,15 +245,16 @@ int InteractiveCli::execute(const std::string& csvPath) {
         return 1;
     }
 
-    const StabilityCheckResult stability = StabilityAnalyzer::evaluate(*model);
-    if (stability.shouldWarn()) {
-        out_ << "\n" << StabilityAnalyzer::buildWarning(stability, model->title());
+    if (const StabilityCheckResult stability = StabilityAnalyzer::evaluate(*model);
+        stability.shouldWarn()) {
+        out_ << "\n"
+             << StabilityAnalyzer::buildWarning(stability, resolveModelDisplayTitle(model->title()));
         if (!askContinueUnstable()) {
             out_ << "Моделирование отменено пользователем.\n";
             return 0;
         }
     } else if (model->supportsStabilityCheck()) {
-        out_ << "\nАнализ устойчивости: " << stability.explanation << "\n";
+        out_ << "\nАнализ устойчивости: " << describeStabilityState(stability.state) << "\n";
     }
 
     WaveformKind kind = WaveformKind::Step;
@@ -189,12 +266,15 @@ int InteractiveCli::execute(const std::string& csvPath) {
     std::vector<StepRecord> records;
     try {
         records = SimulationRunner::run(*model, source, steps);
-    } catch (const std::exception& ex) {
-        out_ << "\nОшибка: " << ex.what() << "\n";
+    } catch (const ProcessDivergenceError& ex) {
+        out_ << "\nОшибка: " << stripControlChars(ex.what()) << "\n";
+        return 1;
+    } catch (const std::invalid_argument& ex) {
+        out_ << "\nОшибка: " << stripControlChars(ex.what()) << "\n";
         return 1;
     }
 
-    out_ << "\nМодель: " << model->title() << "\n\n";
+    out_ << "\nМодель: " << resolveModelDisplayTitle(model->title()) << "\n\n";
     out_ << std::setw(11) << "Шаг"
          << std::setw(16) << "u(tau)"
          << std::setw(16) << "y(tau+1)" << '\n'
@@ -210,16 +290,16 @@ int InteractiveCli::execute(const std::string& csvPath) {
     if (!csvPath.empty()) {
         std::ofstream csv(csvPath, std::ios::out | std::ios::trunc);
         if (!csv) {
-            out_ << "Ошибка: не удалось создать " << csvPath << ".\n";
+            out_ << "Ошибка: не удалось создать " << stripControlChars(csvPath) << ".\n";
             return 1;
         }
-        SimulationRunner::writeCsv(csv, records, model->csvName(), source.csvName());
+        SimulationRunner::writeCsv(csv, records, resolveModelCsvName(model->csvName()), source.csvName());
         csv.close();
         if (!csv) {
-            out_ << "Ошибка при записи в " << csvPath << ".\n";
+            out_ << "Ошибка при записи в " << stripControlChars(csvPath) << ".\n";
             return 1;
         }
-        out_ << "\nРезультаты сохранены в " << csvPath << "\n";
+        out_ << "\nРезультаты сохранены в " << stripControlChars(csvPath) << "\n";
     }
 
     return 0;

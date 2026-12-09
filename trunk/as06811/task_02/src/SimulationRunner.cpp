@@ -5,6 +5,46 @@
 #include <locale>
 #include <ostream>
 #include <stdexcept>
+#include <string_view>
+
+namespace {
+
+const char* resolveModelCsvTag(std::string_view modelCsvName) {
+    if (modelCsvName == "Model 1.10") {
+        return "Model 1.10";
+    }
+    if (modelCsvName == "Model 2.2") {
+        return "Model 2.2";
+    }
+    if (modelCsvName == "Model 3.4") {
+        return "Model 3.4";
+    }
+    if (modelCsvName == "Model 1.1") {
+        return "Model 1.1";
+    }
+    if (modelCsvName == "Model 2.3") {
+        return "Model 2.3";
+    }
+    return "CustomModel";
+}
+
+const char* resolveSignalCsvTag(std::string_view signalCsvName) {
+    if (signalCsvName == "Step") {
+        return "Step";
+    }
+    if (signalCsvName == "Impulse") {
+        return "Impulse";
+    }
+    if (signalCsvName == "Harmonic") {
+        return "Harmonic";
+    }
+    if (signalCsvName == "Unknown") {
+        return "Unknown";
+    }
+    return "CustomSignal";
+}
+
+}  // namespace
 
 WaveformSource::WaveformSource(WaveformKind kind, double amplitude)
     : kind_(kind), amplitude_(amplitude) {
@@ -65,7 +105,7 @@ std::vector<StepRecord> SimulationRunner::run(ControlModel& model, const InputSo
         const double u = input.evaluate(tau);
         const double y = model.nextValue(u);
         if (!std::isfinite(y) || std::fabs(y) > kMaxFiniteOutput) {
-            throw std::runtime_error("Процесс расходится (превышен допустимый порог вывода).");
+            throw ProcessDivergenceError("Процесс расходится (превышен допустимый порог вывода).");
         }
         records.push_back(StepRecord{tau + 1, u, y});
     }
@@ -78,10 +118,13 @@ void SimulationRunner::writeCsv(
     const std::string& modelCsvName,
     const std::string& signalCsvName
 ) {
+    const char* safeModel = resolveModelCsvTag(modelCsvName);
+    const char* safeSignal = resolveSignalCsvTag(signalCsvName);
+
     out.imbue(std::locale::classic());
     out << "step,u_tau,y_next,model,signal\n" << std::setprecision(15);
     for (const auto& rec : records) {
         out << rec.stepNumber << ',' << rec.input << ',' << rec.output << ','
-            << modelCsvName << ',' << signalCsvName << '\n';
+            << safeModel << ',' << safeSignal << '\n';
     }
 }

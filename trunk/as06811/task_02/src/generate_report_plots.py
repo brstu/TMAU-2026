@@ -82,11 +82,11 @@ def save_z_plane(doc_dir):
     ax.scatter([1.2], [0.0], s=120, marker="X", color="#dc2626", zorder=6, label="Модель 1.10 (неустойчивая: z = 1.2)")
 
     ax.annotate("z=0.6", xy=(0.6, 0.0), xytext=(0.45, 0.25), color="#059669", fontsize=9,
-                arrowprops=dict(arrowstyle="->", color="#059669"))
+                arrowprops={"arrowstyle": "->", "color": "#059669"})
     ax.annotate("z=-1.0 (|z|=1)", xy=(-1.0, 0.0), xytext=(-1.35, 0.28), color="#b45309", fontsize=9,
-                arrowprops=dict(arrowstyle="->", color="#d97706"))
+                arrowprops={"arrowstyle": "->", "color": "#d97706"})
     ax.annotate("z=1.2 (>1)", xy=(1.2, 0.0), xytext=(1.02, -0.32), color="#dc2626", fontsize=9, fontweight="bold",
-                arrowprops=dict(arrowstyle="->", color="#dc2626"))
+                arrowprops={"arrowstyle": "->", "color": "#dc2626"})
 
     ax.set_xlim(-1.45, 1.45)
     ax.set_ylim(-1.30, 1.30)

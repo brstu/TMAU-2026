@@ -1,10 +1,16 @@
 #pragma once
 
 #include <iosfwd>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 #include "ModelBase.h"
+
+class ProcessDivergenceError : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
 
 enum class WaveformKind {
     Step = 1,
