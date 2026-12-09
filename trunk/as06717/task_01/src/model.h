@@ -8,9 +8,12 @@ enum class InputType {
 };
 
 class Model {
-protected:
+private:
     double alpha;
     std::string label;
+
+protected:
+    void setAlpha(double new_alpha) { alpha = new_alpha; }
 
 public:
     Model(double alpha_val, const std::string& model_name)
