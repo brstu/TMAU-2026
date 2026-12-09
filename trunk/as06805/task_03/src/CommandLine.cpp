@@ -190,7 +190,7 @@ struct OptionFlags {
     ControllerLaw law = ControllerLaw::PID;
 };
 
-bool parseGeneralOption(CliOptions& options, const std::string& argument) {
+bool parseGeneralOption(CliOptions& options, std::string_view argument) {
     if (argument == "--help" || argument == "-h") {
         options.showHelp = true;
         return true;
@@ -219,7 +219,7 @@ bool parseDemoOption(CliOptions& options,
                      int argc,
                      char** argv,
                      int& index,
-                     const std::string& argument) {
+                     std::string_view argument) {
     if (argument != "--demo") {
         return false;
     }
@@ -231,7 +231,7 @@ bool parseDemoOption(CliOptions& options,
 }
 
 bool parsePlantOption(CliOptions& options,
-                      OptionFlags& flags,
+                      const OptionFlags& flags,
                       int argc,
                       char** argv,
                       int& index,
@@ -373,8 +373,8 @@ CliOptions parseCommandLine(int argc, char** argv) {
     OptionFlags flags;
     int index = 1;
     while (index < argc) {
-        const std::string argument = argv[index];
-        if (!parseOption(options, flags, argc, argv, index, argument)) {
+        if (const std::string argument = argv[index];
+            !parseOption(options, flags, argc, argv, index, argument)) {
             if (argument.rfind("-", 0) == 0) {
                 throw CliError("unknown option '" + argument + "'");
             }
@@ -532,8 +532,8 @@ int askInt(std::istream& in,
             return defaultValue;
         }
         try {
-            const int parsed = parseIntValue(value, "значение");
-            if (parsed >= minimum) {
+            if (const int parsed = parseIntValue(value, "значение");
+                parsed >= minimum) {
                 return parsed;
             }
             out << "  значение должно быть не меньше " << minimum << "\n";
