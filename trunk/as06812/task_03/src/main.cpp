@@ -194,7 +194,7 @@ int main()
     
     if (simulator.exportCsv(result, filename))
     {
-        cout << "[Инфо] Результаты сохранены в " << filename << "\n";
+        cout << "[Инфо] Результаты сохранены в файл с меткой: " << tag << "\n";
     }
     else
     {

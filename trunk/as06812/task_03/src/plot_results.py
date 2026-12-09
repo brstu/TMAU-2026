@@ -11,6 +11,9 @@ CURVE_COLORS = ["#1f77b4", "#ff7f0e", "#9467bd", "#d62728"]
 FREE_RESPONSE_COLOR = "#2ca02c"
 TIME_LABEL = "Время t, с"
 
+Y_AXIS_LABEL = "Выход y(t)"
+U_AXIS_LABEL = "Управление u(t)"
+
 def load_journal(path):
     journal = {"time": [], "setpoint": [], "output": [], "error": [], "control": []}
     with open(path, newline="", encoding="utf-8") as stream:
@@ -50,11 +53,11 @@ def plot_transients_of_plant(model, closed_paths, free_path, out_dir):
         axes[0].plot(journal["time"], journal["output"], color=FREE_RESPONSE_COLOR,
                      linestyle="--", linewidth=1.6, label="объект без регулятора")
 
-    axes[0].set_ylabel("Выход y(t)")
+    axes[0].set_ylabel(Y_AXIS_LABEL)
     axes[0].set_title("Семейство переходных процессов, %s" % model)
     axes[0].grid(True, alpha=0.3)
     axes[0].legend(fontsize=8, loc="lower right")
-    axes[1].set_ylabel("Управление u(t)")
+    axes[1].set_ylabel(U_AXIS_LABEL)
     axes[1].set_xlabel(TIME_LABEL)
     axes[1].grid(True, alpha=0.3)
     axes[1].legend(fontsize=8, loc="lower right")
@@ -90,11 +93,11 @@ def plot_gain_tuning(doc_dir, out_dir):
                      label=label)
     axes[0].axhline(w, color="black", linestyle="--", linewidth=1.0,
                     label="задание w = %g" % w)
-    axes[0].set_ylabel("Выход y(t)")
+    axes[0].set_ylabel(Y_AXIS_LABEL)
     axes[0].set_title("Последовательная настройка: П -> ПИ -> ПИД")
     axes[0].grid(True, alpha=0.3)
     axes[0].legend(fontsize=8, loc="lower right")
-    axes[1].set_ylabel("Управление u(t)")
+    axes[1].set_ylabel(U_AXIS_LABEL)
     axes[1].set_xlabel(TIME_LABEL)
     axes[1].grid(True, alpha=0.3)
     axes[1].legend(fontsize=8, loc="lower right")
@@ -122,7 +125,7 @@ def plot_settling_run(doc_dir, out_dir):
                     linewidth=1.0, label="задание w")
     axes[0].plot(journal["time"][-1], journal["output"][-1], "o", color="#d62728",
                  markersize=6, label="останов на t = %.2f с" % journal["time"][-1])
-    axes[0].set_ylabel("Выход y(t)")
+    axes[0].set_ylabel(Y_AXIS_LABEL)
     axes[0].set_title("Режим Б: завершение прогона в зоне порога ошибки")
     axes[0].grid(True, alpha=0.3)
     axes[0].legend(fontsize=8, loc="lower right")

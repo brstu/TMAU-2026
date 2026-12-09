@@ -100,21 +100,22 @@ void LoopSimulator::printTable(const LoopResult& result) const
          << setw(12) << "e"
          << setw(12) << "u" << "\n";
 
-    for (size_t i = 0; i < result.records.size(); ++i)
-    {
-        const StepRecord& record = result.records[i];
+    for (const StepRecord& record : result.records) {
         cout << setw(6) << record.step
-             << setw(10) << fixed << setprecision(2) << record.time
-             << setw(12) << fixed << setprecision(4) << record.setpoint
-             << setw(12) << fixed << setprecision(4) << record.output
-             << setw(12) << fixed << setprecision(4) << record.error
-             << setw(12) << fixed << setprecision(4) << record.control
-             << "\n";
+            << setw(10) << fixed << setprecision(2) << record.time
+            << setw(12) << fixed << setprecision(4) << record.setpoint
+            << setw(12) << fixed << setprecision(4) << record.output
+            << setw(12) << fixed << setprecision(4) << record.error
+            << setw(12) << fixed << setprecision(4) << record.control
+            << "\n";
     }
 }
 
 bool LoopSimulator::exportCsv(const LoopResult& result, const std::string& filePath) const
 {
+    if (filePath.find("..") != std::string::npos || filePath.find('/') == 0) {
+        return false;
+    }
     ofstream out(filePath);
     if (!out)
     {
