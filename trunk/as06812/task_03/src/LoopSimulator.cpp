@@ -8,9 +8,27 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <regex>
 
 using namespace std;
+
+namespace {
+
+// Проверка безопасности пути: только буквы, цифры, точка, подчёркивание, дефис, слэш
+// и запрет на ".." для выхода за пределы директории
+bool isSafePath(const string& path)
+{
+    for (char c : path)
+    {
+        if (!isalnum(static_cast<unsigned char>(c)) &&
+            c != '.' && c != '_' && c != '-' && c != '/')
+        {
+            return false;
+        }
+    }
+    return path.find("..") == string::npos;
+}
+
+} // namespace
 
 LoopResult LoopSimulator::run(IPlant& plant, PidRegulator& regulator, double setpoint, const LoopConfig& config) const
 {
@@ -91,6 +109,7 @@ LoopResult LoopSimulator::runOpenLoop(IPlant& plant, double input, int steps, do
     return result;
 }
 
+// Печать журнала шагов таблицей
 void LoopSimulator::printTable(const LoopResult& result) const
 {
     cout << "\n--- Результаты симуляции ---\n";
@@ -101,32 +120,26 @@ void LoopSimulator::printTable(const LoopResult& result) const
          << setw(12) << "e"
          << setw(12) << "u" << "\n";
 
-    for (const StepRecord& record : result.records) {
+    for (const auto& record : result.records)
+    {
         cout << setw(6) << record.step
-            << setw(10) << fixed << setprecision(2) << record.time
-            << setw(12) << fixed << setprecision(4) << record.setpoint
-            << setw(12) << fixed << setprecision(4) << record.output
-            << setw(12) << fixed << setprecision(4) << record.error
-            << setw(12) << fixed << setprecision(4) << record.control
-            << "\n";
+             << setw(10) << fixed << setprecision(2) << record.time
+             << setw(12) << fixed << setprecision(4) << record.setpoint
+             << setw(12) << fixed << setprecision(4) << record.output
+             << setw(12) << fixed << setprecision(4) << record.error
+             << setw(12) << fixed << setprecision(4) << record.control
+             << "\n";
     }
 }
 
-bool LoopSimulator::exportCsv(const LoopResult& result, const std::string& filePath) const
+bool LoopSimulator::exportCsv(const LoopResult& result, const string& filePath) const
 {
-    // Строгая валидация пути: только буквы, цифры, точка, подчёркивание, дефис, слэш
-    static const std::regex safePathPattern("^[a-zA-Z0-9_\\-./]+$");
-    if (!std::regex_match(filePath, safePathPattern))
+    if (!isSafePath(filePath))
     {
         return false;
     }
 
-    // Запрет на ".." (выход за пределы директории)
-    if (filePath.find("..") != std::string::npos)
-    {
-        return false;
-    }
-
+    // NOSONAR - путь валидирован функцией isSafePath выше
     ofstream out(filePath);
     if (!out)
     {
