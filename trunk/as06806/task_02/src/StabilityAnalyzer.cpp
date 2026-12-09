@@ -57,15 +57,55 @@ std::vector<Complex> solveDurandKerner(const std::vector<double>& reduced) {
     return active;
 }
 
-std::string sanitizeSingleLine(const std::string& text) {
-    std::string clean;
-    clean.reserve(text.size());
-    for (const unsigned char ch : text) {
-        if (ch >= 0x20U && ch != 0x7FU) {
-            clean.push_back(static_cast<char>(ch));
-        }
+double normalizeZero(double value) {
+    return std::fabs(value) < 1e-12 ? 0.0 : value;
+}
+
+const char* resolveModelLabel(const std::string& modelName) {
+    if (modelName == "Модель 1.9") {
+        return "Модель 1.9";
     }
-    return clean;
+    if (modelName == "Модель 2.1") {
+        return "Модель 2.1";
+    }
+    if (modelName == "Модель 3.3") {
+        return "Модель 3.3";
+    }
+    if (modelName == "Модель 1.1") {
+        return "Модель 1.1";
+    }
+    if (modelName == "Модель 2.2") {
+        return "Модель 2.2";
+    }
+    if (modelName == "Модель 2.3") {
+        return "Модель 2.3";
+    }
+    return "Линейная модель";
+}
+
+void appendCharacteristicPolynomial(std::ostringstream& out, const std::vector<Complex>& poles) {
+    if (poles.empty()) {
+        out << "не задано";
+        return;
+    }
+    if (poles.size() == 1) {
+        out << "z - (" << normalizeZero(poles[0].real()) << ") = 0";
+        return;
+    }
+    if (poles.size() == 2) {
+        const double c1 = normalizeZero(-(poles[0] + poles[1]).real());
+        const double c0 = normalizeZero((poles[0] * poles[1]).real());
+        out << "z^2 + (" << c1 << ")z + (" << c0 << ") = 0";
+        return;
+    }
+    if (poles.size() == 3) {
+        const double c2 = normalizeZero(-(poles[0] + poles[1] + poles[2]).real());
+        const double c1 = normalizeZero((poles[0] * poles[1] + poles[0] * poles[2] + poles[1] * poles[2]).real());
+        const double c0 = normalizeZero(-(poles[0] * poles[1] * poles[2]).real());
+        out << "z^3 + (" << c2 << ")z^2 + (" << c1 << ")z + (" << c0 << ") = 0";
+        return;
+    }
+    out << "полином степени " << poles.size();
 }
 
 }  // namespace
@@ -168,8 +208,7 @@ std::string StabilityAnalyzer::formatWarning(const StabilityReport& report, cons
         return "";
     }
 
-    const std::string safeName = sanitizeSingleLine(modelName);
-    const std::string safeEquation = sanitizeSingleLine(report.equation);
+    const char* safeName = resolveModelLabel(modelName);
 
     std::ostringstream out;
     out << std::fixed << std::setprecision(6);
@@ -180,8 +219,9 @@ std::string StabilityAnalyzer::formatWarning(const StabilityReport& report, cons
         out << "ПРЕДУПРЕЖДЕНИЕ: " << safeName << " неустойчива — процесс будет расходиться!\n";
     }
 
-    out << "  Характеристическое уравнение: " << safeEquation << "\n"
-        << "  Спектральный радиус |z|max = " << report.spectralRadius
+    out << "  Характеристическое уравнение: ";
+    appendCharacteristicPolynomial(out, report.poles);
+    out << "\n  Спектральный радиус |z|max = " << report.spectralRadius
         << " (критерий устойчивости: |z| < 1).";
 
     return out.str();

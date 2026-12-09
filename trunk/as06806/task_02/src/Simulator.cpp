@@ -8,15 +8,42 @@
 
 namespace {
 
-std::string sanitizeCsvCell(const std::string& value) {
-    std::string clean;
-    clean.reserve(value.size());
-    for (const unsigned char ch : value) {
-        if (ch >= 0x20U && ch != 0x7FU && ch != ',') {
-            clean.push_back(static_cast<char>(ch));
-        }
+const char* resolveModelCsvLabel(const std::string& modelCsvName) {
+    if (modelCsvName == "Model 1.9") {
+        return "Model 1.9";
     }
-    return clean;
+    if (modelCsvName == "Model 2.1") {
+        return "Model 2.1";
+    }
+    if (modelCsvName == "Model 3.3") {
+        return "Model 3.3";
+    }
+    if (modelCsvName == "Model 1.1") {
+        return "Model 1.1";
+    }
+    if (modelCsvName == "Model 2.2") {
+        return "Model 2.2";
+    }
+    if (modelCsvName == "Model 2.3") {
+        return "Model 2.3";
+    }
+    return "CustomModel";
+}
+
+const char* resolveSignalCsvLabel(const std::string& signalCsvName) {
+    if (signalCsvName == "Step") {
+        return "Step";
+    }
+    if (signalCsvName == "Impulse") {
+        return "Impulse";
+    }
+    if (signalCsvName == "Harmonic") {
+        return "Harmonic";
+    }
+    if (signalCsvName == "Unknown") {
+        return "Unknown";
+    }
+    return "CustomSignal";
 }
 
 }  // namespace
@@ -51,8 +78,8 @@ void Simulator::writeCsv(
     const std::string& modelCsvName,
     const std::string& signalCsvName
 ) {
-    const std::string safeModel = sanitizeCsvCell(modelCsvName);
-    const std::string safeSignal = sanitizeCsvCell(signalCsvName);
+    const char* safeModel = resolveModelCsvLabel(modelCsvName);
+    const char* safeSignal = resolveSignalCsvLabel(signalCsvName);
 
     out.imbue(std::locale::classic());
     out << std::setprecision(15);

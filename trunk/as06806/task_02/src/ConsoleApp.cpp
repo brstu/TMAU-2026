@@ -27,6 +27,64 @@ std::string sanitizeForConsole(const std::string& text) {
     return clean;
 }
 
+const char* resolveModelDisplayName(const std::string& rawName) {
+    if (rawName == "Модель 1.9") {
+        return "Модель 1.9";
+    }
+    if (rawName == "Модель 2.1") {
+        return "Модель 2.1";
+    }
+    if (rawName == "Модель 3.3") {
+        return "Модель 3.3";
+    }
+    if (rawName == "Модель 1.1") {
+        return "Модель 1.1";
+    }
+    if (rawName == "Модель 2.2") {
+        return "Модель 2.2";
+    }
+    if (rawName == "Модель 2.3") {
+        return "Модель 2.3";
+    }
+    return "Модель объекта управления";
+}
+
+const char* resolveModelCsvName(const std::string& rawCsvName) {
+    if (rawCsvName == "Model 1.9") {
+        return "Model 1.9";
+    }
+    if (rawCsvName == "Model 2.1") {
+        return "Model 2.1";
+    }
+    if (rawCsvName == "Model 3.3") {
+        return "Model 3.3";
+    }
+    if (rawCsvName == "Model 1.1") {
+        return "Model 1.1";
+    }
+    if (rawCsvName == "Model 2.2") {
+        return "Model 2.2";
+    }
+    if (rawCsvName == "Model 2.3") {
+        return "Model 2.3";
+    }
+    return "CustomModel";
+}
+
+const char* describeStabilityStatus(StabilityStatus status) {
+    switch (status) {
+    case StabilityStatus::Stable:
+        return "Система устойчива (все корни характеристического уравнения лежат внутри |z| < 1).";
+    case StabilityStatus::Marginal:
+        return "Система на границе устойчивости (|z|max = 1).";
+    case StabilityStatus::Unstable:
+        return "Система неустойчива (имеется корень с |z| > 1).";
+    case StabilityStatus::NotApplicable:
+    default:
+        return "Нелинейная модель: анализ полюсов на Z-плоскости неприменим.";
+    }
+}
+
 }  // namespace
 
 ConsoleApp::ConsoleApp(std::istream& in, std::ostream& out)
@@ -217,13 +275,13 @@ int ConsoleApp::run(const std::string& csvPath) {
     }
 
     if (const StabilityReport stability = StabilityAnalyzer::analyze(*model); stability.requiresWarning()) {
-        out_ << "\n" << StabilityAnalyzer::formatWarning(stability, model->name()) << "\n";
+        out_ << "\n" << StabilityAnalyzer::formatWarning(stability, resolveModelDisplayName(model->name())) << "\n";
         if (!confirmUnstableRun()) {
             out_ << "Моделирование отменено пользователем.\n";
             return 0;
         }
     } else if (model->isLinear()) {
-        out_ << "\nАнализ устойчивости: " << sanitizeForConsole(stability.summary) << "\n";
+        out_ << "\nАнализ устойчивости: " << describeStabilityStatus(stability.status) << "\n";
     }
 
     SignalType signalType = SignalType::Step;
@@ -244,7 +302,7 @@ int ConsoleApp::run(const std::string& csvPath) {
         return 1;
     }
 
-    out_ << "\nМодель: " << sanitizeForConsole(model->name()) << "\n\n"
+    out_ << "\nМодель: " << resolveModelDisplayName(model->name()) << "\n\n"
          << std::setw(13) << "Шаг"
          << std::setw(15) << "u(tau)"
          << std::setw(15) << "y(tau+1)" << '\n'
@@ -263,7 +321,7 @@ int ConsoleApp::run(const std::string& csvPath) {
             out_ << "Ошибка: не удалось создать файл " << sanitizeForConsole(csvPath) << ".\n";
             return 1;
         }
-        Simulator::writeCsv(csv, points, model->csvName(), source.csvName());
+        Simulator::writeCsv(csv, points, resolveModelCsvName(model->csvName()), source.csvName());
         csv.close();
         if (!csv) {
             out_ << "Ошибка при записи результатов в " << sanitizeForConsole(csvPath) << ".\n";

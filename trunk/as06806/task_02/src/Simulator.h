@@ -12,8 +12,7 @@ constexpr double kDivergenceLimit = 1e9;
 
 class SimulationDivergenceError : public std::runtime_error {
 public:
-    explicit SimulationDivergenceError(const std::string& message)
-        : std::runtime_error(message) {}
+    using std::runtime_error::runtime_error;
 };
 
 struct SimulationPoint {
