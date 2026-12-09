@@ -187,9 +187,9 @@ int main()
 
     ostringstream wTag;
     wTag << setpoint;
-    string filename = "doc/" + plant->getName() + "_" + controllerType + modeSuffix + "_w" + wTag.str() + ".csv";
 
-    if (simulator.exportCsv(result, filename))
+    if (string filename = "doc/" + plant->getName() + "_" + controllerType + modeSuffix + "_w" + wTag.str() + ".csv";
+        simulator.exportCsv(result, filename))
     {
         cout << "[Инфо] Результаты сохранены в " << filename << "\n";
     }
