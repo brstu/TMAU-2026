@@ -276,7 +276,8 @@ CliOptions parseCommandLine(int argc, char** argv) {
 void printHelp(std::ostream& out) {
     out << "Лабораторная работа №3: ПИД-управление объектами ЛР №1\n\n"
         << "Использование:\n"
-        << "  as06805_task_03 [опции]\n\n"
+        << "  as06805_task_03                 ручной ввод параметров\n"
+        << "  as06805_task_03 [опции]         запуск с заданными параметрами\n\n"
         << "Основные опции:\n"
         << "  --plant <linear|friction|ode>  объект управления (по умолчанию linear)\n"
         << "  --mode <A|B>                   режим: A — n шагов, B — до |e| <= eps\n"
@@ -291,12 +292,13 @@ void printHelp(std::ostream& out) {
         << "  --u-min <u> --u-max <u>        ограничения исполнительного устройства\n"
         << "  --csv <file>                   сохранить журнал одного прогона в CSV\n"
         << "  --demo [dir]                   все сценарии для отчёта (по умолчанию results)\n"
-        << "  --interactive                  интерактивный мастер настройки\n"
+        << "  --interactive                  ручной мастер (то же, что запуск без опций)\n"
         << "  --list                         список объектов и параметров\n"
         << "  --no-table                     не печатать таблицу шагов\n"
         << "  --quiet                        только ошибки\n"
         << "  --help                         эта справка\n\n"
         << "Примеры:\n"
+        << "  as06805_task_03\n"
         << "  as06805_task_03 --plant linear --mode A --setpoint 2 --steps 120\n"
         << "  as06805_task_03 --plant ode --mode B --eps 0.01 --csv ode_run.csv\n"
         << "  as06805_task_03 --plant friction --controller PI --kp 2 --ki 0.6\n"
@@ -411,6 +413,8 @@ SimulationConfig promptSimulation(std::istream& in, std::ostream& out) {
             }
         }
     };
+
+    out << "Ручной ввод параметров (Enter — оставить значение в скобках)\n\n";
 
     const PlantKind plant = askPlant();
     const PlantDefaults& defaults = defaultsFor(plant);

@@ -11,7 +11,7 @@ namespace tmau::control {
 
 /**
  * @file CommandLine.h
- * @brief Разбор аргументов командной строки и интерактивный мастер.
+ * @brief Разбор аргументов командной строки и ручной мастер ввода.
  */
 
 /**
@@ -29,7 +29,7 @@ struct CliOptions {
     bool showHelp = false;        ///< Показать справку.
     bool listPlants = false;      ///< Показать список объектов.
     bool demo = false;            ///< Запустить демонстрационные сценарии.
-    bool interactive = false;     ///< Запустить интерактивный мастер.
+    bool interactive = false;     ///< Запустить ручной мастер ввода.
     bool printTable = true;       ///< Печатать таблицу шагов.
     bool quiet = false;           ///< Не печатать таблицу и метрики.
     std::filesystem::path demoDirectory = "results";  ///< Каталог демо-CSV.
@@ -59,7 +59,7 @@ void printHelp(std::ostream& out);
 void printPlantList(std::ostream& out);
 
 /**
- * @brief Интерактивный мастер настройки прогона.
+ * @brief Ручной мастер настройки прогона.
  * @param in Поток ввода.
  * @param out Поток вывода.
  * @return Конфигурация, введённая пользователем.

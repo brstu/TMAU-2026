@@ -83,4 +83,5 @@ echo.
 echo ============================================================
 echo  Done: build, tests, results, plots and doc/html
 echo ============================================================
+echo  Ручной запуск программы: run_manual.bat
 exit /b 0
