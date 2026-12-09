@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 2): Исходный файл src/LoopSimulator.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 2)<span id="projectnumber">&#160;as06812</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.2, 2.4, 3.6)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_loop_simulator_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">LoopSimulator.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_loop_simulator_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="_pid_regulator_8h.html">PidRegulator.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="_plant_8h.html">Plant.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bd">   18</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">   20</a></span>    <a class="code hl_enumvalue" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">FixedSteps</a>, </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bdaf72c8d82921b238fdc90036aa9b4bf4d">   21</a></span>    <a class="code hl_enumvalue" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bdaf72c8d82921b238fdc90036aa9b4bf4d">UntilSettled</a> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>};</div>
+</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span></div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="struct_loop_config.html">   28</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_loop_config.html">LoopConfig</a></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="struct_loop_config.html#a5dc895176b66add6a5dedd7b74fe31eb">   30</a></span>    <a class="code hl_enumeration" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a> <a class="code hl_variable" href="struct_loop_config.html#a5dc895176b66add6a5dedd7b74fe31eb">mode</a> = <a class="code hl_enumvalue" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a>; </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="struct_loop_config.html#a7caeb2251640d3eb4c79784ada531691">   31</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_loop_config.html#a7caeb2251640d3eb4c79784ada531691">steps</a> = 100; </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="struct_loop_config.html#a2ea6efd93c34c245cd5dbb6c89ae0e0d">   32</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_loop_config.html#a2ea6efd93c34c245cd5dbb6c89ae0e0d">epsilon</a> = 0.01; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="struct_loop_config.html#a54003487449c1dc112abc87945a4fb42">   33</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_loop_config.html#a54003487449c1dc112abc87945a4fb42">settleHold</a> = 5; </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="struct_loop_config.html#a2984d0da0ffac3a5a56728f57cb938a2">   34</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_loop_config.html#a2984d0da0ffac3a5a56728f57cb938a2">maxSteps</a> = 3000; </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="};">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="struct_step_record.html">   41</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_step_record.html">StepRecord</a></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>{</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="struct_step_record.html#a3217d509a4e14799934b92c8e63015c6">   43</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_step_record.html#a3217d509a4e14799934b92c8e63015c6">step</a> = 0; </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="struct_step_record.html#a1a48b102feab6113d0e0cb1330b2694c">   44</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_step_record.html#a1a48b102feab6113d0e0cb1330b2694c">time</a> = 0.0; </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="struct_step_record.html#aa519f5d64f937653a2ddc39dadea220e">   45</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_step_record.html#aa519f5d64f937653a2ddc39dadea220e">setpoint</a> = 0.0; </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="struct_step_record.html#a82b155428edaff0d428dd18d1cae31e2">   46</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_step_record.html#a82b155428edaff0d428dd18d1cae31e2">output</a> = 0.0; </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="struct_step_record.html#a6a3de39aafd5391616ed1c39d1de18a9">   47</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_step_record.html#a6a3de39aafd5391616ed1c39d1de18a9">error</a> = 0.0; </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="struct_step_record.html#a466e0ec193b3a2417a0ca523dd25860f">   48</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_step_record.html#a466e0ec193b3a2417a0ca523dd25860f">control</a> = 0.0; </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
+</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="};">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="struct_loop_result.html">   55</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_loop_result.html">LoopResult</a></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="struct_loop_result.html#a61f000fa994d3f8dac9253f3ead4c747">   57</a></span>    std::vector&lt;StepRecord&gt; <a class="code hl_variable" href="struct_loop_result.html#a61f000fa994d3f8dac9253f3ead4c747">records</a>; </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="struct_loop_result.html#a5e967ee24d5b46828f5efbf132cab948">   58</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="struct_loop_result.html#a5e967ee24d5b46828f5efbf132cab948">settled</a> = <span class="keyword">false</span>; </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="struct_loop_result.html#a66480befa6361d0befbee5cf77102253">   59</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_loop_result.html#a66480befa6361d0befbee5cf77102253">stepsDone</a> = 0; </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>};</div>
+</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="foldopen" id="foldopen00066" data-start="{" data-end="};">
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="class_loop_simulator.html">   66</a></span><span class="keyword">class </span><a class="code hl_class" href="class_loop_simulator.html">LoopSimulator</a></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>{</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <a class="code hl_struct" href="struct_loop_result.html">LoopResult</a> <a class="code hl_function" href="class_loop_simulator.html#a7f60dbf268dfc57c9870daf337e06b5c">run</a>(<a class="code hl_class" href="class_i_plant.html">IPlant</a>&amp; plant, <a class="code hl_class" href="class_pid_regulator.html">PidRegulator</a>&amp; regulator, <span class="keywordtype">double</span> setpoint, <span class="keyword">const</span> <a class="code hl_struct" href="struct_loop_config.html">LoopConfig</a>&amp; config) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_struct" href="struct_loop_result.html">LoopResult</a> <a class="code hl_function" href="class_loop_simulator.html#aac1894aba4453f32e3a933149f352a3d">runOpenLoop</a>(<a class="code hl_class" href="class_i_plant.html">IPlant</a>&amp; plant, <span class="keywordtype">double</span> input, <span class="keywordtype">int</span> steps, <span class="keywordtype">double</span> sampleTime) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_loop_simulator.html#a4bcf103ee7a732f197e06e80d8eb3a44">printTable</a>(<span class="keyword">const</span> <a class="code hl_struct" href="struct_loop_result.html">LoopResult</a>&amp; result) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_loop_simulator.html#aba3bf820a1aeea0630373a89836e4157">exportCsv</a>(<span class="keyword">const</span> <a class="code hl_struct" href="struct_loop_result.html">LoopResult</a>&amp; result, <span class="keyword">const</span> std::string&amp; filePath) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>};</div>
+</div>
+<div class="ttc" id="a_loop_simulator_8h_html_a2c385f642822975febcc3c48fb9605bd"><div class="ttname"><a href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a></div><div class="ttdeci">SimulationMode</div><div class="ttdoc">Режимы завершения симуляции замкнутой САУ.</div><div class="ttdef"><b>Определения</b> <a href="#l00018">LoopSimulator.h:19</a></div></div>
+<div class="ttc" id="a_loop_simulator_8h_html_a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc"><div class="ttname"><a href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a></div><div class="ttdeci">@ FixedSteps</div><div class="ttdoc">Режим А: моделирование в течение фиксированного числа шагов n.</div><div class="ttdef"><b>Определения</b> <a href="#l00020">LoopSimulator.h:20</a></div></div>
+<div class="ttc" id="a_loop_simulator_8h_html_a2c385f642822975febcc3c48fb9605bdaf72c8d82921b238fdc90036aa9b4bf4d"><div class="ttname"><a href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bdaf72c8d82921b238fdc90036aa9b4bf4d">SimulationMode::UntilSettled</a></div><div class="ttdeci">@ UntilSettled</div><div class="ttdoc">Режим Б: моделирование до выполнения условия |e| &lt;= epsilon.</div><div class="ttdef"><b>Определения</b> <a href="#l00021">LoopSimulator.h:21</a></div></div>
+<div class="ttc" id="a_pid_regulator_8h_html"><div class="ttname"><a href="_pid_regulator_8h.html">PidRegulator.h</a></div><div class="ttdoc">Объявление структур параметров и класса дискретного ПИД-регулятора.</div></div>
+<div class="ttc" id="a_plant_8h_html"><div class="ttname"><a href="_plant_8h.html">Plant.h</a></div><div class="ttdoc">Интерфейс объекта управления и фабрика моделей варианта 2.</div></div>
+<div class="ttc" id="aclass_i_plant_html"><div class="ttname"><a href="class_i_plant.html">IPlant</a></div><div class="ttdoc">Абстрактный интерфейс дискретного объекта с одним входом u и одним выходом y.</div><div class="ttdef"><b>Определения</b> <a href="_plant_8h_source.html#l00015">Plant.h:16</a></div></div>
+<div class="ttc" id="aclass_loop_simulator_html"><div class="ttname"><a href="class_loop_simulator.html">LoopSimulator</a></div><div class="ttdoc">Координатор замкнутого контура «ПИД-регулятор + объект управления».</div><div class="ttdef"><b>Определения</b> <a href="#l00066">LoopSimulator.h:67</a></div></div>
+<div class="ttc" id="aclass_loop_simulator_html_a4bcf103ee7a732f197e06e80d8eb3a44"><div class="ttname"><a href="class_loop_simulator.html#a4bcf103ee7a732f197e06e80d8eb3a44">LoopSimulator::printTable</a></div><div class="ttdeci">void printTable(const LoopResult &amp;result) const</div><div class="ttdoc">Печатает журнал шагов в консоль в табличном виде.</div><div class="ttdef"><b>Определения</b> <a href="_loop_simulator_8cpp_source.html#l00095">LoopSimulator.cpp:95</a></div></div>
+<div class="ttc" id="aclass_loop_simulator_html_a7f60dbf268dfc57c9870daf337e06b5c"><div class="ttname"><a href="class_loop_simulator.html#a7f60dbf268dfc57c9870daf337e06b5c">LoopSimulator::run</a></div><div class="ttdeci">LoopResult run(IPlant &amp;plant, PidRegulator &amp;regulator, double setpoint, const LoopConfig &amp;config) const</div><div class="ttdoc">Выполняет прогон цикла регулирования в соответствии с конфигурацией.</div><div class="ttdef"><b>Определения</b> <a href="_loop_simulator_8cpp_source.html#l00015">LoopSimulator.cpp:15</a></div></div>
+<div class="ttc" id="aclass_loop_simulator_html_aac1894aba4453f32e3a933149f352a3d"><div class="ttname"><a href="class_loop_simulator.html#aac1894aba4453f32e3a933149f352a3d">LoopSimulator::runOpenLoop</a></div><div class="ttdeci">LoopResult runOpenLoop(IPlant &amp;plant, double input, int steps, double sampleTime) const</div><div class="ttdoc">Выполняет прогон объекта без регулятора при постоянном воздействии.</div><div class="ttdef"><b>Определения</b> <a href="_loop_simulator_8cpp_source.html#l00071">LoopSimulator.cpp:71</a></div></div>
+<div class="ttc" id="aclass_loop_simulator_html_aba3bf820a1aeea0630373a89836e4157"><div class="ttname"><a href="class_loop_simulator.html#aba3bf820a1aeea0630373a89836e4157">LoopSimulator::exportCsv</a></div><div class="ttdeci">bool exportCsv(const LoopResult &amp;result, const std::string &amp;filePath) const</div><div class="ttdoc">Сохраняет журнал шагов в CSV-файл с заголовком step,time,setpoint,output,error,control.</div><div class="ttdef"><b>Определения</b> <a href="_loop_simulator_8cpp_source.html#l00119">LoopSimulator.cpp:119</a></div></div>
+<div class="ttc" id="aclass_pid_regulator_html"><div class="ttname"><a href="class_pid_regulator.html">PidRegulator</a></div><div class="ttdoc">Дискретный ПИД-регулятор в инкрементной форме с ограничением выхода (anti-windup).</div><div class="ttdef"><b>Определения</b> <a href="_pid_regulator_8h_source.html#l00036">PidRegulator.h:37</a></div></div>
+<div class="ttc" id="astruct_loop_config_html"><div class="ttname"><a href="struct_loop_config.html">LoopConfig</a></div><div class="ttdoc">Конфигурация параметров запуска симуляции замкнутого контура.</div><div class="ttdef"><b>Определения</b> <a href="#l00028">LoopSimulator.h:29</a></div></div>
+<div class="ttc" id="astruct_loop_config_html_a2984d0da0ffac3a5a56728f57cb938a2"><div class="ttname"><a href="struct_loop_config.html#a2984d0da0ffac3a5a56728f57cb938a2">LoopConfig::maxSteps</a></div><div class="ttdeci">int maxSteps</div><div class="ttdoc">Предохранительный лимит шагов для режима Б.</div><div class="ttdef"><b>Определения</b> <a href="#l00034">LoopSimulator.h:34</a></div></div>
+<div class="ttc" id="astruct_loop_config_html_a2ea6efd93c34c245cd5dbb6c89ae0e0d"><div class="ttname"><a href="struct_loop_config.html#a2ea6efd93c34c245cd5dbb6c89ae0e0d">LoopConfig::epsilon</a></div><div class="ttdeci">double epsilon</div><div class="ttdoc">Допустимая абсолютная ошибка epsilon для режима Б.</div><div class="ttdef"><b>Определения</b> <a href="#l00032">LoopSimulator.h:32</a></div></div>
+<div class="ttc" id="astruct_loop_config_html_a54003487449c1dc112abc87945a4fb42"><div class="ttname"><a href="struct_loop_config.html#a54003487449c1dc112abc87945a4fb42">LoopConfig::settleHold</a></div><div class="ttdeci">int settleHold</div><div class="ttdoc">Число подряд идущих шагов удержания внутри зоны |e| &lt;= epsilon.</div><div class="ttdef"><b>Определения</b> <a href="#l00033">LoopSimulator.h:33</a></div></div>
+<div class="ttc" id="astruct_loop_config_html_a5dc895176b66add6a5dedd7b74fe31eb"><div class="ttname"><a href="struct_loop_config.html#a5dc895176b66add6a5dedd7b74fe31eb">LoopConfig::mode</a></div><div class="ttdeci">SimulationMode mode</div><div class="ttdoc">Выбранный режим симуляции (А или Б).</div><div class="ttdef"><b>Определения</b> <a href="#l00030">LoopSimulator.h:30</a></div></div>
+<div class="ttc" id="astruct_loop_config_html_a7caeb2251640d3eb4c79784ada531691"><div class="ttname"><a href="struct_loop_config.html#a7caeb2251640d3eb4c79784ada531691">LoopConfig::steps</a></div><div class="ttdeci">int steps</div><div class="ttdoc">Число шагов n для режима А.</div><div class="ttdef"><b>Определения</b> <a href="#l00031">LoopSimulator.h:31</a></div></div>
+<div class="ttc" id="astruct_loop_result_html"><div class="ttname"><a href="struct_loop_result.html">LoopResult</a></div><div class="ttdoc">Результат прогона цикла регулирования.</div><div class="ttdef"><b>Определения</b> <a href="#l00055">LoopSimulator.h:56</a></div></div>
+<div class="ttc" id="astruct_loop_result_html_a5e967ee24d5b46828f5efbf132cab948"><div class="ttname"><a href="struct_loop_result.html#a5e967ee24d5b46828f5efbf132cab948">LoopResult::settled</a></div><div class="ttdeci">bool settled</div><div class="ttdoc">Флаг достижения порога ошибки в режиме Б.</div><div class="ttdef"><b>Определения</b> <a href="#l00058">LoopSimulator.h:58</a></div></div>
+<div class="ttc" id="astruct_loop_result_html_a61f000fa994d3f8dac9253f3ead4c747"><div class="ttname"><a href="struct_loop_result.html#a61f000fa994d3f8dac9253f3ead4c747">LoopResult::records</a></div><div class="ttdeci">std::vector&lt; StepRecord &gt; records</div><div class="ttdoc">Журнал шагов прогона.</div><div class="ttdef"><b>Определения</b> <a href="#l00057">LoopSimulator.h:57</a></div></div>
+<div class="ttc" id="astruct_loop_result_html_a66480befa6361d0befbee5cf77102253"><div class="ttname"><a href="struct_loop_result.html#a66480befa6361d0befbee5cf77102253">LoopResult::stepsDone</a></div><div class="ttdeci">int stepsDone</div><div class="ttdoc">Фактическое число выполненных шагов.</div><div class="ttdef"><b>Определения</b> <a href="#l00059">LoopSimulator.h:59</a></div></div>
+<div class="ttc" id="astruct_step_record_html"><div class="ttname"><a href="struct_step_record.html">StepRecord</a></div><div class="ttdoc">Запись состояния контура управления на одном дискретном шаге.</div><div class="ttdef"><b>Определения</b> <a href="#l00041">LoopSimulator.h:42</a></div></div>
+<div class="ttc" id="astruct_step_record_html_a1a48b102feab6113d0e0cb1330b2694c"><div class="ttname"><a href="struct_step_record.html#a1a48b102feab6113d0e0cb1330b2694c">StepRecord::time</a></div><div class="ttdeci">double time</div><div class="ttdoc">Момент модельного времени t = step * T0.</div><div class="ttdef"><b>Определения</b> <a href="#l00044">LoopSimulator.h:44</a></div></div>
+<div class="ttc" id="astruct_step_record_html_a3217d509a4e14799934b92c8e63015c6"><div class="ttname"><a href="struct_step_record.html#a3217d509a4e14799934b92c8e63015c6">StepRecord::step</a></div><div class="ttdeci">int step</div><div class="ttdoc">Порядковый номер шага.</div><div class="ttdef"><b>Определения</b> <a href="#l00043">LoopSimulator.h:43</a></div></div>
+<div class="ttc" id="astruct_step_record_html_a466e0ec193b3a2417a0ca523dd25860f"><div class="ttname"><a href="struct_step_record.html#a466e0ec193b3a2417a0ca523dd25860f">StepRecord::control</a></div><div class="ttdeci">double control</div><div class="ttdoc">Сформированное управляющее воздействие u.</div><div class="ttdef"><b>Определения</b> <a href="#l00048">LoopSimulator.h:48</a></div></div>
+<div class="ttc" id="astruct_step_record_html_a6a3de39aafd5391616ed1c39d1de18a9"><div class="ttname"><a href="struct_step_record.html#a6a3de39aafd5391616ed1c39d1de18a9">StepRecord::error</a></div><div class="ttdeci">double error</div><div class="ttdoc">Ошибка регулирования e = w - y.</div><div class="ttdef"><b>Определения</b> <a href="#l00047">LoopSimulator.h:47</a></div></div>
+<div class="ttc" id="astruct_step_record_html_a82b155428edaff0d428dd18d1cae31e2"><div class="ttname"><a href="struct_step_record.html#a82b155428edaff0d428dd18d1cae31e2">StepRecord::output</a></div><div class="ttdeci">double output</div><div class="ttdoc">Регулируемая переменная y.</div><div class="ttdef"><b>Определения</b> <a href="#l00046">LoopSimulator.h:46</a></div></div>
+<div class="ttc" id="astruct_step_record_html_aa519f5d64f937653a2ddc39dadea220e"><div class="ttname"><a href="struct_step_record.html#aa519f5d64f937653a2ddc39dadea220e">StepRecord::setpoint</a></div><div class="ttdeci">double setpoint</div><div class="ttdoc">Заданное значение w.</div><div class="ttdef"><b>Определения</b> <a href="#l00045">LoopSimulator.h:45</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_loop_simulator_8h.html">LoopSimulator.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

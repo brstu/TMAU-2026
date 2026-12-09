@@ -1,0 +1,251 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 2): Структура LoopConfig</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 2)<span id="projectnumber">&#160;as06812</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.2, 2.4, 3.6)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_loop_config.html','','struct_loop_config-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура LoopConfig</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Конфигурация параметров запуска симуляции замкнутого контура.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_loop_simulator_8h_source.html">LoopSimulator.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:a5dc895176b66add6a5dedd7b74fe31eb" id="r_a5dc895176b66add6a5dedd7b74fe31eb"><td class="memItemLeft"><a class="el" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5dc895176b66add6a5dedd7b74fe31eb">mode</a> = <a class="el" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a></td></tr>
+<tr class="memdesc:a5dc895176b66add6a5dedd7b74fe31eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выбранный режим симуляции (А или Б).  <br /></td></tr>
+<tr class="memitem:a7caeb2251640d3eb4c79784ada531691" id="r_a7caeb2251640d3eb4c79784ada531691"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7caeb2251640d3eb4c79784ada531691">steps</a> = 100</td></tr>
+<tr class="memdesc:a7caeb2251640d3eb4c79784ada531691"><td class="mdescLeft">&#160;</td><td class="mdescRight">Число шагов n для режима А.  <br /></td></tr>
+<tr class="memitem:a2ea6efd93c34c245cd5dbb6c89ae0e0d" id="r_a2ea6efd93c34c245cd5dbb6c89ae0e0d"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a2ea6efd93c34c245cd5dbb6c89ae0e0d">epsilon</a> = 0.01</td></tr>
+<tr class="memdesc:a2ea6efd93c34c245cd5dbb6c89ae0e0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Допустимая абсолютная ошибка epsilon для режима Б.  <br /></td></tr>
+<tr class="memitem:a54003487449c1dc112abc87945a4fb42" id="r_a54003487449c1dc112abc87945a4fb42"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a54003487449c1dc112abc87945a4fb42">settleHold</a> = 5</td></tr>
+<tr class="memdesc:a54003487449c1dc112abc87945a4fb42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Число подряд идущих шагов удержания внутри зоны |e| &lt;= epsilon.  <br /></td></tr>
+<tr class="memitem:a2984d0da0ffac3a5a56728f57cb938a2" id="r_a2984d0da0ffac3a5a56728f57cb938a2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a2984d0da0ffac3a5a56728f57cb938a2">maxSteps</a> = 3000</td></tr>
+<tr class="memdesc:a2984d0da0ffac3a5a56728f57cb938a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Предохранительный лимит шагов для режима Б.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Конфигурация параметров запуска симуляции замкнутого контура. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_loop_simulator_8h_source.html">LoopSimulator.h</a> строка <a class="el" href="_loop_simulator_8h_source.html#l00028">28</a></p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a2ea6efd93c34c245cd5dbb6c89ae0e0d" name="a2ea6efd93c34c245cd5dbb6c89ae0e0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ea6efd93c34c245cd5dbb6c89ae0e0d">&#9670;&#160;</a></span>epsilon</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LoopConfig::epsilon = 0.01</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Допустимая абсолютная ошибка epsilon для режима Б. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_loop_simulator_8h_source.html">LoopSimulator.h</a> строка <a class="el" href="_loop_simulator_8h_source.html#l00032">32</a></p>
+
+</div>
+</div>
+<a id="a2984d0da0ffac3a5a56728f57cb938a2" name="a2984d0da0ffac3a5a56728f57cb938a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2984d0da0ffac3a5a56728f57cb938a2">&#9670;&#160;</a></span>maxSteps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int LoopConfig::maxSteps = 3000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Предохранительный лимит шагов для режима Б. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_loop_simulator_8h_source.html">LoopSimulator.h</a> строка <a class="el" href="_loop_simulator_8h_source.html#l00034">34</a></p>
+
+</div>
+</div>
+<a id="a5dc895176b66add6a5dedd7b74fe31eb" name="a5dc895176b66add6a5dedd7b74fe31eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dc895176b66add6a5dedd7b74fe31eb">&#9670;&#160;</a></span>mode</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a> LoopConfig::mode = <a class="el" href="_loop_simulator_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Выбранный режим симуляции (А или Б). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_loop_simulator_8h_source.html">LoopSimulator.h</a> строка <a class="el" href="_loop_simulator_8h_source.html#l00030">30</a></p>
+
+</div>
+</div>
+<a id="a54003487449c1dc112abc87945a4fb42" name="a54003487449c1dc112abc87945a4fb42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54003487449c1dc112abc87945a4fb42">&#9670;&#160;</a></span>settleHold</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int LoopConfig::settleHold = 5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Число подряд идущих шагов удержания внутри зоны |e| &lt;= epsilon. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_loop_simulator_8h_source.html">LoopSimulator.h</a> строка <a class="el" href="_loop_simulator_8h_source.html#l00033">33</a></p>
+
+</div>
+</div>
+<a id="a7caeb2251640d3eb4c79784ada531691" name="a7caeb2251640d3eb4c79784ada531691"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7caeb2251640d3eb4c79784ada531691">&#9670;&#160;</a></span>steps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int LoopConfig::steps = 100</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Число шагов n для режима А. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_loop_simulator_8h_source.html">LoopSimulator.h</a> строка <a class="el" href="_loop_simulator_8h_source.html#l00031">31</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов структуры находятся в файле:<ul>
+<li>src/<a class="el" href="_loop_simulator_8h_source.html">LoopSimulator.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_loop_config.html">LoopConfig</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
