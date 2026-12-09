@@ -3,7 +3,7 @@
 <p align="center">“Брестский Государственный технический университет”</p>
 <p align="center">Кафедра ИИТ</p>
 <br><br><br><br><br><br><br>
-<p align="center">Лабораторная работа №1</p>
+<p align="center">Практическая работа №1</p>
 <p align="center">По дисциплине “Теория и методы автоматического управления”</p>
 <p align="center">Тема: “Моделирование объектов управления”</p>
 <br><br><br><br><br>
@@ -171,7 +171,7 @@ exit /b 1
 
 ### Демонстрация исполняемого файла task_01_as06716.exe
 
-![](work.png)
+![](images/work.png)
 
 
 При запуске исполняемого файла выбираются модель и воздействие, вводятся коэффициенты и `n`. Результат сохраняется в `doc/results.csv`, после чего запускается `plot.py` для визуализации.
@@ -181,20 +181,20 @@ exit /b 1
  
 **Ступенчатое воздействие:**
  
-![Model 1.6, step](Model_1_6_Step.png)
-![Model 2.10, step](Model_2_10_Step.png)
-![Model 3.4, step](Model_3_4_Step.png)
+![Model 1.6, step](images/Model_1_6_Step.png)
+![Model 2.10, step](images/Model_2_10_Step.png)
+![Model 3.4, step](images/Model_3_4_Step.png)
  
 **Гармоническое воздействие:**
  
-![Model 1.6, harmonic](Model_1_6_Harmonic.png)
-![Model 2.10, harmonic](Model_2_10_Harmonic.png)
-![Model 3.4, harmonic](Model_3_4_Harmonic.png)
+![Model 1.6, harmonic](images/Model_1_6_Harmonic.png)
+![Model 2.10, harmonic](images/Model_2_10_Harmonic.png)
+![Model 3.4, harmonic](images/Model_3_4_Harmonic.png)
  
 **Импульсное воздействие:**
  
-![Model 1.6, impulse](Model_1_6_Impulse.png)
-![Model 2.10, impulse](Model_2_10_Impulse.png)
-![Model 3.4, impulse](Model_3_4_Impulse.png)
+![Model 1.6, impulse](images/Model_1_6_Impulse.png)
+![Model 2.10, impulse](images/Model_2_10_Impulse.png)
+![Model 3.4, impulse](images/Model_3_4_Impulse.png)
 
 
