@@ -3,7 +3,6 @@
 #include <fstream>
 #include <iomanip>
 #include <sstream>
-#include <stdexcept>
 
 namespace tmau::control {
 
@@ -15,8 +14,8 @@ void ensureParentDirectory(const std::filesystem::path& path) {
         std::error_code error;
         std::filesystem::create_directories(parent, error);
         if (error) {
-            throw std::runtime_error("CSV: cannot create directory " + parent.string() +
-                                     ": " + error.message());
+            throw CsvError("CSV: cannot create directory " + parent.string() +
+                           ": " + error.message());
         }
     }
 }
@@ -49,7 +48,7 @@ void writeSimulationCsv(const std::filesystem::path& path,
     ensureParentDirectory(path);
     std::ofstream out(path);
     if (!out.is_open()) {
-        throw std::runtime_error("CSV: cannot open file " + path.string());
+        throw CsvError("CSV: cannot open file " + path.string());
     }
 
     out << "step,time_s,setpoint,output,control,error,saturated\n";
@@ -63,7 +62,7 @@ void writeSimulationCsv(const std::filesystem::path& path,
             << (sample.saturated ? 1 : 0) << '\n';
     }
     if (!out) {
-        throw std::runtime_error("CSV: write error for " + path.string());
+        throw CsvError("CSV: write error for " + path.string());
     }
 }
 
@@ -72,7 +71,7 @@ void writeSummaryCsv(const std::filesystem::path& path,
     ensureParentDirectory(path);
     std::ofstream out(path);
     if (!out.is_open()) {
-        throw std::runtime_error("CSV: cannot open file " + path.string());
+        throw CsvError("CSV: cannot open file " + path.string());
     }
 
     out << "scenario,plant,mode,law,setpoint,kp,ki,kd,samples,duration_s,"
@@ -103,7 +102,7 @@ void writeSummaryCsv(const std::filesystem::path& path,
             << escapeCsv(record.file) << '\n';
     }
     if (!out) {
-        throw std::runtime_error("CSV: write error for " + path.string());
+        throw CsvError("CSV: write error for " + path.string());
     }
 }
 

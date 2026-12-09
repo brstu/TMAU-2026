@@ -44,7 +44,7 @@ public:
      * @throws std::invalid_argument Для неконечных коэффициентов, T0 <= 0
      *         или неверных пределов.
      */
-    explicit PidRegulator(PidConfig config);
+    explicit PidRegulator(const PidConfig& config);
 
     /**
      * @brief Вычислить управляющее воздействие на текущем шаге.

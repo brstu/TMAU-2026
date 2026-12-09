@@ -90,8 +90,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Открытые члены</h2></td></tr>
-<tr class="memitem:a0016997d9f1bd491d3718daa8a2fa0ce" id="r_a0016997d9f1bd491d3718daa8a2fa0ce"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0016997d9f1bd491d3718daa8a2fa0ce">PidRegulator</a> (<a class="el" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a> config)</td></tr>
-<tr class="memdesc:a0016997d9f1bd491d3718daa8a2fa0ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создать регулятор.  <br /></td></tr>
+<tr class="memitem:a7e9a9607e4f4643f4d79f1f7dac3125d" id="r_a7e9a9607e4f4643f4d79f1f7dac3125d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7e9a9607e4f4643f4d79f1f7dac3125d">PidRegulator</a> (const <a class="el" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a> &amp;config)</td></tr>
+<tr class="memdesc:a7e9a9607e4f4643f4d79f1f7dac3125d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создать регулятор.  <br /></td></tr>
 <tr class="memitem:aaf30f02e7c333f2126778d1299fcddf7" id="r_aaf30f02e7c333f2126778d1299fcddf7"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aaf30f02e7c333f2126778d1299fcddf7">update</a> (double error)</td></tr>
 <tr class="memdesc:aaf30f02e7c333f2126778d1299fcddf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вычислить управляющее воздействие на текущем шаге.  <br /></td></tr>
 <tr class="memitem:adf878d4fa3e2072eb377aeb868cae22b" id="r_adf878d4fa3e2072eb377aeb868cae22b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adf878d4fa3e2072eb377aeb868cae22b">reset</a> ()</td></tr>
@@ -116,8 +116,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
 
 <p class="definition">См. определение в файле <a class="el" href="_pid_regulator_8h_source.html">PidRegulator.h</a> строка <a class="el" href="_pid_regulator_8h_source.html#l00039">39</a></p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
-<a id="a0016997d9f1bd491d3718daa8a2fa0ce" name="a0016997d9f1bd491d3718daa8a2fa0ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0016997d9f1bd491d3718daa8a2fa0ce">&#9670;&#160;</a></span>PidRegulator()</h2>
+<a id="a7e9a9607e4f4643f4d79f1f7dac3125d" name="a7e9a9607e4f4643f4d79f1f7dac3125d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e9a9607e4f4643f4d79f1f7dac3125d">&#9670;&#160;</a></span>PidRegulator()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
         <tr>
           <td class="memname">tmau::control::PidRegulator::PidRegulator </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a></td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
 
 <p class="definition">См. определение в файле <a class="el" href="_pid_regulator_8h_source.html">PidRegulator.h</a> строка <a class="el" href="_pid_regulator_8h_source.html#l00065">65</a></p>
 
-<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00060">tmau::control::ClosedLoopSimulator::run()</a>.</p>
 
 </div>
 </div>
@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00048">tmau::control::PidGains::kd</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a> и <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00060">tmau::control::ClosedLoopSimulator::run()</a>.</p>
 
 </div>
 </div>

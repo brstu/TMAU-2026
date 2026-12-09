@@ -55,7 +55,7 @@ public:
      * @param config Конфигурация прогона.
      * @throws std::invalid_argument Для некорректной конфигурации.
      */
-    ClosedLoopSimulator(std::unique_ptr<IPlant> plant, SimulationConfig config);
+    ClosedLoopSimulator(std::unique_ptr<IPlant> plant, const SimulationConfig& config);
 
     /**
      * @brief Выполнить моделирование.

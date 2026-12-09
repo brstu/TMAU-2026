@@ -2,7 +2,7 @@
 
 #include <iomanip>
 #include <ostream>
-#include <stdexcept>
+#include <string_view>
 #include <utility>
 
 #include "Simulation.h"
@@ -11,33 +11,40 @@ namespace tmau::control {
 
 namespace {
 
+/**
+ * @brief Необязательные параметры сценария режима Б.
+ */
+struct ScenarioOptions {
+    SimulationMode mode = SimulationMode::FixedSteps;  ///< Режим моделирования.
+    int steps = 150;                                   ///< Шаги режима А.
+    double epsilon = 0.01;                             ///< Порог режима Б.
+    int settleHold = 5;                                ///< Подтверждение установления.
+    int maxSteps = 3000;                               ///< Лимит режима Б.
+};
+
 void addScenario(std::vector<DemoScenario>& scenarios,
-                 const std::string& name,
+                 std::string_view name,
                  PlantKind plant,
                  ControllerLaw law,
                  PidGains gains,
                  double setpoint,
-                 SimulationMode mode = SimulationMode::FixedSteps,
-                 int steps = 150,
-                 double epsilon = 0.01,
-                 int settleHold = 5,
-                 int maxSteps = 3000) {
+                 const ScenarioOptions& options = {}) {
     const PlantDefaults& defaults = defaultsFor(plant);
     DemoScenario scenario;
     scenario.name = name;
     scenario.plant = plant;
-    scenario.mode = mode;
+    scenario.mode = options.mode;
     scenario.law = law;
     scenario.gains = gains;
     scenario.setpoint = setpoint;
-    scenario.steps = steps;
-    scenario.epsilon = epsilon;
-    scenario.settleHold = settleHold;
-    scenario.maxSteps = maxSteps;
+    scenario.steps = options.steps;
+    scenario.epsilon = options.epsilon;
+    scenario.settleHold = options.settleHold;
+    scenario.maxSteps = options.maxSteps;
     scenario.sampleTime = defaults.sampleTime;
     scenario.uMin = 0.0;
     scenario.uMax = 10.0;
-    scenarios.push_back(scenario);
+    scenarios.push_back(std::move(scenario));
 }
 
 }  // namespace
@@ -94,15 +101,13 @@ std::vector<DemoScenario> buildDemoScenarios() {
                 ControllerLaw::PID, ode, 2.0);
 
     // 3. Режим Б: остановка по |e| <= epsilon.
+    const ScenarioOptions modeB{SimulationMode::UntilSettled, 150, 0.01, 5, 3000};
     addScenario(scenarios, "linear_modeB", PlantKind::LinearSecondOrder,
-                ControllerLaw::PID, linear, 2.0, SimulationMode::UntilSettled,
-                150, 0.01, 5, 3000);
+                ControllerLaw::PID, linear, 2.0, modeB);
     addScenario(scenarios, "friction_modeB", PlantKind::Friction,
-                ControllerLaw::PID, friction, 1.5, SimulationMode::UntilSettled,
-                150, 0.01, 5, 3000);
+                ControllerLaw::PID, friction, 1.5, modeB);
     addScenario(scenarios, "ode_modeB", PlantKind::FirstOrderOde,
-                ControllerLaw::PID, ode, 2.0, SimulationMode::UntilSettled,
-                150, 0.01, 5, 3000);
+                ControllerLaw::PID, ode, 2.0, modeB);
 
     // 4. Пошаговая настройка: P -> PI -> PID.
     // 4.1. Линейная модель: подбор Kp, затем Ki, затем Kd.
@@ -189,7 +194,7 @@ std::vector<DemoScenario> buildDemoScenarios() {
 DemoRunner::DemoRunner(std::filesystem::path outputDirectory)
     : outputDirectory_(std::move(outputDirectory)) {}
 
-std::vector<SummaryRecord> DemoRunner::run(std::ostream& log) {
+std::vector<SummaryRecord> DemoRunner::run(std::ostream& log) const {
     const auto scenarios = buildDemoScenarios();
     std::vector<SummaryRecord> records;
     records.reserve(scenarios.size());
@@ -197,8 +202,8 @@ std::vector<SummaryRecord> DemoRunner::run(std::ostream& log) {
     std::error_code error;
     std::filesystem::create_directories(outputDirectory_, error);
     if (error) {
-        throw std::runtime_error("DemoRunner: cannot create directory " +
-                                 outputDirectory_.string() + ": " + error.message());
+        throw DemoError("DemoRunner: cannot create directory " +
+                        outputDirectory_.string() + ": " + error.message());
     }
 
     log << "Демонстрационные сценарии: " << scenarios.size() << "\n";

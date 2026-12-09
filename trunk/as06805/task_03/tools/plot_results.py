@@ -32,6 +32,12 @@ PLANTS = [
 
 COLORS = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e"]
 
+LABEL_OUTPUT = "Выход y(t)"
+LABEL_CONTROL = "Управление u(t)"
+LABEL_TIME = "Время t, с"
+LEGEND_LOCATION = "lower right"
+COLOR_BLACK = "black"
+
 
 def read_summary(results: Path) -> Dict[str, dict]:
     with (results / "summary.csv").open(newline="", encoding="utf-8") as stream:
@@ -88,12 +94,12 @@ def plot_transients(results: Path, summary: Dict[str, dict], output: Path) -> No
                             alpha=0.6)
             axes[1].plot(data["time"], data["control"], color=color,
                          linewidth=1.4)
-        axes[0].set_ylabel("Выход y(t)")
+        axes[0].set_ylabel(LABEL_OUTPUT)
         axes[0].set_title(f"{title}: переходные процессы при разных заданиях")
         axes[0].grid(True, alpha=0.3)
-        axes[0].legend(fontsize=8, loc="lower right")
-        axes[1].set_ylabel("Управление u(t)")
-        axes[1].set_xlabel("Время t, с")
+        axes[0].legend(fontsize=8, loc=LEGEND_LOCATION)
+        axes[1].set_ylabel(LABEL_CONTROL)
+        axes[1].set_xlabel(LABEL_TIME)
         axes[1].grid(True, alpha=0.3)
         figure.suptitle(f"ПИД-регулятор: {title}", fontsize=12)
         figure.tight_layout()
@@ -119,14 +125,14 @@ def plot_laws(results: Path, summary: Dict[str, dict], output: Path) -> None:
             )
             axes[1].plot(data["time"], data["control"], color=color,
                          linewidth=1.4)
-        axes[0].axhline(setpoint, color="black", linestyle="--", linewidth=1.0,
+        axes[0].axhline(setpoint, color=COLOR_BLACK, linestyle="--", linewidth=1.0,
                         alpha=0.6, label=f"задание w = {setpoint:g}")
-        axes[0].set_ylabel("Выход y(t)")
+        axes[0].set_ylabel(LABEL_OUTPUT)
         axes[0].set_title(f"{title}: сравнение законов регулирования")
         axes[0].grid(True, alpha=0.3)
-        axes[0].legend(fontsize=8, loc="lower right")
-        axes[1].set_ylabel("Управление u(t)")
-        axes[1].set_xlabel("Время t, с")
+        axes[0].legend(fontsize=8, loc=LEGEND_LOCATION)
+        axes[1].set_ylabel(LABEL_CONTROL)
+        axes[1].set_xlabel(LABEL_TIME)
         axes[1].grid(True, alpha=0.3)
         figure.tight_layout()
         save_figure(figure, output, f"laws_{key}.png")
@@ -153,18 +159,18 @@ def plot_tuning(results: Path, summary: Dict[str, dict], output: Path) -> None:
                                      color=color, linewidth=1.2)
             setpoint = read_scenario(
                 results, f"tune_{key}_{law}_1")["setpoint"][0]
-            axes[0, column].axhline(setpoint, color="black", linestyle="--",
+            axes[0, column].axhline(setpoint, color=COLOR_BLACK, linestyle="--",
                                     linewidth=0.9, alpha=0.6)
             axes[0, column].set_title(f"{law.upper()}, w = {setpoint:g}")
             axes[0, column].grid(True, alpha=0.3)
-            axes[1, column].set_xlabel("Время t, с")
+            axes[1, column].set_xlabel(LABEL_TIME)
             axes[1, column].grid(True, alpha=0.3)
             if column == 0:
-                axes[0, column].set_ylabel("Выход y(t)")
-                axes[1, column].set_ylabel("Управление u(t)")
-        axes[0, 0].legend(fontsize=6.5, loc="lower right")
-        axes[0, 1].legend(fontsize=6.5, loc="lower right")
-        axes[0, 2].legend(fontsize=6.5, loc="lower right")
+                axes[0, column].set_ylabel(LABEL_OUTPUT)
+                axes[1, column].set_ylabel(LABEL_CONTROL)
+        axes[0, 0].legend(fontsize=6.5, loc=LEGEND_LOCATION)
+        axes[0, 1].legend(fontsize=6.5, loc=LEGEND_LOCATION)
+        axes[0, 2].legend(fontsize=6.5, loc=LEGEND_LOCATION)
         figure.suptitle(
             f"{title}: пошаговая настройка коэффициентов", fontsize=13)
         figure.tight_layout()
@@ -181,7 +187,7 @@ def plot_mode_b(results: Path, summary: Dict[str, dict], output: Path) -> None:
         setpoint = data["setpoint"][0]
         axes[0, column].plot(data["time"], data["output"], color=COLORS[0],
                              linewidth=1.8, label="y(t)")
-        axes[0, column].axhline(setpoint, color="black", linestyle="--",
+        axes[0, column].axhline(setpoint, color=COLOR_BLACK, linestyle="--",
                                 linewidth=1.0, label="w")
         axes[0, column].axhspan(setpoint - epsilon, setpoint + epsilon,
                                 color=COLORS[2], alpha=0.18,
@@ -191,10 +197,10 @@ def plot_mode_b(results: Path, summary: Dict[str, dict], output: Path) -> None:
         axes[0, column].set_title(
             f"{title}\nостановка на n={record['samples']}, "
             f"t={number(record, 'duration_s'):.2f} с")
-        axes[0, column].set_ylabel("Выход y(t)")
-        axes[0, column].set_xlabel("Время t, с")
+        axes[0, column].set_ylabel(LABEL_OUTPUT)
+        axes[0, column].set_xlabel(LABEL_TIME)
         axes[0, column].grid(True, alpha=0.3)
-        axes[0, column].legend(fontsize=7, loc="lower right")
+        axes[0, column].legend(fontsize=7, loc=LEGEND_LOCATION)
 
         axes[1, column].plot(data["time"], data["error"], color=COLORS[1],
                              linewidth=1.5, label="e(t)")
@@ -202,9 +208,9 @@ def plot_mode_b(results: Path, summary: Dict[str, dict], output: Path) -> None:
                                 linewidth=1.0)
         axes[1, column].axhline(-epsilon, color=COLORS[2], linestyle="--",
                                 linewidth=1.0)
-        axes[1, column].axhline(0.0, color="black", linewidth=0.8)
+        axes[1, column].axhline(0.0, color=COLOR_BLACK, linewidth=0.8)
         axes[1, column].set_ylabel("Ошибка e(t)")
-        axes[1, column].set_xlabel("Время t, с")
+        axes[1, column].set_xlabel(LABEL_TIME)
         axes[1, column].grid(True, alpha=0.3)
     figure.suptitle("Режим Б: остановка по |e| <= epsilon (5 шагов подряд)",
                     fontsize=13)

@@ -4,6 +4,8 @@ var namespacetmau_1_1control =
     [ "CliError", "classtmau_1_1control_1_1_cli_error.html", null ],
     [ "CliOptions", "structtmau_1_1control_1_1_cli_options.html", "structtmau_1_1control_1_1_cli_options" ],
     [ "ClosedLoopSimulator", "classtmau_1_1control_1_1_closed_loop_simulator.html", "classtmau_1_1control_1_1_closed_loop_simulator" ],
+    [ "CsvError", "classtmau_1_1control_1_1_csv_error.html", null ],
+    [ "DemoError", "classtmau_1_1control_1_1_demo_error.html", null ],
     [ "DemoRunner", "classtmau_1_1control_1_1_demo_runner.html", "classtmau_1_1control_1_1_demo_runner" ],
     [ "DemoScenario", "structtmau_1_1control_1_1_demo_scenario.html", "structtmau_1_1control_1_1_demo_scenario" ],
     [ "FrictionPlant", "classtmau_1_1control_1_1_friction_plant.html", "classtmau_1_1control_1_1_friction_plant" ],

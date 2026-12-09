@@ -7,7 +7,9 @@ var hierarchy =
     [ "tmau::control::DemoScenario", "structtmau_1_1control_1_1_demo_scenario.html", null ],
     [ "std::exception", null, [
       [ "std::runtime_error", null, [
-        [ "tmau::control::CliError", "classtmau_1_1control_1_1_cli_error.html", null ]
+        [ "tmau::control::CliError", "classtmau_1_1control_1_1_cli_error.html", null ],
+        [ "tmau::control::CsvError", "classtmau_1_1control_1_1_csv_error.html", null ],
+        [ "tmau::control::DemoError", "classtmau_1_1control_1_1_demo_error.html", null ]
       ] ]
     ] ],
     [ "tmau::control::IPlant", "classtmau_1_1control_1_1_i_plant.html", [

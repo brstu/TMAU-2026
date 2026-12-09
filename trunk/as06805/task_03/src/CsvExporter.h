@@ -1,6 +1,7 @@
 #pragma once
 
 #include <filesystem>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -13,6 +14,14 @@ namespace tmau::control {
  * @file CsvExporter.h
  * @brief Экспорт журналов симуляции и сводных метрик в CSV.
  */
+
+/**
+ * @brief Ошибка записи CSV-файла.
+ */
+class CsvError : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
 
 /**
  * @brief Сводная запись об одном сценарии.
@@ -39,7 +48,7 @@ struct SummaryRecord {
  * @brief Записать журнал симуляции в CSV.
  * @param path Путь к файлу; родительские каталоги создаются автоматически.
  * @param result Результат прогона.
- * @throws std::runtime_error Если файл не удалось открыть.
+ * @throws CsvError Если файл не удалось открыть.
  */
 void writeSimulationCsv(const std::filesystem::path& path,
                         const SimulationResult& result);
@@ -48,7 +57,7 @@ void writeSimulationCsv(const std::filesystem::path& path,
  * @brief Записать сводную таблицу сценариев.
  * @param path Путь к summary.csv.
  * @param records Записи сценариев.
- * @throws std::runtime_error Если файл не удалось открыть.
+ * @throws CsvError Если файл не удалось открыть.
  */
 void writeSummaryCsv(const std::filesystem::path& path,
                      const std::vector<SummaryRecord>& records);

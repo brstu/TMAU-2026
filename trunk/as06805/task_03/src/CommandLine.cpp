@@ -7,18 +7,19 @@
 #include <istream>
 #include <ostream>
 #include <sstream>
+#include <string_view>
 
 namespace tmau::control {
 
 namespace {
 
-std::string trim(const std::string& value) {
+std::string trim(std::string_view value) {
     const auto begin = value.find_first_not_of(" \t\r\n");
-    if (begin == std::string::npos) {
+    if (begin == std::string_view::npos) {
         return {};
     }
     const auto end = value.find_last_not_of(" \t\r\n");
-    return value.substr(begin, end - begin + 1);
+    return std::string(value.substr(begin, end - begin + 1));
 }
 
 std::string lower(std::string value) {
@@ -167,6 +168,198 @@ void validateOptions(const CliOptions& options) {
     }
 }
 
+void applyLawChoice(ControllerLaw law, PidGains& gains) {
+    if (law == ControllerLaw::P) {
+        gains.ki = 0.0;
+        gains.kd = 0.0;
+    } else if (law == ControllerLaw::PI) {
+        gains.kd = 0.0;
+    }
+}
+
+/**
+ * @brief Признаки явно заданных в командной строке параметров.
+ */
+struct OptionFlags {
+    bool kpSet = false;
+    bool kiSet = false;
+    bool kdSet = false;
+    bool dtSet = false;
+    bool setpointSet = false;
+    bool lawSet = false;
+    ControllerLaw law = ControllerLaw::PID;
+};
+
+bool parseGeneralOption(CliOptions& options, const std::string& argument) {
+    if (argument == "--help" || argument == "-h") {
+        options.showHelp = true;
+        return true;
+    }
+    if (argument == "--list") {
+        options.listPlants = true;
+        return true;
+    }
+    if (argument == "--interactive" || argument == "-i") {
+        options.interactive = true;
+        return true;
+    }
+    if (argument == "--no-table") {
+        options.printTable = false;
+        return true;
+    }
+    if (argument == "--quiet") {
+        options.quiet = true;
+        options.printTable = false;
+        return true;
+    }
+    return false;
+}
+
+bool parseDemoOption(CliOptions& options,
+                     int argc,
+                     char** argv,
+                     int& index,
+                     const std::string& argument) {
+    if (argument != "--demo") {
+        return false;
+    }
+    options.demo = true;
+    if (index + 1 < argc && std::string(argv[index + 1]).rfind("--", 0) != 0) {
+        options.demoDirectory = argv[++index];
+    }
+    return true;
+}
+
+bool parsePlantOption(CliOptions& options,
+                      OptionFlags& flags,
+                      int argc,
+                      char** argv,
+                      int& index,
+                      const std::string& argument) {
+    if (argument != "--plant") {
+        return false;
+    }
+    const PlantKind plant =
+        parsePlantValue(requireValue(argc, argv, index, argument));
+    applyPlantDefaults(options, plant, flags.kpSet, flags.kiSet,
+                       flags.kdSet, flags.dtSet, flags.setpointSet);
+    return true;
+}
+
+bool parseControllerOption(OptionFlags& flags,
+                           int argc,
+                           char** argv,
+                           int& index,
+                           const std::string& argument) {
+    if (argument != "--controller") {
+        return false;
+    }
+    flags.law = parseLawValue(requireValue(argc, argv, index, argument));
+    flags.lawSet = true;
+    return true;
+}
+
+bool parseGainOption(CliOptions& options,
+                     OptionFlags& flags,
+                     int argc,
+                     char** argv,
+                     int& index,
+                     const std::string& argument) {
+    if (argument == "--kp") {
+        options.simulation.controller.gains.kp =
+            parseDoubleValue(requireValue(argc, argv, index, argument), argument);
+        flags.kpSet = true;
+        return true;
+    }
+    if (argument == "--ki") {
+        options.simulation.controller.gains.ki =
+            parseDoubleValue(requireValue(argc, argv, index, argument), argument);
+        flags.kiSet = true;
+        return true;
+    }
+    if (argument == "--kd") {
+        options.simulation.controller.gains.kd =
+            parseDoubleValue(requireValue(argc, argv, index, argument), argument);
+        flags.kdSet = true;
+        return true;
+    }
+    if (argument == "--dt") {
+        options.simulation.controller.sampleTime =
+            parseDoubleValue(requireValue(argc, argv, index, argument), argument);
+        flags.dtSet = true;
+        return true;
+    }
+    if (argument == "--u-min") {
+        options.simulation.controller.limits.min =
+            parseDoubleValue(requireValue(argc, argv, index, argument), argument);
+        return true;
+    }
+    if (argument == "--u-max") {
+        options.simulation.controller.limits.max =
+            parseDoubleValue(requireValue(argc, argv, index, argument), argument);
+        return true;
+    }
+    return false;
+}
+
+bool parseSimulationOption(CliOptions& options,
+                           OptionFlags& flags,
+                           int argc,
+                           char** argv,
+                           int& index,
+                           const std::string& argument) {
+    if (argument == "--mode") {
+        options.simulation.mode =
+            parseModeValue(requireValue(argc, argv, index, argument));
+        return true;
+    }
+    if (argument == "--setpoint") {
+        options.simulation.setpoint =
+            parseDoubleValue(requireValue(argc, argv, index, argument), argument);
+        flags.setpointSet = true;
+        return true;
+    }
+    if (argument == "--steps") {
+        options.simulation.steps =
+            parseIntValue(requireValue(argc, argv, index, argument), argument);
+        return true;
+    }
+    if (argument == "--eps" || argument == "--epsilon") {
+        options.simulation.epsilon =
+            parseDoubleValue(requireValue(argc, argv, index, argument), argument);
+        return true;
+    }
+    if (argument == "--hold") {
+        options.simulation.settleHold =
+            parseIntValue(requireValue(argc, argv, index, argument), argument);
+        return true;
+    }
+    if (argument == "--max-steps") {
+        options.simulation.maxSteps =
+            parseIntValue(requireValue(argc, argv, index, argument), argument);
+        return true;
+    }
+    if (argument == "--csv") {
+        options.csvPath = requireValue(argc, argv, index, argument);
+        return true;
+    }
+    return false;
+}
+
+bool parseOption(CliOptions& options,
+                 OptionFlags& flags,
+                 int argc,
+                 char** argv,
+                 int& index,
+                 const std::string& argument) {
+    return parseGeneralOption(options, argument) ||
+           parseDemoOption(options, argc, argv, index, argument) ||
+           parsePlantOption(options, flags, argc, argv, index, argument) ||
+           parseControllerOption(flags, argc, argv, index, argument) ||
+           parseGainOption(options, flags, argc, argv, index, argument) ||
+           parseSimulationOption(options, flags, argc, argv, index, argument);
+}
+
 }  // namespace
 
 CliOptions parseCommandLine(int argc, char** argv) {
@@ -177,96 +370,21 @@ CliOptions parseCommandLine(int argc, char** argv) {
     options.simulation.controller.sampleTime = defaults.sampleTime;
     options.simulation.setpoint = defaults.setpoint;
 
-    bool kpSet = false;
-    bool kiSet = false;
-    bool kdSet = false;
-    bool dtSet = false;
-    bool setpointSet = false;
-    bool lawSet = false;
-    ControllerLaw law = ControllerLaw::PID;
-
-    for (int i = 1; i < argc; ++i) {
-        const std::string argument = argv[i];
-        if (argument == "--help" || argument == "-h") {
-            options.showHelp = true;
-        } else if (argument == "--list") {
-            options.listPlants = true;
-        } else if (argument == "--demo") {
-            options.demo = true;
-            if (i + 1 < argc && std::string(argv[i + 1]).rfind("--", 0) != 0) {
-                options.demoDirectory = argv[++i];
+    OptionFlags flags;
+    int index = 1;
+    while (index < argc) {
+        const std::string argument = argv[index];
+        if (!parseOption(options, flags, argc, argv, index, argument)) {
+            if (argument.rfind("-", 0) == 0) {
+                throw CliError("unknown option '" + argument + "'");
             }
-        } else if (argument == "--interactive" || argument == "-i") {
-            options.interactive = true;
-        } else if (argument == "--no-table") {
-            options.printTable = false;
-        } else if (argument == "--quiet") {
-            options.quiet = true;
-            options.printTable = false;
-        } else if (argument == "--plant") {
-            const PlantKind plant =
-                parsePlantValue(requireValue(argc, argv, i, argument));
-            applyPlantDefaults(options, plant, kpSet, kiSet, kdSet, dtSet, setpointSet);
-        } else if (argument == "--mode") {
-            options.simulation.mode =
-                parseModeValue(requireValue(argc, argv, i, argument));
-        } else if (argument == "--setpoint") {
-            options.simulation.setpoint =
-                parseDoubleValue(requireValue(argc, argv, i, argument), argument);
-            setpointSet = true;
-        } else if (argument == "--steps") {
-            options.simulation.steps =
-                parseIntValue(requireValue(argc, argv, i, argument), argument);
-        } else if (argument == "--eps" || argument == "--epsilon") {
-            options.simulation.epsilon =
-                parseDoubleValue(requireValue(argc, argv, i, argument), argument);
-        } else if (argument == "--hold") {
-            options.simulation.settleHold =
-                parseIntValue(requireValue(argc, argv, i, argument), argument);
-        } else if (argument == "--max-steps") {
-            options.simulation.maxSteps =
-                parseIntValue(requireValue(argc, argv, i, argument), argument);
-        } else if (argument == "--kp") {
-            options.simulation.controller.gains.kp =
-                parseDoubleValue(requireValue(argc, argv, i, argument), argument);
-            kpSet = true;
-        } else if (argument == "--ki") {
-            options.simulation.controller.gains.ki =
-                parseDoubleValue(requireValue(argc, argv, i, argument), argument);
-            kiSet = true;
-        } else if (argument == "--kd") {
-            options.simulation.controller.gains.kd =
-                parseDoubleValue(requireValue(argc, argv, i, argument), argument);
-            kdSet = true;
-        } else if (argument == "--dt") {
-            options.simulation.controller.sampleTime =
-                parseDoubleValue(requireValue(argc, argv, i, argument), argument);
-            dtSet = true;
-        } else if (argument == "--u-min") {
-            options.simulation.controller.limits.min =
-                parseDoubleValue(requireValue(argc, argv, i, argument), argument);
-        } else if (argument == "--u-max") {
-            options.simulation.controller.limits.max =
-                parseDoubleValue(requireValue(argc, argv, i, argument), argument);
-        } else if (argument == "--controller") {
-            law = parseLawValue(requireValue(argc, argv, i, argument));
-            lawSet = true;
-        } else if (argument == "--csv") {
-            options.csvPath = requireValue(argc, argv, i, argument);
-        } else if (argument.rfind("-", 0) == 0) {
-            throw CliError("unknown option '" + argument + "'");
-        } else {
             throw CliError("unexpected argument '" + argument + "'");
         }
+        ++index;
     }
 
-    if (lawSet) {
-        if (law == ControllerLaw::P) {
-            options.simulation.controller.gains.ki = 0.0;
-            options.simulation.controller.gains.kd = 0.0;
-        } else if (law == ControllerLaw::PI) {
-            options.simulation.controller.gains.kd = 0.0;
-        }
+    if (flags.lawSet) {
+        applyLawChoice(flags.law, options.simulation.controller.gains);
     }
 
     validateOptions(options);
@@ -327,122 +445,133 @@ void printPlantList(std::ostream& out) {
     }
 }
 
-SimulationConfig promptSimulation(std::istream& in, std::ostream& out) {
-    auto readLine = [&in, &out](const std::string& prompt) -> std::string {
-        out << prompt << std::flush;
-        std::string line;
-        if (!std::getline(in, line)) {
-            throw CliError("ввод завершён");
-        }
-        return trim(line);
-    };
+namespace {
 
-    auto askPlant = [&]() -> PlantKind {
-        while (true) {
-            const std::string value = readLine("Объект [1=linear, 2=friction, 3=ode] (1): ");
-            if (value.empty()) {
-                return PlantKind::LinearSecondOrder;
-            }
-            try {
-                return parsePlantValue(value);
-            } catch (const CliError& error) {
-                out << "  " << error.what() << "\n";
-            }
-        }
-    };
+std::string readLine(std::istream& in, std::ostream& out, std::string_view prompt) {
+    out << prompt << std::flush;
+    std::string line;
+    if (!std::getline(in, line)) {
+        throw CliError("ввод завершён");
+    }
+    return trim(line);
+}
 
-    auto askMode = [&]() -> SimulationMode {
-        while (true) {
-            const std::string value = readLine("Режим [A/B] (A): ");
-            if (value.empty()) {
-                return SimulationMode::FixedSteps;
-            }
-            try {
-                return parseModeValue(value);
-            } catch (const CliError& error) {
-                out << "  " << error.what() << "\n";
-            }
+PlantKind askPlant(std::istream& in, std::ostream& out) {
+    while (true) {
+        const std::string value =
+            readLine(in, out, "Объект [1=linear, 2=friction, 3=ode] (1): ");
+        if (value.empty()) {
+            return PlantKind::LinearSecondOrder;
         }
-    };
-
-    auto askLaw = [&]() -> ControllerLaw {
-        while (true) {
-            const std::string value = readLine("Регулятор [P/PI/PID] (PID): ");
-            if (value.empty()) {
-                return ControllerLaw::PID;
-            }
-            try {
-                return parseLawValue(value);
-            } catch (const CliError& error) {
-                out << "  " << error.what() << "\n";
-            }
+        try {
+            return parsePlantValue(value);
+        } catch (const CliError& error) {
+            out << "  " << error.what() << "\n";
         }
-    };
+    }
+}
 
-    auto askDouble = [&](const std::string& prompt, double defaultValue) -> double {
-        while (true) {
-            const std::string value = readLine(prompt + " (" +
-                                               std::to_string(defaultValue) + "): ");
-            if (value.empty()) {
-                return defaultValue;
-            }
-            try {
-                return parseDoubleValue(value, "значение");
-            } catch (const CliError& error) {
-                out << "  " << error.what() << "\n";
-            }
+SimulationMode askMode(std::istream& in, std::ostream& out) {
+    while (true) {
+        const std::string value = readLine(in, out, "Режим [A/B] (A): ");
+        if (value.empty()) {
+            return SimulationMode::FixedSteps;
         }
-    };
+        try {
+            return parseModeValue(value);
+        } catch (const CliError& error) {
+            out << "  " << error.what() << "\n";
+        }
+    }
+}
 
-    auto askInt = [&](const std::string& prompt, int defaultValue, int minimum) -> int {
-        while (true) {
-            const std::string value = readLine(prompt + " (" +
-                                               std::to_string(defaultValue) + "): ");
-            if (value.empty()) {
-                return defaultValue;
-            }
-            try {
-                const int parsed = parseIntValue(value, "значение");
-                if (parsed < minimum) {
-                    out << "  значение должно быть не меньше " << minimum << "\n";
-                    continue;
-                }
+ControllerLaw askLaw(std::istream& in, std::ostream& out) {
+    while (true) {
+        const std::string value =
+            readLine(in, out, "Регулятор [P/PI/PID] (PID): ");
+        if (value.empty()) {
+            return ControllerLaw::PID;
+        }
+        try {
+            return parseLawValue(value);
+        } catch (const CliError& error) {
+            out << "  " << error.what() << "\n";
+        }
+    }
+}
+
+double askDouble(std::istream& in,
+                 std::ostream& out,
+                 std::string_view prompt,
+                 double defaultValue) {
+    while (true) {
+        const std::string value =
+            readLine(in, out, std::string(prompt) + " (" +
+                                  std::to_string(defaultValue) + "): ");
+        if (value.empty()) {
+            return defaultValue;
+        }
+        try {
+            return parseDoubleValue(value, "значение");
+        } catch (const CliError& error) {
+            out << "  " << error.what() << "\n";
+        }
+    }
+}
+
+int askInt(std::istream& in,
+           std::ostream& out,
+           std::string_view prompt,
+           int defaultValue,
+           int minimum) {
+    while (true) {
+        const std::string value =
+            readLine(in, out, std::string(prompt) + " (" +
+                                  std::to_string(defaultValue) + "): ");
+        if (value.empty()) {
+            return defaultValue;
+        }
+        try {
+            const int parsed = parseIntValue(value, "значение");
+            if (parsed >= minimum) {
                 return parsed;
-            } catch (const CliError& error) {
-                out << "  " << error.what() << "\n";
             }
+            out << "  значение должно быть не меньше " << minimum << "\n";
+        } catch (const CliError& error) {
+            out << "  " << error.what() << "\n";
         }
-    };
+    }
+}
 
+}  // namespace
+
+SimulationConfig promptSimulation(std::istream& in, std::ostream& out) {
     out << "Ручной ввод параметров (Enter — оставить значение в скобках)\n\n";
 
-    const PlantKind plant = askPlant();
+    const PlantKind plant = askPlant(in, out);
     const PlantDefaults& defaults = defaultsFor(plant);
 
     SimulationConfig config;
     config.plant = plant;
-    config.mode = askMode();
-    config.setpoint = askDouble("Задание w", defaults.setpoint);
+    config.mode = askMode(in, out);
+    config.setpoint = askDouble(in, out, "Задание w", defaults.setpoint);
     if (config.mode == SimulationMode::FixedSteps) {
-        config.steps = askInt("Число шагов n", 150, 1);
+        config.steps = askInt(in, out, "Число шагов n", 150, 1);
     } else {
-        config.epsilon = askDouble("Порог epsilon", 0.01);
-        config.settleHold = askInt("Подтверждение установления, шагов", 5, 1);
-        config.maxSteps = askInt("Максимум шагов", 3000, 1);
+        config.epsilon = askDouble(in, out, "Порог epsilon", 0.01);
+        config.settleHold = askInt(in, out, "Подтверждение установления, шагов", 5, 1);
+        config.maxSteps = askInt(in, out, "Максимум шагов", 3000, 1);
     }
-    const ControllerLaw law = askLaw();
-    config.controller.gains.kp = askDouble("Kp", defaults.gains.kp);
-    config.controller.gains.ki = askDouble("Ki", defaults.gains.ki);
-    config.controller.gains.kd = askDouble("Kd", defaults.gains.kd);
-    if (law == ControllerLaw::P) {
-        config.controller.gains.ki = 0.0;
-        config.controller.gains.kd = 0.0;
-    } else if (law == ControllerLaw::PI) {
-        config.controller.gains.kd = 0.0;
-    }
-    config.controller.sampleTime = askDouble("Шаг квантования T0", defaults.sampleTime);
-    config.controller.limits.min = askDouble("u_min", 0.0);
-    config.controller.limits.max = askDouble("u_max", 10.0);
+
+    const ControllerLaw law = askLaw(in, out);
+    config.controller.gains.kp = askDouble(in, out, "Kp", defaults.gains.kp);
+    config.controller.gains.ki = askDouble(in, out, "Ki", defaults.gains.ki);
+    config.controller.gains.kd = askDouble(in, out, "Kd", defaults.gains.kd);
+    applyLawChoice(law, config.controller.gains);
+    config.controller.sampleTime =
+        askDouble(in, out, "Шаг квантования T0", defaults.sampleTime);
+    config.controller.limits.min = askDouble(in, out, "u_min", 0.0);
+    config.controller.limits.max = askDouble(in, out, "u_max", 10.0);
     return config;
 }
 

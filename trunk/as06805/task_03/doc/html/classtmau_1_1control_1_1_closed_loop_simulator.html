@@ -90,8 +90,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Открытые члены</h2></td></tr>
-<tr class="memitem:a640c4020584dcb3ee399bac4cf536098" id="r_a640c4020584dcb3ee399bac4cf536098"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a640c4020584dcb3ee399bac4cf536098">ClosedLoopSimulator</a> (std::unique_ptr&lt; <a class="el" href="classtmau_1_1control_1_1_i_plant.html">IPlant</a> &gt; plant, <a class="el" href="structtmau_1_1control_1_1_simulation_config.html">SimulationConfig</a> config)</td></tr>
-<tr class="memdesc:a640c4020584dcb3ee399bac4cf536098"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создать симулятор.  <br /></td></tr>
+<tr class="memitem:a1a2cf004491a638cfb36783864b08d5c" id="r_a1a2cf004491a638cfb36783864b08d5c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1a2cf004491a638cfb36783864b08d5c">ClosedLoopSimulator</a> (std::unique_ptr&lt; <a class="el" href="classtmau_1_1control_1_1_i_plant.html">IPlant</a> &gt; plant, const <a class="el" href="structtmau_1_1control_1_1_simulation_config.html">SimulationConfig</a> &amp;config)</td></tr>
+<tr class="memdesc:a1a2cf004491a638cfb36783864b08d5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создать симулятор.  <br /></td></tr>
 <tr class="memitem:a4dee7d3137ad82fca4ab50cb979bd24c" id="r_a4dee7d3137ad82fca4ab50cb979bd24c"><td class="memItemLeft"><a class="el" href="structtmau_1_1control_1_1_simulation_result.html">SimulationResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4dee7d3137ad82fca4ab50cb979bd24c">run</a> ()</td></tr>
 <tr class="memdesc:a4dee7d3137ad82fca4ab50cb979bd24c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполнить моделирование.  <br /></td></tr>
 </table>
@@ -101,8 +101,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
 
 <p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00050">50</a></p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
-<a id="a640c4020584dcb3ee399bac4cf536098" name="a640c4020584dcb3ee399bac4cf536098"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a640c4020584dcb3ee399bac4cf536098">&#9670;&#160;</a></span>ClosedLoopSimulator()</h2>
+<a id="a1a2cf004491a638cfb36783864b08d5c" name="a1a2cf004491a638cfb36783864b08d5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a2cf004491a638cfb36783864b08d5c">&#9670;&#160;</a></span>ClosedLoopSimulator()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="structtmau_1_1control_1_1_simulation_config.html">SimulationConfig</a></td>          <td class="paramname"><span class="paramname"><em>config</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1control_1_1_simulation_config.html">SimulationConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a> строка <a class="el" href="_simulation_8cpp_source.html#l00034">34</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a> строка <a class="el" href="_simulation_8cpp_source.html#l00045">45</a></p>
 
 </div>
 </div>
@@ -158,11 +158,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1c
 <p>Выполнить моделирование. </p>
 <dl class="section return"><dt>Возвращает</dt><dd>Журнал, метрики и причина остановки. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a> строка <a class="el" href="_simulation_8cpp_source.html#l00049">49</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a> строка <a class="el" href="_simulation_8cpp_source.html#l00060">60</a></p>
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_metrics_8h_source.html#l00021">tmau::control::Sample::control</a>, <a class="el" href="_simulation_8h_source.html#l00040">tmau::control::SimulationResult::duration</a>, <a class="el" href="_metrics_8h_source.html#l00022">tmau::control::Sample::error</a>, <a class="el" href="_metrics_8cpp_source.html#l00010">tmau::control::evaluateMetrics()</a>, <a class="el" href="_control_types_8h_source.html#l00029">tmau::control::FixedSteps</a>, <a class="el" href="_metrics_8h_source.html#l00017">tmau::control::Sample::index</a>, <a class="el" href="_simulation_8h_source.html#l00037">tmau::control::SimulationResult::metrics</a>, <a class="el" href="_metrics_8h_source.html#l00020">tmau::control::Sample::output</a>, <a class="el" href="_simulation_8h_source.html#l00036">tmau::control::SimulationResult::samples</a>, <a class="el" href="_pid_regulator_8h_source.html#l00065">tmau::control::PidRegulator::saturated()</a>, <a class="el" href="_metrics_8h_source.html#l00023">tmau::control::Sample::saturated</a>, <a class="el" href="_metrics_8h_source.html#l00019">tmau::control::Sample::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00038">tmau::control::SimulationResult::stoppedByTolerance</a>, <a class="el" href="_simulation_8h_source.html#l00039">tmau::control::SimulationResult::terminationReason</a>, <a class="el" href="_metrics_8h_source.html#l00018">tmau::control::Sample::time</a>, <a class="el" href="_control_types_8h_source.html#l00030">tmau::control::UntilSettled</a> и <a class="el" href="_pid_regulator_8cpp_source.html#l00038">tmau::control::PidRegulator::update()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a> и <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00197">tmau::control::DemoRunner::run()</a>.</p>
 
 </div>
 </div>

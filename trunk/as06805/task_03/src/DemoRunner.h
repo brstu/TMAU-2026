@@ -2,6 +2,7 @@
 
 #include <filesystem>
 #include <iosfwd>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -13,6 +14,14 @@ namespace tmau::control {
  * @file DemoRunner.h
  * @brief Набор демонстрационных сценариев и генерация данных для отчёта.
  */
+
+/**
+ * @brief Ошибка выполнения демонстрационных сценариев.
+ */
+class DemoError : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
 
 /**
  * @brief Описание одного демонстрационного прогона.
@@ -57,9 +66,9 @@ public:
      * @brief Выполнить все сценарии.
      * @param log Поток для журнала выполнения.
      * @return Сводные записи по каждому сценарию.
-     * @throws std::runtime_error При ошибке записи файлов.
+     * @throws DemoError При ошибке записи файлов.
      */
-    std::vector<SummaryRecord> run(std::ostream& log);
+    std::vector<SummaryRecord> run(std::ostream& log) const;
 
 private:
     std::filesystem::path outputDirectory_;

@@ -9,6 +9,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <utility>
 
 #include "CommandLine.h"
 #include "ConsoleTable.h"
@@ -50,6 +51,61 @@ void printRunHeader(const tmau::control::IPlant& plant,
               << "; " << config.controller.limits.max << "]\n\n";
 }
 
+int runDemo(const tmau::control::CliOptions& options) {
+    using namespace tmau::control;
+    DemoRunner runner(options.demoDirectory);
+    std::ostringstream sink;
+    std::ostream& log = options.quiet ? static_cast<std::ostream&>(sink)
+                                      : std::cout;
+    const auto records = runner.run(log);
+    if (!options.quiet) {
+        std::cout << "\nГотово: " << records.size()
+                  << " сценариев записано в " << options.demoDirectory << "\n";
+    }
+    return 0;
+}
+
+void printResult(const tmau::control::CliOptions& options,
+                 const tmau::control::SimulationResult& result) {
+    using namespace tmau::control;
+    if (options.quiet) {
+        return;
+    }
+    if (options.printTable) {
+        printSimulationTable(std::cout, result);
+    }
+    printMetrics(std::cout, result.metrics);
+    if (options.simulation.mode == SimulationMode::UntilSettled) {
+        std::cout << "Причина остановки: " << result.terminationReason
+                  << " (шагов: " << result.samples.size() << ")\n";
+    }
+}
+
+int runSimulation(const tmau::control::CliOptions& options, bool pauseAtExit) {
+    using namespace tmau::control;
+    auto plant = createPlant(options.simulation.plant,
+                             options.simulation.controller.sampleTime);
+    if (!options.quiet) {
+        printRunHeader(*plant, options.simulation);
+    }
+
+    ClosedLoopSimulator simulator(std::move(plant), options.simulation);
+    const SimulationResult result = simulator.run();
+
+    printResult(options, result);
+
+    if (!options.csvPath.empty()) {
+        writeSimulationCsv(options.csvPath, result);
+        if (!options.quiet) {
+            std::cout << "CSV сохранён: " << options.csvPath.string() << "\n";
+        }
+    }
+    if (pauseAtExit) {
+        waitForEnter();
+    }
+    return 0;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -85,52 +141,12 @@ int main(int argc, char** argv) {
             return 0;
         }
         if (options.demo) {
-            DemoRunner runner(options.demoDirectory);
-            std::ostringstream sink;
-            std::ostream& log = options.quiet ? static_cast<std::ostream&>(sink)
-                                              : std::cout;
-            const auto records = runner.run(log);
-            if (!options.quiet) {
-                std::cout << "\nГотово: " << records.size()
-                          << " сценариев записано в " << options.demoDirectory
-                          << "\n";
-            }
-            return 0;
+            return runDemo(options);
         }
         if (options.interactive) {
             options.simulation = promptSimulation(std::cin, std::cout);
         }
-
-        auto plant = createPlant(options.simulation.plant,
-                                 options.simulation.controller.sampleTime);
-        if (!options.quiet) {
-            printRunHeader(*plant, options.simulation);
-        }
-
-        ClosedLoopSimulator simulator(std::move(plant), options.simulation);
-        const SimulationResult result = simulator.run();
-
-        if (!options.quiet) {
-            if (options.printTable) {
-                printSimulationTable(std::cout, result);
-            }
-            printMetrics(std::cout, result.metrics);
-            if (options.simulation.mode == SimulationMode::UntilSettled) {
-                std::cout << "Причина остановки: " << result.terminationReason
-                          << " (шагов: " << result.samples.size() << ")\n";
-            }
-        }
-
-        if (!options.csvPath.empty()) {
-            writeSimulationCsv(options.csvPath, result);
-            if (!options.quiet) {
-                std::cout << "CSV сохранён: " << options.csvPath.string() << "\n";
-            }
-        }
-        if (pauseAtExit) {
-            waitForEnter();
-        }
-        return 0;
+        return runSimulation(options, pauseAtExit);
     } catch (const CliError& error) {
         std::cerr << "Ошибка аргументов: " << error.what() << "\n"
                   << "Используйте --help для справки.\n";

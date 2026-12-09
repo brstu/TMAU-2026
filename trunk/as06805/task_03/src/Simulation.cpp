@@ -29,10 +29,21 @@ void validate(const SimulationConfig& config) {
     }
 }
 
+bool toleranceConfirmed(double error,
+                        const SimulationConfig& config,
+                        int& withinTolerance) {
+    if (std::abs(error) > config.epsilon) {
+        withinTolerance = 0;
+        return false;
+    }
+    ++withinTolerance;
+    return withinTolerance >= config.settleHold;
+}
+
 }  // namespace
 
 ClosedLoopSimulator::ClosedLoopSimulator(std::unique_ptr<IPlant> plant,
-                                         SimulationConfig config)
+                                         const SimulationConfig& config)
     : plant_(std::move(plant)), config_(config) {
     if (!plant_) {
         throw std::invalid_argument("Simulation: plant must not be null");
@@ -75,16 +86,10 @@ SimulationResult ClosedLoopSimulator::run() {
         sample.saturated = regulator.saturated();
         result.samples.push_back(sample);
 
-        if (config_.mode == SimulationMode::UntilSettled) {
-            if (std::abs(sample.error) <= config_.epsilon) {
-                ++withinTolerance;
-                if (withinTolerance >= config_.settleHold) {
-                    stopped = true;
-                    break;
-                }
-            } else {
-                withinTolerance = 0;
-            }
+        if (config_.mode == SimulationMode::UntilSettled &&
+            toleranceConfirmed(sample.error, config_, withinTolerance)) {
+            stopped = true;
+            break;
         }
     }
 

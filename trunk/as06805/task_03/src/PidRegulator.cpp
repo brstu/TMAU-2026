@@ -17,7 +17,7 @@ void requireFinite(double value, const char* name) {
 
 }  // namespace
 
-PidRegulator::PidRegulator(PidConfig config) : config_(config) {
+PidRegulator::PidRegulator(const PidConfig& config) : config_(config) {
     requireFinite(config_.gains.kp, "kp");
     requireFinite(config_.gains.ki, "ki");
     requireFinite(config_.gains.kd, "kd");

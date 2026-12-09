@@ -93,6 +93,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Результат разбора командной строки.  <a href="structtmau_1_1control_1_1_cli_options.html#details">Подробнее...</a><br /></td></tr>
 <tr class="memitem:ClosedLoopSimulator" id="r_ClosedLoopSimulator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_closed_loop_simulator.html">ClosedLoopSimulator</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Симулятор замкнутой системы.  <a href="classtmau_1_1control_1_1_closed_loop_simulator.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:CsvError" id="r_CsvError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_csv_error.html">CsvError</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ошибка записи CSV-файла.  <a href="classtmau_1_1control_1_1_csv_error.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:DemoError" id="r_DemoError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_demo_error.html">DemoError</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ошибка выполнения демонстрационных сценариев.  <a href="classtmau_1_1control_1_1_demo_error.html#details">Подробнее...</a><br /></td></tr>
 <tr class="memitem:DemoRunner" id="r_DemoRunner"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classtmau_1_1control_1_1_demo_runner.html">DemoRunner</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполнить демонстрационные сценарии и сохранить CSV.  <a href="classtmau_1_1control_1_1_demo_runner.html#details">Подробнее...</a><br /></td></tr>
 <tr class="memitem:DemoScenario" id="r_DemoScenario"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structtmau_1_1control_1_1_demo_scenario.html">DemoScenario</a></td></tr>
@@ -298,11 +302,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 <p>Сформировать полный список сценариев для отчёта. </p>
 <p>Включает переходные процессы при трёх заданиях для каждого объекта, сравнение P/PI/PID, примеры режима Б и серии шагов настройки Kp, Ki, Kd. </p><dl class="section return"><dt>Возвращает</dt><dd>Вектор сценариев в порядке выполнения. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_demo_runner_8cpp_source.html">DemoRunner.cpp</a> строка <a class="el" href="_demo_runner_8cpp_source.html#l00045">45</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_demo_runner_8cpp_source.html">DemoRunner.cpp</a> строка <a class="el" href="_demo_runner_8cpp_source.html#l00052">52</a></p>
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_control_types_8h_source.html#l00037">P</a>, <a class="el" href="_control_types_8h_source.html#l00038">PI</a>, <a class="el" href="_control_types_8h_source.html#l00039">PID</a> и <a class="el" href="_control_types_8h_source.html#l00030">UntilSettled</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00197">tmau::control::DemoRunner::run()</a>.</p>
 
 </div>
 </div>
@@ -345,7 +349,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a> и <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a> и <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00197">tmau::control::DemoRunner::run()</a>.</p>
 
 </div>
 </div>
@@ -377,7 +381,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a> и <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00045">buildDemoScenarios()</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00031">createPlant()</a>, <a class="el" href="_command_line_8cpp_source.html#l00172">parseCommandLine()</a>, <a class="el" href="_command_line_8cpp_source.html#l00308">printPlantList()</a> и <a class="el" href="_command_line_8cpp_source.html#l00330">promptSimulation()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00052">buildDemoScenarios()</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00031">createPlant()</a>, <a class="el" href="_command_line_8cpp_source.html#l00365">parseCommandLine()</a>, <a class="el" href="_command_line_8cpp_source.html#l00426">printPlantList()</a> и <a class="el" href="_command_line_8cpp_source.html#l00548">promptSimulation()</a>.</p>
 
 </div>
 </div>
@@ -426,7 +430,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_metrics_8h_source.html#l00038">tmau::control::QualityMetrics::finalOutput</a>, <a class="el" href="_metrics_8h_source.html#l00034">tmau::control::QualityMetrics::iae</a>, <a class="el" href="_metrics_8h_source.html#l00035">tmau::control::QualityMetrics::ise</a>, <a class="el" href="_metrics_8h_source.html#l00036">tmau::control::QualityMetrics::maxAbsControl</a>, <a class="el" href="_metrics_8h_source.html#l00030">tmau::control::QualityMetrics::overshootPercent</a>, <a class="el" href="_metrics_8h_source.html#l00037">tmau::control::QualityMetrics::saturatedSteps</a>, <a class="el" href="_metrics_8h_source.html#l00032">tmau::control::QualityMetrics::settled</a>, <a class="el" href="_metrics_8h_source.html#l00031">tmau::control::QualityMetrics::settlingTime</a> и <a class="el" href="_metrics_8h_source.html#l00033">tmau::control::QualityMetrics::steadyStateError</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00049">tmau::control::ClosedLoopSimulator::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_simulation_8cpp_source.html#l00060">tmau::control::ClosedLoopSimulator::run()</a>.</p>
 
 </div>
 </div>
@@ -459,9 +463,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>Строка с десятичной точкой. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00041">41</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00040">40</a></p>
 
-<p class="reference">Используется в <a class="el" href="_csv_exporter_8cpp_source.html#l00047">writeSimulationCsv()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00070">writeSummaryCsv()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_csv_exporter_8cpp_source.html#l00046">writeSimulationCsv()</a> и <a class="el" href="_csv_exporter_8cpp_source.html#l00069">writeSummaryCsv()</a>.</p>
 
 </div>
 </div>
@@ -500,11 +504,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00172">172</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00365">365</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00024">tmau::control::SimulationConfig::controller</a>, <a class="el" href="_command_line_8h_source.html#l00036">tmau::control::CliOptions::csvPath</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_command_line_8h_source.html#l00031">tmau::control::CliOptions::demo</a>, <a class="el" href="_command_line_8h_source.html#l00035">tmau::control::CliOptions::demoDirectory</a>, <a class="el" href="_simulation_8h_source.html#l00027">tmau::control::SimulationConfig::epsilon</a>, <a class="el" href="_pid_regulator_8h_source.html#l00018">tmau::control::PidConfig::gains</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_command_line_8h_source.html#l00032">tmau::control::CliOptions::interactive</a>, <a class="el" href="_control_types_8h_source.html#l00048">tmau::control::PidGains::kd</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_pid_regulator_8h_source.html#l00020">tmau::control::PidConfig::limits</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_command_line_8h_source.html#l00030">tmau::control::CliOptions::listPlants</a>, <a class="el" href="_control_types_8h_source.html#l00056">tmau::control::ActuatorLimits::max</a>, <a class="el" href="_simulation_8h_source.html#l00029">tmau::control::SimulationConfig::maxSteps</a>, <a class="el" href="_control_types_8h_source.html#l00055">tmau::control::ActuatorLimits::min</a>, <a class="el" href="_simulation_8h_source.html#l00023">tmau::control::SimulationConfig::mode</a>, <a class="el" href="_control_types_8h_source.html#l00037">P</a>, <a class="el" href="_control_types_8h_source.html#l00038">PI</a>, <a class="el" href="_control_types_8h_source.html#l00039">PID</a>, <a class="el" href="_simulation_8h_source.html#l00022">tmau::control::SimulationConfig::plant</a>, <a class="el" href="_command_line_8h_source.html#l00033">tmau::control::CliOptions::printTable</a>, <a class="el" href="_command_line_8h_source.html#l00034">tmau::control::CliOptions::quiet</a>, <a class="el" href="_pid_regulator_8h_source.html#l00019">tmau::control::PidConfig::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00023">tmau::control::PlantDefaults::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00025">tmau::control::SimulationConfig::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00028">tmau::control::SimulationConfig::settleHold</a>, <a class="el" href="_command_line_8h_source.html#l00029">tmau::control::CliOptions::showHelp</a>, <a class="el" href="_command_line_8h_source.html#l00037">tmau::control::CliOptions::simulation</a> и <a class="el" href="_simulation_8h_source.html#l00026">tmau::control::SimulationConfig::steps</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00024">tmau::control::SimulationConfig::controller</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_pid_regulator_8h_source.html#l00018">tmau::control::PidConfig::gains</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_simulation_8h_source.html#l00022">tmau::control::SimulationConfig::plant</a>, <a class="el" href="_pid_regulator_8h_source.html#l00019">tmau::control::PidConfig::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00023">tmau::control::PlantDefaults::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00025">tmau::control::SimulationConfig::setpoint</a> и <a class="el" href="_command_line_8h_source.html#l00037">tmau::control::CliOptions::simulation</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00111">main()</a>.</p>
 
 </div>
 </div>
@@ -569,9 +573,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00276">276</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00394">394</a></p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00111">main()</a>.</p>
 
 </div>
 </div>
@@ -607,8 +611,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_metrics_8h_source.html#l00038">tmau::control::QualityMetrics::finalOutput</a>, <a class="el" href="_metrics_8h_source.html#l00034">tmau::control::QualityMetrics::iae</a>, <a class="el" href="_metrics_8h_source.html#l00035">tmau::control::QualityMetrics::ise</a>, <a class="el" href="_metrics_8h_source.html#l00036">tmau::control::QualityMetrics::maxAbsControl</a>, <a class="el" href="_metrics_8h_source.html#l00030">tmau::control::QualityMetrics::overshootPercent</a>, <a class="el" href="_metrics_8h_source.html#l00037">tmau::control::QualityMetrics::saturatedSteps</a>, <a class="el" href="_metrics_8h_source.html#l00032">tmau::control::QualityMetrics::settled</a>, <a class="el" href="_metrics_8h_source.html#l00031">tmau::control::QualityMetrics::settlingTime</a> и <a class="el" href="_metrics_8h_source.html#l00033">tmau::control::QualityMetrics::steadyStateError</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a>.</p>
-
 </div>
 </div>
 <a id="ad84eaf4b1fc7c878076e1ec5420fc815" name="ad84eaf4b1fc7c878076e1ec5420fc815"></a>
@@ -634,11 +636,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00308">308</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00426">426</a></p>
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_control_types_8h_source.html#l00048">tmau::control::PidGains::kd</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00023">tmau::control::PlantDefaults::setpoint</a> и <a class="el" href="_control_types_8h_source.html#l00064">toString()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00111">main()</a>.</p>
 
 </div>
 </div>
@@ -680,8 +682,6 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00036">tmau::control::SimulationResult::samples</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a>.</p>
-
 </div>
 </div>
 <a id="a418a1457a1e76b7bfa35e131d62c1d67" name="a418a1457a1e76b7bfa35e131d62c1d67"></a>
@@ -719,11 +719,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00330">330</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_command_line_8cpp_source.html">CommandLine.cpp</a> строка <a class="el" href="_command_line_8cpp_source.html#l00548">548</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00024">tmau::control::SimulationConfig::controller</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_simulation_8h_source.html#l00027">tmau::control::SimulationConfig::epsilon</a>, <a class="el" href="_control_types_8h_source.html#l00029">FixedSteps</a>, <a class="el" href="_pid_regulator_8h_source.html#l00018">tmau::control::PidConfig::gains</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_control_types_8h_source.html#l00048">tmau::control::PidGains::kd</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_pid_regulator_8h_source.html#l00020">tmau::control::PidConfig::limits</a>, <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>, <a class="el" href="_control_types_8h_source.html#l00056">tmau::control::ActuatorLimits::max</a>, <a class="el" href="_simulation_8h_source.html#l00029">tmau::control::SimulationConfig::maxSteps</a>, <a class="el" href="_control_types_8h_source.html#l00055">tmau::control::ActuatorLimits::min</a>, <a class="el" href="_simulation_8h_source.html#l00023">tmau::control::SimulationConfig::mode</a>, <a class="el" href="_control_types_8h_source.html#l00037">P</a>, <a class="el" href="_control_types_8h_source.html#l00038">PI</a>, <a class="el" href="_control_types_8h_source.html#l00039">PID</a>, <a class="el" href="_simulation_8h_source.html#l00022">tmau::control::SimulationConfig::plant</a>, <a class="el" href="_pid_regulator_8h_source.html#l00019">tmau::control::PidConfig::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00023">tmau::control::PlantDefaults::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00025">tmau::control::SimulationConfig::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00028">tmau::control::SimulationConfig::settleHold</a> и <a class="el" href="_simulation_8h_source.html#l00026">tmau::control::SimulationConfig::steps</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00024">tmau::control::SimulationConfig::controller</a>, <a class="el" href="_plant_factory_8cpp_source.html#l00012">defaultsFor()</a>, <a class="el" href="_simulation_8h_source.html#l00027">tmau::control::SimulationConfig::epsilon</a>, <a class="el" href="_control_types_8h_source.html#l00029">FixedSteps</a>, <a class="el" href="_pid_regulator_8h_source.html#l00018">tmau::control::PidConfig::gains</a>, <a class="el" href="_plant_factory_8h_source.html#l00022">tmau::control::PlantDefaults::gains</a>, <a class="el" href="_control_types_8h_source.html#l00048">tmau::control::PidGains::kd</a>, <a class="el" href="_control_types_8h_source.html#l00047">tmau::control::PidGains::ki</a>, <a class="el" href="_control_types_8h_source.html#l00046">tmau::control::PidGains::kp</a>, <a class="el" href="_pid_regulator_8h_source.html#l00020">tmau::control::PidConfig::limits</a>, <a class="el" href="_control_types_8h_source.html#l00056">tmau::control::ActuatorLimits::max</a>, <a class="el" href="_simulation_8h_source.html#l00029">tmau::control::SimulationConfig::maxSteps</a>, <a class="el" href="_control_types_8h_source.html#l00055">tmau::control::ActuatorLimits::min</a>, <a class="el" href="_simulation_8h_source.html#l00023">tmau::control::SimulationConfig::mode</a>, <a class="el" href="_simulation_8h_source.html#l00022">tmau::control::SimulationConfig::plant</a>, <a class="el" href="_pid_regulator_8h_source.html#l00019">tmau::control::PidConfig::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00024">tmau::control::PlantDefaults::sampleTime</a>, <a class="el" href="_plant_factory_8h_source.html#l00023">tmau::control::PlantDefaults::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00025">tmau::control::SimulationConfig::setpoint</a>, <a class="el" href="_simulation_8h_source.html#l00028">tmau::control::SimulationConfig::settleHold</a> и <a class="el" href="_simulation_8h_source.html#l00026">tmau::control::SimulationConfig::steps</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00111">main()</a>.</p>
 
 </div>
 </div>
@@ -801,7 +801,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 
 <p class="reference">Перекрестные ссылки <a class="el" href="_control_types_8h_source.html#l00022">FirstOrderOde</a>, <a class="el" href="_control_types_8h_source.html#l00021">Friction</a> и <a class="el" href="_control_types_8h_source.html#l00020">LinearSecondOrder</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="_command_line_8cpp_source.html#l00308">printPlantList()</a> и <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_command_line_8cpp_source.html#l00426">printPlantList()</a> и <a class="el" href="_demo_runner_8cpp_source.html#l00197">tmau::control::DemoRunner::run()</a>.</p>
 
 </div>
 </div>
@@ -872,16 +872,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 </dl>
 <dl class="exception"><dt>Исключения</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::runtime_error</td><td>Если файл не удалось открыть. </td></tr>
+    <tr><td class="paramname">CsvError</td><td>Если файл не удалось открыть. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00047">47</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00046">46</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_metrics_8h_source.html#l00021">tmau::control::Sample::control</a>, <a class="el" href="_metrics_8h_source.html#l00022">tmau::control::Sample::error</a>, <a class="el" href="_csv_exporter_8cpp_source.html#l00041">formatCsvNumber()</a>, <a class="el" href="_metrics_8h_source.html#l00017">tmau::control::Sample::index</a>, <a class="el" href="_metrics_8h_source.html#l00020">tmau::control::Sample::output</a>, <a class="el" href="_simulation_8h_source.html#l00036">tmau::control::SimulationResult::samples</a>, <a class="el" href="_metrics_8h_source.html#l00023">tmau::control::Sample::saturated</a>, <a class="el" href="_metrics_8h_source.html#l00019">tmau::control::Sample::setpoint</a> и <a class="el" href="_metrics_8h_source.html#l00018">tmau::control::Sample::time</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="_metrics_8h_source.html#l00021">tmau::control::Sample::control</a>, <a class="el" href="_metrics_8h_source.html#l00022">tmau::control::Sample::error</a>, <a class="el" href="_csv_exporter_8cpp_source.html#l00040">formatCsvNumber()</a>, <a class="el" href="_metrics_8h_source.html#l00017">tmau::control::Sample::index</a>, <a class="el" href="_metrics_8h_source.html#l00020">tmau::control::Sample::output</a>, <a class="el" href="_simulation_8h_source.html#l00036">tmau::control::SimulationResult::samples</a>, <a class="el" href="_metrics_8h_source.html#l00023">tmau::control::Sample::saturated</a>, <a class="el" href="_metrics_8h_source.html#l00019">tmau::control::Sample::setpoint</a> и <a class="el" href="_metrics_8h_source.html#l00018">tmau::control::Sample::time</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00055">main()</a> и <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00197">tmau::control::DemoRunner::run()</a>.</p>
 
 </div>
 </div>
@@ -914,16 +914,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacetmau_
 </dl>
 <dl class="exception"><dt>Исключения</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::runtime_error</td><td>Если файл не удалось открыть. </td></tr>
+    <tr><td class="paramname">CsvError</td><td>Если файл не удалось открыть. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00070">70</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_csv_exporter_8cpp_source.html">CsvExporter.cpp</a> строка <a class="el" href="_csv_exporter_8cpp_source.html#l00069">69</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_csv_exporter_8cpp_source.html#l00041">formatCsvNumber()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="_csv_exporter_8cpp_source.html#l00040">formatCsvNumber()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00192">tmau::control::DemoRunner::run()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_demo_runner_8cpp_source.html#l00197">tmau::control::DemoRunner::run()</a>.</p>
 
 </div>
 </div>

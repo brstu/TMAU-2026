@@ -62,8 +62,7 @@ std::string LinearPlant::description() const {
 }
 
 std::pair<double, double> LinearPlant::poles() const {
-    const double discriminant = a1_ * a1_ + 4.0 * a2_;
-    if (discriminant >= 0.0) {
+    if (const double discriminant = a1_ * a1_ + 4.0 * a2_; discriminant >= 0.0) {
         const double root = std::sqrt(discriminant);
         return {0.5 * (a1_ + root), 0.5 * (a1_ - root)};
     }
