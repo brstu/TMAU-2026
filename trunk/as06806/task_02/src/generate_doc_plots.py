@@ -124,19 +124,19 @@ def save_z_plane_plot(doc_dir):
 
     ax.annotate("z1=0.865", xy=(0.865, 0.0), xytext=(0.94, 0.25),
                 fontsize=8.5, color="#0f766e",
-                arrowprops=dict(arrowstyle="->", color="#0f766e", lw=0.9))
+                arrowprops={"arrowstyle": "->", "color": "#0f766e", "lw": 0.9})
     ax.annotate("z2,3=-0.182+-0.287j", xy=(-0.182, 0.287), xytext=(-0.82, 0.56),
                 fontsize=8.5, color="#0f766e",
-                arrowprops=dict(arrowstyle="->", color="#0f766e", lw=0.9))
+                arrowprops={"arrowstyle": "->", "color": "#0f766e", "lw": 0.9})
     ax.annotate("z=0.80 (3.3)", xy=(0.80, 0.0), xytext=(0.56, -0.32),
                 fontsize=8.5, color="#2563eb",
-                arrowprops=dict(arrowstyle="->", color="#2563eb", lw=0.9))
+                arrowprops={"arrowstyle": "->", "color": "#2563eb", "lw": 0.9})
     ax.annotate("z=-0.60 (1.1)", xy=(-0.60, 0.0), xytext=(-1.12, -0.34),
                 fontsize=8.5, color="#b45309",
-                arrowprops=dict(arrowstyle="->", color="#d97706", lw=0.9))
+                arrowprops={"arrowstyle": "->", "color": "#d97706", "lw": 0.9})
     ax.annotate("|z|max=1.274\n(вне круга)", xy=(1.274, 0.0), xytext=(1.02, -0.45),
                 fontsize=8.5, color="#dc2626", fontweight="bold",
-                arrowprops=dict(arrowstyle="->", color="#dc2626", lw=1.0))
+                arrowprops={"arrowstyle": "->", "color": "#dc2626", "lw": 1.0})
 
     ax.set_xlim(-1.45, 1.55)
     ax.set_ylim(-1.35, 1.35)

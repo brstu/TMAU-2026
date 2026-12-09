@@ -7,9 +7,70 @@
 
 #include "LinearModel19.h"
 
-std::vector<std::complex<double>> StabilityAnalyzer::polynomialRoots(const std::vector<double>& c) {
-    using Complex = std::complex<double>;
+namespace {
 
+using Complex = std::complex<double>;
+
+Complex evaluateMonicPolynomial(const std::vector<double>& reduced, const Complex& z) {
+    Complex result(1.0, 0.0);
+    for (const double coeff : reduced) {
+        result = result * z + coeff;
+    }
+    return result;
+}
+
+Complex durandKernerDenominator(const std::vector<Complex>& active, std::size_t idx) {
+    Complex denom(1.0, 0.0);
+    for (std::size_t j = 0; j < active.size(); ++j) {
+        if (idx != j) {
+            denom *= (active[idx] - active[j]);
+        }
+    }
+    if (std::abs(denom) < 1e-30) {
+        return Complex(1e-30, 1e-30);
+    }
+    return denom;
+}
+
+std::vector<Complex> solveDurandKerner(const std::vector<double>& reduced) {
+    const std::size_t deg = reduced.size();
+    std::vector<Complex> active(deg);
+    const Complex seed(0.4, 0.9);
+    Complex power(1.0, 0.0);
+    for (std::size_t i = 0; i < deg; ++i) {
+        active[i] = power;
+        power *= seed;
+    }
+
+    for (int iter = 0; iter < 2000; ++iter) {
+        double maxShift = 0.0;
+        for (std::size_t i = 0; i < deg; ++i) {
+            const Complex denom = durandKernerDenominator(active, i);
+            const Complex shift = evaluateMonicPolynomial(reduced, active[i]) / denom;
+            active[i] -= shift;
+            maxShift = std::max(maxShift, std::abs(shift));
+        }
+        if (maxShift < 1e-14) {
+            break;
+        }
+    }
+    return active;
+}
+
+std::string sanitizeSingleLine(const std::string& text) {
+    std::string clean;
+    clean.reserve(text.size());
+    for (const unsigned char ch : text) {
+        if (ch >= 0x20U && ch != 0x7FU) {
+            clean.push_back(static_cast<char>(ch));
+        }
+    }
+    return clean;
+}
+
+}  // namespace
+
+std::vector<std::complex<double>> StabilityAnalyzer::polynomialRoots(const std::vector<double>& c) {
     if (c.empty()) {
         return {};
     }
@@ -23,47 +84,10 @@ std::vector<std::complex<double>> StabilityAnalyzer::polynomialRoots(const std::
         reduced.pop_back();
     }
 
-    const std::size_t deg = reduced.size();
-    if (deg == 1) {
+    if (const std::size_t deg = reduced.size(); deg == 1) {
         roots.emplace_back(-reduced[0], 0.0);
     } else if (deg > 1) {
-        auto evaluate = [&](const Complex& z) {
-            Complex result(1.0, 0.0);
-            for (double coeff : reduced) {
-                result = result * z + coeff;
-            }
-            return result;
-        };
-
-        std::vector<Complex> active(deg);
-        const Complex seed(0.4, 0.9);
-        Complex power(1.0, 0.0);
-        for (std::size_t i = 0; i < deg; ++i) {
-            active[i] = power;
-            power *= seed;
-        }
-
-        for (int iter = 0; iter < 2000; ++iter) {
-            double maxShift = 0.0;
-            for (std::size_t i = 0; i < deg; ++i) {
-                Complex denom(1.0, 0.0);
-                for (std::size_t j = 0; j < deg; ++j) {
-                    if (i != j) {
-                        denom *= (active[i] - active[j]);
-                    }
-                }
-                if (std::abs(denom) < 1e-30) {
-                    denom = Complex(1e-30, 1e-30);
-                }
-                const Complex shift = evaluate(active[i]) / denom;
-                active[i] -= shift;
-                maxShift = std::max(maxShift, std::abs(shift));
-            }
-            if (maxShift < 1e-14) {
-                break;
-            }
-        }
-
+        const std::vector<Complex> active = solveDurandKerner(reduced);
         roots.insert(roots.end(), active.begin(), active.end());
     }
 
@@ -111,8 +135,8 @@ StabilityReport StabilityAnalyzer::analyze(const Model& model) {
     report.spectralRadius = maxModulus;
 
     if (const auto* m19 = dynamic_cast<const LinearModel19*>(&model)) {
-        const bool juryOk = juryStableCubic(-m19->a1(), -m19->a2(), -m19->a3());
-        if (juryOk && maxModulus < 1.0 - kBoundaryEps) {
+        if (const bool juryOk = juryStableCubic(-m19->a1(), -m19->a2(), -m19->a3());
+            juryOk && maxModulus < 1.0 - kBoundaryEps) {
             report.status = StabilityStatus::Stable;
             report.summary = "Система устойчива (критерий Джури выполнен, все корни внутри |z| < 1).";
         } else if (std::fabs(maxModulus - 1.0) <= 1e-5) {
@@ -144,16 +168,19 @@ std::string StabilityAnalyzer::formatWarning(const StabilityReport& report, cons
         return "";
     }
 
+    const std::string safeName = sanitizeSingleLine(modelName);
+    const std::string safeEquation = sanitizeSingleLine(report.equation);
+
     std::ostringstream out;
     out << std::fixed << std::setprecision(6);
 
     if (report.status == StabilityStatus::Marginal) {
-        out << "ПРЕДУПРЕЖДЕНИЕ: " << modelName << " находится на границе устойчивости (|z| = 1).\n";
+        out << "ПРЕДУПРЕЖДЕНИЕ: " << safeName << " находится на границе устойчивости (|z| = 1).\n";
     } else {
-        out << "ПРЕДУПРЕЖДЕНИЕ: " << modelName << " неустойчива — процесс будет расходиться!\n";
+        out << "ПРЕДУПРЕЖДЕНИЕ: " << safeName << " неустойчива — процесс будет расходиться!\n";
     }
 
-    out << "  Характеристическое уравнение: " << report.equation << "\n"
+    out << "  Характеристическое уравнение: " << safeEquation << "\n"
         << "  Спектральный радиус |z|max = " << report.spectralRadius
         << " (критерий устойчивости: |z| < 1).";
 

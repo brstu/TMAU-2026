@@ -14,6 +14,12 @@ private:
 
     bool readDouble(const std::string& prompt, double& value);
     bool readInt(const std::string& prompt, int& value);
+    std::unique_ptr<Model> configureModel19();
+    std::unique_ptr<Model> configureModel21();
+    std::unique_ptr<Model> configureModel33();
+    std::unique_ptr<Model> configureModel11();
+    std::unique_ptr<Model> configureModel22();
+    std::unique_ptr<Model> configureModel23();
     std::unique_ptr<Model> selectAndConfigureModel();
     bool selectSignal(SignalType& type, double& amplitude);
     bool confirmUnstableRun();

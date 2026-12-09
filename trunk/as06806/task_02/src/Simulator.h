@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iosfwd>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -8,6 +9,12 @@
 #include "SignalGenerator.h"
 
 constexpr double kDivergenceLimit = 1e9;
+
+class SimulationDivergenceError : public std::runtime_error {
+public:
+    explicit SimulationDivergenceError(const std::string& message)
+        : std::runtime_error(message) {}
+};
 
 struct SimulationPoint {
     int step;

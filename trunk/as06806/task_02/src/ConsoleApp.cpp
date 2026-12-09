@@ -14,6 +14,21 @@
 #include "Simulator.h"
 #include "StabilityAnalyzer.h"
 
+namespace {
+
+std::string sanitizeForConsole(const std::string& text) {
+    std::string clean;
+    clean.reserve(text.size());
+    for (const unsigned char ch : text) {
+        if (ch >= 0x20U && ch != 0x7FU) {
+            clean.push_back(static_cast<char>(ch));
+        }
+    }
+    return clean;
+}
+
+}  // namespace
+
 ConsoleApp::ConsoleApp(std::istream& in, std::ostream& out)
     : in_(in),
       out_(out) {
@@ -37,6 +52,100 @@ bool ConsoleApp::readInt(const std::string& prompt, int& value) {
     return true;
 }
 
+std::unique_ptr<Model> ConsoleApp::configureModel19() {
+    double a1 = 0.0;
+    double a2 = 0.0;
+    double a3 = 0.0;
+    double b1 = 0.0;
+    out_ << "\nНастройка модели 1.9\n";
+    if (!readDouble("Введите коэффициент a1: ", a1) ||
+        !readDouble("Введите коэффициент a2: ", a2) ||
+        !readDouble("Введите коэффициент a3: ", a3) ||
+        !readDouble("Введите коэффициент b1: ", b1)) {
+        return nullptr;
+    }
+    return std::make_unique<LinearModel19>(a1, a2, a3, b1);
+}
+
+std::unique_ptr<Model> ConsoleApp::configureModel21() {
+    double a = 0.0;
+    double b = 0.0;
+    double c = 0.0;
+    double d = 0.0;
+    out_ << "\nНастройка модели 2.1\n";
+    if (!readDouble("Введите коэффициент a: ", a) ||
+        !readDouble("Введите коэффициент b: ", b) ||
+        !readDouble("Введите коэффициент c: ", c) ||
+        !readDouble("Введите коэффициент d: ", d)) {
+        return nullptr;
+    }
+    return std::make_unique<NonlinearModel21>(a, b, c, d);
+}
+
+std::unique_ptr<Model> ConsoleApp::configureModel33() {
+    double a = 0.0;
+    double b = 0.0;
+    double dt = 0.0;
+    out_ << "\nНастройка модели 3.3\n";
+    if (!readDouble("Введите коэффициент a: ", a) ||
+        !readDouble("Введите коэффициент b: ", b) ||
+        !readDouble("Введите шаг времени deltaT: ", dt)) {
+        return nullptr;
+    }
+    if (dt <= 0.0) {
+        out_ << "Ошибка: шаг времени должен быть больше нуля.\n";
+        return nullptr;
+    }
+    return std::make_unique<ODEModel33>(a, b, dt);
+}
+
+std::unique_ptr<Model> ConsoleApp::configureModel11() {
+    double a = 0.0;
+    double b = 0.0;
+    out_ << "\nНастройка модели 1.1\n";
+    if (!readDouble("Введите коэффициент a: ", a) ||
+        !readDouble("Введите коэффициент b: ", b)) {
+        return nullptr;
+    }
+    return std::make_unique<LinearModel11>(a, b);
+}
+
+std::unique_ptr<Model> ConsoleApp::configureModel22() {
+    double a = 0.0;
+    double b = 0.0;
+    double uMin = 0.0;
+    double uMax = 0.0;
+    out_ << "\nНастройка модели 2.2 (насыщение)\n";
+    if (!readDouble("Введите коэффициент a: ", a) ||
+        !readDouble("Введите коэффициент b: ", b) ||
+        !readDouble("Введите порог Umin: ", uMin) ||
+        !readDouble("Введите порог Umax: ", uMax)) {
+        return nullptr;
+    }
+    if (uMin > uMax) {
+        out_ << "Ошибка: Umin не может превышать Umax.\n";
+        return nullptr;
+    }
+    return std::make_unique<NonlinearModel22>(a, b, uMin, uMax);
+}
+
+std::unique_ptr<Model> ConsoleApp::configureModel23() {
+    double a = 0.0;
+    double b = 0.0;
+    double delta = 0.0;
+    out_ << "\nНастройка модели 2.3 (зона нечувствительности)\n";
+    if (!readDouble("Введите коэффициент a: ", a) ||
+        !readDouble("Введите коэффициент b: ", b) ||
+        !readDouble("Введите порог delta: ", delta)) {
+        return nullptr;
+    }
+    if (delta < 0.0) {
+        out_ << "Ошибка: delta не может быть отрицательной.\n";
+        return nullptr;
+    }
+    return std::make_unique<NonlinearModel23>(a, b, delta);
+}
+
 std::unique_ptr<Model> ConsoleApp::selectAndConfigureModel() {
     out_ << "\nВыберите модель:\n"
          << "1 - Модель 1.9 (линейная, вариант 9)\n"
@@ -53,80 +162,18 @@ std::unique_ptr<Model> ConsoleApp::selectAndConfigureModel() {
     }
 
     switch (choice) {
-    case 1: {
-        double a1 = 0.0, a2 = 0.0, a3 = 0.0, b1 = 0.0;
-        out_ << "\nНастройка модели 1.9\n";
-        if (!readDouble("Введите коэффициент a1: ", a1) ||
-            !readDouble("Введите коэффициент a2: ", a2) ||
-            !readDouble("Введите коэффициент a3: ", a3) ||
-            !readDouble("Введите коэффициент b1: ", b1)) {
-            return nullptr;
-        }
-        return std::make_unique<LinearModel19>(a1, a2, a3, b1);
-    }
-    case 2: {
-        double a = 0.0, b = 0.0, c = 0.0, d = 0.0;
-        out_ << "\nНастройка модели 2.1\n";
-        if (!readDouble("Введите коэффициент a: ", a) ||
-            !readDouble("Введите коэффициент b: ", b) ||
-            !readDouble("Введите коэффициент c: ", c) ||
-            !readDouble("Введите коэффициент d: ", d)) {
-            return nullptr;
-        }
-        return std::make_unique<NonlinearModel21>(a, b, c, d);
-    }
-    case 3: {
-        double a = 0.0, b = 0.0, dt = 0.0;
-        out_ << "\nНастройка модели 3.3\n";
-        if (!readDouble("Введите коэффициент a: ", a) ||
-            !readDouble("Введите коэффициент b: ", b) ||
-            !readDouble("Введите шаг времени deltaT: ", dt)) {
-            return nullptr;
-        }
-        if (dt <= 0.0) {
-            out_ << "Ошибка: шаг времени должен быть больше нуля.\n";
-            return nullptr;
-        }
-        return std::make_unique<ODEModel33>(a, b, dt);
-    }
-    case 4: {
-        double a = 0.0, b = 0.0;
-        out_ << "\nНастройка модели 1.1\n";
-        if (!readDouble("Введите коэффициент a: ", a) ||
-            !readDouble("Введите коэффициент b: ", b)) {
-            return nullptr;
-        }
-        return std::make_unique<LinearModel11>(a, b);
-    }
-    case 5: {
-        double a = 0.0, b = 0.0, uMin = 0.0, uMax = 0.0;
-        out_ << "\nНастройка модели 2.2 (насыщение)\n";
-        if (!readDouble("Введите коэффициент a: ", a) ||
-            !readDouble("Введите коэффициент b: ", b) ||
-            !readDouble("Введите порог Umin: ", uMin) ||
-            !readDouble("Введите порог Umax: ", uMax)) {
-            return nullptr;
-        }
-        if (uMin > uMax) {
-            out_ << "Ошибка: Umin не может превышать Umax.\n";
-            return nullptr;
-        }
-        return std::make_unique<NonlinearModel22>(a, b, uMin, uMax);
-    }
-    case 6: {
-        double a = 0.0, b = 0.0, delta = 0.0;
-        out_ << "\nНастройка модели 2.3 (зона нечувствительности)\n";
-        if (!readDouble("Введите коэффициент a: ", a) ||
-            !readDouble("Введите коэффициент b: ", b) ||
-            !readDouble("Введите порог delta: ", delta)) {
-            return nullptr;
-        }
-        if (delta < 0.0) {
-            out_ << "Ошибка: delta не может быть отрицательной.\n";
-            return nullptr;
-        }
-        return std::make_unique<NonlinearModel23>(a, b, delta);
-    }
+    case 1:
+        return configureModel19();
+    case 2:
+        return configureModel21();
+    case 3:
+        return configureModel33();
+    case 4:
+        return configureModel11();
+    case 5:
+        return configureModel22();
+    case 6:
+        return configureModel23();
     default:
         return nullptr;
     }
@@ -145,11 +192,7 @@ bool ConsoleApp::selectSignal(SignalType& type, double& amplitude) {
     }
 
     type = static_cast<SignalType>(choice);
-    if (!readDouble("Введите амплитуду сигнала (например, 1): ", amplitude)) {
-        return false;
-    }
-
-    return true;
+    return readDouble("Введите амплитуду сигнала (например, 1): ", amplitude);
 }
 
 bool ConsoleApp::confirmUnstableRun() {
@@ -173,15 +216,14 @@ int ConsoleApp::run(const std::string& csvPath) {
         return 1;
     }
 
-    const StabilityReport stability = StabilityAnalyzer::analyze(*model);
-    if (stability.requiresWarning()) {
+    if (const StabilityReport stability = StabilityAnalyzer::analyze(*model); stability.requiresWarning()) {
         out_ << "\n" << StabilityAnalyzer::formatWarning(stability, model->name()) << "\n";
         if (!confirmUnstableRun()) {
             out_ << "Моделирование отменено пользователем.\n";
             return 0;
         }
     } else if (model->isLinear()) {
-        out_ << "\nАнализ устойчивости: " << stability.summary << "\n";
+        out_ << "\nАнализ устойчивости: " << sanitizeForConsole(stability.summary) << "\n";
     }
 
     SignalType signalType = SignalType::Step;
@@ -194,12 +236,15 @@ int ConsoleApp::run(const std::string& csvPath) {
     std::vector<SimulationPoint> points;
     try {
         points = Simulator::run(*model, source, n);
-    } catch (const std::exception& ex) {
-        out_ << "Ошибка: " << ex.what() << " Измените коэффициенты модели.\n";
+    } catch (const SimulationDivergenceError& ex) {
+        out_ << "Ошибка: " << sanitizeForConsole(ex.what()) << " Измените коэффициенты модели.\n";
+        return 1;
+    } catch (const std::invalid_argument& ex) {
+        out_ << "Ошибка: " << sanitizeForConsole(ex.what()) << "\n";
         return 1;
     }
 
-    out_ << "\nМодель: " << model->name() << "\n\n"
+    out_ << "\nМодель: " << sanitizeForConsole(model->name()) << "\n\n"
          << std::setw(13) << "Шаг"
          << std::setw(15) << "u(tau)"
          << std::setw(15) << "y(tau+1)" << '\n'
@@ -215,16 +260,16 @@ int ConsoleApp::run(const std::string& csvPath) {
     if (!csvPath.empty()) {
         std::ofstream csv(csvPath, std::ios::out | std::ios::trunc);
         if (!csv.is_open()) {
-            out_ << "Ошибка: не удалось создать файл " << csvPath << ".\n";
+            out_ << "Ошибка: не удалось создать файл " << sanitizeForConsole(csvPath) << ".\n";
             return 1;
         }
         Simulator::writeCsv(csv, points, model->csvName(), source.csvName());
         csv.close();
         if (!csv) {
-            out_ << "Ошибка при записи результатов в " << csvPath << ".\n";
+            out_ << "Ошибка при записи результатов в " << sanitizeForConsole(csvPath) << ".\n";
             return 1;
         }
-        out_ << "\nРезультаты сохранены в " << csvPath << "\n";
+        out_ << "\nРезультаты сохранены в " << sanitizeForConsole(csvPath) << "\n";
     }
 
     return 0;
