@@ -1,0 +1,227 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 2): Исходный файл src/PlantModels.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 2)<span id="projectnumber">&#160;as06812</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.2, 2.4, 3.6)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_plant_models_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">PlantModels.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_plant_models_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="_plant_8h.html">Plant.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;queue&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="class_model12_plant.html">   17</a></span><span class="keyword">class </span><a class="code hl_function" href="class_model12_plant.html#a93916a27f45bf3a511a10a527506f506">Model12Plant</a> : <span class="keyword">public</span> <a class="code hl_class" href="class_i_plant.html">IPlant</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_function" href="class_model12_plant.html#a93916a27f45bf3a511a10a527506f506">Model12Plant</a>(<span class="keywordtype">double</span> aVal, <span class="keywordtype">double</span> bVal, <span class="keywordtype">int</span> kVal);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model12_plant.html#a9abf8c9b18773e25ab918c32f93f5e8d">processStep</a>(<span class="keywordtype">double</span> u) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model12_plant.html#a08ba592c03f51f15f98b883b490cee03">getState</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_model12_plant.html#af2422ca877bee8f34c62af51e16716c8">resetState</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    std::string <a class="code hl_function" href="class_model12_plant.html#aef34c7bdfaa516fd8ebe58c5cf80ee73">getName</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    std::string <a class="code hl_function" href="class_model12_plant.html#aca093e29aede7fa5bd36f5342e5a36a7">getEquation</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="class_model12_plant.html#a8984e300cb490a55a456c12c224948d3">   35</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model12_plant.html#a8984e300cb490a55a456c12c224948d3">a</a>; </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="class_model12_plant.html#a2eb012bde25299c32f291a22880b08dc">   36</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model12_plant.html#a2eb012bde25299c32f291a22880b08dc">b</a>; </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_model12_plant.html#a3b25c0f0021e4dff76f3963481355eef">   37</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_model12_plant.html#a3b25c0f0021e4dff76f3963481355eef">k</a>; </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="class_model12_plant.html#afa0c0470857b0015c966f5cfa987feae">   38</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model12_plant.html#afa0c0470857b0015c966f5cfa987feae">y</a> = 0.0; </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="class_model12_plant.html#a9e80a1517c22b280a8909e427863d94e">   39</a></span>    std::queue&lt;double&gt; <a class="code hl_variable" href="class_model12_plant.html#a9e80a1517c22b280a8909e427863d94e">uHistory</a>; </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>};</div>
+</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="class_model24_plant.html">   46</a></span><span class="keyword">class </span><a class="code hl_function" href="class_model24_plant.html#ae198723775a27dd975eea447fb16ece1">Model24Plant</a> : <span class="keyword">public</span> <a class="code hl_class" href="class_i_plant.html">IPlant</a></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>{</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_function" href="class_model24_plant.html#ae198723775a27dd975eea447fb16ece1">Model24Plant</a>(<span class="keywordtype">double</span> aVal, <span class="keywordtype">double</span> bVal);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model24_plant.html#a9e243ae6fc94ab4a86fd5e5c3d1b73d8">processStep</a>(<span class="keywordtype">double</span> u) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model24_plant.html#a93789b520d241c10dcb002199b636709">getState</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_model24_plant.html#a0ef4da57b2ab1ec91b71e6eeec3d81a3">resetState</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    std::string <a class="code hl_function" href="class_model24_plant.html#a80d254db9855c87e3e5d0aa8eff36203">getName</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    std::string <a class="code hl_function" href="class_model24_plant.html#a9aa96c1cabf3d892bc78a7d5a9face10">getEquation</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="class_model24_plant.html#af54ab863134e5da5dcc005d598968ab8">   63</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model24_plant.html#af54ab863134e5da5dcc005d598968ab8">a</a>; </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="class_model24_plant.html#ac7e51977404ea4b763aaeb780db1a6d6">   64</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model24_plant.html#ac7e51977404ea4b763aaeb780db1a6d6">b</a>; </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="class_model24_plant.html#af510d1883fa3df4bc51a7794296192ae">   65</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model24_plant.html#af510d1883fa3df4bc51a7794296192ae">y</a> = 0.0; </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>};</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="foldopen" id="foldopen00072" data-start="{" data-end="};">
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="class_model36_plant.html">   72</a></span><span class="keyword">class </span><a class="code hl_function" href="class_model36_plant.html#adeb2550a9ced7b2bd144c35f313a6e03">Model36Plant</a> : <span class="keyword">public</span> <a class="code hl_class" href="class_i_plant.html">IPlant</a></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>{</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <a class="code hl_function" href="class_model36_plant.html#adeb2550a9ced7b2bd144c35f313a6e03">Model36Plant</a>(<span class="keywordtype">double</span> aVal, <span class="keywordtype">double</span> bVal, <span class="keywordtype">double</span> dtVal);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model36_plant.html#ac0f5de44e51ae89ba807b0c7370ceb11">processStep</a>(<span class="keywordtype">double</span> u) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model36_plant.html#a553bd0e055a6ee66339b371b39419700">getState</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_model36_plant.html#a891b63c067dd6982ea8f2c35a468fb25">resetState</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    std::string <a class="code hl_function" href="class_model36_plant.html#abd691388927bc5fbccb816825f179fdd">getName</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    std::string <a class="code hl_function" href="class_model36_plant.html#a9fcf8a6d3d6a9b324465d77b1a6f88d8">getEquation</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="class_model36_plant.html#a69032002d4ce6f5b018590fd217db371">   90</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model36_plant.html#a69032002d4ce6f5b018590fd217db371">a</a>; </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="class_model36_plant.html#ad3ff8f0dfca26cbbd72ed1453a2ae7d8">   91</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model36_plant.html#ad3ff8f0dfca26cbbd72ed1453a2ae7d8">b</a>; </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="class_model36_plant.html#a99e60b5735da07ef7ba20a772409b8a1">   92</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model36_plant.html#a99e60b5735da07ef7ba20a772409b8a1">dt</a>; </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="class_model36_plant.html#a5d4e1fec1b48f9da3b409f052b29fcde">   93</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="class_model36_plant.html#a5d4e1fec1b48f9da3b409f052b29fcde">y</a> = 0.0; </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>};</div>
+</div>
+<div class="ttc" id="a_plant_8h_html"><div class="ttname"><a href="_plant_8h.html">Plant.h</a></div><div class="ttdoc">Интерфейс объекта управления и фабрика моделей варианта 2.</div></div>
+<div class="ttc" id="aclass_i_plant_html"><div class="ttname"><a href="class_i_plant.html">IPlant</a></div><div class="ttdoc">Абстрактный интерфейс дискретного объекта с одним входом u и одним выходом y.</div><div class="ttdef"><b>Определения</b> <a href="_plant_8h_source.html#l00015">Plant.h:16</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a08ba592c03f51f15f98b883b490cee03"><div class="ttname"><a href="class_model12_plant.html#a08ba592c03f51f15f98b883b490cee03">Model12Plant::getState</a></div><div class="ttdeci">double getState() const override</div><div class="ttdoc">Возвращает текущее значение выхода объекта без выполнения шага.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00128">PlantModels.cpp:128</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a2eb012bde25299c32f291a22880b08dc"><div class="ttname"><a href="class_model12_plant.html#a2eb012bde25299c32f291a22880b08dc">Model12Plant::b</a></div><div class="ttdeci">double b</div><div class="ttdoc">Коэффициент при входе.</div><div class="ttdef"><b>Определения</b> <a href="#l00036">PlantModels.h:36</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a3b25c0f0021e4dff76f3963481355eef"><div class="ttname"><a href="class_model12_plant.html#a3b25c0f0021e4dff76f3963481355eef">Model12Plant::k</a></div><div class="ttdeci">int k</div><div class="ttdoc">Задержка управления в шагах.</div><div class="ttdef"><b>Определения</b> <a href="#l00037">PlantModels.h:37</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a8984e300cb490a55a456c12c224948d3"><div class="ttname"><a href="class_model12_plant.html#a8984e300cb490a55a456c12c224948d3">Model12Plant::a</a></div><div class="ttdeci">double a</div><div class="ttdoc">Коэффициент при состоянии.</div><div class="ttdef"><b>Определения</b> <a href="#l00035">PlantModels.h:35</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a93916a27f45bf3a511a10a527506f506"><div class="ttname"><a href="class_model12_plant.html#a93916a27f45bf3a511a10a527506f506">Model12Plant::Model12Plant</a></div><div class="ttdeci">Model12Plant(double aVal, double bVal, int kVal)</div><div class="ttdoc">Конструирует линейную модель с задержкой.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00013">PlantModels.cpp:13</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a9abf8c9b18773e25ab918c32f93f5e8d"><div class="ttname"><a href="class_model12_plant.html#a9abf8c9b18773e25ab918c32f93f5e8d">Model12Plant::processStep</a></div><div class="ttdeci">double processStep(double u) override</div><div class="ttdoc">Выполняет один шаг объекта при заданном управляющем воздействии.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00018">PlantModels.cpp:18</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a9e80a1517c22b280a8909e427863d94e"><div class="ttname"><a href="class_model12_plant.html#a9e80a1517c22b280a8909e427863d94e">Model12Plant::uHistory</a></div><div class="ttdeci">std::queue&lt; double &gt; uHistory</div><div class="ttdoc">Очередь прошлых воздействий для задержки.</div><div class="ttdef"><b>Определения</b> <a href="#l00039">PlantModels.h:39</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_aca093e29aede7fa5bd36f5342e5a36a7"><div class="ttname"><a href="class_model12_plant.html#aca093e29aede7fa5bd36f5342e5a36a7">Model12Plant::getEquation</a></div><div class="ttdeci">std::string getEquation() const override</div><div class="ttdoc">Возвращает уравнение объекта в текстовом виде.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00044">PlantModels.cpp:44</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_aef34c7bdfaa516fd8ebe58c5cf80ee73"><div class="ttname"><a href="class_model12_plant.html#aef34c7bdfaa516fd8ebe58c5cf80ee73">Model12Plant::getName</a></div><div class="ttdeci">std::string getName() const override</div><div class="ttdoc">Возвращает имя модели объекта.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00039">PlantModels.cpp:39</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_af2422ca877bee8f34c62af51e16716c8"><div class="ttname"><a href="class_model12_plant.html#af2422ca877bee8f34c62af51e16716c8">Model12Plant::resetState</a></div><div class="ttdeci">void resetState() override</div><div class="ttdoc">Сбрасывает внутреннее состояние объекта в нулевое.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00033">PlantModels.cpp:33</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_afa0c0470857b0015c966f5cfa987feae"><div class="ttname"><a href="class_model12_plant.html#afa0c0470857b0015c966f5cfa987feae">Model12Plant::y</a></div><div class="ttdeci">double y</div><div class="ttdoc">Текущее значение выхода.</div><div class="ttdef"><b>Определения</b> <a href="#l00038">PlantModels.h:38</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_a0ef4da57b2ab1ec91b71e6eeec3d81a3"><div class="ttname"><a href="class_model24_plant.html#a0ef4da57b2ab1ec91b71e6eeec3d81a3">Model24Plant::resetState</a></div><div class="ttdeci">void resetState() override</div><div class="ttdoc">Сбрасывает внутреннее состояние объекта в нулевое.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00064">PlantModels.cpp:64</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_a80d254db9855c87e3e5d0aa8eff36203"><div class="ttname"><a href="class_model24_plant.html#a80d254db9855c87e3e5d0aa8eff36203">Model24Plant::getName</a></div><div class="ttdeci">std::string getName() const override</div><div class="ttdoc">Возвращает имя модели объекта.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00069">PlantModels.cpp:69</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_a93789b520d241c10dcb002199b636709"><div class="ttname"><a href="class_model24_plant.html#a93789b520d241c10dcb002199b636709">Model24Plant::getState</a></div><div class="ttdeci">double getState() const override</div><div class="ttdoc">Возвращает текущее значение выхода объекта без выполнения шага.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00133">PlantModels.cpp:133</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_a9aa96c1cabf3d892bc78a7d5a9face10"><div class="ttname"><a href="class_model24_plant.html#a9aa96c1cabf3d892bc78a7d5a9face10">Model24Plant::getEquation</a></div><div class="ttdeci">std::string getEquation() const override</div><div class="ttdoc">Возвращает уравнение объекта в текстовом виде.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00074">PlantModels.cpp:74</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_a9e243ae6fc94ab4a86fd5e5c3d1b73d8"><div class="ttname"><a href="class_model24_plant.html#a9e243ae6fc94ab4a86fd5e5c3d1b73d8">Model24Plant::processStep</a></div><div class="ttdeci">double processStep(double u) override</div><div class="ttdoc">Выполняет один шаг объекта при заданном управляющем воздействии.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00057">PlantModels.cpp:57</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_ac7e51977404ea4b763aaeb780db1a6d6"><div class="ttname"><a href="class_model24_plant.html#ac7e51977404ea4b763aaeb780db1a6d6">Model24Plant::b</a></div><div class="ttdeci">double b</div><div class="ttdoc">Коэффициент при входе.</div><div class="ttdef"><b>Определения</b> <a href="#l00064">PlantModels.h:64</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_ae198723775a27dd975eea447fb16ece1"><div class="ttname"><a href="class_model24_plant.html#ae198723775a27dd975eea447fb16ece1">Model24Plant::Model24Plant</a></div><div class="ttdeci">Model24Plant(double aVal, double bVal)</div><div class="ttdoc">Конструирует нелинейную логарифмическую модель.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00052">PlantModels.cpp:52</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_af510d1883fa3df4bc51a7794296192ae"><div class="ttname"><a href="class_model24_plant.html#af510d1883fa3df4bc51a7794296192ae">Model24Plant::y</a></div><div class="ttdeci">double y</div><div class="ttdoc">Текущее значение выхода.</div><div class="ttdef"><b>Определения</b> <a href="#l00065">PlantModels.h:65</a></div></div>
+<div class="ttc" id="aclass_model24_plant_html_af54ab863134e5da5dcc005d598968ab8"><div class="ttname"><a href="class_model24_plant.html#af54ab863134e5da5dcc005d598968ab8">Model24Plant::a</a></div><div class="ttdeci">double a</div><div class="ttdoc">Коэффициент при состоянии.</div><div class="ttdef"><b>Определения</b> <a href="#l00063">PlantModels.h:63</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_a553bd0e055a6ee66339b371b39419700"><div class="ttname"><a href="class_model36_plant.html#a553bd0e055a6ee66339b371b39419700">Model36Plant::getState</a></div><div class="ttdeci">double getState() const override</div><div class="ttdoc">Возвращает текущее значение выхода объекта без выполнения шага.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00138">PlantModels.cpp:138</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_a5d4e1fec1b48f9da3b409f052b29fcde"><div class="ttname"><a href="class_model36_plant.html#a5d4e1fec1b48f9da3b409f052b29fcde">Model36Plant::y</a></div><div class="ttdeci">double y</div><div class="ttdoc">Текущее значение выхода.</div><div class="ttdef"><b>Определения</b> <a href="#l00093">PlantModels.h:93</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_a69032002d4ce6f5b018590fd217db371"><div class="ttname"><a href="class_model36_plant.html#a69032002d4ce6f5b018590fd217db371">Model36Plant::a</a></div><div class="ttdeci">double a</div><div class="ttdoc">Коэффициент при кубическом члене.</div><div class="ttdef"><b>Определения</b> <a href="#l00090">PlantModels.h:90</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_a891b63c067dd6982ea8f2c35a468fb25"><div class="ttname"><a href="class_model36_plant.html#a891b63c067dd6982ea8f2c35a468fb25">Model36Plant::resetState</a></div><div class="ttdeci">void resetState() override</div><div class="ttdoc">Сбрасывает внутреннее состояние объекта в нулевое.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00096">PlantModels.cpp:96</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_a99e60b5735da07ef7ba20a772409b8a1"><div class="ttname"><a href="class_model36_plant.html#a99e60b5735da07ef7ba20a772409b8a1">Model36Plant::dt</a></div><div class="ttdeci">double dt</div><div class="ttdoc">Шаг интегрирования метода Эйлера.</div><div class="ttdef"><b>Определения</b> <a href="#l00092">PlantModels.h:92</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_a9fcf8a6d3d6a9b324465d77b1a6f88d8"><div class="ttname"><a href="class_model36_plant.html#a9fcf8a6d3d6a9b324465d77b1a6f88d8">Model36Plant::getEquation</a></div><div class="ttdeci">std::string getEquation() const override</div><div class="ttdoc">Возвращает уравнение объекта в текстовом виде.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00106">PlantModels.cpp:106</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_abd691388927bc5fbccb816825f179fdd"><div class="ttname"><a href="class_model36_plant.html#abd691388927bc5fbccb816825f179fdd">Model36Plant::getName</a></div><div class="ttdeci">std::string getName() const override</div><div class="ttdoc">Возвращает имя модели объекта.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00101">PlantModels.cpp:101</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_ac0f5de44e51ae89ba807b0c7370ceb11"><div class="ttname"><a href="class_model36_plant.html#ac0f5de44e51ae89ba807b0c7370ceb11">Model36Plant::processStep</a></div><div class="ttdeci">double processStep(double u) override</div><div class="ttdoc">Выполняет один шаг объекта при заданном управляющем воздействии.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00088">PlantModels.cpp:88</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_ad3ff8f0dfca26cbbd72ed1453a2ae7d8"><div class="ttname"><a href="class_model36_plant.html#ad3ff8f0dfca26cbbd72ed1453a2ae7d8">Model36Plant::b</a></div><div class="ttdeci">double b</div><div class="ttdoc">Коэффициент при входе.</div><div class="ttdef"><b>Определения</b> <a href="#l00091">PlantModels.h:91</a></div></div>
+<div class="ttc" id="aclass_model36_plant_html_adeb2550a9ced7b2bd144c35f313a6e03"><div class="ttname"><a href="class_model36_plant.html#adeb2550a9ced7b2bd144c35f313a6e03">Model36Plant::Model36Plant</a></div><div class="ttdeci">Model36Plant(double aVal, double bVal, double dtVal)</div><div class="ttdoc">Конструирует дифференциальную модель с кубическим членом.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00083">PlantModels.cpp:83</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_plant_models_8h.html">PlantModels.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
