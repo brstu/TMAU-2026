@@ -8,6 +8,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <regex>
 
 using namespace std;
 
@@ -113,14 +114,17 @@ void LoopSimulator::printTable(const LoopResult& result) const
 
 bool LoopSimulator::exportCsv(const LoopResult& result, const std::string& filePath) const
 {
-    // Защита от path injection: разрешаем только безопасные символы
-    for (char c : filePath)
+    // Строгая валидация пути: только буквы, цифры, точка, подчёркивание, дефис, слэш
+    static const std::regex safePathPattern("^[a-zA-Z0-9_\\-./]+$");
+    if (!std::regex_match(filePath, safePathPattern))
     {
-        if (!std::isalnum(static_cast<unsigned char>(c)) &&
-            c != '.' && c != '_' && c != '-' && c != '/')
-        {
-            return false;
-        }
+        return false;
+    }
+
+    // Запрет на ".." (выход за пределы директории)
+    if (filePath.find("..") != std::string::npos)
+    {
+        return false;
     }
 
     ofstream out(filePath);
