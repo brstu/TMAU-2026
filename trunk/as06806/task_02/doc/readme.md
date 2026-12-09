@@ -1,22 +1,34 @@
 <p align="center">Министерство образования Республики Беларусь</p>
+
 <p align="center">Учреждение образования</p>
+
 <p align="center">«Брестский государственный технический университет»</p>
+
 <p align="center">Кафедра ИИТ</p>
 
 <br><br><br><br>
 
 <p align="center"><strong>ОТЧЁТ ПО ПРАКТИЧЕСКОЙ РАБОТЕ № 2</strong></p>
+
 <p align="center">Дисциплина: «Теория и моделирование автоматического управления»</p>
-<p align="center">Раздел: «Модульная верификация (Google Test / Google Mock), покрытие кода и анализ устойчивости»</p>
+
+<p align="center">Тема: «Модульная верификация (Google Test / Google Mock), покрытие кода и анализ устойчивости»</p>
 
 <br><br><br>
 
-<p align="right"><strong>Исполнитель:</strong> студент 3 курса, гр. АС-68, Жуков А. А.</p>
-<p align="right"><strong>Руководитель:</strong> Дворанинович Д. А.</p>
+<p align="right">Выполнил:</p>
+<p align="right">Студент 3 курса</p>
+<p align="right">Группы АС-68</p>
+<p align="right">Жуков А. А.</p>
+
+<br>
+
+<p align="right">Проверил:</p>
+<p align="right">Дворанинович Д. А.</p>
 
 <br><br><br>
 
-<p align="center">Брест — 2026</p>
+<p align="center">Брест 2026</p>
 
 ---
 
