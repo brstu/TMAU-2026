@@ -1,5 +1,5 @@
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.14...3.28)
 project(as06812_task_03 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
