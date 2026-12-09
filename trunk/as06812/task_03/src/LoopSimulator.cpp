@@ -113,9 +113,16 @@ void LoopSimulator::printTable(const LoopResult& result) const
 
 bool LoopSimulator::exportCsv(const LoopResult& result, const std::string& filePath) const
 {
-    if (filePath.find("..") != std::string::npos || filePath.find('/') == 0) {
-        return false;
+    // Защита от path injection: разрешаем только безопасные символы
+    for (char c : filePath)
+    {
+        if (!std::isalnum(static_cast<unsigned char>(c)) &&
+            c != '.' && c != '_' && c != '-' && c != '/')
+        {
+            return false;
+        }
     }
+
     ofstream out(filePath);
     if (!out)
     {
@@ -124,9 +131,8 @@ bool LoopSimulator::exportCsv(const LoopResult& result, const std::string& fileP
 
     out << "step,time,setpoint,output,error,control\n";
     out << fixed << setprecision(6);
-    for (size_t i = 0; i < result.records.size(); ++i)
+    for (const auto& record : result.records)
     {
-        const StepRecord& record = result.records[i];
         out << record.step << ","
             << record.time << ","
             << record.setpoint << ","

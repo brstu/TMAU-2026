@@ -10,9 +10,10 @@ import matplotlib.pyplot as plt
 CURVE_COLORS = ["#1f77b4", "#ff7f0e", "#9467bd", "#d62728"]
 FREE_RESPONSE_COLOR = "#2ca02c"
 TIME_LABEL = "Время t, с"
-
 Y_AXIS_LABEL = "Выход y(t)"
 U_AXIS_LABEL = "Управление u(t)"
+LEGEND_LOCATION = "lower right"
+SAVED_MESSAGE = "  сохранено: %s"
 
 def load_journal(path):
     journal = {"time": [], "setpoint": [], "output": [], "error": [], "control": []}
@@ -56,17 +57,17 @@ def plot_transients_of_plant(model, closed_paths, free_path, out_dir):
     axes[0].set_ylabel(Y_AXIS_LABEL)
     axes[0].set_title("Семейство переходных процессов, %s" % model)
     axes[0].grid(True, alpha=0.3)
-    axes[0].legend(fontsize=8, loc="lower right")
+    axes[0].legend(fontsize=8, loc=LEGEND_LOCATION)
     axes[1].set_ylabel(U_AXIS_LABEL)
     axes[1].set_xlabel(TIME_LABEL)
     axes[1].grid(True, alpha=0.3)
-    axes[1].legend(fontsize=8, loc="lower right")
+    axes[1].legend(fontsize=8, loc=LEGEND_LOCATION)
     figure.tight_layout()
 
     out_path = os.path.join(out_dir, "transient_%s.png" % model)
     figure.savefig(out_path, dpi=170, bbox_inches="tight")
     plt.close(figure)
-    print("  сохранено: %s" % out_path)
+    print(SAVED_MESSAGE % out_path)
 
 def plot_gain_tuning(doc_dir, out_dir):
     stages = [
@@ -96,17 +97,17 @@ def plot_gain_tuning(doc_dir, out_dir):
     axes[0].set_ylabel(Y_AXIS_LABEL)
     axes[0].set_title("Последовательная настройка: П -> ПИ -> ПИД")
     axes[0].grid(True, alpha=0.3)
-    axes[0].legend(fontsize=8, loc="lower right")
+    axes[0].legend(fontsize=8, loc=LEGEND_LOCATION)
     axes[1].set_ylabel(U_AXIS_LABEL)
     axes[1].set_xlabel(TIME_LABEL)
     axes[1].grid(True, alpha=0.3)
-    axes[1].legend(fontsize=8, loc="lower right")
+    axes[1].legend(fontsize=8, loc=LEGEND_LOCATION)
     figure.tight_layout()
 
     out_path = os.path.join(out_dir, "tuning_stages.png")
     figure.savefig(out_path, dpi=170, bbox_inches="tight")
     plt.close(figure)
-    print("  сохранено: %s" % out_path)
+    print(SAVED_MESSAGE % out_path)
 
 def plot_settling_run(doc_dir, out_dir):
     path = os.path.join(doc_dir, "mode_b.csv")
@@ -128,20 +129,20 @@ def plot_settling_run(doc_dir, out_dir):
     axes[0].set_ylabel(Y_AXIS_LABEL)
     axes[0].set_title("Режим Б: завершение прогона в зоне порога ошибки")
     axes[0].grid(True, alpha=0.3)
-    axes[0].legend(fontsize=8, loc="lower right")
+    axes[0].legend(fontsize=8, loc=LEGEND_LOCATION)
     axes[1].plot(journal["time"], journal["error"], color="#d62728", linewidth=1.6,
                  label="e(t)")
     axes[1].axhline(0.0, color="black", linewidth=0.8)
     axes[1].set_ylabel("Ошибка e(t)")
     axes[1].set_xlabel(TIME_LABEL)
     axes[1].grid(True, alpha=0.3)
-    axes[1].legend(fontsize=8, loc="lower right")
+    axes[1].legend(fontsize=8, loc=LEGEND_LOCATION)
     figure.tight_layout()
 
     out_path = os.path.join(out_dir, "mode_b.png")
     figure.savefig(out_path, dpi=170, bbox_inches="tight")
     plt.close(figure)
-    print("  сохранено: %s" % out_path)
+    print(SAVED_MESSAGE % out_path)
 
 def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -165,7 +166,6 @@ def main():
     plot_settling_run(doc_dir, out_dir)
     print("Готово.")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
