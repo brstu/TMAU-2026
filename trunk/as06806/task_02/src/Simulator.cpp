@@ -5,10 +5,11 @@
 #include <locale>
 #include <ostream>
 #include <stdexcept>
+#include <string_view>
 
 namespace {
 
-const char* resolveModelCsvLabel(const std::string& modelCsvName) {
+const char* resolveModelCsvLabel(std::string_view modelCsvName) {
     if (modelCsvName == "Model 1.9") {
         return "Model 1.9";
     }
@@ -30,7 +31,7 @@ const char* resolveModelCsvLabel(const std::string& modelCsvName) {
     return "CustomModel";
 }
 
-const char* resolveSignalCsvLabel(const std::string& signalCsvName) {
+const char* resolveSignalCsvLabel(std::string_view signalCsvName) {
     if (signalCsvName == "Step") {
         return "Step";
     }

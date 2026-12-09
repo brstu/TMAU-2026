@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iomanip>
 #include <stdexcept>
+#include <string_view>
 
 #include "LinearModel11.h"
 #include "LinearModel19.h"
@@ -16,7 +17,7 @@
 
 namespace {
 
-std::string sanitizeForConsole(const std::string& text) {
+std::string sanitizeForConsole(std::string_view text) {
     std::string clean;
     clean.reserve(text.size());
     for (const unsigned char ch : text) {
@@ -27,7 +28,7 @@ std::string sanitizeForConsole(const std::string& text) {
     return clean;
 }
 
-const char* resolveModelDisplayName(const std::string& rawName) {
+const char* resolveModelDisplayName(std::string_view rawName) {
     if (rawName == "Модель 1.9") {
         return "Модель 1.9";
     }
@@ -49,7 +50,7 @@ const char* resolveModelDisplayName(const std::string& rawName) {
     return "Модель объекта управления";
 }
 
-const char* resolveModelCsvName(const std::string& rawCsvName) {
+const char* resolveModelCsvName(std::string_view rawCsvName) {
     if (rawCsvName == "Model 1.9") {
         return "Model 1.9";
     }

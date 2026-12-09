@@ -4,6 +4,7 @@
 #include <cmath>
 #include <iomanip>
 #include <sstream>
+#include <string_view>
 
 #include "LinearModel19.h"
 
@@ -61,7 +62,7 @@ double normalizeZero(double value) {
     return std::fabs(value) < 1e-12 ? 0.0 : value;
 }
 
-const char* resolveModelLabel(const std::string& modelName) {
+const char* resolveModelLabel(std::string_view modelName) {
     if (modelName == "Модель 1.9") {
         return "Модель 1.9";
     }
