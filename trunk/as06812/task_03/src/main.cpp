@@ -164,37 +164,34 @@ int main()
         }
     }
 
+    // Прогон объекта без регулятора для сравнения на графике
     LoopResult openLoop = simulator.runOpenLoop(*plant, setpoint, result.stepsDone, sampleTime);
     simulator.exportCsv(openLoop, "doc/" + plant->getName() + "_openloop.csv");
 
-    cout << "\nВведите метку имени файла (Enter для автоматического имени): ";
-    string tag;
-    getline(cin >> ws, tag);
-
-    // Удаление возврата каретки и пробелов в конце метки
-    while (!tag.empty() && (tag.back() == '\r' || tag.back() == ' ' || tag.back() == '\t'))
+    // Автоматическая генерация метки на основе параметров
+    string controllerType = "pid";
+    if (gains.ki == 0.0 && gains.kd == 0.0)
     {
-        tag.pop_back();
+        controllerType = "p";
+    }
+    else if (gains.kd == 0.0)
+    {
+        controllerType = "pi";
     }
 
-    // Сохранение результатов в csv с меткой
-    string filename;
-    if (tag.empty())
+    string modeSuffix = "";
+    if (config.mode == SimulationMode::UntilSettled)
     {
-        // Автоматическое имя файла
-        ostringstream wTag;
-        wTag << setpoint;
-        filename = "doc/" + plant->getName() + "_pid_w" + wTag.str() + ".csv";
+        modeSuffix = "_modeB";
     }
-    else
-    {
-        // Пользовательская метка
-        filename = "doc/" + tag + ".csv";
-    }
-    
+
+    ostringstream wTag;
+    wTag << setpoint;
+    string filename = "doc/" + plant->getName() + "_" + controllerType + modeSuffix + "_w" + wTag.str() + ".csv";
+
     if (simulator.exportCsv(result, filename))
     {
-        cout << "[Инфо] Результаты сохранены\n";
+        cout << "[Инфо] Результаты сохранены в " << filename << "\n";
     }
     else
     {

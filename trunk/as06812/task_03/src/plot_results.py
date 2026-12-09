@@ -70,13 +70,22 @@ def plot_transients_of_plant(model, closed_paths, free_path, out_dir):
     print(SAVED_MESSAGE % out_path)
 
 def plot_gain_tuning(doc_dir, out_dir):
-    stages = [
-        ("tune_p.csv", "П-регулятор (Ki = 0, Kd = 0)", "#e67e22"),
-        ("tune_pi.csv", "ПИ-регулятор (Kd = 0)", "#2980b9"),
-        ("tune_pid.csv", "ПИД-регулятор", "#27ae60"),
-    ]
-    present = [s for s in stages if os.path.exists(os.path.join(doc_dir, s[0]))]
-    if len(present) < 2:
+    # Ищем файлы с разными типами регуляторов для одной модели
+    # Формат: {model}_{type}_w{setpoint}.csv или {model}_{type}_modeB_w{setpoint}.csv
+    p_files = glob.glob(os.path.join(doc_dir, "*_p_w*.csv"))
+    pi_files = glob.glob(os.path.join(doc_dir, "*_pi_w*.csv"))
+    pid_files = glob.glob(os.path.join(doc_dir, "*_pid_w*.csv"))
+    
+    # Берём первые найденные файлы для каждого типа (предполагаем w=1)
+    stages = []
+    if p_files:
+        stages.append((p_files[0], "П-регулятор (Ki = 0, Kd = 0)", "#e67e22"))
+    if pi_files:
+        stages.append((pi_files[0], "ПИ-регулятор (Kd = 0)", "#2980b9"))
+    if pid_files:
+        stages.append((pid_files[0], "ПИД-регулятор", "#27ae60"))
+    
+    if len(stages) < 2:
         print("  файлы этапов настройки не найдены, график пропущен")
         return
 
@@ -84,10 +93,10 @@ def plot_gain_tuning(doc_dir, out_dir):
         2, 1, sharex=True, figsize=(9, 7),
         gridspec_kw={"height_ratios": [2.0, 1.0]},
     )
-    first = load_journal(os.path.join(doc_dir, present[0][0]))
+    first = load_journal(stages[0][0])
     w = first["setpoint"][0]
-    for name, label, color in present:
-        journal = load_journal(os.path.join(doc_dir, name))
+    for path, label, color in stages:
+        journal = load_journal(path)
         axes[0].plot(journal["time"], journal["output"], color=color, linewidth=2.0,
                      label=label)
         axes[1].plot(journal["time"], journal["control"], color=color, linewidth=1.6,
@@ -110,11 +119,13 @@ def plot_gain_tuning(doc_dir, out_dir):
     print(SAVED_MESSAGE % out_path)
 
 def plot_settling_run(doc_dir, out_dir):
-    path = os.path.join(doc_dir, "mode_b.csv")
-    if not os.path.exists(path):
-        print("  файл mode_b.csv не найден, график пропущен")
+    # Ищем файлы режима Б
+    mode_b_files = glob.glob(os.path.join(doc_dir, "*_modeB_w*.csv"))
+    if not mode_b_files:
+        print("  файл режима Б не найден, график пропущен")
         return
 
+    path = mode_b_files[0]
     journal = load_journal(path)
     figure, axes = plt.subplots(
         2, 1, sharex=True, figsize=(9, 7),
