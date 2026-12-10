@@ -24,6 +24,9 @@
 *.csv
 *.txt
 
+# Разрешаем CMakeLists.txt во вложенных каталогах
+!**/CMakeLists.txt
+
 # CMakeLists.txt обязательно оставляем
 !/CMakeLists.txt
 
