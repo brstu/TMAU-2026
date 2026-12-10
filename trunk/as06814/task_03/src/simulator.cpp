@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <fstream>
 #include <iomanip>
+#include <string_view>
 
 namespace {
 
@@ -19,7 +20,7 @@ namespace {
  * @return true, если путь не пуст, не содержит перехода по каталогам
  *         и управляющих символов.
  */
-bool isSafeCsvPath(const std::string& filePath) {
+bool isSafeCsvPath(std::string_view filePath) {
     if (filePath.empty() || filePath.find("..") != std::string::npos) {
         return false;
     }

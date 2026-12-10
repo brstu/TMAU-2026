@@ -34,11 +34,7 @@ namespace {
  */
 class AppError : public std::runtime_error {
 public:
-    /**
-     * @brief Создаёт исключение с понятным пользователю текстом.
-     * @param message Текст ошибки.
-     */
-    explicit AppError(const std::string& message) : std::runtime_error(message) {}
+    using std::runtime_error::runtime_error; ///< Наследует конструкторы std::runtime_error.
 };
 
 /**
