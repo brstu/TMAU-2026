@@ -1,0 +1,548 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ПИД-регулятор: Класс ConsoleApp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ПИД-регулятор<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и объекты управления</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_console_app.html','','class_console_app-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс ConsoleApp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Управляет консольным диалогом выбора объекта, настройки ПИД и режима симуляции.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_console_app_8h_source.html">ConsoleApp.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a594386764683bdc633d6373633dd6cd9" id="r_a594386764683bdc633d6373633dd6cd9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a594386764683bdc633d6373633dd6cd9">ConsoleApp</a> (std::istream &amp;in, std::ostream &amp;out)</td></tr>
+<tr class="memdesc:a594386764683bdc633d6373633dd6cd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт экземпляр консольного приложения на заданных потоках ввода-вывода.  <br /></td></tr>
+<tr class="memitem:a795b57b8d4eae17b34cefc47f8d8ae21" id="r_a795b57b8d4eae17b34cefc47f8d8ae21"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a795b57b8d4eae17b34cefc47f8d8ae21">run</a> (std::string_view csvPath=&quot;pid_result.csv&quot;)</td></tr>
+<tr class="memdesc:a795b57b8d4eae17b34cefc47f8d8ae21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запускает полный сценарий моделирования и сохраняет CSV-результат.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Закрытые члены</h2></td></tr>
+<tr class="memitem:a9845c3801bd9966c702728d095778c18" id="r_a9845c3801bd9966c702728d095778c18"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9845c3801bd9966c702728d095778c18">readDouble</a> (std::string_view prompt, double &amp;value)</td></tr>
+<tr class="memitem:a4ce1a43085adf74cad590086d405c30f" id="r_a4ce1a43085adf74cad590086d405c30f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4ce1a43085adf74cad590086d405c30f">readInt</a> (std::string_view prompt, int &amp;value)</td></tr>
+<tr class="memitem:ad5e7e948f398e3167c21fbe587b57552" id="r_ad5e7e948f398e3167c21fbe587b57552"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad5e7e948f398e3167c21fbe587b57552">selectPlant</a> (double &amp;recommendedDt)</td></tr>
+<tr class="memitem:a13ef2ecfa238d35dcab587f9cb2665b7" id="r_a13ef2ecfa238d35dcab587f9cb2665b7"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a13ef2ecfa238d35dcab587f9cb2665b7">buildLinear19</a> ()</td></tr>
+<tr class="memitem:a6c4df081e89d5bcf47ea90140b63c117" id="r_a6c4df081e89d5bcf47ea90140b63c117"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6c4df081e89d5bcf47ea90140b63c117">buildNonlinear21</a> ()</td></tr>
+<tr class="memitem:a32922da032b41c1078ac6f4659d6416e" id="r_a32922da032b41c1078ac6f4659d6416e"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a32922da032b41c1078ac6f4659d6416e">buildOde33</a> (double &amp;dtOut)</td></tr>
+<tr class="memitem:acb76fa4f0c0633bbc7df139dac9cc5d1" id="r_acb76fa4f0c0633bbc7df139dac9cc5d1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#acb76fa4f0c0633bbc7df139dac9cc5d1">configurePid</a> (<a class="el" href="struct_pid_gains.html">PidGains</a> &amp;gains, double defaultDt)</td></tr>
+<tr class="memitem:abf29b1eeccee7dbf4a79435eafeb0c72" id="r_abf29b1eeccee7dbf4a79435eafeb0c72"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abf29b1eeccee7dbf4a79435eafeb0c72">configureSimulation</a> (<a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config)</td></tr>
+<tr class="memitem:a0c84a1566f23fb2bb0506626bd644ec6" id="r_a0c84a1566f23fb2bb0506626bd644ec6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0c84a1566f23fb2bb0506626bd644ec6">printSummary</a> (const <a class="el" href="struct_simulation_result.html">SimulationResult</a> &amp;result, std::string_view modelLabel)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a81ef136424b9eb4dea4e457a499853f0" id="r_a81ef136424b9eb4dea4e457a499853f0"><td class="memItemLeft">std::istream &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a81ef136424b9eb4dea4e457a499853f0">in_</a></td></tr>
+<tr class="memitem:a51b9ac0e6c9dc9227d39265c192c3c8e" id="r_a51b9ac0e6c9dc9227d39265c192c3c8e"><td class="memItemLeft">std::ostream &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a51b9ac0e6c9dc9227d39265c192c3c8e">out_</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Управляет консольным диалогом выбора объекта, настройки ПИД и режима симуляции. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8h_source.html">ConsoleApp.h</a> строка <a class="el" href="_console_app_8h_source.html#l00021">21</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a594386764683bdc633d6373633dd6cd9" name="a594386764683bdc633d6373633dd6cd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a594386764683bdc633d6373633dd6cd9">&#9670;&#160;</a></span>ConsoleApp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ConsoleApp::ConsoleApp </td>
+          <td>(</td>
+          <td class="paramtype">std::istream &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт экземпляр консольного приложения на заданных потоках ввода-вывода. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">in</td><td>Поток ввода (по умолчанию std::cin). </td></tr>
+    <tr><td class="paramname">out</td><td>Поток вывода (по умолчанию std::cout). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00058">58</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a13ef2ecfa238d35dcab587f9cb2665b7" name="a13ef2ecfa238d35dcab587f9cb2665b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13ef2ecfa238d35dcab587f9cb2665b7">&#9670;&#160;</a></span>buildLinear19()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt; ConsoleApp::buildLinear19 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00081">81</a></p>
+
+</div>
+</div>
+<a id="a6c4df081e89d5bcf47ea90140b63c117" name="a6c4df081e89d5bcf47ea90140b63c117"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c4df081e89d5bcf47ea90140b63c117">&#9670;&#160;</a></span>buildNonlinear21()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt; ConsoleApp::buildNonlinear21 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00096">96</a></p>
+
+</div>
+</div>
+<a id="a32922da032b41c1078ac6f4659d6416e" name="a32922da032b41c1078ac6f4659d6416e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32922da032b41c1078ac6f4659d6416e">&#9670;&#160;</a></span>buildOde33()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt; ConsoleApp::buildOde33 </td>
+          <td>(</td>
+          <td class="paramtype">double &amp;</td>          <td class="paramname"><span class="paramname"><em>dtOut</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00111">111</a></p>
+
+</div>
+</div>
+<a id="acb76fa4f0c0633bbc7df139dac9cc5d1" name="acb76fa4f0c0633bbc7df139dac9cc5d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb76fa4f0c0633bbc7df139dac9cc5d1">&#9670;&#160;</a></span>configurePid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ConsoleApp::configurePid </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_pid_gains.html">PidGains</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gains</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>defaultDt</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00151">151</a></p>
+
+</div>
+</div>
+<a id="abf29b1eeccee7dbf4a79435eafeb0c72" name="abf29b1eeccee7dbf4a79435eafeb0c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf29b1eeccee7dbf4a79435eafeb0c72">&#9670;&#160;</a></span>configureSimulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ConsoleApp::configureSimulation </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00169">169</a></p>
+
+</div>
+</div>
+<a id="a0c84a1566f23fb2bb0506626bd644ec6" name="a0c84a1566f23fb2bb0506626bd644ec6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c84a1566f23fb2bb0506626bd644ec6">&#9670;&#160;</a></span>printSummary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ConsoleApp::printSummary </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_simulation_result.html">SimulationResult</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>modelLabel</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00207">207</a></p>
+
+</div>
+</div>
+<a id="a9845c3801bd9966c702728d095778c18" name="a9845c3801bd9966c702728d095778c18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9845c3801bd9966c702728d095778c18">&#9670;&#160;</a></span>readDouble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ConsoleApp::readDouble </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00063">63</a></p>
+
+</div>
+</div>
+<a id="a4ce1a43085adf74cad590086d405c30f" name="a4ce1a43085adf74cad590086d405c30f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ce1a43085adf74cad590086d405c30f">&#9670;&#160;</a></span>readInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ConsoleApp::readInt </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00072">72</a></p>
+
+</div>
+</div>
+<a id="a795b57b8d4eae17b34cefc47f8d8ae21" name="a795b57b8d4eae17b34cefc47f8d8ae21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a795b57b8d4eae17b34cefc47f8d8ae21">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ConsoleApp::run </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>csvPath</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;pid_result.csv&quot;</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Запускает полный сценарий моделирования и сохраняет CSV-результат. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">csvPath</td><td>Путь к файлу CSV для экспорта (если пуст, запись не выполняется). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Код завершения: 0 при успехе, 1 при ошибке ввода или симуляции. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00220">220</a></p>
+
+</div>
+</div>
+<a id="ad5e7e948f398e3167c21fbe587b57552" name="ad5e7e948f398e3167c21fbe587b57552"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5e7e948f398e3167c21fbe587b57552">&#9670;&#160;</a></span>selectPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt; ConsoleApp::selectPlant </td>
+          <td>(</td>
+          <td class="paramtype">double &amp;</td>          <td class="paramname"><span class="paramname"><em>recommendedDt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a> строка <a class="el" href="_console_app_8cpp_source.html#l00129">129</a></p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a81ef136424b9eb4dea4e457a499853f0" name="a81ef136424b9eb4dea4e457a499853f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81ef136424b9eb4dea4e457a499853f0">&#9670;&#160;</a></span>in_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::istream&amp; ConsoleApp::in_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8h_source.html">ConsoleApp.h</a> строка <a class="el" href="_console_app_8h_source.html#l00048">48</a></p>
+
+</div>
+</div>
+<a id="a51b9ac0e6c9dc9227d39265c192c3c8e" name="a51b9ac0e6c9dc9227d39265c192c3c8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51b9ac0e6c9dc9227d39265c192c3c8e">&#9670;&#160;</a></span>out_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream&amp; ConsoleApp::out_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_console_app_8h_source.html">ConsoleApp.h</a> строка <a class="el" href="_console_app_8h_source.html#l00049">49</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="_console_app_8h_source.html">ConsoleApp.h</a></li>
+<li>src/<a class="el" href="_console_app_8cpp_source.html">ConsoleApp.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_console_app.html">ConsoleApp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

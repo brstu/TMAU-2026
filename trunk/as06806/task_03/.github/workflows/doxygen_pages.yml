@@ -1,0 +1,52 @@
+name: Deploy Doxygen Docs to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - task_03
+    paths:
+      - 'trunk/as06806/task_03/src/**'
+      - 'trunk/as06806/task_03/doc/html/**'
+      - 'trunk/as06806/task_03/Doxyfile'
+      - '.github/workflows/doxygen_pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Doxygen
+        run: sudo apt-get update && sudo apt-get install -y doxygen
+
+      - name: Generate Doxygen HTML
+        working-directory: trunk/as06806/task_03
+        run: doxygen Doxyfile
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload doc/html artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: trunk/as06806/task_03/doc/html
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

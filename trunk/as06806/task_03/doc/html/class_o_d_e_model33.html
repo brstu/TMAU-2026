@@ -1,0 +1,559 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ПИД-регулятор: Класс ODEModel33</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ПИД-регулятор<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и объекты управления</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_o_d_e_model33.html','','class_o_d_e_model33-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс ODEModel33</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Тепловой / инерционный объект первого порядка dy/dt = -a*y + b*u, аппроксимированный явным методом Эйлера с шагом deltaT.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:ODEModel33:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_o_d_e_model33.png" usemap="#ODEModel33_map" alt=""/>
+  <map id="ODEModel33_map" name="ODEModel33_map">
+<area href="class_model.html" title="Базовый контракт дискретного объекта управления." alt="Model" shape="rect" coords="0,0,88,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a57df2b6b3f29f5a14cfd5a709ad750a1" id="r_a57df2b6b3f29f5a14cfd5a709ad750a1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a57df2b6b3f29f5a14cfd5a709ad750a1">ODEModel33</a> (double a, double b, double deltaT, double y0=0.0)</td></tr>
+<tr class="memdesc:a57df2b6b3f29f5a14cfd5a709ad750a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт экземпляр модели ОДУ 3.3.  <br /></td></tr>
+<tr class="memitem:aeadf50725875a794c5ea1c94c9cbd2f7" id="r_aeadf50725875a794c5ea1c94c9cbd2f7"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aeadf50725875a794c5ea1c94c9cbd2f7">step</a> (double u) override</td></tr>
+<tr class="memdesc:aeadf50725875a794c5ea1c94c9cbd2f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет один дискретный шаг моделирования объекта.     <br /></td></tr>
+<tr class="memitem:ab41ea726527954a072ea69e6b684fd9a" id="r_ab41ea726527954a072ea69e6b684fd9a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab41ea726527954a072ea69e6b684fd9a">reset</a> () override</td></tr>
+<tr class="memdesc:ab41ea726527954a072ea69e6b684fd9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает внутреннюю память состояния модели к начальным условиям.     <br /></td></tr>
+<tr class="memitem:a27c77596a799689311d7480a41bb0ec9" id="r_a27c77596a799689311d7480a41bb0ec9"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a27c77596a799689311d7480a41bb0ec9">name</a> () const override</td></tr>
+<tr class="memdesc:a27c77596a799689311d7480a41bb0ec9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает отображаемое название модели на русском языке.     <br /></td></tr>
+<tr class="memitem:a6d3ba0793eeddf62a16ade75f3d1893a" id="r_a6d3ba0793eeddf62a16ade75f3d1893a"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a6d3ba0793eeddf62a16ade75f3d1893a">csvName</a> () const override</td></tr>
+<tr class="memdesc:a6d3ba0793eeddf62a16ade75f3d1893a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает короткий идентификатор модели для CSV-экспорта.     <br /></td></tr>
+<tr class="memitem:a271223793e24bfb4a1e7a3ac6ab92ff1" id="r_a271223793e24bfb4a1e7a3ac6ab92ff1"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a271223793e24bfb4a1e7a3ac6ab92ff1">equation</a> () const override</td></tr>
+<tr class="memdesc:a271223793e24bfb4a1e7a3ac6ab92ff1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текстовую запись математического уравнения модели.     <br /></td></tr>
+<tr class="memitem:a8e91ed958a0d37439cfb79084322e0fa" id="r_a8e91ed958a0d37439cfb79084322e0fa"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8e91ed958a0d37439cfb79084322e0fa">timeStep</a> () const</td></tr>
+<tr class="memdesc:a8e91ed958a0d37439cfb79084322e0fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает шаг дискретизации модели.  <br /></td></tr>
+<tr class="inherit_header pub_methods_class_model"><td colspan="2">Открытые члены унаследованные от <a class="el" href="class_model.html">Model</a></td></tr>
+<tr class="memitem:a2efbe4ec768191fa70ad86f260ec2fd6 pub_methods_class_model" id="r_a2efbe4ec768191fa70ad86f260ec2fd6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_model.html#a2efbe4ec768191fa70ad86f260ec2fd6">~Model</a> ()=default</td></tr>
+<tr class="memdesc:a2efbe4ec768191fa70ad86f260ec2fd6 pub_methods_class_model"><td class="mdescLeft">&#160;</td><td class="mdescRight">Виртуальный деструктор по умолчанию.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:aece7243650bd4ed1971e28028bb2fb21" id="r_aece7243650bd4ed1971e28028bb2fb21"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aece7243650bd4ed1971e28028bb2fb21">a_</a></td></tr>
+<tr class="memitem:a0aa48faad91d54112e386e7c89317869" id="r_a0aa48faad91d54112e386e7c89317869"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a0aa48faad91d54112e386e7c89317869">b_</a></td></tr>
+<tr class="memitem:a9bae1a3c69ccc5674a8a4b438f74eceb" id="r_a9bae1a3c69ccc5674a8a4b438f74eceb"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a9bae1a3c69ccc5674a8a4b438f74eceb">deltaT_</a></td></tr>
+<tr class="memitem:ae3bcb9a7b41014aea80aed490d120467" id="r_ae3bcb9a7b41014aea80aed490d120467"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae3bcb9a7b41014aea80aed490d120467">y0_</a></td></tr>
+<tr class="memitem:aeb6f18163e87422a582309f7fd47ab89" id="r_aeb6f18163e87422a582309f7fd47ab89"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aeb6f18163e87422a582309f7fd47ab89">yTau_</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Тепловой / инерционный объект первого порядка dy/dt = -a*y + b*u, аппроксимированный явным методом Эйлера с шагом deltaT. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a> строка <a class="el" href="_o_d_e_model33_8h_source.html#l00015">15</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a57df2b6b3f29f5a14cfd5a709ad750a1" name="a57df2b6b3f29f5a14cfd5a709ad750a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57df2b6b3f29f5a14cfd5a709ad750a1">&#9670;&#160;</a></span>ODEModel33()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ODEModel33::ODEModel33 </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>deltaT</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>y0</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт экземпляр модели ОДУ 3.3. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>Коэффициент затухания (обратная постоянная времени). </td></tr>
+    <tr><td class="paramname">b</td><td>Коэффициент усиления по управлению. </td></tr>
+    <tr><td class="paramname">deltaT</td><td>Шаг квантования времени (&gt; 0). </td></tr>
+    <tr><td class="paramname">y0</td><td>Начальная температура объекта. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>Если deltaT &lt;= 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8cpp_source.html">ODEModel33.cpp</a> строка <a class="el" href="_o_d_e_model33_8cpp_source.html#l00011">11</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a6d3ba0793eeddf62a16ade75f3d1893a" name="a6d3ba0793eeddf62a16ade75f3d1893a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d3ba0793eeddf62a16ade75f3d1893a">&#9670;&#160;</a></span>csvName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string ODEModel33::csvName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает короткий идентификатор модели для CSV-экспорта.    </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Идентификатор без кириллицы и спецсимволов.    </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#a07da92abcfd3df64f0a449aa73cb4b31">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8cpp_source.html">ODEModel33.cpp</a> строка <a class="el" href="_o_d_e_model33_8cpp_source.html#l00036">36</a></p>
+
+</div>
+</div>
+<a id="a271223793e24bfb4a1e7a3ac6ab92ff1" name="a271223793e24bfb4a1e7a3ac6ab92ff1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a271223793e24bfb4a1e7a3ac6ab92ff1">&#9670;&#160;</a></span>equation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string ODEModel33::equation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текстовую запись математического уравнения модели.    </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Формула разностного или численного уравнения объекта.    </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#ac9c002d1ef7fe467701e1e8f40c9057b">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8cpp_source.html">ODEModel33.cpp</a> строка <a class="el" href="_o_d_e_model33_8cpp_source.html#l00040">40</a></p>
+
+</div>
+</div>
+<a id="a27c77596a799689311d7480a41bb0ec9" name="a27c77596a799689311d7480a41bb0ec9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27c77596a799689311d7480a41bb0ec9">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string ODEModel33::name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает отображаемое название модели на русском языке.    </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка с наименованием объекта управления.    </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#a4a798ae484d2e9045e499c0e42837272">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8cpp_source.html">ODEModel33.cpp</a> строка <a class="el" href="_o_d_e_model33_8cpp_source.html#l00032">32</a></p>
+
+</div>
+</div>
+<a id="ab41ea726527954a072ea69e6b684fd9a" name="ab41ea726527954a072ea69e6b684fd9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab41ea726527954a072ea69e6b684fd9a">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ODEModel33::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает внутреннюю память состояния модели к начальным условиям.    </p>
+
+<p>Замещает <a class="el" href="class_model.html#a6e2f20f21dccde450c3eb1b8eef3126b">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8cpp_source.html">ODEModel33.cpp</a> строка <a class="el" href="_o_d_e_model33_8cpp_source.html#l00028">28</a></p>
+
+</div>
+</div>
+<a id="aeadf50725875a794c5ea1c94c9cbd2f7" name="aeadf50725875a794c5ea1c94c9cbd2f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeadf50725875a794c5ea1c94c9cbd2f7">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ODEModel33::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>u</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет один дискретный шаг моделирования объекта.    </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">u</td><td>Управляющее воздействие от ПИД-регулятора на текущем такте. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое значение регулируемой величины y(tau + 1).    </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#a2760860942f4f0f4af29099508dce374">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8cpp_source.html">ODEModel33.cpp</a> строка <a class="el" href="_o_d_e_model33_8cpp_source.html#l00022">22</a></p>
+
+</div>
+</div>
+<a id="a8e91ed958a0d37439cfb79084322e0fa" name="a8e91ed958a0d37439cfb79084322e0fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e91ed958a0d37439cfb79084322e0fa">&#9670;&#160;</a></span>timeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ODEModel33::timeStep </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает шаг дискретизации модели. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Значение шага времени deltaT. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a> строка <a class="el" href="_o_d_e_model33_8h_source.html#l00046">46</a></p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="aece7243650bd4ed1971e28028bb2fb21" name="aece7243650bd4ed1971e28028bb2fb21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aece7243650bd4ed1971e28028bb2fb21">&#9670;&#160;</a></span>a_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ODEModel33::a_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a> строка <a class="el" href="_o_d_e_model33_8h_source.html#l00051">51</a></p>
+
+</div>
+</div>
+<a id="a0aa48faad91d54112e386e7c89317869" name="a0aa48faad91d54112e386e7c89317869"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aa48faad91d54112e386e7c89317869">&#9670;&#160;</a></span>b_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ODEModel33::b_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a> строка <a class="el" href="_o_d_e_model33_8h_source.html#l00052">52</a></p>
+
+</div>
+</div>
+<a id="a9bae1a3c69ccc5674a8a4b438f74eceb" name="a9bae1a3c69ccc5674a8a4b438f74eceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bae1a3c69ccc5674a8a4b438f74eceb">&#9670;&#160;</a></span>deltaT_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ODEModel33::deltaT_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a> строка <a class="el" href="_o_d_e_model33_8h_source.html#l00053">53</a></p>
+
+</div>
+</div>
+<a id="ae3bcb9a7b41014aea80aed490d120467" name="ae3bcb9a7b41014aea80aed490d120467"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3bcb9a7b41014aea80aed490d120467">&#9670;&#160;</a></span>y0_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ODEModel33::y0_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a> строка <a class="el" href="_o_d_e_model33_8h_source.html#l00054">54</a></p>
+
+</div>
+</div>
+<a id="aeb6f18163e87422a582309f7fd47ab89" name="aeb6f18163e87422a582309f7fd47ab89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb6f18163e87422a582309f7fd47ab89">&#9670;&#160;</a></span>yTau_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ODEModel33::yTau_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a> строка <a class="el" href="_o_d_e_model33_8h_source.html#l00055">55</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="_o_d_e_model33_8h_source.html">ODEModel33.h</a></li>
+<li>src/<a class="el" href="_o_d_e_model33_8cpp_source.html">ODEModel33.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_o_d_e_model33.html">ODEModel33</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
