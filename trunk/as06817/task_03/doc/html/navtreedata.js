@@ -24,7 +24,7 @@
 */
 var NAVTREE =
 [
-  [ "ЛР3 — ПИД-регулятор (as06817, вариант 17)", "index.html", [
+  [ "ПР3 — ПИД-регулятор (as06817, вариант 17)", "index.html", [
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],

@@ -1,5 +1,5 @@
 <map id="src/diff_model.hpp" name="src/diff_model.hpp">
-<area shape="rect" id="Node000001" title="Дифференциальное уравнение 3.5 (вариант 17, ЛР1)." alt="" coords="5,5,133,32"/>
+<area shape="rect" id="Node000001" title="Дифференциальное уравнение 3.5 (вариант 17, ПР1)." alt="" coords="5,5,133,32"/>
 <area shape="rect" id="Node000002" href="$model_8hpp.html" title="Абстрактный объект управления (Plant)." alt="" coords="28,80,110,107"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,30,72,65,66,64,68,35"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="42,155,96,181"/>

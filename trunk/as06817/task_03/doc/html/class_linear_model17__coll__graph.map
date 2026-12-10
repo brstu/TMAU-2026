@@ -1,5 +1,5 @@
 <map id="LinearModel17" name="LinearModel17">
 <area shape="rect" id="Node000001" title="Линейная модель 1.7 — авторегрессионная со вторым порядком по входу: y[t+1] = a*y[t] + b1*u[t] + b2*u..." alt="" coords="5,80,111,107"/>
-<area shape="rect" id="Node000002" href="$class_model.html" title="Интерфейс объекта управления, доставшегося по варианту 17 из ЛР №1." alt="" coords="30,5,86,32"/>
+<area shape="rect" id="Node000002" href="$class_model.html" title="Интерфейс объекта управления, доставшегося по варианту 17 из ПР №1." alt="" coords="30,5,86,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,46,61,80,55,79,56,50"/>
 </map>

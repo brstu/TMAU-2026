@@ -98,7 +98,7 @@ TEST(RunFixedStepsTest, ReturnsExactCount) {
     EXPECT_EQ(points.back().tau, 25);
 }
 
-// Замкнутый контур на линейной модели 1.7: итоговые настройки ЛР3
+// Замкнутый контур на линейной модели 1.7: итоговые настройки ПР3
 // выводят y на задание w = 30.
 TEST(RunFixedStepsTest, ClosedLoopReachesSetpoint) {
     LinearModel17 plant;

@@ -1,5 +1,5 @@
 <map id="DiffModel35" name="DiffModel35">
 <area shape="rect" id="Node000001" title="Модель 3.5 — дифференциальное уравнение с синусоидальной нелинейностью: dy/dt = b*sin(u)." alt="" coords="5,80,96,107"/>
-<area shape="rect" id="Node000002" href="$class_model.html" title="Интерфейс объекта управления, доставшегося по варианту 17 из ЛР №1." alt="" coords="22,5,79,32"/>
+<area shape="rect" id="Node000002" href="$class_model.html" title="Интерфейс объекта управления, доставшегося по варианту 17 из ПР №1." alt="" coords="22,5,79,32"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="52,46,53,80,48,79,49,50"/>
 </map>
