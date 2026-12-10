@@ -12,7 +12,20 @@
 
 namespace {
 
-void validateConfig(const SimulationConfig& config) {
+std::string sanitizeCsvToken(std::string_view text) {
+    std::string clean;
+    clean.reserve(text.size());
+    for (const unsigned char ch : text) {
+        if (ch >= 0x20U && ch != 0x7FU && ch != '"' && ch != ',') {
+            clean.push_back(static_cast<char>(ch));
+        }
+    }
+    return clean.empty() ? "Model" : clean;
+}
+
+} // namespace
+
+void ClosedLoopSimulator::validateConfig(const SimulationConfig& config) {
     if (!std::isfinite(config.setpoint) || !std::isfinite(config.initialOutput)) {
         throw std::invalid_argument("Уставка и начальный выход должны быть конечными числами.");
     }
@@ -30,18 +43,49 @@ void validateConfig(const SimulationConfig& config) {
     }
 }
 
-std::string sanitizeCsvToken(std::string_view text) {
-    std::string clean;
-    clean.reserve(text.size());
-    for (const unsigned char ch : text) {
-        if (ch >= 0x20U && ch != 0x7FU && ch != '"' && ch != ',') {
-            clean.push_back(static_cast<char>(ch));
-        }
+ClosedLoopPoint ClosedLoopSimulator::executeStep(
+    Model& model,
+    PidController& controller,
+    int stepIndex,
+    double dt,
+    double setpoint,
+    double currentY
+) {
+    const PidStepOutput pid = controller.compute(setpoint, currentY);
+    const double nextY = model.step(pid.control);
+
+    if (!std::isfinite(nextY) || std::abs(nextY) > kDivergenceLimit) {
+        throw SimulationError("Неустойчивость замкнутой САУ: выход объекта вышел за допустимые пределы.");
     }
-    return clean.empty() ? "Model" : clean;
+
+    ClosedLoopPoint point;
+    point.step = stepIndex + 1;
+    point.time = static_cast<double>(stepIndex) * dt;
+    point.setpoint = setpoint;
+    point.output = nextY;
+    point.error = setpoint - nextY;
+    point.control = pid.control;
+    point.saturated = pid.saturated;
+    return point;
 }
 
-ControlQualityMetrics computeMetrics(
+bool ClosedLoopSimulator::updateSettleState(
+    const SimulationConfig& config,
+    double postError,
+    int& settleStreak
+) {
+    if (config.mode != SimulationMode::Tolerance) {
+        return false;
+    }
+    if (std::abs(postError) <= config.tolerance) {
+        ++settleStreak;
+        return settleStreak >= config.settleWindow;
+    }
+    settleStreak = 0;
+    return false;
+}
+
+ControlQualityMetrics ClosedLoopSimulator::computeMetrics(
     const std::vector<ClosedLoopPoint>& points,
     double finalSetpoint,
     bool converged
@@ -58,8 +102,7 @@ ControlQualityMetrics computeMetrics(
             maxOutput = pt.output;
         }
         metrics.iae += std::abs(pt.error);
-        const double absControl = std::abs(pt.control);
-        if (absControl > metrics.maxAbsControl) {
+        if (const double absControl = std::abs(pt.control); absControl > metrics.maxAbsControl) {
             metrics.maxAbsControl = absControl;
         }
         if (pt.saturated) {
@@ -75,8 +118,6 @@ ControlQualityMetrics computeMetrics(
     return metrics;
 }
 
-} // namespace
-
 SimulationResult ClosedLoopSimulator::run(
     Model& model,
     PidController& controller,
@@ -88,70 +129,6 @@ SimulationResult ClosedLoopSimulator::run(
         config,
         [sp = config.setpoint](int) { return sp; }
     );
-}
-
-SimulationResult ClosedLoopSimulator::runWithProfile(
-    Model& model,
-    PidController& controller,
-    const SimulationConfig& config,
-    const std::function<double(int)>& setpointFn
-) {
-    validateConfig(config);
-
-    model.reset();
-    controller.reset();
-
-    const int limit = (config.mode == SimulationMode::FixedSteps)
-        ? config.steps
-        : config.maxSteps;
-    const double dt = controller.gains().dt;
-
-    SimulationResult result;
-    result.points.reserve(static_cast<std::size_t>(std::min(limit, 4096)));
-
-    double currentY = config.initialOutput;
-    double lastSetpoint = config.setpoint;
-    int settleStreak = 0;
-    bool converged = (config.mode == SimulationMode::FixedSteps);
-
-    for (int k = 0; k < limit; ++k) {
-        const double w = setpointFn(k);
-        lastSetpoint = w;
-        const PidStepOutput pid = controller.compute(w, currentY);
-        const double nextY = model.step(pid.control);
-
-        if (!std::isfinite(nextY) || std::abs(nextY) > kDivergenceLimit) {
-            throw SimulationError("Неустойчивость замкнутой САУ: выход объекта вышел за допустимые пределы.");
-        }
-
-        const double postError = w - nextY;
-        ClosedLoopPoint point;
-        point.step = k + 1;
-        point.time = static_cast<double>(k) * dt;
-        point.setpoint = w;
-        point.output = nextY;
-        point.error = postError;
-        point.control = pid.control;
-        point.saturated = pid.saturated;
-        result.points.push_back(point);
-
-        currentY = nextY;
-
-        if (config.mode == SimulationMode::Tolerance) {
-            if (std::abs(postError) <= config.tolerance) {
-                ++settleStreak;
-                if (settleStreak >= config.settleWindow) {
-                    converged = true;
-                    break;
-                }
-            } else {
-                settleStreak = 0;
-            }
-        }
-    }
-
-    result.metrics = computeMetrics(result.points, lastSetpoint, converged);
-    return result;
 }
 
 void ClosedLoopSimulator::writeCsv(

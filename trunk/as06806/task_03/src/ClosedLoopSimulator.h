@@ -5,7 +5,8 @@
 
 #pragma once
 
-#include <functional>
+#include <algorithm>
+#include <cstddef>
 #include <ostream>
 #include <stdexcept>
 #include <string>
@@ -131,18 +132,53 @@ public:
 
     /**
      * @brief Запускает симуляцию с произвольным профилем уставки w(tau).
+     * @tparam SetpointFn Тип вызываемого объекта (double(int)) для уставки w(tau).
      * @param model Объект управления.
      * @param controller ПИД-регулятор.
      * @param config Параметры симуляции.
      * @param setpointFn Функция вычисления уставки по индексу шага tau (0, 1, ...).
      * @return Структура SimulationResult с точками и метриками.
      */
+    template <typename SetpointFn>
     static SimulationResult runWithProfile(
         Model& model,
         PidController& controller,
         const SimulationConfig& config,
-        const std::function<double(int)>& setpointFn
-    );
+        SetpointFn setpointFn
+    ) {
+        validateConfig(config);
+        model.reset();
+        controller.reset();
+
+        const int limit = (config.mode == SimulationMode::FixedSteps)
+            ? config.steps
+            : config.maxSteps;
+        const double dt = controller.gains().dt;
+
+        SimulationResult result;
+        result.points.reserve(static_cast<std::size_t>(std::min(limit, 4096)));
+
+        double currentY = config.initialOutput;
+        double lastSetpoint = config.setpoint;
+        int settleStreak = 0;
+        bool converged = (config.mode == SimulationMode::FixedSteps);
+
+        for (int k = 0; k < limit; ++k) {
+            const double w = setpointFn(k);
+            lastSetpoint = w;
+            const ClosedLoopPoint point = executeStep(model, controller, k, dt, w, currentY);
+            result.points.push_back(point);
+            currentY = point.output;
+
+            if (updateSettleState(config, point.error, settleStreak)) {
+                converged = true;
+                break;
+            }
+        }
+
+        result.metrics = computeMetrics(result.points, lastSetpoint, converged);
+        return result;
+    }
 
     /**
      * @brief Экспортирует результаты моделирования в CSV-поток.
@@ -162,4 +198,21 @@ public:
      * @param result Результат симуляции.
      */
     static void printTable(std::ostream& out, const SimulationResult& result);
+
+private:
+    static void validateConfig(const SimulationConfig& config);
+    static ClosedLoopPoint executeStep(
+        Model& model,
+        PidController& controller,
+        int stepIndex,
+        double dt,
+        double setpoint,
+        double currentY
+    );
+    static bool updateSettleState(const SimulationConfig& config, double postError, int& settleStreak);
+    static ControlQualityMetrics computeMetrics(
+        const std::vector<ClosedLoopPoint>& points,
+        double finalSetpoint,
+        bool converged
+    );
 };

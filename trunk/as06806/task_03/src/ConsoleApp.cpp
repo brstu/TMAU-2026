@@ -127,7 +127,7 @@ std::unique_ptr<Model> ConsoleApp::buildOde33(double& dtOut) {
 }
 
 std::unique_ptr<Model> ConsoleApp::selectPlant(double& recommendedDt) {
-    out_ << "Выберите объект управления:\n"
+    out_ << "Выберите объект управления (вариант 9, ПР №1):\n"
          << "1 - Модель 3.3 (тепловой объект, ОДУ Эйлера)\n"
          << "2 - Модель 1.9 (линейная дискретная модель)\n"
          << "3 - Модель 2.1 (нелинейная дискретная модель)\n";
@@ -250,8 +250,11 @@ int ConsoleApp::run(std::string_view csvPath) {
             csv.close();
             out_ << "CSV-отчёт сохранён в " << sanitizeForConsole(csvPath) << '\n';
         }
-    } catch (const std::exception& ex) {
+    } catch (const SimulationError& ex) {
         out_ << "Ошибка симуляции: " << sanitizeForConsole(ex.what()) << '\n';
+        return 1;
+    } catch (const std::invalid_argument& ex) {
+        out_ << "Ошибка параметров: " << sanitizeForConsole(ex.what()) << '\n';
         return 1;
     }
 

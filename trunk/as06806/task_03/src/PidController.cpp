@@ -71,11 +71,10 @@ PidStepOutput PidController::compute(double setpoint, double measurement) {
     const double dd = (gains_.kd / gains_.dt) * (error - 2.0 * ePrev1_ + ePrev2_);
 
     double uCandidate = uPrev_ + dp + di + dd;
-    if (gains_.antiWindup) {
-        if ((uCandidate > gains_.uMax && error > 0.0) || (uCandidate < gains_.uMin && error < 0.0)) {
-            di = 0.0;
-            uCandidate = uPrev_ + dp + dd;
-        }
+    if (gains_.antiWindup
+        && ((uCandidate > gains_.uMax && error > 0.0) || (uCandidate < gains_.uMin && error < 0.0))) {
+        di = 0.0;
+        uCandidate = uPrev_ + dp + dd;
     }
 
     const double uClamped = std::clamp(uCandidate, gains_.uMin, gains_.uMax);
