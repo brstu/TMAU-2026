@@ -32,8 +32,7 @@ int read_int(const std::string& prompt, int default_value) {
 
         std::istringstream stream(line);
         int value = 0;
-        char extra = '\0';
-        if ((stream >> value) && !(stream >> extra)) {
+        if (char extra = '\0'; (stream >> value) && !(stream >> extra)) {
             return value;
         }
         if (std::cin.eof()) {
@@ -63,8 +62,7 @@ double read_double(const std::string& prompt, double default_value) {
 
         std::istringstream stream(line);
         double value = 0.0;
-        char extra = '\0';
-        if ((stream >> value) && !(stream >> extra)) {
+        if (char extra = '\0'; (stream >> value) && !(stream >> extra)) {
             return value;
         }
         if (std::cin.eof()) {
