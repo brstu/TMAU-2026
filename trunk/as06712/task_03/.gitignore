@@ -1,0 +1,5 @@
+build/
+*/build/
+trunk/as*/task_*/build/
+*.exe
+*.csv
