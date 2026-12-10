@@ -20,7 +20,7 @@ if exist build rmdir /s /q build
 if exist build move build "%TEMP%\task03_build_%RANDOM%" >nul 2>&1
 
 echo.
-echo [1/5] Configuring...
+echo [1/7] Configuring...
 set "COVERAGE=OFF"
 where g++ >nul 2>nul
 if not errorlevel 1 set "COVERAGE=ON"
@@ -29,12 +29,12 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=%COVERAGE%
 if errorlevel 1 goto :fail
 
 echo.
-echo [2/5] Building...
+echo [2/7] Building...
 cmake --build build --config Debug --parallel
 if errorlevel 1 goto :fail
 
 echo.
-echo [3/5] Running Google Test...
+echo [3/7] Running Google Test...
 pushd build
 ctest -C Debug --output-on-failure --output-junit test_report.xml > test_report.txt 2>&1
 set "TEST_RC=%ERRORLEVEL%"
@@ -43,7 +43,7 @@ popd
 if not "%TEST_RC%"=="0" goto :fail
 
 echo.
-echo [4/5] Generating Doxygen documentation...
+echo [4/7] Generating Doxygen documentation...
 where doxygen >nul 2>nul
 if errorlevel 1 (
     echo [i] Doxygen not found in PATH, skipping HTML documentation.
@@ -54,7 +54,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo [5/5] Demo scenarios and plots...
+echo [5/7] Demo scenarios and plots...
 set "APP=build\src\Debug\as06808_task03_app.exe"
 if not exist "%APP%" set "APP=build\src\as06808_task03_app.exe"
 if not exist "%APP%" (
@@ -70,15 +70,7 @@ if not exist "%APP%" (
 )
 
 echo.
-echo ============================================================
-echo  SUCCESS
-echo  Tests:   build\test_report.txt
-echo  Docs:    doc\html\index.html
-echo  Figures: doc\figures
-echo ============================================================
-
-echo.
-echo [6/6] Launching the application...
+echo [6/7] Launching the application...
 set "APP=build\src\Debug\as06808_task03_app.exe"
 if not exist "%APP%" set "APP=build\src\as06808_task03_app.exe"
 if not exist "%APP%" (
@@ -86,6 +78,33 @@ if not exist "%APP%" (
 ) else (
     "%APP%"
 )
+
+echo.
+echo [7/7] Building and opening the interactive plot...
+if not exist "result_control.csv" (
+    echo [i] result_control.csv not found, plot skipped.
+) else (
+    where python >nul 2>nul
+    if errorlevel 1 (
+        echo [i] Python not found, plot skipped.
+    ) else (
+        python tools\plot_results.py --interactive
+        if exist "doc\figures\interactive_result.png" (
+            echo Opening doc\figures\interactive_result.png...
+            start "" "%~dp0doc\figures\interactive_result.png"
+        ) else (
+            echo [i] Interactive plot was not created.
+        )
+    )
+)
+
+echo.
+echo ============================================================
+echo  SUCCESS
+echo  Tests:   build\test_report.txt
+echo  Docs:    doc\html\index.html
+echo  Figures: doc\figures
+echo ============================================================
 
 echo.
 pause

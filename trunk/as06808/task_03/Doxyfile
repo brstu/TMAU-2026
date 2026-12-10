@@ -1,5 +1,5 @@
-# Конфигурация Doxygen для ЛР №3
-PROJECT_NAME           = "TMAU LR3 - PID controller"
+# Конфигурация Doxygen для ПР №3
+PROJECT_NAME           = "TMAU PR3 - PID controller"
 PROJECT_BRIEF          = "Дискретный ПИД-регулятор, режимы A/B, Google Test"
 OUTPUT_DIRECTORY       = doc
 GENERATE_HTML          = YES

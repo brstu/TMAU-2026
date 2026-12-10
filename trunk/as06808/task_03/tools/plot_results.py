@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Построение графиков переходных процессов по CSV-протоколам ЛР №3.
+"""Построение графиков переходных процессов по CSV-протоколам ПР №3.
 
 Скрипт читает файлы, которые создаёт приложение в режиме `--demo`,
 и сохраняет рисунки в doc/figures.
@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import csv
+import sys
 from pathlib import Path
 from typing import List, Tuple
 
@@ -18,6 +19,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FIGURES = ROOT / "doc" / "figures"
+TAU_LABEL = "Шаг дискретного времени tau"
 
 SCENARIOS = {
     "linear_setpoint_1.csv": ("Линейный объект: y* = 1.0", "linear_sp1.png"),
@@ -67,7 +69,7 @@ def plot_scenario(name: str, title: str, output: str) -> None:
     top.legend(loc="best")
 
     bottom.plot(tau, u, label="u(tau) — управление", color="#2ca02c", linewidth=1.6)
-    bottom.set_xlabel("Шаг дискретного времени tau")
+    bottom.set_xlabel(TAU_LABEL)
     bottom.set_ylabel("Управление u")
     bottom.grid(True, alpha=0.3)
     bottom.legend(loc="best")
@@ -86,7 +88,7 @@ def plot_tuning() -> None:
 
     axis.axhline(2.0, linestyle="--", color="#555555", linewidth=1.2, label="y* = 2.0")
     axis.set_title("Подбор коэффициентов ПИД-регулятора")
-    axis.set_xlabel("Шаг дискретного времени tau")
+    axis.set_xlabel(TAU_LABEL)
     axis.set_ylabel("Выход объекта y")
     axis.grid(True, alpha=0.3)
     axis.legend(loc="best")
@@ -96,8 +98,45 @@ def plot_tuning() -> None:
     plt.close(figure)
 
 
+def plot_interactive() -> None:
+    """График по результатам интерактивного запуска (result_control.csv)."""
+    name = "result_control.csv"
+    if not (ROOT / name).exists():
+        print(f"[skip] {name}: файл не найден, сначала выполните моделирование")
+        raise SystemExit(1)
+
+    tau, setpoint, y, u, _ = load(name)
+
+    figure, (top, bottom) = plt.subplots(
+        2, 1, figsize=(9, 6), sharex=True, gridspec_kw={"height_ratios": [2, 1]}
+    )
+
+    top.plot(tau, y, label="y(tau) — выход объекта", color="#1f77b4", linewidth=1.8)
+    top.plot(tau, setpoint, "--", label="y* — задание", color="#d62728", linewidth=1.4)
+    top.set_ylabel("Выход объекта y")
+    top.set_title("Результат интерактивного моделирования")
+    top.grid(True, alpha=0.3)
+    top.legend(loc="best")
+
+    bottom.plot(tau, u, label="u(tau) — управление", color="#2ca02c", linewidth=1.6)
+    bottom.set_xlabel(TAU_LABEL)
+    bottom.set_ylabel("Управление u")
+    bottom.grid(True, alpha=0.3)
+    bottom.legend(loc="best")
+
+    figure.tight_layout()
+    output = FIGURES / "interactive_result.png"
+    figure.savefig(output, dpi=150)
+    plt.close(figure)
+    print(f"[ok] {output}")
+
+
 def main() -> None:
     FIGURES.mkdir(parents=True, exist_ok=True)
+
+    if "--interactive" in sys.argv:
+        plot_interactive()
+        return
 
     for name, (title, output) in SCENARIOS.items():
         if not (ROOT / name).exists():

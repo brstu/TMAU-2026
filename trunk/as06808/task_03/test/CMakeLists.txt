@@ -12,4 +12,4 @@ target_link_libraries(as06808_task03_tests
 )
 
 include(GoogleTest)
-gtest_discover_tests(as06808_task03_tests)
+gtest_discover_tests(as06808_task03_tests DISCOVERY_TIMEOUT 30)

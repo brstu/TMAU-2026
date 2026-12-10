@@ -24,7 +24,7 @@
 */
 var NAVTREE =
 [
-  [ "TMAU LR3 - PID controller", "index.html", [
+  [ "TMAU PR3 - PID controller", "index.html", [
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],

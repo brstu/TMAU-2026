@@ -15,21 +15,13 @@
 
 namespace {
 
-void printTable(const SimulationResult& result, std::size_t limit = 15) {
+void printTable(const SimulationResult& result) {
     std::cout << std::setw(6) << "tau" << std::setw(12) << "setpoint" << std::setw(14) << "y"
               << std::setw(14) << "u" << std::setw(14) << "error" << '\n';
     std::cout << std::string(60, '-') << '\n';
 
     std::cout << std::fixed << std::setprecision(4);
-    const std::size_t total = result.samples.size();
-    for (std::size_t i = 0; i < total; ++i) {
-        if (limit != 0 && total > limit && i >= limit / 2 && i < total - limit / 2) {
-            if (i == limit / 2) {
-                std::cout << "   ... (строки пропущены) ...\n";
-            }
-            continue;
-        }
-        const ControlSample& sample = result.samples[i];
+    for (const ControlSample& sample : result.samples) {
         std::cout << std::setw(6) << sample.tau << std::setw(12) << sample.setpoint
                   << std::setw(14) << sample.y << std::setw(14) << sample.u << std::setw(14)
                   << sample.error << '\n';
@@ -189,6 +181,12 @@ int runInteractive() {
     gains.ki = readDouble("Ki", 0.6);
     gains.kd = readDouble("Kd", 0.1);
 
+    const double uMin = readDouble("Нижняя граница управления u_min", -10.0);
+    const double uMax = readDouble("Верхняя граница управления u_max", 10.0);
+    if (uMin >= uMax) {
+        std::cout << "Некорректные границы, использую -10..10\n";
+    }
+
     SimulationConfig config;
     config.setpoint = readDouble("Заданное значение y*", 1.0);
     config.initialOutput = readDouble("Начальное значение y0", 0.0);
@@ -202,7 +200,8 @@ int runInteractive() {
         config.epsilon = readDouble("Порог epsilon", 1e-3);
     }
 
-    PidController pid(gains, 1.0, -10.0, 10.0);
+    PidController pid(gains, 1.0, uMin < uMax ? uMin : -10.0,
+                      uMin < uMax ? uMax : 10.0);
     const SimulationResult result = Simulation::run(*plant, pid, config);
 
     std::cout << "\n===== " << plant->name() << " =====\n";
@@ -224,7 +223,7 @@ int main(int argc, char** argv) {
     }
 
     std::cout << "====================================================\n"
-                 "  Лабораторная работа №3: ПИД-регулятор            \n"
+                 "  Практическая работа №3: ПИД-регулятор          \n"
                  "  (режимы A/B, тесты, Doxygen, визуализация)       \n"
                  "====================================================\n\n";
 
