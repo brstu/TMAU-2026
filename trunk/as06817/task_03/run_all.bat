@@ -38,10 +38,21 @@ if exist "build\src\Release\as06817_task03_app.exe" (
 )
 
 echo.
-echo [5/5] Generating the simulation plot...
+echo [5/5] Generating and opening the simulation plot...
 if exist "results.csv" (
+    set "PLOT_NO_OPEN=1"
     python src\plot.py
-    if errorlevel 1 echo [WARNING] Plot generation failed. Check Python/Matplotlib.
+    set "PLOT_NO_OPEN="
+    if errorlevel 1 (
+        echo [WARNING] Plot generation failed. Check Python/Matplotlib.
+    ) else (
+        if exist "results_plot.png" (
+            echo Opening results_plot.png...
+            start "" "%~dp0results_plot.png"
+        ) else (
+            echo [WARNING] results_plot.png was not created.
+        )
+    )
 ) else (
     echo [WARNING] results.csv was not created, plot skipped.
 )
