@@ -1,4 +1,5 @@
 #include <cmath>
+#include <iomanip>
 #include <iostream>
 #include <memory>
 #include <sstream>
@@ -20,61 +21,78 @@ namespace {
 
 // Чтение целого числа; пустая строка — значение по умолчанию.
 int read_int(const std::string& prompt, int default_value) {
-    std::cout << prompt << " [" << default_value << "]: ";
-    std::string line;
-    std::getline(std::cin, line);
+    while (true) {
+        std::cout << prompt << " [" << default_value << "]: ";
+        std::string line;
+        std::getline(std::cin, line);
 
-    if (line.empty()) {
-        return default_value;
-    }
+        if (line.empty()) {
+            return default_value;
+        }
 
-    std::istringstream stream(line);
-    if (int value; stream >> value) {
-        return value;
+        std::istringstream stream(line);
+        int value = 0;
+        char extra = '\0';
+        if ((stream >> value) && !(stream >> extra)) {
+            return value;
+        }
+        if (std::cin.eof()) {
+            return default_value;
+        }
+        std::cout << "Некорректное значение. Повторите ввод.\n";
     }
-    return default_value;
 }
 
 // Чтение вещественного числа (запятая заменяется на точку);
 // пустая строка — значение по умолчанию.
 double read_double(const std::string& prompt, double default_value) {
-    std::cout << prompt << " [" << default_value << "]: ";
-    std::string line;
-    std::getline(std::cin, line);
+    while (true) {
+        std::cout << prompt << " [" << default_value << "]: ";
+        std::string line;
+        std::getline(std::cin, line);
 
-    if (line.empty()) {
-        return default_value;
-    }
-
-    for (char& symbol : line) {
-        if (symbol == ',') {
-            symbol = '.';
+        if (line.empty()) {
+            return default_value;
         }
-    }
 
-    std::istringstream stream(line);
-    if (double value; stream >> value) {
-        return value;
+        for (char& symbol : line) {
+            if (symbol == ',') {
+                symbol = '.';
+            }
+        }
+
+        std::istringstream stream(line);
+        double value = 0.0;
+        char extra = '\0';
+        if ((stream >> value) && !(stream >> extra)) {
+            return value;
+        }
+        if (std::cin.eof()) {
+            return default_value;
+        }
+        std::cout << "Некорректное значение. Повторите ввод.\n";
     }
-    return default_value;
 }
 
-// Табличный вывод процесса: первые 10 строк, многоточие и последняя строка.
+// Полная таблица результатов в том же виде, что и в примере работы.
 void print_table(const std::vector<ControllerPoint>& points) {
-    std::cout << "tau\t| w\t| e\t\t| u\t\t| y\n";
-    std::cout << "--------------------------------------------------\n";
+    const char* border =
+        "+------+------------+------------+------------+------------+\n";
 
-    const std::size_t count = points.size();
-    for (std::size_t i = 0; i < count; ++i) {
-        const bool visible = i < 10 || i + 1 == count;
-        if (visible) {
-            std::cout << points[i].tau << "\t| " << points[i].w << "\t| "
-                      << points[i].e << "\t| " << points[i].u << "\t| "
-                      << points[i].y << '\n';
-        } else if (i == 10) {
-            std::cout << "...\t| ...\t| ...\t| ...\t| ...\n";
-        }
+    std::cout << "\nРезультаты моделирования\n";
+    std::cout << border;
+    std::cout << "| шаг  | заданное   | ошибка     | управление | выход      |\n";
+    std::cout << border;
+    std::cout << std::fixed << std::setprecision(4);
+
+    for (const ControllerPoint& point : points) {
+        std::cout << "| " << std::setw(4) << point.tau << " | "
+                  << std::setw(10) << point.w << " | "
+                  << std::setw(10) << point.e << " | "
+                  << std::setw(10) << point.u << " | "
+                  << std::setw(10) << point.y << " |\n";
     }
+    std::cout << border;
 }
 
 // Итоги прогона: число тактов, конечная ошибка, перерегулирование.
@@ -96,72 +114,94 @@ void print_summary(const std::vector<ControllerPoint>& points, double w) {
     std::cout << '\n';
 }
 
-// Выбор объекта управления; коэффициенты — с вводом по умолчанию
-// (значения варианта 17 из ЛР №1).
-std::unique_ptr<Model> select_plant() {
-    std::cout << "\nОбъект управления:\n"
-              << "  1 — линейная модель 1.7\n"
-              << "  2 — нелинейная модель 2.1\n"
-              << "  3 — дифференциальное уравнение 3.5\n";
-    const int type = read_int("Выбор", 1);
-
+// Создание объекта управления варианта 17 с заданной начальной температурой.
+std::unique_ptr<Model> select_plant(int type, double initial_y) {
     switch (type) {
-    case 2: {
-        const double a = read_double("Коэффициент a", 0.5);
-        const double b = read_double("Коэффициент b", 0.05);
-        const double c = read_double("Коэффициент c", 0.8);
-        const double d = read_double("Коэффициент d", 0.2);
-        return std::make_unique<NonlinearModel21>(a, b, c, d);
-    }
-    case 3: {
-        const double b = read_double("Коэффициент b", 1.0);
-        const double dt = read_double("Шаг интегрирования dt", 0.1);
-        return std::make_unique<DiffModel35>(b, dt);
-    }
-    default: {
-        const double a = read_double("Коэффициент a", 0.7);
-        const double b1 = read_double("Коэффициент b1", 0.5);
-        const double b2 = read_double("Коэффициент b2", 0.2);
-        const double b3 = read_double("Коэффициент b3", 0.1);
-        return std::make_unique<LinearModel17>(a, b1, b2, b3);
-    }
+    case 2:
+        return std::make_unique<NonlinearModel21>(0.5, 0.05, 0.8, 0.2,
+                                                  initial_y);
+    case 3:
+        return std::make_unique<DiffModel35>(1.0, 0.1, initial_y);
+    default:
+        return std::make_unique<LinearModel17>(0.7, 0.5, 0.2, 0.1,
+                                               initial_y);
     }
 }
 
-// Интерактивный прогон: настройка регулятора, режим симуляции, таблица, CSV.
+// Интерактивный прогон: ввод параметров, режим симуляции, полная таблица, CSV.
 void run_interactive() {
-    auto plant = select_plant();
+    std::cout << "Выберите объект управления:\n"
+              << "1. Model 1.7 — линейная модель\n"
+              << "2. Model 2.1 — нелинейная модель\n"
+              << "3. Model 3.5 — дифференциальная модель\n";
+    const int type = read_int("Номер модели", 1);
+    if (type < 1 || type > 3) {
+        std::cout << "Неверный номер модели.\n";
+        return;
+    }
 
-    const double w = read_double("Задание w (температура)", 30.0);
-    const double kp = read_double("Kp", 1.0);
-    const double ki = read_double("Ki", 0.2);
-    const double kd = read_double("Kd", 0.3);
-    const double u_min = read_double("Предел актуатора u_min", -100.0);
-    const double u_max = read_double("Предел актуатора u_max", 100.0);
+    std::cout << "\nВыберите режим симуляции:\n"
+              << "1. Фиксированное число шагов\n"
+              << "2. До достижения заданной точности\n";
+    const int mode = read_int("Режим", 1);
+    if (mode != 1 && mode != 2) {
+        std::cout << "Неверный режим симуляции.\n";
+        return;
+    }
 
-    PidController pid(kp, ki, kd, 1.0, u_min, u_max);
+    const double w = read_double("Заданная температура", 30.0);
+    const double initial_y = read_double("Начальная температура", 0.0);
+    const double dt = read_double("Шаг времени dt", 1.0);
+
+    int steps = 80;
+    double eps = 0.5;
+    int max_steps = 10000;
+    if (mode == 2) {
+        eps = read_double("Допустимая ошибка epsilon", 0.5);
+        max_steps = read_int("Максимальное число шагов", 10000);
+    } else {
+        steps = read_int("Количество шагов n", 80);
+    }
+
+    std::cout << "\nПараметры ПИД-регулятора:\n";
+    const double kp = read_double("Коэффициент Kp", 1.0);
+    const double ki = read_double("Коэффициент Ki", 0.2);
+    const double kd = read_double("Коэффициент Kd", 0.3);
+    const double u_min = read_double("Нижняя граница управления u_min", -100.0);
+    const double u_max = read_double("Верхняя граница управления u_max", 100.0);
+
+    if (dt <= 0.0 || kp < 0.0 || ki < 0.0 || kd < 0.0 ||
+        u_min >= u_max || eps <= 0.0 || steps <= 0 || max_steps <= 0) {
+        std::cout << "Некорректные параметры. Проверьте введённые значения.\n";
+        return;
+    }
+
+    auto plant = select_plant(type, initial_y);
+    PidController pid(kp, ki, kd, dt, u_min, u_max);
     ControlSystem system(*plant, pid);
 
     std::vector<ControllerPoint> points;
-    std::cout << "\nРежим симуляции:\n  1 — А: фиксированное число тактов\n"
-              << "  2 — Б: до установившегося режима (|e| < eps)\n";
-
-    if (const int mode = read_int("Выбор", 2); mode == 1) {
-        const int n = read_int("Число тактов n", 80);
-        points = run_fixed_steps(system, w, n);
+    if (mode == 1) {
+        points = run_fixed_steps(system, w, steps);
     } else {
-        const double eps = read_double("Точность eps", 0.5);
-        const int window = read_int("Тактов подряд ниже eps", 3);
-        const int max_steps = read_int("Ограничение тактов", 10000);
-        points = run_until_steady(system, w, eps, window, max_steps);
+        points = run_until_steady(system, w, eps, 3, max_steps);
     }
 
-    std::cout << '\n';
+    if (points.empty()) {
+        std::cout << "Результаты отсутствуют.\n";
+        return;
+    }
+
+    std::cout << "\nОбъект: " << plant->name() << '\n';
+    std::cout << "Заданная температура: " << w << '\n';
+    std::cout << "Начальная температура: " << initial_y << '\n';
     print_table(points);
     print_summary(points, w);
 
-    if (write_csv("task03_result.csv", points)) {
-        std::cout << "Данные сохранены в файл task03_result.csv\n";
+    if (write_csv("results.csv", points)) {
+        std::cout << "\nРезультаты сохранены в results.csv\n";
+    } else {
+        std::cout << "\nНе удалось сохранить results.csv\n";
     }
 }
 

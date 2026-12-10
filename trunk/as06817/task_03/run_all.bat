@@ -4,33 +4,53 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 echo =====================================================
-echo  Lab 3 (as06817, variant 17): build, tests, Doxygen
+echo  Lab 3 (as06817, variant 17): build, tests, docs, run
 echo =====================================================
 
 if not exist build mkdir build
 
 echo.
-echo [1/4] Configuring and building the project...
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+echo [1/5] Configuring and building the project...
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 if errorlevel 1 goto :fail
-cmake --build build --config Debug --parallel
-if errorlevel 1 goto :fail
-
-echo.
-echo [2/4] Running unit tests (ctest)...
-ctest --test-dir build -C Debug --output-on-failure
+cmake --build build --config Release --parallel
 if errorlevel 1 goto :fail
 
 echo.
-echo [3/4] Generating Doxygen documentation...
+echo [2/5] Running unit tests (ctest)...
+ctest --test-dir build -C Release --output-on-failure
+if errorlevel 1 goto :fail
+
+echo.
+echo [3/5] Generating Doxygen documentation...
 call :prepare_doxygen
 if errorlevel 1 goto :fail
 "%DOXYGEN_EXE%" Doxyfile
 if errorlevel 1 goto :fail
 
 echo.
-echo [4/4] Done: build, tests and documentation completed successfully.
-echo       Documentation: doc\html\index.html
+echo [4/5] Starting the PID simulation application...
+if exist "build\src\Release\as06817_task03_app.exe" (
+    "build\src\Release\as06817_task03_app.exe"
+) else (
+    echo [ERROR] as06817_task03_app.exe was not found.
+    goto :fail
+)
+
+echo.
+echo [5/5] Generating the simulation plot...
+if exist "results.csv" (
+    python src\plot.py
+    if errorlevel 1 echo [WARNING] Plot generation failed. Check Python/Matplotlib.
+) else (
+    echo [WARNING] results.csv was not created, plot skipped.
+)
+
+echo.
+echo [DONE] Build, tests, documentation, simulation and plot completed.
+echo        Documentation: doc\html\index.html
+echo        Simulation data: results.csv
+echo        Plot: results_plot.png
 pause
 exit /b 0
 

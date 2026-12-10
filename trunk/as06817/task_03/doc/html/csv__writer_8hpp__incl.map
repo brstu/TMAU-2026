@@ -1,14 +1,15 @@
 <map id="src/csv_writer.hpp" name="src/csv_writer.hpp">
-<area shape="rect" id="Node000001" title="Экспорт результатов симуляции в CSV." alt="" coords="32,5,160,32"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,80,59,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,35,55,70,51,67,86,30"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="73,155,130,181"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="99,31,103,140,98,139,94,34"/>
-<area shape="rect" id="Node000004" href="$control__system_8hpp.html" title="Замкнутая система регулирования и режимы симуляции." alt="" coords="134,80,269,107"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="115,30,173,70,168,72,114,35"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="186,106,132,148,130,143,181,108"/>
-<area shape="rect" id="Node000005" href="$model_8hpp.html" title="Абстрактный объект управления (Plant)." alt="" coords="157,155,238,181"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="203,105,201,140,197,138,199,109"/>
-<area shape="rect" id="Node000006" href="$pid_8hpp.html" title="Дискретный ПИД&#45;регулятор с ограничением управляющего сигнала." alt="" coords="262,155,325,181"/>
-<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="218,105,268,145,263,145,216,110"/>
+<area shape="rect" id="Node000001" title="Экспорт результатов симуляции в CSV." alt="" coords="5,5,134,32"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="68,229,122,256"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,35,54,61,42,98,37,140,39,160,44,180,55,200,71,219,65,219,51,203,39,182,33,161,32,140,37,97,49,59,64,30"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="53,155,110,181"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="72,30,82,139,77,139,69,35"/>
+<area shape="rect" id="Node000004" href="$control__system_8hpp.html" title="Замкнутая система регулирования и режимы симуляции." alt="" coords="107,80,242,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="88,30,146,70,142,72,88,35"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="157,109,111,147,108,143,160,105"/>
+<area shape="rect" id="Node000005" href="$model_8hpp.html" title="Абстрактный объект управления (Plant)." alt="" coords="134,155,216,181"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="176,105,177,140,172,138,173,109"/>
+<area shape="rect" id="Node000006" href="$pid_8hpp.html" title="Дискретный ПИД&#45;регулятор с ограничением управляющего сигнала." alt="" coords="239,155,302,181"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="192,105,245,145,239,145,191,110"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="163,181,121,221,118,217,158,183"/>
 </map>

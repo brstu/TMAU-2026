@@ -2,6 +2,10 @@
 
 #include <cmath>
 
+std::string DiffModel35::name() const {
+    return "Model 3.5 — дифференциальная модель";
+}
+
 DiffModel35::DiffModel35(double b, double dt, double y_start)
     : b(b), dt(dt), y_start(y_start), y_curr(y_start) {}
 

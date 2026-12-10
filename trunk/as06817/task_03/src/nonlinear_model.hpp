@@ -16,6 +16,7 @@ public:
                               double c = 0.8, double d = 0.2,
                               double y_start = 0.0);
 
+    std::string name() const override;
     double step(double u) override;
     void reset() override;
     double get_y() const override;

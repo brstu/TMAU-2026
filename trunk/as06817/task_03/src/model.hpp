@@ -1,6 +1,8 @@
 #ifndef TASK03_AS06817_MODEL_HPP
 #define TASK03_AS06817_MODEL_HPP
 
+#include <string>
+
 /// @file model.hpp
 /// Абстрактный объект управления (Plant).
 
@@ -10,6 +12,9 @@
 class Model {
 public:
     virtual ~Model() = default;
+
+    /// Название объекта управления для вывода в консоль.
+    virtual std::string name() const = 0;
 
     /// Выполняет один шаг модели при управляющем воздействии u.
     /// @return новое значение выходной (регулируемой) величины y.

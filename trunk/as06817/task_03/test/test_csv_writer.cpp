@@ -28,7 +28,7 @@ TEST(CsvWriterTest, ControllerPointsHeaderAndRows) {
 
     const std::vector<std::string> lines = read_lines("test_ctrl.csv");
     ASSERT_EQ(lines.size(), 3u);
-    EXPECT_EQ(lines[0], "tau,w,e,u,y");
+    EXPECT_EQ(lines[0], "step,setpoint,error,control,output");
     EXPECT_EQ(lines[1], "0,30,30,0.8,0.3");
     EXPECT_EQ(lines[2], "1,30,29.7,1.1,0.55");
 }
@@ -43,7 +43,7 @@ TEST(CsvWriterTest, SimulationPointsHeaderAndRows) {
 
     const std::vector<std::string> lines = read_lines("test_sim.csv");
     ASSERT_EQ(lines.size(), 3u);
-    EXPECT_EQ(lines[0], "tau,u,y");
+    EXPECT_EQ(lines[0], "step,control,output");
     EXPECT_EQ(lines[1], "0,1,0.5");
     EXPECT_EQ(lines[2], "1,1,1.05");
 }

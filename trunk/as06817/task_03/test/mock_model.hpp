@@ -9,6 +9,7 @@
 // замкнутой системы с моделью (значения u, порядок вызовов).
 class MockModel : public Model {
 public:
+    MOCK_METHOD(std::string, name, (), (const, override));
     MOCK_METHOD(double, step, (double u), (override));
     MOCK_METHOD(void, reset, (), (override));
     MOCK_METHOD(double, get_y, (), (const, override));

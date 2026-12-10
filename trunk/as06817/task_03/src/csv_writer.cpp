@@ -17,7 +17,7 @@ bool write_csv(const std::string& filename,
         return false;
     }
 
-    file << "tau,w,e,u,y\n";
+    file << "step,setpoint,error,control,output\n";
     for (const ControllerPoint& point : points) {
         file << point.tau << ',' << point.w << ',' << point.e << ','
              << point.u << ',' << point.y << '\n';
@@ -32,7 +32,7 @@ bool write_csv(const std::string& filename,
         return false;
     }
 
-    file << "tau,u,y\n";
+    file << "step,control,output\n";
     for (const SimulationPoint& point : points) {
         write_point(file, point.tau, point.u, point.y);
     }

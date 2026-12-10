@@ -9,12 +9,14 @@
 /// @file csv_writer.hpp
 /// Экспорт результатов симуляции в CSV.
 
-/// Запись процесса регулирования в CSV-файл с заголовком "tau,w,e,u,y".
+/// Запись процесса регулирования в CSV-файл с заголовком
+/// "step,setpoint,error,control,output".
 /// @return true при успешной записи.
 bool write_csv(const std::string& filename,
                const std::vector<ControllerPoint>& points);
 
-/// Запись процесса без регулятора в CSV-файл с заголовком "tau,u,y".
+/// Запись процесса без регулятора в CSV-файл с заголовком
+/// "step,control,output".
 /// @return true при успешной записи.
 bool write_csv(const std::string& filename,
                const std::vector<SimulationPoint>& points);

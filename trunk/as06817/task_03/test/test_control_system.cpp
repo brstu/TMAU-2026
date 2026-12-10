@@ -20,6 +20,10 @@ public:
     explicit ScriptedModel(std::vector<double> outputs)
         : outputs(std::move(outputs)) {}
 
+    std::string name() const override {
+        return "ScriptedModel";
+    }
+
     double step(double /*u*/) override {
         const double y = outputs[index];
         index = (index + 1) % outputs.size();

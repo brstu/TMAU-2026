@@ -16,6 +16,7 @@ public:
     explicit DiffModel35(double b = 1.0, double dt = 0.1,
                          double y_start = 0.0);
 
+    std::string name() const override;
     double step(double u) override;
     void reset() override;
     double get_y() const override;

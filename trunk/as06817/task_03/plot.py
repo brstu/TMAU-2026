@@ -29,18 +29,18 @@ def draw_process(csv_name, open_csv_name, title, ylabel, png_name):
     """График переходного процесса в стилистике задания: зелёный —
     объект без регулятора, синий — y(t) под регулятором, красный — u(t)."""
     rows = read_csv(csv_name)
-    tau = [int(row["tau"]) for row in rows]
-    y = [float(row["y"]) for row in rows]
-    u = [float(row["u"]) for row in rows]
-    w = float(rows[0]["w"])
+    tau = [int(row["step"]) for row in rows]
+    y = [float(row["output"]) for row in rows]
+    u = [float(row["control"]) for row in rows]
+    w = float(rows[0]["setpoint"])
 
     fig, ax_y = plt.subplots(figsize=(8, 5))
     ax_u = ax_y.twinx()
 
     if open_csv_name:
         open_rows = read_csv(open_csv_name)
-        ax_y.plot([int(row["tau"]) for row in open_rows],
-                  [float(row["y"]) for row in open_rows],
+        ax_y.plot([int(row["step"]) for row in open_rows],
+                  [float(row["output"]) for row in open_rows],
                   color="green", label="объект без регулятора")
 
     ax_y.plot(tau, y, color="blue", label="y(t) с регулятором")
@@ -73,10 +73,10 @@ def draw_setpoints():
                             ("task03_set60.csv", "w = 60"),
                             ("task03_set90.csv", "w = 90")]:
         rows = read_csv(csv_name)
-        tau = [int(row["tau"]) for row in rows]
-        ax_y.plot(tau, [float(row["y"]) for row in rows], label=label)
-        ax_u.plot(tau, [float(row["u"]) for row in rows], label=label)
-        ax_y.axhline(float(rows[0]["w"]), linestyle=":", linewidth=1)
+        tau = [int(row["step"]) for row in rows]
+        ax_y.plot(tau, [float(row["output"]) for row in rows], label=label)
+        ax_u.plot(tau, [float(row["control"]) for row in rows], label=label)
+        ax_y.axhline(float(rows[0]["setpoint"]), linestyle=":", linewidth=1)
 
     ax_y.set_ylabel(TEMP_LABEL)
     ax_y.set_title("ПИД-регулятор (Kp=1.0, Ki=0.2, Kd=0.3) при разных заданиях")
@@ -103,8 +103,8 @@ def draw_mode_b():
             ("task03_modeb30_eps01.csv", "eps = 0.1"),
             ("task03_modeb30_eps005.csv", "eps = 0.05")]:
         rows = read_csv(csv_name)
-        tau = [int(row["tau"]) for row in rows]
-        y = [float(row["y"]) for row in rows]
+        tau = [int(row["step"]) for row in rows]
+        y = [float(row["output"]) for row in rows]
         ax.plot(tau, y, marker=".", markersize=4, label=label)
         ax.axvline(tau[-1], linestyle=":", linewidth=1)
 
@@ -129,16 +129,16 @@ def draw_tuning_comparison(csv_names, labels, title, ylabel, png_name,
 
     if open_csv_name:
         open_rows = read_csv(open_csv_name)
-        ax.plot([int(row["tau"]) for row in open_rows],
-                [float(row["y"]) for row in open_rows],
+        ax.plot([int(row["step"]) for row in open_rows],
+                [float(row["output"]) for row in open_rows],
                 color="green", label="объект без регулятора")
 
     for csv_name, label in zip(csv_names, labels):
         rows = read_csv(csv_name)
-        ax.plot([int(row["tau"]) for row in rows],
-                [float(row["y"]) for row in rows], label=label)
+        ax.plot([int(row["step"]) for row in rows],
+                [float(row["output"]) for row in rows], label=label)
 
-    w = float(read_csv(csv_names[0])[0]["w"])
+    w = float(read_csv(csv_names[0])[0]["setpoint"])
     ax.axhline(w, color="gray", linestyle="--", linewidth=1, label="задание w")
     ax.set_xlabel(TAU_LABEL)
     ax.set_ylabel(ylabel)

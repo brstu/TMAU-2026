@@ -1,5 +1,9 @@
 #include "linear_model.hpp"
 
+std::string LinearModel17::name() const {
+    return "Model 1.7 — линейная модель";
+}
+
 LinearModel17::LinearModel17(double a, double b1, double b2, double b3,
                              double y_start)
     : a(a), b1(b1), b2(b2), b3(b3), y_start(y_start), y_curr(y_start) {}

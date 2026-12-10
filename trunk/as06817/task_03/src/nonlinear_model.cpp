@@ -2,6 +2,10 @@
 
 #include <cmath>
 
+std::string NonlinearModel21::name() const {
+    return "Model 2.1 — нелинейная модель";
+}
+
 NonlinearModel21::NonlinearModel21(double a, double b, double c, double d,
                                    double y_start)
     : a(a), b(b), c(c), d(d), y_start(y_start), y_curr(y_start),
