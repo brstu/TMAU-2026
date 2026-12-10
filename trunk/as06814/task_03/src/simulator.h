@@ -73,7 +73,7 @@ public:
      * @param records Вектор записей результатов моделирования.
      * @return true, если файл успешно открыт и записан; иначе false.
      */
-    bool exportToCsv(const std::string& filePath, const std::vector<LoopRecord>& records);
+    bool exportToCsv(const std::string& filePath, const std::vector<LoopRecord>& records) const;
 
     /**
      * @brief Признак достижения установившегося режима в последнем запуске (Режим Б).

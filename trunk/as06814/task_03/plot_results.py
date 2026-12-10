@@ -13,6 +13,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 TIME_AXIS_LABEL = "Время t, с"
+OUTPUT_LABEL = "Выход y(t)"
+CONTROL_LABEL = "Управление u(t)"
 
 
 def read_trace(csv_path: Path):
@@ -52,12 +54,12 @@ def plot_tuning_steps(root_dir: Path, img_dir: Path):
 
     ax1.plot(t, w, "--", color="black", label="Уставка w = 5.0")
     ax1.set_title("Этапы настройки регулятора на объекте 3.2 (Вариант 14)")
-    ax1.set_ylabel("Выход y(t)")
+    ax1.set_ylabel(OUTPUT_LABEL)
     ax1.grid(True)
     ax1.legend()
 
     ax2.set_xlabel(TIME_AXIS_LABEL)
-    ax2.set_ylabel("Управление u(t)")
+    ax2.set_ylabel(CONTROL_LABEL)
     ax2.grid(True)
     ax2.legend()
 
@@ -82,7 +84,7 @@ def plot_different_setpoints(root_dir: Path, img_dir: Path):
             print(f"Предупреждение: файл {fname} не найден, график пропущен.")
             continue
         t, w, y, u = read_trace(path)
-        ax1.plot(t, y, label=f"Выход y(t) ({label})", color=color, linewidth=2)
+        ax1.plot(t, y, label=f"{OUTPUT_LABEL} ({label})", color=color, linewidth=2)
         ax1.plot(t, w, ":", color=color, linewidth=1.2)
         ax2.plot(t, u, label=f"Сигнал u(t) ({label})", color=color, linewidth=1.6)
         plotted = True
@@ -92,12 +94,12 @@ def plot_different_setpoints(root_dir: Path, img_dir: Path):
         return
 
     ax1.set_title("Переходные процессы при разных заданных значениях (ПИД, Model 3.2)")
-    ax1.set_ylabel("Выход y(t)")
+    ax1.set_ylabel(OUTPUT_LABEL)
     ax1.grid(True)
     ax1.legend()
 
     ax2.set_xlabel(TIME_AXIS_LABEL)
-    ax2.set_ylabel("Управление u(t)")
+    ax2.set_ylabel(CONTROL_LABEL)
     ax2.grid(True)
     ax2.legend()
 
@@ -115,7 +117,7 @@ def plot_plant_comparison(root_dir: Path, img_dir: Path):
     path14 = root_dir / "model14_mode_a.csv"
     if path14.exists():
         t0, w0, y0, _ = read_trace(path14)
-        ax14.plot(t0, y0, label="Выход y(t)", color="#c0392b", linewidth=2)
+        ax14.plot(t0, y0, label=OUTPUT_LABEL, color="#c0392b", linewidth=2)
         ax14.plot(t0, w0, "--", label="Уставка w = 1.0", color="black")
         ax14.set_title("Model 1.4, режим А\n(реакция на приращение u)")
         ax14.set_xlabel(TIME_AXIS_LABEL)
@@ -129,7 +131,7 @@ def plot_plant_comparison(root_dir: Path, img_dir: Path):
     path28 = root_dir / "model28_mode_b.csv"
     if path28.exists():
         t1, w1, y1, _ = read_trace(path28)
-        ax28.plot(t1, y1, label="Выход y(t)", color="#8e44ad", linewidth=2)
+        ax28.plot(t1, y1, label=OUTPUT_LABEL, color="#8e44ad", linewidth=2)
         ax28.plot(t1, w1, "--", label="Уставка w = 1.0", color="black")
         ax28.set_title(f"Model 2.8, режим Б\nостанов t={t1[-1]:.1f} с, |e|<=0.05")
         ax28.set_xlabel(TIME_AXIS_LABEL)
@@ -143,7 +145,7 @@ def plot_plant_comparison(root_dir: Path, img_dir: Path):
     path32 = root_dir / "model32_mode_b.csv"
     if path32.exists():
         t2, w2, y2, _ = read_trace(path32)
-        ax32.plot(t2, y2, label="Выход y(t)", color="#e67e22", linewidth=2)
+        ax32.plot(t2, y2, label=OUTPUT_LABEL, color="#e67e22", linewidth=2)
         ax32.plot(t2, w2, "--", label="Уставка w = 5.0", color="black")
         ax32.set_title(f"Model 3.2, режим Б\nостанов t={t2[-1]:.1f} с, |e|<=0.05")
         ax32.set_xlabel(TIME_AXIS_LABEL)
@@ -178,19 +180,19 @@ def plot_custom_run(root_dir: Path, img_dir: Path):
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 6.5), sharex=True)
 
-    ax1.plot(t, y, label="Выход y(t)", color="#0077b6", linewidth=2)
+    ax1.plot(t, y, label=OUTPUT_LABEL, color="#0077b6", linewidth=2)
     ax1.plot(t, w, "--", label=f"Уставка w = {w[0]:g}", color="black")
     ax1.set_title(
         f"Пользовательский запуск: w = {w[0]:g}, "
         f"конечное время t = {t[-1]:.1f} с"
     )
-    ax1.set_ylabel("Выход y(t)")
+    ax1.set_ylabel(OUTPUT_LABEL)
     ax1.grid(True)
     ax1.legend()
 
-    ax2.plot(t, u, label="Управление u(t)", color="#e67e22", linewidth=1.8)
+    ax2.plot(t, u, label=CONTROL_LABEL, color="#e67e22", linewidth=1.8)
     ax2.set_xlabel(TIME_AXIS_LABEL)
-    ax2.set_ylabel("Управление u(t)")
+    ax2.set_ylabel(CONTROL_LABEL)
     ax2.grid(True)
     ax2.legend()
 

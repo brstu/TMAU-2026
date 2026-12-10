@@ -97,7 +97,7 @@ $(function(){initNavTree('main_8cpp.html','',''); });
 <a href="#details">Подробнее...</a></p>
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
-<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;iomanip&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;limits&gt;</code><br />
@@ -155,57 +155,58 @@ $(function(){initNavTree('main_8cpp.html','',''); });
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>0 при успешном завершении, 1 при ошибке. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00355">355</a></p>
-<div class="fragment"><div class="line"><span class="lineno">  355</span>                                 {</div>
-<div class="line"><span class="lineno">  356</span>    <span class="keywordflow">try</span> {</div>
-<div class="line"><span class="lineno">  357</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> interactive = (argc &lt;= 1);</div>
-<div class="line"><span class="lineno">  358</span>        Options options = interactive ? readInteractiveOptions() : parseArguments(argc, argv);</div>
-<div class="line"><span class="lineno">  359</span> </div>
-<div class="line"><span class="lineno">  360</span>        <span class="keywordflow">if</span> (options.help) {</div>
-<div class="line"><span class="lineno">  361</span>            printHelp();</div>
-<div class="line"><span class="lineno">  362</span>            return 0;</div>
-<div class="line"><span class="lineno">  363</span>        }</div>
-<div class="line"><span class="lineno">  364</span> </div>
-<div class="line"><span class="lineno">  365</span>        validateOptions(options);</div>
-<div class="line"><span class="lineno">  366</span> </div>
-<div class="line"><span class="lineno">  367</span>        <span class="keyword">auto</span> plant = makePlant(options.plant);</div>
-<div class="line"><span class="lineno">  368</span>        <a class="code hl_class" href="class_pid_regulator.html">PidRegulator</a> pid(options.kp, options.ki, options.kd, options.dt);</div>
-<div class="line"><span class="lineno">  369</span>        pid.setLimits(options.uMin, options.uMax);</div>
-<div class="line"><span class="lineno">  370</span> </div>
-<div class="line"><span class="lineno">  371</span>        <a class="code hl_class" href="class_simulator.html">Simulator</a> simulator(*plant, pid);</div>
-<div class="line"><span class="lineno">  372</span> </div>
-<div class="line"><span class="lineno">  373</span>        <a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a> config;</div>
-<div class="line"><span class="lineno">  374</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">mode</a> = options.mode;</div>
-<div class="line"><span class="lineno">  375</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a345e3277ecdc498f1d5a49b8dc5a8856">maxSteps</a> = options.steps;</div>
-<div class="line"><span class="lineno">  376</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">dt</a> = options.dt;</div>
-<div class="line"><span class="lineno">  377</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a> = options.setpoint;</div>
-<div class="line"><span class="lineno">  378</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#aa2261be7fd5d272ce4a7eb5f06684e3b">initialOutput</a> = options.initialOutput;</div>
-<div class="line"><span class="lineno">  379</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">tolerance</a> = options.epsilon;</div>
-<div class="line"><span class="lineno">  380</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a33b2521d2141c94fe14c5691762e201e">steadyHoldSteps</a> = options.hold;</div>
-<div class="line"><span class="lineno">  381</span> </div>
-<div class="line"><span class="lineno">  382</span>        <span class="keyword">const</span> std::vector&lt;LoopRecord&gt; records = simulator.run(config);</div>
-<div class="line"><span class="lineno">  383</span>        <span class="keywordflow">if</span> (records.empty()) {</div>
-<div class="line"><span class="lineno">  384</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;Ошибка: симуляция не вернула ни одной записи.\n&quot;</span>;</div>
-<div class="line"><span class="lineno">  385</span>            <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  386</span>        }</div>
-<div class="line"><span class="lineno">  387</span> </div>
-<div class="line"><span class="lineno">  388</span>        <span class="keywordflow">if</span> (options.printTable) {</div>
-<div class="line"><span class="lineno">  389</span>            printTable(records);</div>
-<div class="line"><span class="lineno">  390</span>        }</div>
-<div class="line"><span class="lineno">  391</span> </div>
-<div class="line"><span class="lineno">  392</span>        <span class="keywordflow">if</span> (!simulator.exportToCsv(options.output, records)) {</div>
-<div class="line"><span class="lineno">  393</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;Ошибка: не удалось открыть файл &quot;</span> &lt;&lt; options.output &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"><span class="lineno">  394</span>            <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  395</span>        }</div>
-<div class="line"><span class="lineno">  396</span> </div>
-<div class="line"><span class="lineno">  397</span>        printSummary(options, records, simulator);</div>
-<div class="line"><span class="lineno">  398</span>        <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  399</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; error) {</div>
-<div class="line"><span class="lineno">  400</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;Ошибка: &quot;</span> &lt;&lt; error.what() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"><span class="lineno">  401</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;Запустите task_03 --help для просмотра параметров.\n&quot;</span>;</div>
-<div class="line"><span class="lineno">  402</span>        <span class="keywordflow">return</span> 1;</div>
-<div class="line"><span class="lineno">  403</span>    }</div>
-<div class="line"><span class="lineno">  404</span>}</div>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00407">407</a></p>
+<div class="fragment"><div class="line"><span class="lineno">  407</span>                                 {</div>
+<div class="line"><span class="lineno">  408</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><span class="lineno">  409</span>        <span class="keyword">const</span> std::vector&lt;std::string&gt; args(argv + 1, argv + argc);</div>
+<div class="line"><span class="lineno">  410</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> interactive = args.empty();</div>
+<div class="line"><span class="lineno">  411</span>        Options options = interactive ? readInteractiveOptions() : parseArguments(args);</div>
+<div class="line"><span class="lineno">  412</span> </div>
+<div class="line"><span class="lineno">  413</span>        <span class="keywordflow">if</span> (options.help) {</div>
+<div class="line"><span class="lineno">  414</span>            printHelp();</div>
+<div class="line"><span class="lineno">  415</span>            return 0;</div>
+<div class="line"><span class="lineno">  416</span>        }</div>
+<div class="line"><span class="lineno">  417</span> </div>
+<div class="line"><span class="lineno">  418</span>        validateOptions(options);</div>
+<div class="line"><span class="lineno">  419</span> </div>
+<div class="line"><span class="lineno">  420</span>        <span class="keyword">auto</span> plant = makePlant(options.plant);</div>
+<div class="line"><span class="lineno">  421</span>        <a class="code hl_class" href="class_pid_regulator.html">PidRegulator</a> pid(options.kp, options.ki, options.kd, options.dt);</div>
+<div class="line"><span class="lineno">  422</span>        pid.setLimits(options.uMin, options.uMax);</div>
+<div class="line"><span class="lineno">  423</span> </div>
+<div class="line"><span class="lineno">  424</span>        <a class="code hl_class" href="class_simulator.html">Simulator</a> simulator(*plant, pid);</div>
+<div class="line"><span class="lineno">  425</span> </div>
+<div class="line"><span class="lineno">  426</span>        <a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a> config;</div>
+<div class="line"><span class="lineno">  427</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">mode</a> = options.mode;</div>
+<div class="line"><span class="lineno">  428</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a345e3277ecdc498f1d5a49b8dc5a8856">maxSteps</a> = options.steps;</div>
+<div class="line"><span class="lineno">  429</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">dt</a> = options.dt;</div>
+<div class="line"><span class="lineno">  430</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a> = options.setpoint;</div>
+<div class="line"><span class="lineno">  431</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#aa2261be7fd5d272ce4a7eb5f06684e3b">initialOutput</a> = options.initialOutput;</div>
+<div class="line"><span class="lineno">  432</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">tolerance</a> = options.epsilon;</div>
+<div class="line"><span class="lineno">  433</span>        config.<a class="code hl_variable" href="struct_simulation_config.html#a33b2521d2141c94fe14c5691762e201e">steadyHoldSteps</a> = options.hold;</div>
+<div class="line"><span class="lineno">  434</span> </div>
+<div class="line"><span class="lineno">  435</span>        <span class="keyword">const</span> std::vector&lt;LoopRecord&gt; records = simulator.run(config);</div>
+<div class="line"><span class="lineno">  436</span>        <span class="keywordflow">if</span> (records.empty()) {</div>
+<div class="line"><span class="lineno">  437</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;Ошибка: симуляция не вернула ни одной записи.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  438</span>            <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  439</span>        }</div>
+<div class="line"><span class="lineno">  440</span> </div>
+<div class="line"><span class="lineno">  441</span>        <span class="keywordflow">if</span> (options.printTable) {</div>
+<div class="line"><span class="lineno">  442</span>            printTable(records);</div>
+<div class="line"><span class="lineno">  443</span>        }</div>
+<div class="line"><span class="lineno">  444</span> </div>
+<div class="line"><span class="lineno">  445</span>        <span class="keywordflow">if</span> (!simulator.exportToCsv(options.output, records)) {</div>
+<div class="line"><span class="lineno">  446</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;Ошибка: не удалось открыть файл &quot;</span> &lt;&lt; sanitizeForConsole(options.output) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>; <span class="comment">// NOSONAR: значение очищено sanitizeForConsole()</span></div>
+<div class="line"><span class="lineno">  447</span>            <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  448</span>        }</div>
+<div class="line"><span class="lineno">  449</span> </div>
+<div class="line"><span class="lineno">  450</span>        printSummary(options, records, simulator);</div>
+<div class="line"><span class="lineno">  451</span>        <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  452</span>    } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; error) {</div>
+<div class="line"><span class="lineno">  453</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;Ошибка: &quot;</span> &lt;&lt; sanitizeForConsole(error.what()) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  454</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;Запустите task_03 --help для просмотра параметров.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  455</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  456</span>    }</div>
+<div class="line"><span class="lineno">  457</span>}</div>
 <div class="ttc" id="aclass_pid_regulator_html"><div class="ttname"><a href="class_pid_regulator.html">PidRegulator</a></div><div class="ttdoc">Дискретный инкрементный ПИД-регулятор с ограничением выхода (Anti-windup).</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8h_source.html#l00015">pid_regulator.h:15</a></div></div>
 <div class="ttc" id="aclass_simulator_html"><div class="ttname"><a href="class_simulator.html">Simulator</a></div><div class="ttdoc">Класс для проведения симуляции замкнутой системы и экспорта данных.</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00054">simulator.h:54</a></div></div>
 <div class="ttc" id="astruct_simulation_config_html"><div class="ttname"><a href="struct_simulation_config.html">SimulationConfig</a></div><div class="ttdoc">Конфигурация параметров симуляции.</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00027">simulator.h:27</a></div></div>

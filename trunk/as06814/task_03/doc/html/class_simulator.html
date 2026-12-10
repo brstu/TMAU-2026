@@ -104,8 +104,8 @@ $(function(){initNavTree('class_simulator.html','','class_simulator-members'); }
 <tr class="memdesc:a352f9c0020ef5fbf6c485c9e926db97e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор симулятора.  <br /></td></tr>
 <tr class="memitem:a9ca014d148288edee50fb2e2026d5b19" id="r_a9ca014d148288edee50fb2e2026d5b19"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9ca014d148288edee50fb2e2026d5b19">run</a> (const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config)</td></tr>
 <tr class="memdesc:a9ca014d148288edee50fb2e2026d5b19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запуск симуляции по заданной конфигурации.  <br /></td></tr>
-<tr class="memitem:ab3d3ad1e88588d85948d8b58590ee4eb" id="r_ab3d3ad1e88588d85948d8b58590ee4eb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab3d3ad1e88588d85948d8b58590ee4eb">exportToCsv</a> (const std::string &amp;filePath, const std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt; &amp;records)</td></tr>
-<tr class="memdesc:ab3d3ad1e88588d85948d8b58590ee4eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Экспорт результатов в CSV-файл.  <br /></td></tr>
+<tr class="memitem:ad77f1a7a5b1706845e4f988171ad9273" id="r_ad77f1a7a5b1706845e4f988171ad9273"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad77f1a7a5b1706845e4f988171ad9273">exportToCsv</a> (const std::string &amp;filePath, const std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt; &amp;records) const</td></tr>
+<tr class="memdesc:ad77f1a7a5b1706845e4f988171ad9273"><td class="mdescLeft">&#160;</td><td class="mdescRight">Экспорт результатов в CSV-файл.  <br /></td></tr>
 <tr class="memitem:a35feed605ed52fe94fc7b06cde45dc8a" id="r_a35feed605ed52fe94fc7b06cde45dc8a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a35feed605ed52fe94fc7b06cde45dc8a">steadyStateReached</a> () const</td></tr>
 <tr class="memdesc:a35feed605ed52fe94fc7b06cde45dc8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Признак достижения установившегося режима в последнем запуске (Режим Б).  <br /></td></tr>
 </table><table class="memberdecls">
@@ -149,16 +149,16 @@ $(function(){initNavTree('class_simulator.html','','class_simulator-members'); }
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00013">13</a></p>
-<div class="fragment"><div class="line"><span class="lineno">   14</span>    : <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>(plant), <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>(regulator) {}</div>
+<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00053">53</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   54</span>    : <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>(plant), <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>(regulator) {}</div>
 <div class="ttc" id="aclass_simulator_html_a1e13ffc68b01f7e71c36fb36bd7a3603"><div class="ttname"><a href="#a1e13ffc68b01f7e71c36fb36bd7a3603">Simulator::plant_</a></div><div class="ttdeci">IPlant &amp; plant_</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00085">simulator.h:85</a></div></div>
 <div class="ttc" id="aclass_simulator_html_a8cd454ae6cb90e64a8cef555d7a42acf"><div class="ttname"><a href="#a8cd454ae6cb90e64a8cef555d7a42acf">Simulator::regulator_</a></div><div class="ttdeci">PidRegulator &amp; regulator_</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00086">simulator.h:86</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
-<a id="ab3d3ad1e88588d85948d8b58590ee4eb" name="ab3d3ad1e88588d85948d8b58590ee4eb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab3d3ad1e88588d85948d8b58590ee4eb">&#9670;&#160;</a></span>exportToCsv()</h2>
+<a id="ad77f1a7a5b1706845e4f988171ad9273" name="ad77f1a7a5b1706845e4f988171ad9273"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad77f1a7a5b1706845e4f988171ad9273">&#9670;&#160;</a></span>exportToCsv()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -171,7 +171,7 @@ $(function(){initNavTree('class_simulator.html','','class_simulator-members'); }
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>records</em></span>&#160;)</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>records</em></span>&#160;) const</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -186,28 +186,32 @@ $(function(){initNavTree('class_simulator.html','','class_simulator-members'); }
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>true, если файл успешно открыт и записан; иначе false. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00058">58</a></p>
-<div class="fragment"><div class="line"><span class="lineno">   59</span>                                                                  {</div>
-<div class="line"><span class="lineno">   60</span>    <span class="comment">// Открытие файла для записи</span></div>
-<div class="line"><span class="lineno">   61</span>    std::ofstream out(filePath);</div>
-<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">if</span> (!out.is_open()) {</div>
-<div class="line"><span class="lineno">   63</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   64</span>    }</div>
-<div class="line"><span class="lineno">   65</span> </div>
-<div class="line"><span class="lineno">   66</span>    out &lt;&lt; <span class="stringliteral">&quot;step,time,setpoint,output,error,control\n&quot;</span>;</div>
-<div class="line"><span class="lineno">   67</span>    out &lt;&lt; std::fixed &lt;&lt; std::setprecision(6);</div>
-<div class="line"><span class="lineno">   68</span> </div>
-<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; rec : records) {</div>
-<div class="line"><span class="lineno">   70</span>        out &lt;&lt; rec.step &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
-<div class="line"><span class="lineno">   71</span>            &lt;&lt; rec.time &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
-<div class="line"><span class="lineno">   72</span>            &lt;&lt; rec.setpoint &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
-<div class="line"><span class="lineno">   73</span>            &lt;&lt; rec.output &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
-<div class="line"><span class="lineno">   74</span>            &lt;&lt; rec.error &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
-<div class="line"><span class="lineno">   75</span>            &lt;&lt; rec.control &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line"><span class="lineno">   76</span>    }</div>
-<div class="line"><span class="lineno">   77</span> </div>
-<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">bool</span><span class="keyword">&gt;</span>(out);</div>
-<div class="line"><span class="lineno">   79</span>}</div>
+<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00090">90</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   91</span>                                                                        {</div>
+<div class="line"><span class="lineno">   92</span>    <span class="keywordflow">if</span> (!isSafeCsvPath(filePath)) {</div>
+<div class="line"><span class="lineno">   93</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   94</span>    }</div>
+<div class="line"><span class="lineno">   95</span> </div>
+<div class="line"><span class="lineno">   96</span>    <span class="comment">// Открытие файла для записи</span></div>
+<div class="line"><span class="lineno">   97</span>    std::ofstream out(filePath); <span class="comment">// NOSONAR: путь проверен в isSafeCsvPath()</span></div>
+<div class="line"><span class="lineno">   98</span>    <span class="keywordflow">if</span> (!out.is_open()) {</div>
+<div class="line"><span class="lineno">   99</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">  100</span>    }</div>
+<div class="line"><span class="lineno">  101</span> </div>
+<div class="line"><span class="lineno">  102</span>    out &lt;&lt; <span class="stringliteral">&quot;step,time,setpoint,output,error,control\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  103</span>    out &lt;&lt; std::fixed &lt;&lt; std::setprecision(6);</div>
+<div class="line"><span class="lineno">  104</span> </div>
+<div class="line"><span class="lineno">  105</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; rec : records) {</div>
+<div class="line"><span class="lineno">  106</span>        out &lt;&lt; rec.step &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">  107</span>            &lt;&lt; rec.time &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">  108</span>            &lt;&lt; rec.setpoint &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">  109</span>            &lt;&lt; rec.output &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">  110</span>            &lt;&lt; rec.error &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">  111</span>            &lt;&lt; rec.control &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  112</span>    }</div>
+<div class="line"><span class="lineno">  113</span> </div>
+<div class="line"><span class="lineno">  114</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">bool</span><span class="keyword">&gt;</span>(out);</div>
+<div class="line"><span class="lineno">  115</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -235,55 +239,43 @@ $(function(){initNavTree('class_simulator.html','','class_simulator-members'); }
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>Вектор записей результатов моделирования. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00016">16</a></p>
-<div class="fragment"><div class="line"><span class="lineno">   16</span>                                                                   {</div>
-<div class="line"><span class="lineno">   17</span>    <span class="comment">// Инициализация начальных состояний</span></div>
-<div class="line"><span class="lineno">   18</span>    <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.reset(config.<a class="code hl_variable" href="struct_simulation_config.html#aa2261be7fd5d272ce4a7eb5f06684e3b">initialOutput</a>);</div>
-<div class="line"><span class="lineno">   19</span>    <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>.reset();</div>
-<div class="line"><span class="lineno">   20</span>    <a class="code hl_variable" href="#ab6f76684589668add3acc0a4dc91dd53">steadyStateReached_</a> = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   21</span> </div>
-<div class="line"><span class="lineno">   22</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> maxSteps = std::max(0, config.<a class="code hl_variable" href="struct_simulation_config.html#a345e3277ecdc498f1d5a49b8dc5a8856">maxSteps</a>);</div>
-<div class="line"><span class="lineno">   23</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> holdSteps = std::max(1, config.<a class="code hl_variable" href="struct_simulation_config.html#a33b2521d2141c94fe14c5691762e201e">steadyHoldSteps</a>);</div>
-<div class="line"><span class="lineno">   24</span> </div>
-<div class="line"><span class="lineno">   25</span>    std::vector&lt;LoopRecord&gt; records;</div>
-<div class="line"><span class="lineno">   26</span>    records.reserve(<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(maxSteps) + 1);</div>
-<div class="line"><span class="lineno">   27</span> </div>
-<div class="line"><span class="lineno">   28</span>    <span class="keywordtype">int</span> consecutiveInBand = 0;</div>
-<div class="line"><span class="lineno">   29</span> </div>
-<div class="line"><span class="lineno">   30</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> step = 0; step &lt;= maxSteps; ++step) {</div>
-<div class="line"><span class="lineno">   31</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> y = <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.getOutput();</div>
-<div class="line"><span class="lineno">   32</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> e = config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a> - y;</div>
-<div class="line"><span class="lineno">   33</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> u = <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>.compute(config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>, y);</div>
-<div class="line"><span class="lineno">   34</span> </div>
-<div class="line"><span class="lineno">   35</span>        records.push_back({step, step * config.<a class="code hl_variable" href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">dt</a>, config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>, y, e, u});</div>
-<div class="line"><span class="lineno">   36</span> </div>
-<div class="line"><span class="lineno">   37</span>        <span class="comment">// Проверка достижения установившегося режима (Режим Б)</span></div>
-<div class="line"><span class="lineno">   38</span>        <span class="keywordflow">if</span> (config.<a class="code hl_variable" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">mode</a> == <a class="code hl_enumvalue" href="simulator_8h.html#a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee">SimulationMode::SteadyTolerance</a>) {</div>
-<div class="line"><span class="lineno">   39</span>            <span class="keywordflow">if</span> (std::abs(e) &lt;= config.<a class="code hl_variable" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">tolerance</a>) {</div>
-<div class="line"><span class="lineno">   40</span>                ++consecutiveInBand;</div>
-<div class="line"><span class="lineno">   41</span>                <span class="keywordflow">if</span> (consecutiveInBand &gt;= holdSteps) {</div>
-<div class="line"><span class="lineno">   42</span>                    <a class="code hl_variable" href="#ab6f76684589668add3acc0a4dc91dd53">steadyStateReached_</a> = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   43</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><span class="lineno">   44</span>                }</div>
-<div class="line"><span class="lineno">   45</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><span class="lineno">   46</span>                consecutiveInBand = 0;</div>
-<div class="line"><span class="lineno">   47</span>            }</div>
-<div class="line"><span class="lineno">   48</span>        }</div>
-<div class="line"><span class="lineno">   49</span> </div>
-<div class="line"><span class="lineno">   50</span>        <span class="keywordflow">if</span> (step &lt; maxSteps) {</div>
-<div class="line"><span class="lineno">   51</span>            <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.step(u, config.<a class="code hl_variable" href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">dt</a>);</div>
-<div class="line"><span class="lineno">   52</span>        }</div>
-<div class="line"><span class="lineno">   53</span>    }</div>
-<div class="line"><span class="lineno">   54</span> </div>
-<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">return</span> records;</div>
-<div class="line"><span class="lineno">   56</span>}</div>
+<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00056">56</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   56</span>                                                                   {</div>
+<div class="line"><span class="lineno">   57</span>    <span class="comment">// Инициализация начальных состояний</span></div>
+<div class="line"><span class="lineno">   58</span>    <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.reset(config.<a class="code hl_variable" href="struct_simulation_config.html#aa2261be7fd5d272ce4a7eb5f06684e3b">initialOutput</a>);</div>
+<div class="line"><span class="lineno">   59</span>    <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>.reset();</div>
+<div class="line"><span class="lineno">   60</span>    <a class="code hl_variable" href="#ab6f76684589668add3acc0a4dc91dd53">steadyStateReached_</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   61</span> </div>
+<div class="line"><span class="lineno">   62</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> maxSteps = std::max(0, config.<a class="code hl_variable" href="struct_simulation_config.html#a345e3277ecdc498f1d5a49b8dc5a8856">maxSteps</a>);</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span>    std::vector&lt;LoopRecord&gt; records;</div>
+<div class="line"><span class="lineno">   65</span>    records.reserve(<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(maxSteps) + 1);</div>
+<div class="line"><span class="lineno">   66</span> </div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordtype">int</span> consecutiveInBand = 0;</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> step = 0; step &lt;= maxSteps; ++step) {</div>
+<div class="line"><span class="lineno">   70</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> y = <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.getOutput();</div>
+<div class="line"><span class="lineno">   71</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> e = config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a> - y;</div>
+<div class="line"><span class="lineno">   72</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> u = <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>.compute(config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>, y);</div>
+<div class="line"><span class="lineno">   73</span> </div>
+<div class="line"><span class="lineno">   74</span>        records.push_back({step, step * config.<a class="code hl_variable" href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">dt</a>, config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>, y, e, u});</div>
+<div class="line"><span class="lineno">   75</span> </div>
+<div class="line"><span class="lineno">   76</span>        <span class="comment">// Проверка достижения установившегося режима (Режим Б)</span></div>
+<div class="line"><span class="lineno">   77</span>        <span class="keywordflow">if</span> (updateSteadyStateCounter(e, config, consecutiveInBand)) {</div>
+<div class="line"><span class="lineno">   78</span>            <a class="code hl_variable" href="#ab6f76684589668add3acc0a4dc91dd53">steadyStateReached_</a> = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   79</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">   80</span>        }</div>
+<div class="line"><span class="lineno">   81</span> </div>
+<div class="line"><span class="lineno">   82</span>        <span class="keywordflow">if</span> (step &lt; maxSteps) {</div>
+<div class="line"><span class="lineno">   83</span>            <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.step(u, config.<a class="code hl_variable" href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">dt</a>);</div>
+<div class="line"><span class="lineno">   84</span>        }</div>
+<div class="line"><span class="lineno">   85</span>    }</div>
+<div class="line"><span class="lineno">   86</span> </div>
+<div class="line"><span class="lineno">   87</span>    <span class="keywordflow">return</span> records;</div>
+<div class="line"><span class="lineno">   88</span>}</div>
 <div class="ttc" id="aclass_simulator_html_ab6f76684589668add3acc0a4dc91dd53"><div class="ttname"><a href="#ab6f76684589668add3acc0a4dc91dd53">Simulator::steadyStateReached_</a></div><div class="ttdeci">bool steadyStateReached_</div><div class="ttdoc">Флаг достижения установившегося режима.</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00087">simulator.h:87</a></div></div>
-<div class="ttc" id="asimulator_8h_html_a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee"><div class="ttname"><a href="simulator_8h.html#a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee">SimulationMode::SteadyTolerance</a></div><div class="ttdeci">@ SteadyTolerance</div><div class="ttdoc">Режим Б: до достижения заданной точности</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00020">simulator.h:20</a></div></div>
 <div class="ttc" id="astruct_simulation_config_html_a054fc37f25600166e0faa955af4d76a0"><div class="ttname"><a href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">SimulationConfig::setpoint</a></div><div class="ttdeci">double setpoint</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00031">simulator.h:31</a></div></div>
-<div class="ttc" id="astruct_simulation_config_html_a33b2521d2141c94fe14c5691762e201e"><div class="ttname"><a href="struct_simulation_config.html#a33b2521d2141c94fe14c5691762e201e">SimulationConfig::steadyHoldSteps</a></div><div class="ttdeci">int steadyHoldSteps</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00034">simulator.h:34</a></div></div>
 <div class="ttc" id="astruct_simulation_config_html_a345e3277ecdc498f1d5a49b8dc5a8856"><div class="ttname"><a href="struct_simulation_config.html#a345e3277ecdc498f1d5a49b8dc5a8856">SimulationConfig::maxSteps</a></div><div class="ttdeci">int maxSteps</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00029">simulator.h:29</a></div></div>
-<div class="ttc" id="astruct_simulation_config_html_a54804626280be4b980fdb5d79ecb0fc5"><div class="ttname"><a href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">SimulationConfig::tolerance</a></div><div class="ttdeci">double tolerance</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00033">simulator.h:33</a></div></div>
-<div class="ttc" id="astruct_simulation_config_html_a99d8f6a843cfef0e574fca523509570a"><div class="ttname"><a href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">SimulationConfig::mode</a></div><div class="ttdeci">SimulationMode mode</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00028">simulator.h:28</a></div></div>
 <div class="ttc" id="astruct_simulation_config_html_aa2261be7fd5d272ce4a7eb5f06684e3b"><div class="ttname"><a href="struct_simulation_config.html#aa2261be7fd5d272ce4a7eb5f06684e3b">SimulationConfig::initialOutput</a></div><div class="ttdeci">double initialOutput</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00032">simulator.h:32</a></div></div>
 <div class="ttc" id="astruct_simulation_config_html_aa4a8c5f6decf2370b9b1c0369a32ae8a"><div class="ttname"><a href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">SimulationConfig::dt</a></div><div class="ttdeci">double dt</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00030">simulator.h:30</a></div></div>
 </div><!-- fragment -->

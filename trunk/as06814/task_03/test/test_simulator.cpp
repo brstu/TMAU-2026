@@ -9,6 +9,7 @@
 #include <cmath>
 #include <fstream>
 #include <string>
+#include <vector>
 
 #include "../src/models.h"
 #include "../src/pid_regulator.h"
@@ -74,6 +75,28 @@ TEST(SimulatorTest, SteadyToleranceModeRespectsMaxSteps) {
     const auto records = sim.run(config);
     EXPECT_FALSE(sim.steadyStateReached());
     EXPECT_EQ(records.size(), 21u);
+}
+
+TEST(SimulatorTest, ExportToCsvRejectsUnsafePath) {
+    LinearModel1_4 plant(0.8, 0.2);
+    PidRegulator pid(1.0, 0.0, 0.0, 0.1);
+    Simulator sim(plant, pid);
+
+    const std::vector<LoopRecord> records{{0, 0.0, 1.0, 0.0, 1.0, 1.0}};
+
+    EXPECT_FALSE(sim.exportToCsv("", records));
+    EXPECT_FALSE(sim.exportToCsv("../escape.csv", records));
+    EXPECT_FALSE(sim.exportToCsv("bad\nname.csv", records));
+}
+
+TEST(SimulatorTest, ExportToCsvFailsWhenFileCannotBeOpened) {
+    LinearModel1_4 plant(0.8, 0.2);
+    PidRegulator pid(1.0, 0.0, 0.0, 0.1);
+    Simulator sim(plant, pid);
+
+    const std::vector<LoopRecord> records{{0, 0.0, 1.0, 0.0, 1.0, 1.0}};
+
+    EXPECT_FALSE(sim.exportToCsv("no_such_directory/result.csv", records));
 }
 
 TEST(SimulatorTest, ExportToCsvWritesHeaderAndRows) {

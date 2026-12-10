@@ -26,16 +26,16 @@ TEST(PidRegulatorTest, ProportionalPartWorksOnErrorIncrement) {
 TEST(PidRegulatorTest, IntegralPartAccumulatesControl) {
     PidRegulator pid(0.0, 1.0, 0.0, 0.1);
 
-    // u1 = 0 + 1.0 * 1.0 * 0.1 = 0.1
+    // Первый такт: 0 + 1.0 * 1.0 * 0.1 = 0.1
     EXPECT_NEAR(pid.compute(1.0, 0.0), 0.1, 1e-6);
-    // u2 = 0.1 + 0.1 = 0.2
+    // Второй такт: 0.1 + 0.1 = 0.2
     EXPECT_NEAR(pid.compute(1.0, 0.0), 0.2, 1e-6);
 }
 
 TEST(PidRegulatorTest, DerivativePartReactsToErrorJump) {
     PidRegulator pid(0.0, 0.0, 1.0, 0.1);
 
-    // d = (1.0/0.1) * (1.0 - 2*0 + 0) = 10.0
+    // Дифференциальная составляющая: (1.0/0.1) * (1.0 - 2*0 + 0) = 10.0
     EXPECT_NEAR(pid.compute(1.0, 0.0), 10.0, 1e-6);
     // На втором такте вторая разность ошибки равна -1, поэтому u = 10 - 10 = 0.
     EXPECT_NEAR(pid.compute(1.0, 0.0), 0.0, 1e-6);

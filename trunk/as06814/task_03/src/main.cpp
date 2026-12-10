@@ -10,7 +10,7 @@
 
 #include <algorithm>
 #include <cmath>
-#include <fstream>
+#include <cstddef>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -25,6 +25,21 @@
 #include "simulator.h"
 
 namespace {
+
+/**
+ * @class AppError
+ * @brief Собственное исключение для ошибок разбора и проверки параметров запуска.
+ * @details Используется вместо std::runtime_error, чтобы отделить ошибки
+ *          пользовательского ввода от прочих исключений стандартной библиотеки.
+ */
+class AppError : public std::runtime_error {
+public:
+    /**
+     * @brief Создаёт исключение с понятным пользователю текстом.
+     * @param message Текст ошибки.
+     */
+    explicit AppError(const std::string& message) : std::runtime_error(message) {}
+};
 
 /**
  * @struct Options
@@ -90,93 +105,129 @@ void printHelp() {
         << "  --help              показать эту справку\n";
 }
 
+/**
+ * @brief Убирает управляющие символы, чтобы строку можно было безопасно печатать.
+ * @param text Исходная строка, возможно, содержащая пользовательские данные.
+ * @return Строка без переводов строк и прочих управляющих символов.
+ */
+std::string sanitizeForConsole(const std::string& text) {
+    std::string result;
+    result.reserve(text.size());
+    for (const char symbol : text) {
+        const auto code = static_cast<unsigned char>(symbol);
+        const bool isPrintable = code >= 0x20U && code != 0x7FU;
+        result.push_back(isPrintable ? symbol : ' ');
+    }
+    return result;
+}
+
 /** @brief Преобразует строку в double и сообщает об ошибке. */
 double toDouble(const std::string& text, const std::string& option) {
-    size_t consumed = 0;
+    std::size_t consumed = 0;
     double value = 0.0;
     try {
         value = std::stod(text, &consumed);
     } catch (const std::exception&) {
-        throw std::runtime_error("Некорректное значение для " + option + ": " + text);
+        throw AppError("Некорректное значение для " + option + ": " + text);
     }
     if (consumed != text.size() || !std::isfinite(value)) {
-        throw std::runtime_error("Некорректное значение для " + option + ": " + text);
+        throw AppError("Некорректное значение для " + option + ": " + text);
     }
     return value;
 }
 
 /** @brief Преобразует строку в int и сообщает об ошибке. */
 int toInt(const std::string& text, const std::string& option) {
-    size_t consumed = 0;
+    std::size_t consumed = 0;
     int value = 0;
     try {
         value = std::stoi(text, &consumed);
     } catch (const std::exception&) {
-        throw std::runtime_error("Некорректное значение для " + option + ": " + text);
+        throw AppError("Некорректное значение для " + option + ": " + text);
     }
     if (consumed != text.size()) {
-        throw std::runtime_error("Некорректное значение для " + option + ": " + text);
+        throw AppError("Некорректное значение для " + option + ": " + text);
     }
     return value;
 }
 
+/** @brief Разбирает обозначение режима симуляции. */
+SimulationMode parseMode(const std::string& value) {
+    if (value == "a" || value == "A" || value == "1") {
+        return SimulationMode::FixedSteps;
+    }
+    if (value == "b" || value == "B" || value == "2") {
+        return SimulationMode::SteadyTolerance;
+    }
+    throw AppError("Режим должен быть a или b: " + value);
+}
+
+/**
+ * @brief Применяет параметр командной строки, требующий значения.
+ * @param name Имя параметра (например, --kp).
+ * @param value Текстовое значение параметра.
+ * @param options Заполняемая структура параметров.
+ * @param stepsSpecified Признак явного задания числа шагов.
+ */
+void applyValueOption(const std::string& name, const std::string& value, Options& options,
+                      bool& stepsSpecified) {
+    if (name == "--plant") {
+        options.plant = toInt(value, name);
+    } else if (name == "--mode") {
+        options.mode = parseMode(value);
+    } else if (name == "--steps") {
+        options.steps = toInt(value, name);
+        stepsSpecified = true;
+    } else if (name == "--setpoint") {
+        options.setpoint = toDouble(value, name);
+    } else if (name == "--initial") {
+        options.initialOutput = toDouble(value, name);
+    } else if (name == "--epsilon") {
+        options.epsilon = toDouble(value, name);
+    } else if (name == "--hold") {
+        options.hold = toInt(value, name);
+    } else if (name == "--dt") {
+        options.dt = toDouble(value, name);
+    } else if (name == "--kp") {
+        options.kp = toDouble(value, name);
+    } else if (name == "--ki") {
+        options.ki = toDouble(value, name);
+    } else if (name == "--kd") {
+        options.kd = toDouble(value, name);
+    } else if (name == "--u-min") {
+        options.uMin = toDouble(value, name);
+    } else if (name == "--u-max") {
+        options.uMax = toDouble(value, name);
+    } else if (name == "--output") {
+        options.output = value;
+    } else {
+        throw AppError("Неизвестный параметр: " + name);
+    }
+}
+
 /** @brief Разбирает аргументы командной строки. */
-Options parseArguments(int argc, char* argv[]) {
+Options parseArguments(const std::vector<std::string>& args) {
     Options options;
     bool stepsSpecified = false;
 
-    for (int i = 1; i < argc; ++i) {
-        const std::string arg = argv[i];
-        auto nextValue = [&](const std::string& option) -> std::string {
-            if (i + 1 >= argc) {
-                throw std::runtime_error("Для параметра " + option + " не задано значение");
-            }
-            return argv[++i];
-        };
-
+    std::size_t index = 0;
+    while (index < args.size()) {
+        const std::string& arg = args[index];
         if (arg == "--help" || arg == "-h") {
             options.help = true;
-        } else if (arg == "--plant") {
-            options.plant = toInt(nextValue(arg), arg);
-        } else if (arg == "--mode") {
-            const std::string value = nextValue(arg);
-            if (value == "a" || value == "A" || value == "1") {
-                options.mode = SimulationMode::FixedSteps;
-            } else if (value == "b" || value == "B" || value == "2") {
-                options.mode = SimulationMode::SteadyTolerance;
-            } else {
-                throw std::runtime_error("Режим должен быть a или b: " + value);
-            }
-        } else if (arg == "--steps") {
-            options.steps = toInt(nextValue(arg), arg);
-            stepsSpecified = true;
-        } else if (arg == "--setpoint") {
-            options.setpoint = toDouble(nextValue(arg), arg);
-        } else if (arg == "--initial") {
-            options.initialOutput = toDouble(nextValue(arg), arg);
-        } else if (arg == "--epsilon") {
-            options.epsilon = toDouble(nextValue(arg), arg);
-        } else if (arg == "--hold") {
-            options.hold = toInt(nextValue(arg), arg);
-        } else if (arg == "--dt") {
-            options.dt = toDouble(nextValue(arg), arg);
-        } else if (arg == "--kp") {
-            options.kp = toDouble(nextValue(arg), arg);
-        } else if (arg == "--ki") {
-            options.ki = toDouble(nextValue(arg), arg);
-        } else if (arg == "--kd") {
-            options.kd = toDouble(nextValue(arg), arg);
-        } else if (arg == "--u-min") {
-            options.uMin = toDouble(nextValue(arg), arg);
-        } else if (arg == "--u-max") {
-            options.uMax = toDouble(nextValue(arg), arg);
-        } else if (arg == "--output") {
-            options.output = nextValue(arg);
-        } else if (arg == "--no-table") {
-            options.printTable = false;
-        } else {
-            throw std::runtime_error("Неизвестный параметр: " + arg);
+            ++index;
+            continue;
         }
+        if (arg == "--no-table") {
+            options.printTable = false;
+            ++index;
+            continue;
+        }
+        if (index + 1 >= args.size()) {
+            throw AppError("Для параметра " + arg + " не задано значение");
+        }
+        applyValueOption(arg, args[index + 1], options, stepsSpecified);
+        index += 2;
     }
 
     if (!stepsSpecified && options.mode == SimulationMode::SteadyTolerance) {
@@ -224,23 +275,24 @@ Options readInteractiveOptions() {
     std::cout << "3 - Дифференциальная модель 3.2\n";
     options.plant = readInt("Выберите объект управления", 3);
     if (options.plant < 1 || options.plant > 3) {
-        throw std::runtime_error("Номер объекта должен быть 1, 2 или 3");
+        throw AppError("Номер объекта должен быть 1, 2 или 3");
     }
 
     std::cout << "1 - Режим А (фиксированное число шагов n)\n";
     std::cout << "2 - Режим Б (до достижения точности epsilon)\n";
-    const int modeChoice = readInt("Выберите режим симуляции", 1);
-
-    if (modeChoice == 1) {
-        options.mode = SimulationMode::FixedSteps;
-        options.steps = readInt("Введите количество шагов n", 120);
-    } else if (modeChoice == 2) {
-        options.mode = SimulationMode::SteadyTolerance;
-        options.epsilon = readDouble("Введите допуск ошибки epsilon", 0.05);
-        options.hold = readInt("Введите число тактов удержания", 5);
-        options.steps = readInt("Введите максимальное число шагов", 1000);
-    } else {
-        throw std::runtime_error("Номер режима должен быть 1 или 2");
+    switch (readInt("Выберите режим симуляции", 1)) {
+        case 1:
+            options.mode = SimulationMode::FixedSteps;
+            options.steps = readInt("Введите количество шагов n", 120);
+            break;
+        case 2:
+            options.mode = SimulationMode::SteadyTolerance;
+            options.epsilon = readDouble("Введите допуск ошибки epsilon", 0.05);
+            options.hold = readInt("Введите число тактов удержания", 5);
+            options.steps = readInt("Введите максимальное число шагов", 1000);
+            break;
+        default:
+            throw AppError("Номер режима должен быть 1 или 2");
     }
 
     options.setpoint = readDouble("Введите задающее значение w", 5.0);
@@ -258,27 +310,27 @@ Options readInteractiveOptions() {
 /** @brief Проверяет корректность параметров и выбрасывает исключение при ошибке. */
 void validateOptions(const Options& options) {
     if (options.plant < 1 || options.plant > 3) {
-        throw std::runtime_error("Номер объекта должен быть 1, 2 или 3");
+        throw AppError("Номер объекта должен быть 1, 2 или 3");
     }
     if (options.steps < 1) {
-        throw std::runtime_error("Количество шагов должно быть положительным");
+        throw AppError("Количество шагов должно быть положительным");
     }
     if (!(options.dt > 0.0)) {
-        throw std::runtime_error("Шаг квантования dt должен быть больше нуля");
+        throw AppError("Шаг квантования dt должен быть больше нуля");
     }
     if (!(options.uMin < options.uMax)) {
-        throw std::runtime_error("Требуется u_min < u_max");
+        throw AppError("Требуется u_min < u_max");
     }
     if (options.mode == SimulationMode::SteadyTolerance) {
         if (!(options.epsilon > 0.0)) {
-            throw std::runtime_error("Допуск epsilon должен быть больше нуля");
+            throw AppError("Допуск epsilon должен быть больше нуля");
         }
         if (options.hold < 1) {
-            throw std::runtime_error("Число тактов удержания должно быть положительным");
+            throw AppError("Число тактов удержания должно быть положительным");
         }
     }
     if (options.output.empty()) {
-        throw std::runtime_error("Имя CSV-файла не может быть пустым");
+        throw AppError("Имя CSV-файла не может быть пустым");
     }
 }
 
@@ -292,7 +344,7 @@ std::unique_ptr<IPlant> makePlant(int plant) {
         case 3:
             return std::make_unique<DiffModel3_2>(0.5);
         default:
-            throw std::runtime_error("Неизвестный объект управления");
+            throw AppError("Неизвестный объект управления");
     }
 }
 
@@ -341,7 +393,7 @@ void printSummary(const Options& options, const std::vector<LoopRecord>& records
                   << (simulator.steadyStateReached() ? "достигнут" : "не достигнут")
                   << " (|e| <= " << options.epsilon << ")\n";
     }
-    std::cout << "CSV-файл:          " << options.output << "\n";
+    std::cout << "CSV-файл:          " << sanitizeForConsole(options.output) << "\n"; // NOSONAR: значение очищено sanitizeForConsole()
 }
 
 } // namespace
@@ -354,8 +406,9 @@ void printSummary(const Options& options, const std::vector<LoopRecord>& records
  */
 int main(int argc, char* argv[]) {
     try {
-        const bool interactive = (argc <= 1);
-        Options options = interactive ? readInteractiveOptions() : parseArguments(argc, argv);
+        const std::vector<std::string> args(argv + 1, argv + argc);
+        const bool interactive = args.empty();
+        Options options = interactive ? readInteractiveOptions() : parseArguments(args);
 
         if (options.help) {
             printHelp();
@@ -390,14 +443,14 @@ int main(int argc, char* argv[]) {
         }
 
         if (!simulator.exportToCsv(options.output, records)) {
-            std::cerr << "Ошибка: не удалось открыть файл " << options.output << "\n";
+            std::cerr << "Ошибка: не удалось открыть файл " << sanitizeForConsole(options.output) << "\n"; // NOSONAR: значение очищено sanitizeForConsole()
             return 1;
         }
 
         printSummary(options, records, simulator);
         return 0;
     } catch (const std::exception& error) {
-        std::cerr << "Ошибка: " << error.what() << "\n";
+        std::cerr << "Ошибка: " << sanitizeForConsole(error.what()) << "\n";
         std::cerr << "Запустите task_03 --help для просмотра параметров.\n";
         return 1;
     }
