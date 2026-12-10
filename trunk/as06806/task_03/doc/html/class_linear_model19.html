@@ -1,0 +1,664 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ПИД-регулятор: Класс LinearModel19</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ПИД-регулятор<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и объекты управления</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_linear_model19.html','','class_linear_model19-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс LinearModel19</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Линейный объект третьего порядка: y(t+1) = a1*y(t) + a2*y(t-1) + a3*y(t-2) + b1*u(t).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:LinearModel19:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_linear_model19.png" usemap="#LinearModel19_map" alt=""/>
+  <map id="LinearModel19_map" name="LinearModel19_map">
+<area href="class_model.html" title="Базовый контракт дискретного объекта управления." alt="Model" shape="rect" coords="0,0,97,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:ac7336121adf545b2fa69e98dbdefab4a" id="r_ac7336121adf545b2fa69e98dbdefab4a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac7336121adf545b2fa69e98dbdefab4a">LinearModel19</a> (double a1, double a2, double a3, double b1, double y0=0.0, double yMinus1=0.0, double yMinus2=0.0)</td></tr>
+<tr class="memdesc:ac7336121adf545b2fa69e98dbdefab4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт экземпляр линейной модели 1.9.  <br /></td></tr>
+<tr class="memitem:ae68cad9d2c7ddb0a6fa69643cbe629de" id="r_ae68cad9d2c7ddb0a6fa69643cbe629de"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae68cad9d2c7ddb0a6fa69643cbe629de">step</a> (double u) override</td></tr>
+<tr class="memdesc:ae68cad9d2c7ddb0a6fa69643cbe629de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет один дискретный шаг моделирования объекта.     <br /></td></tr>
+<tr class="memitem:ae02825c2253306a49178be62eff62aac" id="r_ae02825c2253306a49178be62eff62aac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae02825c2253306a49178be62eff62aac">reset</a> () override</td></tr>
+<tr class="memdesc:ae02825c2253306a49178be62eff62aac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает внутреннюю память состояния модели к начальным условиям.     <br /></td></tr>
+<tr class="memitem:a4756680dc22188b06b5f0a740412dca1" id="r_a4756680dc22188b06b5f0a740412dca1"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a4756680dc22188b06b5f0a740412dca1">name</a> () const override</td></tr>
+<tr class="memdesc:a4756680dc22188b06b5f0a740412dca1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает отображаемое название модели на русском языке.     <br /></td></tr>
+<tr class="memitem:ab4dead58bf4c03d3f3a9ed3f2a6a8b26" id="r_ab4dead58bf4c03d3f3a9ed3f2a6a8b26"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ab4dead58bf4c03d3f3a9ed3f2a6a8b26">csvName</a> () const override</td></tr>
+<tr class="memdesc:ab4dead58bf4c03d3f3a9ed3f2a6a8b26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает короткий идентификатор модели для CSV-экспорта.     <br /></td></tr>
+<tr class="memitem:ad5eabc895cd3b8e67a45715b3b32bc8b" id="r_ad5eabc895cd3b8e67a45715b3b32bc8b"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ad5eabc895cd3b8e67a45715b3b32bc8b">equation</a> () const override</td></tr>
+<tr class="memdesc:ad5eabc895cd3b8e67a45715b3b32bc8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текстовую запись математического уравнения модели.     <br /></td></tr>
+<tr class="inherit_header pub_methods_class_model"><td colspan="2">Открытые члены унаследованные от <a class="el" href="class_model.html">Model</a></td></tr>
+<tr class="memitem:a2efbe4ec768191fa70ad86f260ec2fd6 pub_methods_class_model" id="r_a2efbe4ec768191fa70ad86f260ec2fd6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_model.html#a2efbe4ec768191fa70ad86f260ec2fd6">~Model</a> ()=default</td></tr>
+<tr class="memdesc:a2efbe4ec768191fa70ad86f260ec2fd6 pub_methods_class_model"><td class="mdescLeft">&#160;</td><td class="mdescRight">Виртуальный деструктор по умолчанию.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a847bb8b85a98eb1e2c99b31586ab0ef2" id="r_a847bb8b85a98eb1e2c99b31586ab0ef2"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a847bb8b85a98eb1e2c99b31586ab0ef2">a1_</a></td></tr>
+<tr class="memitem:ad0dabebd56ec5312f2dfbf4b2fc0783a" id="r_ad0dabebd56ec5312f2dfbf4b2fc0783a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ad0dabebd56ec5312f2dfbf4b2fc0783a">a2_</a></td></tr>
+<tr class="memitem:ad67b2918deadf6c91afaa9fe58872b77" id="r_ad67b2918deadf6c91afaa9fe58872b77"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ad67b2918deadf6c91afaa9fe58872b77">a3_</a></td></tr>
+<tr class="memitem:a8c8fc641039856047e064de2fbe8c5a5" id="r_a8c8fc641039856047e064de2fbe8c5a5"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8c8fc641039856047e064de2fbe8c5a5">b1_</a></td></tr>
+<tr class="memitem:aeeaef174649dff9aaa0d5402a7ed6168" id="r_aeeaef174649dff9aaa0d5402a7ed6168"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aeeaef174649dff9aaa0d5402a7ed6168">y0_</a></td></tr>
+<tr class="memitem:a463e0927a62ac8a7eeb54c83687fea89" id="r_a463e0927a62ac8a7eeb54c83687fea89"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a463e0927a62ac8a7eeb54c83687fea89">yMinus1Init_</a></td></tr>
+<tr class="memitem:a4f41ac075c90d2c1d4a6219bc51255ea" id="r_a4f41ac075c90d2c1d4a6219bc51255ea"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4f41ac075c90d2c1d4a6219bc51255ea">yMinus2Init_</a></td></tr>
+<tr class="memitem:a41eced0fae114683d0112bbe4c0fc93e" id="r_a41eced0fae114683d0112bbe4c0fc93e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a41eced0fae114683d0112bbe4c0fc93e">yTau_</a></td></tr>
+<tr class="memitem:a9fd1a080fad7c10005bc637dcd620fec" id="r_a9fd1a080fad7c10005bc637dcd620fec"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a9fd1a080fad7c10005bc637dcd620fec">yTauMinus1_</a></td></tr>
+<tr class="memitem:a11866548a17c11f678322cded5d4dc5c" id="r_a11866548a17c11f678322cded5d4dc5c"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a11866548a17c11f678322cded5d4dc5c">yTauMinus2_</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Линейный объект третьего порядка: y(t+1) = a1*y(t) + a2*y(t-1) + a3*y(t-2) + b1*u(t). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00015">15</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="ac7336121adf545b2fa69e98dbdefab4a" name="ac7336121adf545b2fa69e98dbdefab4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7336121adf545b2fa69e98dbdefab4a">&#9670;&#160;</a></span>LinearModel19()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">LinearModel19::LinearModel19 </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a3</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>y0</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>yMinus1</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>yMinus2</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт экземпляр линейной модели 1.9. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a1</td><td>Коэффициент при y(t). </td></tr>
+    <tr><td class="paramname">a2</td><td>Коэффициент при y(t-1). </td></tr>
+    <tr><td class="paramname">a3</td><td>Коэффициент при y(t-2). </td></tr>
+    <tr><td class="paramname">b1</td><td>Коэффициент усиления по входу u(t). </td></tr>
+    <tr><td class="paramname">y0</td><td>Начальное значение y(0). </td></tr>
+    <tr><td class="paramname">yMinus1</td><td>Предыстория y(-1). </td></tr>
+    <tr><td class="paramname">yMinus2</td><td>Предыстория y(-2). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8cpp_source.html">LinearModel19.cpp</a> строка <a class="el" href="_linear_model19_8cpp_source.html#l00010">10</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="ab4dead58bf4c03d3f3a9ed3f2a6a8b26" name="ab4dead58bf4c03d3f3a9ed3f2a6a8b26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4dead58bf4c03d3f3a9ed3f2a6a8b26">&#9670;&#160;</a></span>csvName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string LinearModel19::csvName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает короткий идентификатор модели для CSV-экспорта.    </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Идентификатор без кириллицы и спецсимволов.    </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#a07da92abcfd3df64f0a449aa73cb4b31">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8cpp_source.html">LinearModel19.cpp</a> строка <a class="el" href="_linear_model19_8cpp_source.html#l00055">55</a></p>
+
+</div>
+</div>
+<a id="ad5eabc895cd3b8e67a45715b3b32bc8b" name="ad5eabc895cd3b8e67a45715b3b32bc8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5eabc895cd3b8e67a45715b3b32bc8b">&#9670;&#160;</a></span>equation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string LinearModel19::equation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текстовую запись математического уравнения модели.    </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Формула разностного или численного уравнения объекта.    </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#ac9c002d1ef7fe467701e1e8f40c9057b">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8cpp_source.html">LinearModel19.cpp</a> строка <a class="el" href="_linear_model19_8cpp_source.html#l00059">59</a></p>
+
+</div>
+</div>
+<a id="a4756680dc22188b06b5f0a740412dca1" name="a4756680dc22188b06b5f0a740412dca1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4756680dc22188b06b5f0a740412dca1">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string LinearModel19::name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает отображаемое название модели на русском языке.    </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка с наименованием объекта управления.    </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#a4a798ae484d2e9045e499c0e42837272">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8cpp_source.html">LinearModel19.cpp</a> строка <a class="el" href="_linear_model19_8cpp_source.html#l00051">51</a></p>
+
+</div>
+</div>
+<a id="ae02825c2253306a49178be62eff62aac" name="ae02825c2253306a49178be62eff62aac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae02825c2253306a49178be62eff62aac">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void LinearModel19::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает внутреннюю память состояния модели к начальным условиям.    </p>
+
+<p>Замещает <a class="el" href="class_model.html#a6e2f20f21dccde450c3eb1b8eef3126b">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8cpp_source.html">LinearModel19.cpp</a> строка <a class="el" href="_linear_model19_8cpp_source.html#l00045">45</a></p>
+
+</div>
+</div>
+<a id="ae68cad9d2c7ddb0a6fa69643cbe629de" name="ae68cad9d2c7ddb0a6fa69643cbe629de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae68cad9d2c7ddb0a6fa69643cbe629de">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>u</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет один дискретный шаг моделирования объекта.    </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">u</td><td>Управляющее воздействие от ПИД-регулятора на текущем такте. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое значение регулируемой величины y(tau + 1).    </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#a2760860942f4f0f4af29099508dce374">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8cpp_source.html">LinearModel19.cpp</a> строка <a class="el" href="_linear_model19_8cpp_source.html#l00031">31</a></p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a847bb8b85a98eb1e2c99b31586ab0ef2" name="a847bb8b85a98eb1e2c99b31586ab0ef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a847bb8b85a98eb1e2c99b31586ab0ef2">&#9670;&#160;</a></span>a1_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::a1_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00053">53</a></p>
+
+</div>
+</div>
+<a id="ad0dabebd56ec5312f2dfbf4b2fc0783a" name="ad0dabebd56ec5312f2dfbf4b2fc0783a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0dabebd56ec5312f2dfbf4b2fc0783a">&#9670;&#160;</a></span>a2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::a2_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00054">54</a></p>
+
+</div>
+</div>
+<a id="ad67b2918deadf6c91afaa9fe58872b77" name="ad67b2918deadf6c91afaa9fe58872b77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad67b2918deadf6c91afaa9fe58872b77">&#9670;&#160;</a></span>a3_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::a3_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00055">55</a></p>
+
+</div>
+</div>
+<a id="a8c8fc641039856047e064de2fbe8c5a5" name="a8c8fc641039856047e064de2fbe8c5a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c8fc641039856047e064de2fbe8c5a5">&#9670;&#160;</a></span>b1_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::b1_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00056">56</a></p>
+
+</div>
+</div>
+<a id="aeeaef174649dff9aaa0d5402a7ed6168" name="aeeaef174649dff9aaa0d5402a7ed6168"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeeaef174649dff9aaa0d5402a7ed6168">&#9670;&#160;</a></span>y0_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::y0_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00057">57</a></p>
+
+</div>
+</div>
+<a id="a463e0927a62ac8a7eeb54c83687fea89" name="a463e0927a62ac8a7eeb54c83687fea89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a463e0927a62ac8a7eeb54c83687fea89">&#9670;&#160;</a></span>yMinus1Init_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::yMinus1Init_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00058">58</a></p>
+
+</div>
+</div>
+<a id="a4f41ac075c90d2c1d4a6219bc51255ea" name="a4f41ac075c90d2c1d4a6219bc51255ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f41ac075c90d2c1d4a6219bc51255ea">&#9670;&#160;</a></span>yMinus2Init_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::yMinus2Init_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00059">59</a></p>
+
+</div>
+</div>
+<a id="a41eced0fae114683d0112bbe4c0fc93e" name="a41eced0fae114683d0112bbe4c0fc93e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41eced0fae114683d0112bbe4c0fc93e">&#9670;&#160;</a></span>yTau_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::yTau_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00060">60</a></p>
+
+</div>
+</div>
+<a id="a9fd1a080fad7c10005bc637dcd620fec" name="a9fd1a080fad7c10005bc637dcd620fec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fd1a080fad7c10005bc637dcd620fec">&#9670;&#160;</a></span>yTauMinus1_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::yTauMinus1_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00061">61</a></p>
+
+</div>
+</div>
+<a id="a11866548a17c11f678322cded5d4dc5c" name="a11866548a17c11f678322cded5d4dc5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11866548a17c11f678322cded5d4dc5c">&#9670;&#160;</a></span>yTauMinus2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LinearModel19::yTauMinus2_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a> строка <a class="el" href="_linear_model19_8h_source.html#l00062">62</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="_linear_model19_8h_source.html">LinearModel19.h</a></li>
+<li>src/<a class="el" href="_linear_model19_8cpp_source.html">LinearModel19.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_linear_model19.html">LinearModel19</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

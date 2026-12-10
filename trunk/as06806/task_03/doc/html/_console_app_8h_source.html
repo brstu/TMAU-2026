@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ПИД-регулятор: Исходный файл src/ConsoleApp.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ПИД-регулятор<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и объекты управления</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_console_app_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ConsoleApp.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_console_app_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;istream&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;ostream&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="_closed_loop_simulator_8h.html">ClosedLoopSimulator.h</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="_model_8h.html">Model.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="class_console_app.html">   21</a></span><span class="keyword">class </span><a class="code hl_function" href="class_console_app.html#a594386764683bdc633d6373633dd6cd9">ConsoleApp</a> {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_function" href="class_console_app.html#a594386764683bdc633d6373633dd6cd9">ConsoleApp</a>(std::istream&amp; in, std::ostream&amp; out);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="class_console_app.html#a795b57b8d4eae17b34cefc47f8d8ae21">run</a>(std::string_view csvPath = <span class="stringliteral">&quot;pid_result.csv&quot;</span>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_console_app.html#a9845c3801bd9966c702728d095778c18">readDouble</a>(std::string_view prompt, <span class="keywordtype">double</span>&amp; value);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_console_app.html#a4ce1a43085adf74cad590086d405c30f">readInt</a>(std::string_view prompt, <span class="keywordtype">int</span>&amp; value);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    std::unique_ptr&lt;Model&gt; <a class="code hl_function" href="class_console_app.html#ad5e7e948f398e3167c21fbe587b57552">selectPlant</a>(<span class="keywordtype">double</span>&amp; recommendedDt);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    std::unique_ptr&lt;Model&gt; <a class="code hl_function" href="class_console_app.html#a13ef2ecfa238d35dcab587f9cb2665b7">buildLinear19</a>();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    std::unique_ptr&lt;Model&gt; <a class="code hl_function" href="class_console_app.html#a6c4df081e89d5bcf47ea90140b63c117">buildNonlinear21</a>();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    std::unique_ptr&lt;Model&gt; <a class="code hl_function" href="class_console_app.html#a32922da032b41c1078ac6f4659d6416e">buildOde33</a>(<span class="keywordtype">double</span>&amp; dtOut);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_console_app.html#acb76fa4f0c0633bbc7df139dac9cc5d1">configurePid</a>(<a class="code hl_struct" href="struct_pid_gains.html">PidGains</a>&amp; gains, <span class="keywordtype">double</span> defaultDt);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_console_app.html#abf29b1eeccee7dbf4a79435eafeb0c72">configureSimulation</a>(<a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a>&amp; config);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_console_app.html#a0c84a1566f23fb2bb0506626bd644ec6">printSummary</a>(<span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_result.html">SimulationResult</a>&amp; result, std::string_view modelLabel);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="class_console_app.html#a81ef136424b9eb4dea4e457a499853f0">   48</a></span>    std::istream&amp; <a class="code hl_variable" href="class_console_app.html#a81ef136424b9eb4dea4e457a499853f0">in_</a>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="class_console_app.html#a51b9ac0e6c9dc9227d39265c192c3c8e">   49</a></span>    std::ostream&amp; <a class="code hl_variable" href="class_console_app.html#a51b9ac0e6c9dc9227d39265c192c3c8e">out_</a>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
+</div>
+<div class="ttc" id="a_closed_loop_simulator_8h_html"><div class="ttname"><a href="_closed_loop_simulator_8h.html">ClosedLoopSimulator.h</a></div><div class="ttdoc">Замкнутый симулятор САУ (Режим А: n шагов, Режим Б: допуск |e| &lt;= eps).</div></div>
+<div class="ttc" id="a_model_8h_html"><div class="ttname"><a href="_model_8h.html">Model.h</a></div><div class="ttdoc">Абстрактный интерфейс объекта управления (Plant).</div></div>
+<div class="ttc" id="aclass_console_app_html_a0c84a1566f23fb2bb0506626bd644ec6"><div class="ttname"><a href="class_console_app.html#a0c84a1566f23fb2bb0506626bd644ec6">ConsoleApp::printSummary</a></div><div class="ttdeci">void printSummary(const SimulationResult &amp;result, std::string_view modelLabel)</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00207">ConsoleApp.cpp:207</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a13ef2ecfa238d35dcab587f9cb2665b7"><div class="ttname"><a href="class_console_app.html#a13ef2ecfa238d35dcab587f9cb2665b7">ConsoleApp::buildLinear19</a></div><div class="ttdeci">std::unique_ptr&lt; Model &gt; buildLinear19()</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00081">ConsoleApp.cpp:81</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a32922da032b41c1078ac6f4659d6416e"><div class="ttname"><a href="class_console_app.html#a32922da032b41c1078ac6f4659d6416e">ConsoleApp::buildOde33</a></div><div class="ttdeci">std::unique_ptr&lt; Model &gt; buildOde33(double &amp;dtOut)</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00111">ConsoleApp.cpp:111</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a4ce1a43085adf74cad590086d405c30f"><div class="ttname"><a href="class_console_app.html#a4ce1a43085adf74cad590086d405c30f">ConsoleApp::readInt</a></div><div class="ttdeci">bool readInt(std::string_view prompt, int &amp;value)</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00072">ConsoleApp.cpp:72</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a51b9ac0e6c9dc9227d39265c192c3c8e"><div class="ttname"><a href="class_console_app.html#a51b9ac0e6c9dc9227d39265c192c3c8e">ConsoleApp::out_</a></div><div class="ttdeci">std::ostream &amp; out_</div><div class="ttdef"><b>Определения</b> <a href="#l00049">ConsoleApp.h:49</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a594386764683bdc633d6373633dd6cd9"><div class="ttname"><a href="class_console_app.html#a594386764683bdc633d6373633dd6cd9">ConsoleApp::ConsoleApp</a></div><div class="ttdeci">ConsoleApp(std::istream &amp;in, std::ostream &amp;out)</div><div class="ttdoc">Создаёт экземпляр консольного приложения на заданных потоках ввода-вывода.</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00058">ConsoleApp.cpp:58</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a6c4df081e89d5bcf47ea90140b63c117"><div class="ttname"><a href="class_console_app.html#a6c4df081e89d5bcf47ea90140b63c117">ConsoleApp::buildNonlinear21</a></div><div class="ttdeci">std::unique_ptr&lt; Model &gt; buildNonlinear21()</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00096">ConsoleApp.cpp:96</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a795b57b8d4eae17b34cefc47f8d8ae21"><div class="ttname"><a href="class_console_app.html#a795b57b8d4eae17b34cefc47f8d8ae21">ConsoleApp::run</a></div><div class="ttdeci">int run(std::string_view csvPath=&quot;pid_result.csv&quot;)</div><div class="ttdoc">Запускает полный сценарий моделирования и сохраняет CSV-результат.</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00220">ConsoleApp.cpp:220</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a81ef136424b9eb4dea4e457a499853f0"><div class="ttname"><a href="class_console_app.html#a81ef136424b9eb4dea4e457a499853f0">ConsoleApp::in_</a></div><div class="ttdeci">std::istream &amp; in_</div><div class="ttdef"><b>Определения</b> <a href="#l00048">ConsoleApp.h:48</a></div></div>
+<div class="ttc" id="aclass_console_app_html_a9845c3801bd9966c702728d095778c18"><div class="ttname"><a href="class_console_app.html#a9845c3801bd9966c702728d095778c18">ConsoleApp::readDouble</a></div><div class="ttdeci">bool readDouble(std::string_view prompt, double &amp;value)</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00063">ConsoleApp.cpp:63</a></div></div>
+<div class="ttc" id="aclass_console_app_html_abf29b1eeccee7dbf4a79435eafeb0c72"><div class="ttname"><a href="class_console_app.html#abf29b1eeccee7dbf4a79435eafeb0c72">ConsoleApp::configureSimulation</a></div><div class="ttdeci">bool configureSimulation(SimulationConfig &amp;config)</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00169">ConsoleApp.cpp:169</a></div></div>
+<div class="ttc" id="aclass_console_app_html_acb76fa4f0c0633bbc7df139dac9cc5d1"><div class="ttname"><a href="class_console_app.html#acb76fa4f0c0633bbc7df139dac9cc5d1">ConsoleApp::configurePid</a></div><div class="ttdeci">bool configurePid(PidGains &amp;gains, double defaultDt)</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00151">ConsoleApp.cpp:151</a></div></div>
+<div class="ttc" id="aclass_console_app_html_ad5e7e948f398e3167c21fbe587b57552"><div class="ttname"><a href="class_console_app.html#ad5e7e948f398e3167c21fbe587b57552">ConsoleApp::selectPlant</a></div><div class="ttdeci">std::unique_ptr&lt; Model &gt; selectPlant(double &amp;recommendedDt)</div><div class="ttdef"><b>Определения</b> <a href="_console_app_8cpp_source.html#l00129">ConsoleApp.cpp:129</a></div></div>
+<div class="ttc" id="astruct_pid_gains_html"><div class="ttname"><a href="struct_pid_gains.html">PidGains</a></div><div class="ttdoc">Параметры настройки и ограничений дискретного ПИД-регулятора.</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8h_source.html#l00014">PidController.h:14</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html"><div class="ttname"><a href="struct_simulation_config.html">SimulationConfig</a></div><div class="ttdoc">Настройки запуска замкнутого контура управления.</div><div class="ttdef"><b>Определения</b> <a href="_closed_loop_simulator_8h_source.html#l00033">ClosedLoopSimulator.h:33</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html"><div class="ttname"><a href="struct_simulation_result.html">SimulationResult</a></div><div class="ttdoc">Полный результат симуляции: временной ряд и метрики качества.</div><div class="ttdef"><b>Определения</b> <a href="_closed_loop_simulator_8h_source.html#l00094">ClosedLoopSimulator.h:94</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_console_app_8h.html">ConsoleApp.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

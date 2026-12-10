@@ -1,0 +1,364 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ПИД-регулятор: Класс Model</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ПИД-регулятор<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и объекты управления</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_model.html','','class_model-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс Model<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Базовый контракт дискретного объекта управления.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_model_8h_source.html">Model.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:Model:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_model.png" usemap="#Model_map" alt=""/>
+  <map id="Model_map" name="Model_map">
+<area href="class_linear_model19.html" title="Линейный объект третьего порядка: y(t+1) = a1*y(t) + a2*y(t-1) + a3*y(t-2) + b1*u(t)." alt="LinearModel19" shape="rect" coords="0,56,116,80"/>
+<area href="class_nonlinear_model21.html" title="Нелинейный объект с квадратичной обратной связью и гармоникой входа: y(t+1) = a*y(t) - b*y(t-1)^2 + c..." alt="NonlinearModel21" shape="rect" coords="126,56,242,80"/>
+<area href="class_o_d_e_model33.html" title="Тепловой / инерционный объект первого порядка dy/dt = -a*y + b*u, аппроксимированный явным методом Эй..." alt="ODEModel33" shape="rect" coords="252,56,368,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a2efbe4ec768191fa70ad86f260ec2fd6" id="r_a2efbe4ec768191fa70ad86f260ec2fd6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a2efbe4ec768191fa70ad86f260ec2fd6">~Model</a> ()=default</td></tr>
+<tr class="memdesc:a2efbe4ec768191fa70ad86f260ec2fd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Виртуальный деструктор по умолчанию.  <br /></td></tr>
+<tr class="memitem:a2760860942f4f0f4af29099508dce374" id="r_a2760860942f4f0f4af29099508dce374"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#a2760860942f4f0f4af29099508dce374">step</a> (double u)=0</td></tr>
+<tr class="memdesc:a2760860942f4f0f4af29099508dce374"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет один дискретный шаг моделирования объекта.  <br /></td></tr>
+<tr class="memitem:a6e2f20f21dccde450c3eb1b8eef3126b" id="r_a6e2f20f21dccde450c3eb1b8eef3126b"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a6e2f20f21dccde450c3eb1b8eef3126b">reset</a> ()=0</td></tr>
+<tr class="memdesc:a6e2f20f21dccde450c3eb1b8eef3126b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает внутреннюю память состояния модели к начальным условиям.  <br /></td></tr>
+<tr class="memitem:a4a798ae484d2e9045e499c0e42837272" id="r_a4a798ae484d2e9045e499c0e42837272"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a4a798ae484d2e9045e499c0e42837272">name</a> () const =0</td></tr>
+<tr class="memdesc:a4a798ae484d2e9045e499c0e42837272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает отображаемое название модели на русском языке.  <br /></td></tr>
+<tr class="memitem:a07da92abcfd3df64f0a449aa73cb4b31" id="r_a07da92abcfd3df64f0a449aa73cb4b31"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a07da92abcfd3df64f0a449aa73cb4b31">csvName</a> () const =0</td></tr>
+<tr class="memdesc:a07da92abcfd3df64f0a449aa73cb4b31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает короткий идентификатор модели для CSV-экспорта.  <br /></td></tr>
+<tr class="memitem:ac9c002d1ef7fe467701e1e8f40c9057b" id="r_ac9c002d1ef7fe467701e1e8f40c9057b"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#ac9c002d1ef7fe467701e1e8f40c9057b">equation</a> () const =0</td></tr>
+<tr class="memdesc:ac9c002d1ef7fe467701e1e8f40c9057b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текстовую запись математического уравнения модели.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Базовый контракт дискретного объекта управления. </p>
+<p>Объединяет линейную (Модель 1.9), нелинейную (Модель 2.1) и дифференциальную (Модель 3.3) математические модели. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_model_8h_source.html">Model.h</a> строка <a class="el" href="_model_8h_source.html#l00017">17</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a2efbe4ec768191fa70ad86f260ec2fd6" name="a2efbe4ec768191fa70ad86f260ec2fd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2efbe4ec768191fa70ad86f260ec2fd6">&#9670;&#160;</a></span>~Model()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual Model::~Model </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Виртуальный деструктор по умолчанию. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a07da92abcfd3df64f0a449aa73cb4b31" name="a07da92abcfd3df64f0a449aa73cb4b31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07da92abcfd3df64f0a449aa73cb4b31">&#9670;&#160;</a></span>csvName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string Model::csvName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает короткий идентификатор модели для CSV-экспорта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Идентификатор без кириллицы и спецсимволов. </dd></dl>
+
+<p>Замещается в <a class="el" href="class_linear_model19.html#ab4dead58bf4c03d3f3a9ed3f2a6a8b26">LinearModel19</a>, <a class="el" href="class_nonlinear_model21.html#a8b9d00416293f8306c5f84ffd6e8fec9">NonlinearModel21</a> и <a class="el" href="class_o_d_e_model33.html#a6d3ba0793eeddf62a16ade75f3d1893a">ODEModel33</a>.</p>
+
+</div>
+</div>
+<a id="ac9c002d1ef7fe467701e1e8f40c9057b" name="ac9c002d1ef7fe467701e1e8f40c9057b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9c002d1ef7fe467701e1e8f40c9057b">&#9670;&#160;</a></span>equation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string Model::equation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текстовую запись математического уравнения модели. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Формула разностного или численного уравнения объекта. </dd></dl>
+
+<p>Замещается в <a class="el" href="class_linear_model19.html#ad5eabc895cd3b8e67a45715b3b32bc8b">LinearModel19</a>, <a class="el" href="class_nonlinear_model21.html#a176f50ac8490e5bcf989c2d2d55fa76f">NonlinearModel21</a> и <a class="el" href="class_o_d_e_model33.html#a271223793e24bfb4a1e7a3ac6ab92ff1">ODEModel33</a>.</p>
+
+</div>
+</div>
+<a id="a4a798ae484d2e9045e499c0e42837272" name="a4a798ae484d2e9045e499c0e42837272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a798ae484d2e9045e499c0e42837272">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string Model::name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает отображаемое название модели на русском языке. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка с наименованием объекта управления. </dd></dl>
+
+<p>Замещается в <a class="el" href="class_linear_model19.html#a4756680dc22188b06b5f0a740412dca1">LinearModel19</a>, <a class="el" href="class_nonlinear_model21.html#a9d29455d428266752ff339885089a73c">NonlinearModel21</a> и <a class="el" href="class_o_d_e_model33.html#a27c77596a799689311d7480a41bb0ec9">ODEModel33</a>.</p>
+
+</div>
+</div>
+<a id="a6e2f20f21dccde450c3eb1b8eef3126b" name="a6e2f20f21dccde450c3eb1b8eef3126b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e2f20f21dccde450c3eb1b8eef3126b">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void Model::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает внутреннюю память состояния модели к начальным условиям. </p>
+
+<p>Замещается в <a class="el" href="class_linear_model19.html#ae02825c2253306a49178be62eff62aac">LinearModel19</a>, <a class="el" href="class_nonlinear_model21.html#aca62fc12a1ff7f29d88b9b2046d6419e">NonlinearModel21</a> и <a class="el" href="class_o_d_e_model33.html#ab41ea726527954a072ea69e6b684fd9a">ODEModel33</a>.</p>
+
+</div>
+</div>
+<a id="a2760860942f4f0f4af29099508dce374" name="a2760860942f4f0f4af29099508dce374"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2760860942f4f0f4af29099508dce374">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double Model::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>u</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет один дискретный шаг моделирования объекта. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">u</td><td>Управляющее воздействие от ПИД-регулятора на текущем такте. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое значение регулируемой величины y(tau + 1). </dd></dl>
+
+<p>Замещается в <a class="el" href="class_linear_model19.html#ae68cad9d2c7ddb0a6fa69643cbe629de">LinearModel19</a>, <a class="el" href="class_nonlinear_model21.html#a199f2e9701eba3be3656cfeae48aebd9">NonlinearModel21</a> и <a class="el" href="class_o_d_e_model33.html#aeadf50725875a794c5ea1c94c9cbd2f7">ODEModel33</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>src/<a class="el" href="_model_8h_source.html">Model.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_model.html">Model</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
