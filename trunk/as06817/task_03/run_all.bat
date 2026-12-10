@@ -4,7 +4,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 echo =====================================================
-echo  Lab 3 (as06817, variant 17): build, tests, docs, run
+echo  PR 3 (as06817, variant 17): build, tests, docs, run
 echo =====================================================
 
 if not exist build mkdir build
