@@ -6,13 +6,17 @@
 ControlSystem::ControlSystem(Model& plant, PidController& pid)
     : plant(plant), pid(pid), y(plant.get_y()) {}
 
+ControllerPoint ControlSystem::initial(double w) const {
+    return ControllerPoint{0, w, w - y, 0.0, y};
+}
+
 ControllerPoint ControlSystem::step(double w) {
     const double e = w - y;
     const double u = pid.compute(e);
 
     y = plant.step(u);
 
-    return ControllerPoint{tau++, w, e, u, y};
+    return ControllerPoint{++tau, w, e, u, y};
 }
 
 void ControlSystem::reset() {
@@ -25,7 +29,8 @@ void ControlSystem::reset() {
 std::vector<ControllerPoint> run_fixed_steps(ControlSystem& system, double w,
                                              int n) {
     std::vector<ControllerPoint> points;
-    points.reserve(static_cast<std::size_t>(n));
+    points.reserve(static_cast<std::size_t>(n) + 1);
+    points.push_back(system.initial(w));
     for (int i = 0; i < n; ++i) {
         points.push_back(system.step(w));
     }
@@ -36,7 +41,8 @@ std::vector<ControllerPoint> run_until_steady(ControlSystem& system, double w,
                                               double eps, int window,
                                               int max_steps) {
     std::vector<ControllerPoint> points;
-    points.reserve(static_cast<std::size_t>(max_steps));
+    points.reserve(static_cast<std::size_t>(max_steps) + 1);
+    points.push_back(system.initial(w));
 
     int below = 0;
     for (int i = 0; i < max_steps; ++i) {
@@ -53,10 +59,11 @@ std::vector<ControllerPoint> run_until_steady(ControlSystem& system, double w,
 
 std::vector<SimulationPoint> run_open_loop(Model& plant, double u, int n) {
     std::vector<SimulationPoint> points;
-    points.reserve(static_cast<std::size_t>(n));
+    points.reserve(static_cast<std::size_t>(n) + 1);
+    points.push_back(SimulationPoint{0, u, plant.get_y()});
     for (int i = 0; i < n; ++i) {
         const double y = plant.step(u);
-        points.push_back(SimulationPoint{i, u, y});
+        points.push_back(SimulationPoint{i + 1, u, y});
     }
     return points;
 }

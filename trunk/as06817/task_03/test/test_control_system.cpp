@@ -58,7 +58,7 @@ TEST(ControlSystemTest, SingleStepPassesPidOutputToPlant) {
     ControlSystem system(plant, pid);
     const ControllerPoint point = system.step(2.5);
 
-    EXPECT_EQ(point.tau, 0);
+    EXPECT_EQ(point.tau, 1);
     EXPECT_DOUBLE_EQ(point.w, 2.5);
     EXPECT_DOUBLE_EQ(point.e, 2.5);
     EXPECT_DOUBLE_EQ(point.u, 2.5);
@@ -76,7 +76,7 @@ TEST(ControlSystemTest, TauIncrements) {
     ControlSystem system(plant, pid);
     for (int i = 0; i < 5; ++i) {
         const ControllerPoint point = system.step(2.0);
-        EXPECT_EQ(point.tau, i);
+        EXPECT_EQ(point.tau, i + 1);
     }
 }
 
@@ -92,9 +92,10 @@ TEST(RunFixedStepsTest, ReturnsExactCount) {
     const std::vector<ControllerPoint> points =
         run_fixed_steps(system, 2.0, 25);
 
-    ASSERT_EQ(points.size(), 25u);
+    ASSERT_EQ(points.size(), 26u);
     EXPECT_EQ(points.front().tau, 0);
-    EXPECT_EQ(points.back().tau, 24);
+    EXPECT_DOUBLE_EQ(points.front().u, 0.0);
+    EXPECT_EQ(points.back().tau, 25);
 }
 
 // Замкнутый контур на линейной модели 1.7: итоговые настройки ЛР3
@@ -151,7 +152,7 @@ TEST(RunUntilSteadyTest, MaxStepsLimitProtectsFromInfiniteLoop) {
     const std::vector<ControllerPoint> points =
         run_until_steady(system, 2.5, 0.1, 3, 50);
 
-    ASSERT_EQ(points.size(), 50u);
+    ASSERT_EQ(points.size(), 51u);
 }
 
 // Окно устойчивости: при window = 3 трёх тактов ниже eps не набрать,
@@ -163,14 +164,14 @@ TEST(RunUntilSteadyTest, WindowRequiresConsecutiveSteps) {
     ControlSystem system(plant, pid);
     const std::vector<ControllerPoint> points =
         run_until_steady(system, 2.5, 0.2, 3, 12);
-    ASSERT_EQ(points.size(), 12u);
+    ASSERT_EQ(points.size(), 13u);
 
     plant.reset();
     PidController pid2(0.1, 0.0, 0.0, 1.0);
     ControlSystem system2(plant, pid2);
     const std::vector<ControllerPoint> points2 =
         run_until_steady(system2, 2.5, 0.2, 2, 12);
-    ASSERT_EQ(points2.size(), 4u);
+    ASSERT_EQ(points2.size(), 5u);
 }
 
 // reset возвращает контур в исходное состояние: повторный прогон
@@ -199,10 +200,11 @@ TEST(RunOpenLoopTest, LinearModelTrajectory) {
     LinearModel17 plant;
     const std::vector<SimulationPoint> points = run_open_loop(plant, 1.0, 3);
 
-    ASSERT_EQ(points.size(), 3u);
-    EXPECT_NEAR(points[0].y, 0.5, 1e-12);
-    EXPECT_NEAR(points[1].y, 1.05, 1e-12);
-    EXPECT_NEAR(points[2].y, 1.535, 1e-12);
+    ASSERT_EQ(points.size(), 4u);
+    EXPECT_NEAR(points[0].y, 0.0, 1e-12);
+    EXPECT_NEAR(points[1].y, 0.5, 1e-12);
+    EXPECT_NEAR(points[2].y, 1.05, 1e-12);
+    EXPECT_NEAR(points[3].y, 1.535, 1e-12);
     for (const SimulationPoint& point : points) {
         EXPECT_DOUBLE_EQ(point.u, 1.0);
     }

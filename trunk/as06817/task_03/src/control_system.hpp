@@ -34,6 +34,9 @@ public:
     /// существовать всё время жизни системы).
     ControlSystem(Model& plant, PidController& pid);
 
+    /// Начальное состояние процесса (до первого управляющего воздействия).
+    ControllerPoint initial(double w) const;
+
     /// Один такт: e = w - y; u = ПИД(e); y = объект(u).
     ControllerPoint step(double w);
 

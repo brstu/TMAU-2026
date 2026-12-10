@@ -103,7 +103,7 @@ void print_summary(const std::vector<ControllerPoint>& points, double w) {
     }
 
     const ControllerPoint& last = points.back();
-    std::cout << "Тактов: " << points.size()
+    std::cout << "Тактов: " << points.size() - 1
               << ", конечная |e|: " << std::abs(last.e);
 
     if (y_max > w && w != 0.0) {
@@ -245,7 +245,7 @@ void run_demo_scenario(const DemoScenario& scenario) {
     write_csv(scenario.csv, points);
 
     const ControllerPoint& last = points.back();
-    std::cout << scenario.csv << ": " << points.size()
+    std::cout << scenario.csv << ": " << points.size() - 1
               << " тактов, y_end = " << last.y << ", |e_end| = "
               << std::abs(last.e) << '\n';
 }
@@ -307,7 +307,7 @@ void run_demo() {
         const std::vector<SimulationPoint> points =
             run_open_loop(*plant, scenario.u, scenario.steps);
         write_csv(scenario.csv, points);
-        std::cout << scenario.csv << ": " << points.size()
+        std::cout << scenario.csv << ": " << points.size() - 1
                   << " тактов, y_end = " << points.back().y << '\n';
     }
 }

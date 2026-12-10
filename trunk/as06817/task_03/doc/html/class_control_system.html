@@ -122,6 +122,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab654f84745fb3c41d49ac0b24c697e3a" id="r_ab654f84745fb3c41d49ac0b24c697e3a"><td class="memItemLeft"><a id="ab654f84745fb3c41d49ac0b24c697e3a" name="ab654f84745fb3c41d49ac0b24c697e3a"></a>
 &#160;</td><td class="memItemRight"><b>ControlSystem</b> (<a class="el" href="class_model.html">Model</a> &amp;plant, <a class="el" href="class_pid_controller.html">PidController</a> &amp;pid)</td></tr>
 <tr class="memdesc:ab654f84745fb3c41d49ac0b24c697e3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Связывает объект plant с регулятором pid (ссылки должны существовать всё время жизни системы). <br /></td></tr>
+<tr class="memitem:a8d87226cbaa3ab7e505c91698a5eeaa9" id="r_a8d87226cbaa3ab7e505c91698a5eeaa9"><td class="memItemLeft"><a id="a8d87226cbaa3ab7e505c91698a5eeaa9" name="a8d87226cbaa3ab7e505c91698a5eeaa9"></a>
+<a class="el" href="struct_controller_point.html">ControllerPoint</a>&#160;</td><td class="memItemRight"><b>initial</b> (double w) const</td></tr>
+<tr class="memdesc:a8d87226cbaa3ab7e505c91698a5eeaa9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Начальное состояние процесса (до первого управляющего воздействия). <br /></td></tr>
 <tr class="memitem:ad6c8b99d8921c15ecc48697f970f4a27" id="r_ad6c8b99d8921c15ecc48697f970f4a27"><td class="memItemLeft"><a id="ad6c8b99d8921c15ecc48697f970f4a27" name="ad6c8b99d8921c15ecc48697f970f4a27"></a>
 <a class="el" href="struct_controller_point.html">ControllerPoint</a>&#160;</td><td class="memItemRight"><b>step</b> (double w)</td></tr>
 <tr class="memdesc:ad6c8b99d8921c15ecc48697f970f4a27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Один такт: e = w - y; u = ПИД(e); y = объект(u). <br /></td></tr>
