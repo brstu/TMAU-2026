@@ -306,3 +306,17 @@ TEST(StabilityAnalyzerTest, RejectsInvalidTolerance) {
         std::invalid_argument
     );
 }
+
+TEST(
+    StabilityAnalyzerTest,
+    ThrowsDedicatedExceptionForNonFiniteCalculatedRoots
+) {
+    EXPECT_THROW(
+        StabilityAnalyzer::analyze(
+            1e200,
+            1e200,
+            1e200
+        ),
+        StabilityAnalysisError
+    );
+}

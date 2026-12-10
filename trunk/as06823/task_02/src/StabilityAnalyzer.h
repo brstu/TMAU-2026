@@ -6,6 +6,12 @@
 #include <complex>
 #include <stdexcept>
 
+// Специализированное исключение анализа устойчивости.
+class StabilityAnalysisError final : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
 enum class StabilityStatus {
     Stable,
     Marginal,
@@ -142,6 +148,7 @@ public:
         if (!std::isfinite(tolerance) ||
             tolerance <= 0.0 ||
             tolerance >= 0.1) {
+
             throw std::invalid_argument(
                 "Недопустимый допуск устойчивости."
             );
@@ -156,8 +163,9 @@ public:
             const double modulus = std::abs(root);
 
             if (!std::isfinite(modulus)) {
-                throw std::runtime_error(
-                    "Не удалось определить конечные корни."
+                throw StabilityAnalysisError(
+                    "Ошибка вычисления: получены "
+                    "неконечные характеристические корни."
                 );
             }
 
@@ -187,6 +195,7 @@ private:
         if (!std::isfinite(a1) ||
             !std::isfinite(a2) ||
             !std::isfinite(a3)) {
+
             throw std::invalid_argument(
                 "Коэффициенты должны быть конечными числами."
             );
