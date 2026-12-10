@@ -66,6 +66,10 @@ set "GRAPHVIZ_FOUND="
 for %%D in (dot.exe) do if not defined GRAPHVIZ_FOUND set "GRAPHVIZ_FOUND=%%~$PATH:D"
 if not defined GRAPHVIZ_FOUND if exist "%ProgramFiles%\Graphviz\bin\dot.exe" set "GRAPHVIZ_FOUND=%ProgramFiles%\Graphviz\bin\dot.exe"
 
+rem Portable tools downloaded by a previous run are also reused.
+if not defined DOXYGEN_EXE if exist "build\tools\doxygen\doxygen.exe" set "DOXYGEN_EXE=%CD%\build\tools\doxygen\doxygen.exe"
+if not defined GRAPHVIZ_FOUND for /d %%G in ("build\tools\graphviz\Graphviz-*") do if exist "%%~fG\bin\dot.exe" set "GRAPHVIZ_FOUND=%%~fG\bin\dot.exe"
+
 if defined DOXYGEN_EXE if defined GRAPHVIZ_FOUND (
     for %%I in ("%GRAPHVIZ_FOUND%") do set "PATH=%%~dpI;!PATH!"
     exit /b 0
