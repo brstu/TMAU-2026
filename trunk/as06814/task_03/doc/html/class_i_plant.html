@@ -1,0 +1,280 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 14): Класс IPlant</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 14)<span id="projectnumber">&#160;as06814</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.4, 2.8, 3.2)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('class_i_plant.html','','class_i_plant-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс IPlant<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Базовый абстрактный интерфейс объекта управления (Plant) для САУ.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="models_8h_source.html">models.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:IPlant:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_i_plant.png" usemap="#IPlant_map" alt=""/>
+  <map id="IPlant_map" name="IPlant_map">
+<area href="class_diff_model3__2.html" title="Дифференциальная модель, интегрируемая методом Эйлера (Вариант 14, Модель 3.2)." alt="DiffModel3_2" shape="rect" coords="0,56,123,80"/>
+<area href="class_linear_model1__4.html" title="Линейная дискретная модель с потерями (Вариант 14, Модель 1.4)." alt="LinearModel1_4" shape="rect" coords="133,56,256,80"/>
+<area href="class_nonlinear_model2__8.html" title="Нелинейная дискретная модель (Вариант 14, Модель 2.8)." alt="NonlinearModel2_8" shape="rect" coords="266,56,389,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:afc66894de3cba426ac875c0069605424" id="r_afc66894de3cba426ac875c0069605424"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#afc66894de3cba426ac875c0069605424">~IPlant</a> ()=default</td></tr>
+<tr class="memitem:ab62154ee3dbad6c985d6530153618a9d" id="r_ab62154ee3dbad6c985d6530153618a9d"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#ab62154ee3dbad6c985d6530153618a9d">step</a> (double controlSignal, double timeStep)=0</td></tr>
+<tr class="memdesc:ab62154ee3dbad6c985d6530153618a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет один дискретный шаг расчёта выходной переменной объекта.  <br /></td></tr>
+<tr class="memitem:a82e3eec774145cf0e0ffafd2ab672489" id="r_a82e3eec774145cf0e0ffafd2ab672489"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#a82e3eec774145cf0e0ffafd2ab672489">getOutput</a> () const =0</td></tr>
+<tr class="memdesc:a82e3eec774145cf0e0ffafd2ab672489"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее состояние объекта y(tau).  <br /></td></tr>
+<tr class="memitem:a097a2cbe2e08bc5799777b9b3fe84112" id="r_a097a2cbe2e08bc5799777b9b3fe84112"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a097a2cbe2e08bc5799777b9b3fe84112">reset</a> (double initial_state=0.0)=0</td></tr>
+<tr class="memdesc:a097a2cbe2e08bc5799777b9b3fe84112"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает внутреннее состояние и историю входов объекта к начальному значению.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Базовый абстрактный интерфейс объекта управления (Plant) для САУ. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="models_8h_source.html">models.h</a> строка <a class="el" href="models_8h_source.html#l00016">16</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="afc66894de3cba426ac875c0069605424" name="afc66894de3cba426ac875c0069605424"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc66894de3cba426ac875c0069605424">&#9670;&#160;</a></span>~IPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual IPlant::~IPlant </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a82e3eec774145cf0e0ffafd2ab672489" name="a82e3eec774145cf0e0ffafd2ab672489"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82e3eec774145cf0e0ffafd2ab672489">&#9670;&#160;</a></span>getOutput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double IPlant::getOutput </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее состояние объекта y(tau). </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущая выходная величина. </dd></dl>
+
+<p>Замещается в <a class="el" href="class_diff_model3__2.html#a48c6a2c6592765cffb80dae567f2efc2">DiffModel3_2</a>, <a class="el" href="class_linear_model1__4.html#ae4d8b6a82caaab1b2f04f9a82d75532e">LinearModel1_4</a> и <a class="el" href="class_nonlinear_model2__8.html#ae463148f8df1efe17cb0d1b9be6986d1">NonlinearModel2_8</a>.</p>
+
+</div>
+</div>
+<a id="a097a2cbe2e08bc5799777b9b3fe84112" name="a097a2cbe2e08bc5799777b9b3fe84112"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a097a2cbe2e08bc5799777b9b3fe84112">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void IPlant::reset </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>initial_state</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает внутреннее состояние и историю входов объекта к начальному значению. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">initial_state</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Замещается в <a class="el" href="class_diff_model3__2.html#a65dbf3da1525a647906419c3520812b8">DiffModel3_2</a>, <a class="el" href="class_linear_model1__4.html#a93011d4ed94330ae26febc3cb8256ac5">LinearModel1_4</a> и <a class="el" href="class_nonlinear_model2__8.html#afe6ed63f8553c1502938c944c873df22">NonlinearModel2_8</a>.</p>
+
+</div>
+</div>
+<a id="ab62154ee3dbad6c985d6530153618a9d" name="ab62154ee3dbad6c985d6530153618a9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab62154ee3dbad6c985d6530153618a9d">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double IPlant::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>controlSignal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет один дискретный шаг расчёта выходной переменной объекта. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">controlSignal</td><td>Текущее управляющее воздействие u(tau). </td></tr>
+    <tr><td class="paramname">timeStep</td><td>Шаг дискретизации по времени delta_t (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое значение регулируемой переменной y(tau + 1). </dd></dl>
+
+<p>Замещается в <a class="el" href="class_diff_model3__2.html#acfd5d202304051ea66117623e007dab0">DiffModel3_2</a>, <a class="el" href="class_linear_model1__4.html#ad71945853b037b4b988c269a695ec10d">LinearModel1_4</a> и <a class="el" href="class_nonlinear_model2__8.html#a9c378d16f68440bcd0f871a436756ac4">NonlinearModel2_8</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>src/<a class="el" href="models_8h_source.html">models.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_i_plant.html">IPlant</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

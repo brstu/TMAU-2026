@@ -1,0 +1,420 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 14): Класс Simulator</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 14)<span id="projectnumber">&#160;as06814</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.4, 2.8, 3.2)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('class_simulator.html','','class_simulator-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс Simulator</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Класс для проведения симуляции замкнутой системы и экспорта данных.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="simulator_8h_source.html">simulator.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a352f9c0020ef5fbf6c485c9e926db97e" id="r_a352f9c0020ef5fbf6c485c9e926db97e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a352f9c0020ef5fbf6c485c9e926db97e">Simulator</a> (<a class="el" href="class_i_plant.html">IPlant</a> &amp;plant, <a class="el" href="class_pid_regulator.html">PidRegulator</a> &amp;regulator)</td></tr>
+<tr class="memdesc:a352f9c0020ef5fbf6c485c9e926db97e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор симулятора.  <br /></td></tr>
+<tr class="memitem:a9ca014d148288edee50fb2e2026d5b19" id="r_a9ca014d148288edee50fb2e2026d5b19"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9ca014d148288edee50fb2e2026d5b19">run</a> (const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config)</td></tr>
+<tr class="memdesc:a9ca014d148288edee50fb2e2026d5b19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запуск симуляции по заданной конфигурации.  <br /></td></tr>
+<tr class="memitem:ab3d3ad1e88588d85948d8b58590ee4eb" id="r_ab3d3ad1e88588d85948d8b58590ee4eb"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab3d3ad1e88588d85948d8b58590ee4eb">exportToCsv</a> (const std::string &amp;filePath, const std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt; &amp;records)</td></tr>
+<tr class="memdesc:ab3d3ad1e88588d85948d8b58590ee4eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Экспорт результатов в CSV-файл.  <br /></td></tr>
+<tr class="memitem:a35feed605ed52fe94fc7b06cde45dc8a" id="r_a35feed605ed52fe94fc7b06cde45dc8a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a35feed605ed52fe94fc7b06cde45dc8a">steadyStateReached</a> () const</td></tr>
+<tr class="memdesc:a35feed605ed52fe94fc7b06cde45dc8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Признак достижения установившегося режима в последнем запуске (Режим Б).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a1e13ffc68b01f7e71c36fb36bd7a3603" id="r_a1e13ffc68b01f7e71c36fb36bd7a3603"><td class="memItemLeft"><a class="el" href="class_i_plant.html">IPlant</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a></td></tr>
+<tr class="memitem:a8cd454ae6cb90e64a8cef555d7a42acf" id="r_a8cd454ae6cb90e64a8cef555d7a42acf"><td class="memItemLeft"><a class="el" href="class_pid_regulator.html">PidRegulator</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a></td></tr>
+<tr class="memitem:ab6f76684589668add3acc0a4dc91dd53" id="r_ab6f76684589668add3acc0a4dc91dd53"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab6f76684589668add3acc0a4dc91dd53">steadyStateReached_</a> = false</td></tr>
+<tr class="memdesc:ab6f76684589668add3acc0a4dc91dd53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Флаг достижения установившегося режима.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Класс для проведения симуляции замкнутой системы и экспорта данных. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00054">54</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a352f9c0020ef5fbf6c485c9e926db97e" name="a352f9c0020ef5fbf6c485c9e926db97e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a352f9c0020ef5fbf6c485c9e926db97e">&#9670;&#160;</a></span>Simulator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Simulator::Simulator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_i_plant.html">IPlant</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>plant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_pid_regulator.html">PidRegulator</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>regulator</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Конструктор симулятора. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plant</td><td>Ссылка на объект управления. </td></tr>
+    <tr><td class="paramname">regulator</td><td>Ссылка на ПИД-регулятор. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00013">13</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   14</span>    : <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>(plant), <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>(regulator) {}</div>
+<div class="ttc" id="aclass_simulator_html_a1e13ffc68b01f7e71c36fb36bd7a3603"><div class="ttname"><a href="#a1e13ffc68b01f7e71c36fb36bd7a3603">Simulator::plant_</a></div><div class="ttdeci">IPlant &amp; plant_</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00085">simulator.h:85</a></div></div>
+<div class="ttc" id="aclass_simulator_html_a8cd454ae6cb90e64a8cef555d7a42acf"><div class="ttname"><a href="#a8cd454ae6cb90e64a8cef555d7a42acf">Simulator::regulator_</a></div><div class="ttdeci">PidRegulator &amp; regulator_</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00086">simulator.h:86</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="ab3d3ad1e88588d85948d8b58590ee4eb" name="ab3d3ad1e88588d85948d8b58590ee4eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3d3ad1e88588d85948d8b58590ee4eb">&#9670;&#160;</a></span>exportToCsv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Simulator::exportToCsv </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>filePath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>records</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Экспорт результатов в CSV-файл. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">filePath</td><td>Путь к выходному файлу. </td></tr>
+    <tr><td class="paramname">records</td><td>Вектор записей результатов моделирования. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true, если файл успешно открыт и записан; иначе false. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00058">58</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   59</span>                                                                  {</div>
+<div class="line"><span class="lineno">   60</span>    <span class="comment">// Открытие файла для записи</span></div>
+<div class="line"><span class="lineno">   61</span>    std::ofstream out(filePath);</div>
+<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">if</span> (!out.is_open()) {</div>
+<div class="line"><span class="lineno">   63</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   64</span>    }</div>
+<div class="line"><span class="lineno">   65</span> </div>
+<div class="line"><span class="lineno">   66</span>    out &lt;&lt; <span class="stringliteral">&quot;step,time,setpoint,output,error,control\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   67</span>    out &lt;&lt; std::fixed &lt;&lt; std::setprecision(6);</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; rec : records) {</div>
+<div class="line"><span class="lineno">   70</span>        out &lt;&lt; rec.step &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">   71</span>            &lt;&lt; rec.time &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">   72</span>            &lt;&lt; rec.setpoint &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">   73</span>            &lt;&lt; rec.output &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">   74</span>            &lt;&lt; rec.error &lt;&lt; <span class="stringliteral">&quot;,&quot;</span></div>
+<div class="line"><span class="lineno">   75</span>            &lt;&lt; rec.control &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   76</span>    }</div>
+<div class="line"><span class="lineno">   77</span> </div>
+<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">bool</span><span class="keyword">&gt;</span>(out);</div>
+<div class="line"><span class="lineno">   79</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a9ca014d148288edee50fb2e2026d5b19" name="a9ca014d148288edee50fb2e2026d5b19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ca014d148288edee50fb2e2026d5b19">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="struct_loop_record.html">LoopRecord</a> &gt; Simulator::run </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Запуск симуляции по заданной конфигурации. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">config</td><td>Параметры симуляции (режим, шаги, уставка и т.д.). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Вектор записей результатов моделирования. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8cpp_source.html">simulator.cpp</a> строка <a class="el" href="simulator_8cpp_source.html#l00016">16</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   16</span>                                                                   {</div>
+<div class="line"><span class="lineno">   17</span>    <span class="comment">// Инициализация начальных состояний</span></div>
+<div class="line"><span class="lineno">   18</span>    <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.reset(config.<a class="code hl_variable" href="struct_simulation_config.html#aa2261be7fd5d272ce4a7eb5f06684e3b">initialOutput</a>);</div>
+<div class="line"><span class="lineno">   19</span>    <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>.reset();</div>
+<div class="line"><span class="lineno">   20</span>    <a class="code hl_variable" href="#ab6f76684589668add3acc0a4dc91dd53">steadyStateReached_</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   21</span> </div>
+<div class="line"><span class="lineno">   22</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> maxSteps = std::max(0, config.<a class="code hl_variable" href="struct_simulation_config.html#a345e3277ecdc498f1d5a49b8dc5a8856">maxSteps</a>);</div>
+<div class="line"><span class="lineno">   23</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> holdSteps = std::max(1, config.<a class="code hl_variable" href="struct_simulation_config.html#a33b2521d2141c94fe14c5691762e201e">steadyHoldSteps</a>);</div>
+<div class="line"><span class="lineno">   24</span> </div>
+<div class="line"><span class="lineno">   25</span>    std::vector&lt;LoopRecord&gt; records;</div>
+<div class="line"><span class="lineno">   26</span>    records.reserve(<span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(maxSteps) + 1);</div>
+<div class="line"><span class="lineno">   27</span> </div>
+<div class="line"><span class="lineno">   28</span>    <span class="keywordtype">int</span> consecutiveInBand = 0;</div>
+<div class="line"><span class="lineno">   29</span> </div>
+<div class="line"><span class="lineno">   30</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> step = 0; step &lt;= maxSteps; ++step) {</div>
+<div class="line"><span class="lineno">   31</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> y = <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.getOutput();</div>
+<div class="line"><span class="lineno">   32</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> e = config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a> - y;</div>
+<div class="line"><span class="lineno">   33</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> u = <a class="code hl_variable" href="#a8cd454ae6cb90e64a8cef555d7a42acf">regulator_</a>.compute(config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>, y);</div>
+<div class="line"><span class="lineno">   34</span> </div>
+<div class="line"><span class="lineno">   35</span>        records.push_back({step, step * config.<a class="code hl_variable" href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">dt</a>, config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>, y, e, u});</div>
+<div class="line"><span class="lineno">   36</span> </div>
+<div class="line"><span class="lineno">   37</span>        <span class="comment">// Проверка достижения установившегося режима (Режим Б)</span></div>
+<div class="line"><span class="lineno">   38</span>        <span class="keywordflow">if</span> (config.<a class="code hl_variable" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">mode</a> == <a class="code hl_enumvalue" href="simulator_8h.html#a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee">SimulationMode::SteadyTolerance</a>) {</div>
+<div class="line"><span class="lineno">   39</span>            <span class="keywordflow">if</span> (std::abs(e) &lt;= config.<a class="code hl_variable" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">tolerance</a>) {</div>
+<div class="line"><span class="lineno">   40</span>                ++consecutiveInBand;</div>
+<div class="line"><span class="lineno">   41</span>                <span class="keywordflow">if</span> (consecutiveInBand &gt;= holdSteps) {</div>
+<div class="line"><span class="lineno">   42</span>                    <a class="code hl_variable" href="#ab6f76684589668add3acc0a4dc91dd53">steadyStateReached_</a> = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   43</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">   44</span>                }</div>
+<div class="line"><span class="lineno">   45</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">   46</span>                consecutiveInBand = 0;</div>
+<div class="line"><span class="lineno">   47</span>            }</div>
+<div class="line"><span class="lineno">   48</span>        }</div>
+<div class="line"><span class="lineno">   49</span> </div>
+<div class="line"><span class="lineno">   50</span>        <span class="keywordflow">if</span> (step &lt; maxSteps) {</div>
+<div class="line"><span class="lineno">   51</span>            <a class="code hl_variable" href="#a1e13ffc68b01f7e71c36fb36bd7a3603">plant_</a>.step(u, config.<a class="code hl_variable" href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">dt</a>);</div>
+<div class="line"><span class="lineno">   52</span>        }</div>
+<div class="line"><span class="lineno">   53</span>    }</div>
+<div class="line"><span class="lineno">   54</span> </div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">return</span> records;</div>
+<div class="line"><span class="lineno">   56</span>}</div>
+<div class="ttc" id="aclass_simulator_html_ab6f76684589668add3acc0a4dc91dd53"><div class="ttname"><a href="#ab6f76684589668add3acc0a4dc91dd53">Simulator::steadyStateReached_</a></div><div class="ttdeci">bool steadyStateReached_</div><div class="ttdoc">Флаг достижения установившегося режима.</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00087">simulator.h:87</a></div></div>
+<div class="ttc" id="asimulator_8h_html_a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee"><div class="ttname"><a href="simulator_8h.html#a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee">SimulationMode::SteadyTolerance</a></div><div class="ttdeci">@ SteadyTolerance</div><div class="ttdoc">Режим Б: до достижения заданной точности</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00020">simulator.h:20</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a054fc37f25600166e0faa955af4d76a0"><div class="ttname"><a href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">SimulationConfig::setpoint</a></div><div class="ttdeci">double setpoint</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00031">simulator.h:31</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a33b2521d2141c94fe14c5691762e201e"><div class="ttname"><a href="struct_simulation_config.html#a33b2521d2141c94fe14c5691762e201e">SimulationConfig::steadyHoldSteps</a></div><div class="ttdeci">int steadyHoldSteps</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00034">simulator.h:34</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a345e3277ecdc498f1d5a49b8dc5a8856"><div class="ttname"><a href="struct_simulation_config.html#a345e3277ecdc498f1d5a49b8dc5a8856">SimulationConfig::maxSteps</a></div><div class="ttdeci">int maxSteps</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00029">simulator.h:29</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a54804626280be4b980fdb5d79ecb0fc5"><div class="ttname"><a href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">SimulationConfig::tolerance</a></div><div class="ttdeci">double tolerance</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00033">simulator.h:33</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a99d8f6a843cfef0e574fca523509570a"><div class="ttname"><a href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">SimulationConfig::mode</a></div><div class="ttdeci">SimulationMode mode</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00028">simulator.h:28</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_aa2261be7fd5d272ce4a7eb5f06684e3b"><div class="ttname"><a href="struct_simulation_config.html#aa2261be7fd5d272ce4a7eb5f06684e3b">SimulationConfig::initialOutput</a></div><div class="ttdeci">double initialOutput</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00032">simulator.h:32</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_aa4a8c5f6decf2370b9b1c0369a32ae8a"><div class="ttname"><a href="struct_simulation_config.html#aa4a8c5f6decf2370b9b1c0369a32ae8a">SimulationConfig::dt</a></div><div class="ttdeci">double dt</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00030">simulator.h:30</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a35feed605ed52fe94fc7b06cde45dc8a" name="a35feed605ed52fe94fc7b06cde45dc8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35feed605ed52fe94fc7b06cde45dc8a">&#9670;&#160;</a></span>steadyStateReached()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Simulator::steadyStateReached </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Признак достижения установившегося режима в последнем запуске (Режим Б). </p>
+<dl class="section return"><dt>Возвращает</dt><dd>true, если ошибка удерживалась в заданном коридоре требуемое число тактов. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00082">82</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   82</span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="#ab6f76684589668add3acc0a4dc91dd53">steadyStateReached_</a>; }</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a1e13ffc68b01f7e71c36fb36bd7a3603" name="a1e13ffc68b01f7e71c36fb36bd7a3603"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e13ffc68b01f7e71c36fb36bd7a3603">&#9670;&#160;</a></span>plant_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_i_plant.html">IPlant</a>&amp; Simulator::plant_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00085">85</a></p>
+
+</div>
+</div>
+<a id="a8cd454ae6cb90e64a8cef555d7a42acf" name="a8cd454ae6cb90e64a8cef555d7a42acf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cd454ae6cb90e64a8cef555d7a42acf">&#9670;&#160;</a></span>regulator_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pid_regulator.html">PidRegulator</a>&amp; Simulator::regulator_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00086">86</a></p>
+
+</div>
+</div>
+<a id="ab6f76684589668add3acc0a4dc91dd53" name="ab6f76684589668add3acc0a4dc91dd53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6f76684589668add3acc0a4dc91dd53">&#9670;&#160;</a></span>steadyStateReached_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Simulator::steadyStateReached_ = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Флаг достижения установившегося режима. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00087">87</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="simulator_8h_source.html">simulator.h</a></li>
+<li>src/<a class="el" href="simulator_8cpp_source.html">simulator.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_simulator.html">Simulator</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>
