@@ -1,0 +1,2 @@
+C:/Users/LOQ/Desktop/Лабы/3 курс 1 семестр/ТМАУ/TMAU-2026/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+C:/Users/LOQ/Desktop/Лабы/3 курс 1 семестр/ТМАУ/TMAU-2026/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir

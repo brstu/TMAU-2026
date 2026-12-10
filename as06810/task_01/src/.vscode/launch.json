@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run ControlModels",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/../build/Release/ControlModels.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/..",
+            "console": "integratedTerminal",
+            "preLaunchTask": "CMake: build ControlModels"
+        },
+        {
+            "name": "Run ControlModels (cl.exe build)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/ControlModels.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/..",
+            "console": "integratedTerminal",
+            "preLaunchTask": "C/C++: build all sources with cl.exe (C++17)"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+  "OutputFoldersPerTargetSystem": {
+    "Local Machine": [
+      "out\\build\\x64-Debug",
+      "out\\install\\x64-Debug"
+    ]
+  },
+  "ExpandedNodes": [
+    "",
+    "\\as06810",
+    "\\as06810\\task_01",
+    "\\as06810\\task_01\\src"
+  ],
+  "SelectedNode": "\\as06810\\task_01\\src\\main.cpp",
+  "PreviewInSolutionExplorer": false
+}

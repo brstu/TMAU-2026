@@ -1,0 +1,43 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.0.0"
+					},
+					"projectIndex" : 0,
+					"source" : "."
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "OTIS"
+				}
+			],
+			"targets" : []
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/LOQ/Desktop/\u041b\u0430\u0431\u044b/3 \u043a\u0443\u0440\u0441 1 \u0441\u0435\u043c\u0435\u0441\u0442\u0440/\u0422\u041c\u0410\u0423/TMAU-2026/out/build/x64-Debug",
+		"source" : "C:/Users/LOQ/Desktop/\u041b\u0430\u0431\u044b/3 \u043a\u0443\u0440\u0441 1 \u0441\u0435\u043c\u0435\u0441\u0442\u0440/\u0422\u041c\u0410\u0423/TMAU-2026"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 8
+	}
+}
