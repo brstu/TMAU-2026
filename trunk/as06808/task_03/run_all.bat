@@ -4,7 +4,7 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 echo ============================================================
-echo  TMAU, lab 03: build, tests, Doxygen, plots
+echo  TMAU, PR 03: build, tests, Doxygen, plots
 echo ============================================================
 
 where cmake >nul 2>nul
