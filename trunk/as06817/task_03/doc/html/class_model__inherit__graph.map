@@ -1,0 +1,9 @@
+<map id="Model" name="Model">
+<area shape="rect" id="Node000001" title="Интерфейс объекта управления, доставшегося по варианту 17 из ПР №1." alt="" coords="144,5,200,32"/>
+<area shape="rect" id="Node000002" href="$class_diff_model35.html" title="Модель 3.5 — дифференциальное уравнение с синусоидальной нелинейностью: dy/dt = b*sin(u)." alt="" coords="5,80,96,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,42,73,82,70,77,135,39"/>
+<area shape="rect" id="Node000003" href="$class_linear_model17.html" title="Линейная модель 1.7 — авторегрессионная со вторым порядком по входу: y[t+1] = a*y[t] + b1*u[t] + b2*u..." alt="" coords="119,80,224,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,46,174,81,170,78,170,50"/>
+<area shape="rect" id="Node000004" href="$class_nonlinear_model21.html" title="Нелинейная модель 2.1: y[t+1] = a*y[t] &#45; b*y[t&#45;1]^2 + c*u[t] + d*sin(u[t&#45;1])." alt="" coords="249,80,374,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="210,37,290,79,285,80,209,42"/>
+</map>

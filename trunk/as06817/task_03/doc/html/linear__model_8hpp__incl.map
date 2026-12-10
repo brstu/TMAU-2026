@@ -1,0 +1,7 @@
+<map id="src/linear_model.hpp" name="src/linear_model.hpp">
+<area shape="rect" id="Node000001" title="Линейная модель объекта 1.7 (вариант 17, ПР1)." alt="" coords="5,5,147,32"/>
+<area shape="rect" id="Node000002" href="$model_8hpp.html" title="Абстрактный объект управления (Plant)." alt="" coords="35,80,117,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,30,79,65,73,64,75,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="49,155,103,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="78,105,79,140,73,138,74,109"/>
+</map>
