@@ -4,6 +4,7 @@
 # Результат сохраняется в results_plot.png рядом с results.csv.
 
 import csv
+import os
 from pathlib import Path
 
 import matplotlib
@@ -61,6 +62,13 @@ def main():
     fig.savefig(OUT_FILE, dpi=150)
     plt.close(fig)
     print(f"График сохранён: {OUT_FILE}")
+
+    # На Windows сразу открываем картинку в программе просмотра по умолчанию.
+    if os.name == "nt" and os.environ.get("PLOT_NO_OPEN") != "1":
+        try:
+            os.startfile(str(OUT_FILE))
+        except OSError as error:
+            print(f"Не удалось открыть график автоматически: {error}")
 
 
 if __name__ == "__main__":
