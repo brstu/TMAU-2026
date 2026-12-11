@@ -1,6 +1,5 @@
 @echo off
 setlocal EnableExtensions
-chcp 65001 >nul
 cd /d "%~dp0"
 
 set "ROOT=%~dp0"
@@ -83,5 +82,5 @@ echo.
 echo ============================================================
 echo  Done: build, tests, results, plots and doc/html
 echo ============================================================
-echo  Ручной запуск программы: run_manual.bat
+echo  Manual launch: run_manual.bat
 exit /b 0

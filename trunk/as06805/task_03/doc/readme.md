@@ -3,7 +3,7 @@
 <p align="center">“Брестский Государственный технический университет”</p>
 <p align="center">Кафедра ИИТ</p>
 <br><br><br><br><br><br><br>
-<p align="center">Лабораторная работа №3</p>
+<p align="center">Практическая работа №3</p>
 <p align="center">По дисциплине “Теория и моделирование автоматического управления”</p>
 <p align="center">Тема: “Синтез ПИД-регулятора для объектов управления из лабораторной работы №1”</p>
 <br><br><br><br><br><br><br>
@@ -693,6 +693,8 @@ ctest --test-dir build -C Release --output-on-failure
 | 5 | Сборка Doxygen-документации в `doc/html` |
 
 Запуск: `run_all.bat`.
+
+В PowerShell перед именем bat-файла нужен префикс `.\`: `.\run_all.bat`, `.\run_manual.bat`.
 
 ### Ручной запуск (`run_manual.bat`)
 
