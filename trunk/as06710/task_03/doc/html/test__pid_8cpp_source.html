@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.7"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026. Лабораторная работа №3: Исходный файл test/test_pid.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026. Лабораторная работа №3
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором (вариант 1)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.7 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('test__pid_8cpp_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">test_pid.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="test__pid_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &lt;gtest/gtest.h&gt;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="_p_i_d_8h.html">PID.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">    7</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, ZeroGivesZeroControl)</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>{</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(0.0, 0.0, 0.0, 1.0);</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(5.0, 0.0), 0.0);</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(3.0, 0.0), 0.0);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>}</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#ae0eb6e490cad4b9039717a876dea6f17">   14</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, PureProportional)</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>{</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(2.0, 0.0, 0.0, 1.0);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(1.0,  0.0), 2.0);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(1.0,  0.0), 2.0);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(0.5,  0.0), 1.0);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(-1.5, 0.0), -3.0);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>}</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#a96156cbfea8361708efa89d475bbf67e">   23</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, PureIntegralAccumulates)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(0.0, 0.5, 0.0, 2.0);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(0.2, 0.0), 0.2, 1e-12);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(0.2, 0.0), 0.4, 1e-12);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(0.2, 0.0), 0.6, 1e-12);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(-0.4, 0.0), 0.2, 1e-12);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#acc0a141437ebbda4d4f3c687554ab751">   32</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, PureDerivative)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(0.0, 0.0, 1.5, 0.5);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(1.0, 0.0), 3.0, 1e-12);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(1.0, 0.0), 0.0, 1e-12);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(0.0, 0.0), -3.0, 1e-12);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>}</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#a13c809eddea4cc7b109da505215b07b6">   40</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, ConstantErrorSettles)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>{</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(1.0, 0.0, 0.5, 1.0);</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(2.0, 0.0), 3.0, 1e-12);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(2.0, 0.0), 2.0, 1e-12);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    EXPECT_NEAR(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(2.0, 0.0), 2.0, 1e-12);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#a1141d41a4ab760edd1703f86d9e037f8">   48</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, ActuatorLimits)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>{</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(100.0, 0.0, 0.0, 1.0, -10.0, 10.0);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(100.0, 0.0),  10.0);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(-100.0, 0.0), -10.0);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#a5f7197f5c6abcb82bb4c7fe0df77143e">   55</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, AntiWindup)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(1.0, 1.0, 0.0, 1.0, -5.0, 5.0);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 100; ++i)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        EXPECT_LE(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(100.0, 0.0), 5.0);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    EXPECT_LE(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(0.0, 0.0), 5.0);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#ab385dfc0acf5506ff8217a31d4da6389">   64</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, ResetClearsMemory)</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>{</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(1.0, 1.0, 1.0, 1.0);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(10.0, 0.0);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(7.0, 0.0);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    pid.<a class="code hl_function" href="class_p_i_d.html#af9677e76cb1beffbcf3f54cbc627c530">reset</a>();</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a>(0.0, 0.0), 0.0);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>}</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#ab365708e03c0366d043c3ad2e5f32f5b">   73</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, GainAccessors)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>{</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_class" href="class_p_i_d.html">PID</a> pid(1.0, 0.5, 0.25, 0.1);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#a7c3a53e32d91be4db3576dc76e776060">getKp</a>(), 1.0);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#a69a05d7bd265d7abc18a42130182e249">getKi</a>(), 0.5);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#a37592fbab707dd792a12b315d0e4a9be">getKd</a>(), 0.25);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    EXPECT_DOUBLE_EQ(pid.<a class="code hl_function" href="class_p_i_d.html#ada3f9fe7fe731092a8097b52924ea574">getDt</a>(), 0.1);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>}</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="test__pid_8cpp.html#aa221de58d9cb1f0c2eda63538dc72ec8">   82</a></span><a class="code hl_function" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a>(PidTest, InvalidParametersThrow)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>{</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    EXPECT_THROW(<a class="code hl_class" href="class_p_i_d.html">PID</a>(1.0, 1.0, 1.0,  0.0), std::invalid_argument);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    EXPECT_THROW(<a class="code hl_class" href="class_p_i_d.html">PID</a>(1.0, 1.0, 1.0, -1.0), std::invalid_argument);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    EXPECT_THROW(<a class="code hl_class" href="class_p_i_d.html">PID</a>(1.0, 1.0, 1.0,  1.0,  5.0, -5.0), std::invalid_argument);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>}</div>
+<div class="ttc" id="a_p_i_d_8h_html"><div class="ttname"><a href="_p_i_d_8h.html">PID.h</a></div><div class="ttdoc">Дискретный ПИД-регулятор в позиционной форме с anti-windup.</div></div>
+<div class="ttc" id="aclass_p_i_d_html"><div class="ttname"><a href="class_p_i_d.html">PID</a></div><div class="ttdef"><b>Definition</b> <a href="_p_i_d_8h_source.html#l00016">PID.h:17</a></div></div>
+<div class="ttc" id="aclass_p_i_d_html_a37592fbab707dd792a12b315d0e4a9be"><div class="ttname"><a href="class_p_i_d.html#a37592fbab707dd792a12b315d0e4a9be">PID::getKd</a></div><div class="ttdeci">double getKd() const</div><div class="ttdef"><b>Definition</b> <a href="_p_i_d_8h_source.html#l00054">PID.h:54</a></div></div>
+<div class="ttc" id="aclass_p_i_d_html_a69a05d7bd265d7abc18a42130182e249"><div class="ttname"><a href="class_p_i_d.html#a69a05d7bd265d7abc18a42130182e249">PID::getKi</a></div><div class="ttdeci">double getKi() const</div><div class="ttdef"><b>Definition</b> <a href="_p_i_d_8h_source.html#l00053">PID.h:53</a></div></div>
+<div class="ttc" id="aclass_p_i_d_html_a7c3a53e32d91be4db3576dc76e776060"><div class="ttname"><a href="class_p_i_d.html#a7c3a53e32d91be4db3576dc76e776060">PID::getKp</a></div><div class="ttdeci">double getKp() const</div><div class="ttdef"><b>Definition</b> <a href="_p_i_d_8h_source.html#l00052">PID.h:52</a></div></div>
+<div class="ttc" id="aclass_p_i_d_html_ada3f9fe7fe731092a8097b52924ea574"><div class="ttname"><a href="class_p_i_d.html#ada3f9fe7fe731092a8097b52924ea574">PID::getDt</a></div><div class="ttdeci">double getDt() const</div><div class="ttdef"><b>Definition</b> <a href="_p_i_d_8h_source.html#l00055">PID.h:55</a></div></div>
+<div class="ttc" id="aclass_p_i_d_html_ae7257740f1a79d6120eb684a913a3796"><div class="ttname"><a href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">PID::compute</a></div><div class="ttdeci">double compute(double setpoint, double current_value)</div><div class="ttdoc">Один такт регулятора.</div><div class="ttdef"><b>Definition</b> <a href="_p_i_d_8cpp_source.html#l00023">PID.cpp:23</a></div></div>
+<div class="ttc" id="aclass_p_i_d_html_af9677e76cb1beffbcf3f54cbc627c530"><div class="ttname"><a href="class_p_i_d.html#af9677e76cb1beffbcf3f54cbc627c530">PID::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Сброс памяти регулятора.</div><div class="ttdef"><b>Definition</b> <a href="_p_i_d_8cpp_source.html#l00016">PID.cpp:16</a></div></div>
+<div class="ttc" id="atest__pid_8cpp_html_a325d3da0910a6b0391f2c33f59bbb6b2"><div class="ttname"><a href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a></div><div class="ttdeci">TEST(PidTest, ZeroGivesZeroControl)</div><div class="ttdef"><b>Definition</b> <a href="test__pid_8cpp_source.html#l00007">test_pid.cpp:7</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_f47661e8204a0003f05fa9e8e4d4af09.html">test</a></li><li class="navelem"><a class="el" href="test__pid_8cpp.html">test_pid.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.7 </li>
+  </ul>
+</div>
+</body>
+</html>

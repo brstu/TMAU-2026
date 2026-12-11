@@ -1,0 +1,29 @@
+# Doxygen: документация ЛР №3 -> doc/html
+PROJECT_NAME           = "TMAU-2026. Практическая работа №3"
+PROJECT_BRIEF          = "САУ с дискретным ПИД-регулятором (вариант 1)"
+OUTPUT_LANGUAGE        = Russian
+OUTPUT_DIRECTORY       = doc
+HTML_OUTPUT            = html
+CREATE_SUBDIRS         = NO
+
+INPUT                  = src test ../task_01/src
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = NO
+INPUT_ENCODING         = UTF-8
+EXCLUDE_PATTERNS       = */build/*
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_ANON_NSPACES   = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+USE_MATHJAX            = YES
+HAVE_DOT               = NO
+
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
