@@ -94,7 +94,7 @@ LoopTrace ControlLoopEngine::execute(IPlant& plant, DiscretePid& pid, const Loop
     const int plannedCount = (settings.criterion == StopCriterion::ByCount)
         ? settings.totalSteps
         : settings.safetyLimit;
-    const std::vector<double> flatSchedule(static_cast<std::size_t>(plannedCount), settings.targetLevel);
+    const std::vector flatSchedule(static_cast<std::size_t>(plannedCount), settings.targetLevel);
     return executeSchedule(plant, pid, settings, flatSchedule);
 }
 

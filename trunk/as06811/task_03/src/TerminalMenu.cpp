@@ -177,8 +177,8 @@ int executeInteractiveSession(std::istream& in, std::ostream& out, const CliOpti
     std::unique_ptr<IPlant> plant = buildSelectedPlant(in, out, modelChoice, paramMode == 1, dt);
 
     RegulatorConfig pidCfg = loadDefaultGainsForPlant(modelChoice, dt);
-    const int pidMode = readChoiceInRange(in, out, "Настройка ПИД (1 - оптимальные, 2 - задать Kp/Ki/Kd, 3 - через K, T, Td): ", 1, 3);
-    if (pidMode == 2) {
+    if (const int pidMode = readChoiceInRange(in, out, "Настройка ПИД (1 - оптимальные, 2 - задать Kp/Ki/Kd, 3 - через K, T, Td): ", 1, 3);
+        pidMode == 2) {
         pidCfg.kp = readNumberWithDefault(in, out, "Kp", pidCfg.kp);
         pidCfg.ki = readNumberWithDefault(in, out, "Ki", pidCfg.ki);
         pidCfg.kd = readNumberWithDefault(in, out, "Kd", pidCfg.kd);
@@ -218,20 +218,21 @@ int executeInteractiveSession(std::istream& in, std::ostream& out, const CliOpti
 
 CliOptions TerminalMenu::parseArgs(const std::vector<std::string>& args) {
     CliOptions opts;
-    for (std::size_t i = 0; i < args.size(); ++i) {
-        const std::string& token = args[i];
+    std::size_t idx = 0;
+    while (idx < args.size()) {
+        const std::string& token = args[idx];
         if (token == "--batch") {
             opts.headlessBatch = true;
-            continue;
-        }
-        if (token == "--export-csv") {
-            if (i + 1U >= args.size()) {
+            idx += 1U;
+        } else if (token == "--export-csv") {
+            if (idx + 1U >= args.size()) {
                 throw std::invalid_argument("После флага --export-csv необходимо указать путь к файлу.");
             }
-            opts.exportCsvPath = args[++i];
-            continue;
+            opts.exportCsvPath = args[idx + 1U];
+            idx += 2U;
+        } else {
+            throw std::invalid_argument("Неизвестный параметр запуска: " + token);
         }
-        throw std::invalid_argument("Неизвестный параметр запуска: " + token);
     }
     return opts;
 }

@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 TIME_AXIS_TEXT = "Время t, с"
 TEMP_AXIS_TEXT = "Регулируемая величина y(t), °C"
 CTRL_AXIS_TEXT = "Управление u(t)"
+SETPOINT_50_LABEL = "Уставка w = 50 °C"
 LEGEND_BOTTOM_RIGHT = "lower right"
 LEGEND_TOP_RIGHT = "upper right"
 DOTTED_GRID_ALPHA = 0.55
@@ -131,7 +132,7 @@ def build_chart_tuning(out_dir: Path) -> None:
     ]
 
     fig, (ax_y, ax_u) = plt.subplots(1, 2, figsize=(12, 4.6))
-    ax_y.axhline(50.0, color="#334155", linestyle="--", linewidth=1.2, label="Уставка w = 50 °C")
+    ax_y.axhline(50.0, color="#334155", linestyle="--", linewidth=1.2, label=SETPOINT_50_LABEL)
 
     for label, params, color, style in presets:
         t, _, y, u = run_loop(plant_34(), params, setpoints)
@@ -170,11 +171,11 @@ def build_chart_all_models(out_dir: Path) -> None:
     t110, _, y110, _ = run_loop(plant_110(), PidParams(0.24, 0.14, 0.04, dt=1.0), [50.0] * 100, eps=0.05)
     t22, _, y22, _ = run_loop(plant_22(), PidParams(0.25, 0.22, 0.02, dt=1.0), [50.0] * 100, eps=0.05)
 
-    ax_left.axhline(50.0, color="#334155", linestyle="--", linewidth=1.1, label="Уставка w = 50 °C")
+    ax_left.axhline(50.0, color="#334155", linestyle="--", linewidth=1.1, label=SETPOINT_50_LABEL)
     ax_left.plot(t34, y34, color="#0284c7", linewidth=2.1, label=f"Модель 3.4 ({len(t34)} шаг.)")
     configure_axis(ax_left, TIME_AXIS_TEXT, TEMP_AXIS_TEXT, "Тепловая модель 3.4 (Δt = 0.1 с)", LEGEND_BOTTOM_RIGHT)
 
-    ax_right.axhline(50.0, color="#334155", linestyle="--", linewidth=1.1, label="Уставка w = 50 °C")
+    ax_right.axhline(50.0, color="#334155", linestyle="--", linewidth=1.1, label=SETPOINT_50_LABEL)
     ax_right.plot(t110, y110, marker="o", markersize=3, color="#8b5cf6", linewidth=2.0, label=f"Модель 1.10 ({len(t110)} шаг.)")
     ax_right.plot(t22, y22, marker="s", markersize=3, color="#ea580c", linewidth=2.0, label=f"Модель 2.2 ({len(t22)} шаг.)")
     configure_axis(ax_right, TIME_AXIS_TEXT, TEMP_AXIS_TEXT, "Дискретные модели 1.10 и 2.2 (Δt = 1.0 с)", LEGEND_BOTTOM_RIGHT)

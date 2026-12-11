@@ -7,10 +7,7 @@ on:
       - 'trunk/as06811/task_03/**'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: read-all
 
 concurrency:
   group: doxygen-as06811-task03

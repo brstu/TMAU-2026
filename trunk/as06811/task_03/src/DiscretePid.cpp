@@ -67,8 +67,8 @@ ControlTick DiscretePid::evaluate(double target, double feedback) {
 
     double rawControl = lastControl_ + pDelta + iDelta + dDelta;
     const bool upperWindup = rawControl > cfg_.uMax && err > 0.0;
-    const bool lowerWindup = rawControl < cfg_.uMin && err < 0.0;
-    if (cfg_.enableAntiWindup && (upperWindup || lowerWindup)) {
+    if (const bool lowerWindup = rawControl < cfg_.uMin && err < 0.0;
+        cfg_.enableAntiWindup && (upperWindup || lowerWindup)) {
         iDelta = 0.0;
         rawControl = lastControl_ + pDelta + dDelta;
     }
