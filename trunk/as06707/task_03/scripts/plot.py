@@ -4,14 +4,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import os
 
-# --- БЛОК ИСПРАВЛЕНИЯ ПУТЕЙ ---
-# Получаем абсолютный путь к папке, где лежит этот скрипт (scripts)
 script_dir = os.path.dirname(os.path.abspath(__file__))
-# Корень проекта — это на уровень выше
+
 project_root = os.path.dirname(script_dir)
-# Переходим в корень проекта
+
 os.chdir(project_root)
-# ------------------------------
+
 
 # Создаем папку для картинок в корне проекта
 os.makedirs("doc/img", exist_ok=True)

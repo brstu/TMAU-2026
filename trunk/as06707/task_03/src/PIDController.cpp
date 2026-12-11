@@ -1,17 +1,14 @@
 #include "PIDController.h"
 
 PIDController::PIDController(double p, double i, double d, double step, double min_u, double max_u)
-    : kp(p), ki(i), kd(d), dt(step), u_min(min_u), u_max(max_u), integral(0), prev_err(0) {}
+    : kp(p), ki(i), kd(d), dt(step), u_min(min_u), u_max(max_u) {}
 
 double PIDController::compute(double target, double current) {
     double err = target - current;
-    
     integral += err * dt;
     double deriv = (err - prev_err) / dt;
-    
     double u = kp * err + ki * integral + kd * deriv;
     
-    // Anti-windup
     if (u > u_max) {
         u = u_max;
         integral -= err * dt;

@@ -2,7 +2,7 @@
 #include <cmath>
 
 SimulationEngine::SimulationEngine(IPlant& p, PIDController& c) 
-    : plant(p), pid(c), current_step(0), current_y(0) {
+    : plant(p), pid(c) { 
     current_y = plant.get_output();
 }
 
@@ -10,7 +10,6 @@ SimStep SimulationEngine::do_step(double setpoint) {
     double e = setpoint - current_y;
     double u = pid.compute(setpoint, current_y);
     current_y = plant.update(u);
-    
     return SimStep{current_step++, setpoint, e, u, current_y};
 }
 
@@ -33,11 +32,9 @@ std::vector<SimStep> SimulationEngine::run_mode_b(double w, double eps, int max_
     for (int i = 0; i < max_steps; ++i) {
         SimStep s = do_step(w);
         hist.push_back(s);
-        
         if (std::abs(s.e) < eps) stable_count++;
         else stable_count = 0;
-        
-        if (stable_count >= 3) break; // 3 шага подряд удовлетворяют условию
+        if (stable_count >= 3) break;
     }
     return hist;
 }
