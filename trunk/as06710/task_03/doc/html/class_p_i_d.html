@@ -1,0 +1,620 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.7"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026. Лабораторная работа №3: Класс PID</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026. Лабораторная работа №3
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором (вариант 1)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.7 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('class_p_i_d.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Открытые члены</a> &#124;
+<a href="#pri-attribs">Закрытые данные</a> &#124;
+<a href="class_p_i_d-members.html">Полный список членов класса</a>  </div>
+  <div class="headertitle"><div class="title">Класс PID</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="_p_i_d_8h_source.html">PID.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:aa547ba34325635b3206707a43613dc44"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#aa547ba34325635b3206707a43613dc44">PID</a> (double Kp_, double Ki_, double Kd_, double dt_, double min_u_=-100.0, double max_u_=100.0)</td></tr>
+<tr class="separator:aa547ba34325635b3206707a43613dc44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af9677e76cb1beffbcf3f54cbc627c530"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#af9677e76cb1beffbcf3f54cbc627c530">reset</a> ()</td></tr>
+<tr class="memdesc:af9677e76cb1beffbcf3f54cbc627c530"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сброс памяти регулятора.  <br /></td></tr>
+<tr class="separator:af9677e76cb1beffbcf3f54cbc627c530"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7257740f1a79d6120eb684a913a3796"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#ae7257740f1a79d6120eb684a913a3796">compute</a> (double setpoint, double current_value)</td></tr>
+<tr class="memdesc:ae7257740f1a79d6120eb684a913a3796"><td class="mdescLeft">&#160;</td><td class="mdescRight">Один такт регулятора.  <br /></td></tr>
+<tr class="separator:ae7257740f1a79d6120eb684a913a3796"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c3a53e32d91be4db3576dc76e776060"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a7c3a53e32d91be4db3576dc76e776060">getKp</a> () const</td></tr>
+<tr class="separator:a7c3a53e32d91be4db3576dc76e776060"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a69a05d7bd265d7abc18a42130182e249"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a69a05d7bd265d7abc18a42130182e249">getKi</a> () const</td></tr>
+<tr class="separator:a69a05d7bd265d7abc18a42130182e249"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37592fbab707dd792a12b315d0e4a9be"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a37592fbab707dd792a12b315d0e4a9be">getKd</a> () const</td></tr>
+<tr class="separator:a37592fbab707dd792a12b315d0e4a9be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada3f9fe7fe731092a8097b52924ea574"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#ada3f9fe7fe731092a8097b52924ea574">getDt</a> () const</td></tr>
+<tr class="separator:ada3f9fe7fe731092a8097b52924ea574"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a482d124af49dcabfa1d9542066ead626"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a482d124af49dcabfa1d9542066ead626">Kp</a></td></tr>
+<tr class="separator:a482d124af49dcabfa1d9542066ead626"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78d1833549e5c05ca4e94d07129ac4e7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a78d1833549e5c05ca4e94d07129ac4e7">Ki</a></td></tr>
+<tr class="separator:a78d1833549e5c05ca4e94d07129ac4e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5dabe1953dd6c4aa28e5cb03f71b9e3"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#ae5dabe1953dd6c4aa28e5cb03f71b9e3">Kd</a></td></tr>
+<tr class="separator:ae5dabe1953dd6c4aa28e5cb03f71b9e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ab4e5e2a443b90b58e07100f327bef2"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a3ab4e5e2a443b90b58e07100f327bef2">dt</a></td></tr>
+<tr class="separator:a3ab4e5e2a443b90b58e07100f327bef2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a03a2bb8984c94507eebf606577a618ee"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a03a2bb8984c94507eebf606577a618ee">min_u</a></td></tr>
+<tr class="separator:a03a2bb8984c94507eebf606577a618ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a859cdb9e517c4e0ee61050c94445156d"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a859cdb9e517c4e0ee61050c94445156d">max_u</a></td></tr>
+<tr class="separator:a859cdb9e517c4e0ee61050c94445156d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0aff901dfecfeef8d8369289d938a7ef"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a0aff901dfecfeef8d8369289d938a7ef">prev_error</a> = 0.0</td></tr>
+<tr class="separator:a0aff901dfecfeef8d8369289d938a7ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a855508053d44b0ec62551780e438a856"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a855508053d44b0ec62551780e438a856">prev_error2</a> = 0.0</td></tr>
+<tr class="separator:a855508053d44b0ec62551780e438a856"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7792de52992d0c0362f12df93a7abb28"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_p_i_d.html#a7792de52992d0c0362f12df93a7abb28">integral</a> = 0.0</td></tr>
+<tr class="separator:a7792de52992d0c0362f12df93a7abb28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock">
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00016">16</a></p>
+</div><h2 class="groupheader">Конструктор(ы)</h2>
+<a id="aa547ba34325635b3206707a43613dc44" name="aa547ba34325635b3206707a43613dc44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa547ba34325635b3206707a43613dc44">&#9670;&#160;</a></span>PID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">PID::PID </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>Kp_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>Ki_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>Kd_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>dt_</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>min_u_</em> = <code>-100.0</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>max_u_</em> = <code>100.0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">Kp_</td><td>пропорциональный коэффициент. </td></tr>
+    <tr><td class="paramname">Ki_</td><td>интегральный коэффициент. </td></tr>
+    <tr><td class="paramname">Kd_</td><td>дифференциальный коэффициент. </td></tr>
+    <tr><td class="paramname">dt_</td><td>шаг квантования (dt &gt; 0). </td></tr>
+    <tr><td class="paramname">min_u_</td><td>нижний предел u. </td></tr>
+    <tr><td class="paramname">max_u_</td><td>верхний предел u. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8cpp_source.html">PID.cpp</a> строка <a class="el" href="_p_i_d_8cpp_source.html#l00006">6</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Методы</h2>
+<a id="ae7257740f1a79d6120eb684a913a3796" name="ae7257740f1a79d6120eb684a913a3796"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7257740f1a79d6120eb684a913a3796">&#9670;&#160;</a></span>compute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::compute </td>
+          <td>(</td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>setpoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double&#160;</td>
+          <td class="paramname"><em>current_value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Один такт регулятора. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">setpoint</td><td>уставка w(k). </td></tr>
+    <tr><td class="paramname">current_value</td><td>текущий выход y(k). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>u(k), ограниченное [min_u, max_u]. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8cpp_source.html">PID.cpp</a> строка <a class="el" href="_p_i_d_8cpp_source.html#l00023">23</a></p>
+
+</div>
+</div>
+<a id="ada3f9fe7fe731092a8097b52924ea574" name="ada3f9fe7fe731092a8097b52924ea574"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada3f9fe7fe731092a8097b52924ea574">&#9670;&#160;</a></span>getDt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::getDt </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00055">55</a></p>
+
+</div>
+</div>
+<a id="a37592fbab707dd792a12b315d0e4a9be" name="a37592fbab707dd792a12b315d0e4a9be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37592fbab707dd792a12b315d0e4a9be">&#9670;&#160;</a></span>getKd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::getKd </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00054">54</a></p>
+
+</div>
+</div>
+<a id="a69a05d7bd265d7abc18a42130182e249" name="a69a05d7bd265d7abc18a42130182e249"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69a05d7bd265d7abc18a42130182e249">&#9670;&#160;</a></span>getKi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::getKi </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00053">53</a></p>
+
+</div>
+</div>
+<a id="a7c3a53e32d91be4db3576dc76e776060" name="a7c3a53e32d91be4db3576dc76e776060"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c3a53e32d91be4db3576dc76e776060">&#9670;&#160;</a></span>getKp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::getKp </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00052">52</a></p>
+
+</div>
+</div>
+<a id="af9677e76cb1beffbcf3f54cbc627c530" name="af9677e76cb1beffbcf3f54cbc627c530"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9677e76cb1beffbcf3f54cbc627c530">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PID::reset </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Сброс памяти регулятора. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8cpp_source.html">PID.cpp</a> строка <a class="el" href="_p_i_d_8cpp_source.html#l00016">16</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Данные класса</h2>
+<a id="a3ab4e5e2a443b90b58e07100f327bef2" name="a3ab4e5e2a443b90b58e07100f327bef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ab4e5e2a443b90b58e07100f327bef2">&#9670;&#160;</a></span>dt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::dt</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00022">22</a></p>
+
+</div>
+</div>
+<a id="a7792de52992d0c0362f12df93a7abb28" name="a7792de52992d0c0362f12df93a7abb28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7792de52992d0c0362f12df93a7abb28">&#9670;&#160;</a></span>integral</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::integral = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00027">27</a></p>
+
+</div>
+</div>
+<a id="ae5dabe1953dd6c4aa28e5cb03f71b9e3" name="ae5dabe1953dd6c4aa28e5cb03f71b9e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5dabe1953dd6c4aa28e5cb03f71b9e3">&#9670;&#160;</a></span>Kd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::Kd</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00021">21</a></p>
+
+</div>
+</div>
+<a id="a78d1833549e5c05ca4e94d07129ac4e7" name="a78d1833549e5c05ca4e94d07129ac4e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78d1833549e5c05ca4e94d07129ac4e7">&#9670;&#160;</a></span>Ki</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::Ki</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00020">20</a></p>
+
+</div>
+</div>
+<a id="a482d124af49dcabfa1d9542066ead626" name="a482d124af49dcabfa1d9542066ead626"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a482d124af49dcabfa1d9542066ead626">&#9670;&#160;</a></span>Kp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::Kp</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00019">19</a></p>
+
+</div>
+</div>
+<a id="a859cdb9e517c4e0ee61050c94445156d" name="a859cdb9e517c4e0ee61050c94445156d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a859cdb9e517c4e0ee61050c94445156d">&#9670;&#160;</a></span>max_u</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::max_u</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00024">24</a></p>
+
+</div>
+</div>
+<a id="a03a2bb8984c94507eebf606577a618ee" name="a03a2bb8984c94507eebf606577a618ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03a2bb8984c94507eebf606577a618ee">&#9670;&#160;</a></span>min_u</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::min_u</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00023">23</a></p>
+
+</div>
+</div>
+<a id="a0aff901dfecfeef8d8369289d938a7ef" name="a0aff901dfecfeef8d8369289d938a7ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aff901dfecfeef8d8369289d938a7ef">&#9670;&#160;</a></span>prev_error</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::prev_error = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00025">25</a></p>
+
+</div>
+</div>
+<a id="a855508053d44b0ec62551780e438a856" name="a855508053d44b0ec62551780e438a856"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a855508053d44b0ec62551780e438a856">&#9670;&#160;</a></span>prev_error2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PID::prev_error2 = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_8h_source.html">PID.h</a> строка <a class="el" href="_p_i_d_8h_source.html#l00026">26</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="_p_i_d_8h_source.html">PID.h</a></li>
+<li>src/<a class="el" href="_p_i_d_8cpp_source.html">PID.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="class_p_i_d.html">PID</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.7 </li>
+  </ul>
+</div>
+</body>
+</html>

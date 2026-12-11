@@ -1,0 +1,309 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.7"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026. Лабораторная работа №3: Файл src/Simulation.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026. Лабораторная работа №3
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором (вариант 1)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.7 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('_simulation_8h.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Классы</a> &#124;
+<a href="#enum-members">Перечисления</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл Simulation.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Замкнутый контур "ПИД-регулятор + объект управления" и вывод результатов.  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;ostream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="_model_8h_source.html">Model.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_p_i_d_8h_source.html">PID.h</a>&quot;</code><br />
+</div>
+<p><a href="_simulation_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_plant_params.html">PlantParams</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Параметры объекта управления.  <a href="struct_plant_params.html#details">Подробнее...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_record.html">Record</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Одна строка таблицы переходного процесса.  <a href="struct_record.html#details">Подробнее...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="struct_sim_result.html">SimResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Результат симуляции.  <a href="struct_sim_result.html#details">Подробнее...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_simulation.html">Simulation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Моделирование САУ с обратной связью.  <a href="class_simulation.html#details">Подробнее...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a8743e475d2b07b95770e561332188de0"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0">PlantType</a> { <a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a850413edfe9cb430de7afd8feb43eb21">Linear_1_1</a> = 1
+, <a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a4a606c50a464e34c1164db442086018d">Deadzone_2_3</a> = 2
+, <a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a30925d362c0a842d3cb0a798910f6a57">Diff_3_5</a> = 3
+ }</td></tr>
+<tr class="memdesc:a8743e475d2b07b95770e561332188de0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Объекты управления из ЛР №1 (вариант 1).  <a href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0">Подробнее...</a><br /></td></tr>
+<tr class="separator:a8743e475d2b07b95770e561332188de0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:af3f74421fefd7c86a222e426af06a8b8"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_simulation_8h.html#af3f74421fefd7c86a222e426af06a8b8">makePlant</a> (<a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0">PlantType</a> type, const <a class="el" href="struct_plant_params.html">PlantParams</a> &amp;params)</td></tr>
+<tr class="memdesc:af3f74421fefd7c86a222e426af06a8b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт объект управления по типу.  <br /></td></tr>
+<tr class="separator:af3f74421fefd7c86a222e426af06a8b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a416fc50fd45b72da34575af4c76de214"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_simulation_8h.html#a416fc50fd45b72da34575af4c76de214">printTable</a> (const std::vector&lt; <a class="el" href="struct_record.html">Record</a> &gt; &amp;rows, std::ostream &amp;out)</td></tr>
+<tr class="separator:a416fc50fd45b72da34575af4c76de214"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a968d906ba782ed1130a54922fac4b256"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="_simulation_8h.html#a968d906ba782ed1130a54922fac4b256">saveCsv</a> (const std::vector&lt; <a class="el" href="struct_record.html">Record</a> &gt; &amp;rows, const std::string &amp;path)</td></tr>
+<tr class="separator:a968d906ba782ed1130a54922fac4b256"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Замкнутый контур "ПИД-регулятор + объект управления" и вывод результатов. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a></p>
+</div><h2 class="groupheader">Перечисления</h2>
+<a id="a8743e475d2b07b95770e561332188de0" name="a8743e475d2b07b95770e561332188de0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8743e475d2b07b95770e561332188de0">&#9670;&#160;</a></span>PlantType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0">PlantType</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Объекты управления из ЛР №1 (вариант 1). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a8743e475d2b07b95770e561332188de0a850413edfe9cb430de7afd8feb43eb21" name="a8743e475d2b07b95770e561332188de0a850413edfe9cb430de7afd8feb43eb21"></a>Linear_1_1&#160;</td><td class="fielddoc"><p><a class="el" href="class_model.html">Model</a> 1.1: y(k+1) = a*y(k) + b*u(k) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8743e475d2b07b95770e561332188de0a4a606c50a464e34c1164db442086018d" name="a8743e475d2b07b95770e561332188de0a4a606c50a464e34c1164db442086018d"></a>Deadzone_2_3&#160;</td><td class="fielddoc"><p><a class="el" href="class_model.html">Model</a> 2.3: y(k+1) = a*y(k) + b*deadzone(u(k)) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a8743e475d2b07b95770e561332188de0a30925d362c0a842d3cb0a798910f6a57" name="a8743e475d2b07b95770e561332188de0a30925d362c0a842d3cb0a798910f6a57"></a>Diff_3_5&#160;</td><td class="fielddoc"><p><a class="el" href="class_model.html">Model</a> 3.5: y(k+1) = y(k) + dt*b*sin(u(k)) </p>
+</td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00019">19</a></p>
+
+</div>
+</div>
+<h2 class="groupheader">Функции</h2>
+<a id="af3f74421fefd7c86a222e426af06a8b8" name="af3f74421fefd7c86a222e426af06a8b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3f74421fefd7c86a222e426af06a8b8">&#9670;&#160;</a></span>makePlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="class_model.html">Model</a> &gt; makePlant </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0">PlantType</a>&#160;</td>
+          <td class="paramname"><em>type</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_plant_params.html">PlantParams</a> &amp;&#160;</td>
+          <td class="paramname"><em>params</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт объект управления по типу. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">type</td><td>тип модели. </td></tr>
+    <tr><td class="paramname">params</td><td>параметры модели. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>модель из ЛР №1. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>для неизвестного типа. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a> строка <a class="el" href="_simulation_8cpp_source.html#l00018">18</a></p>
+
+</div>
+</div>
+<a id="a416fc50fd45b72da34575af4c76de214" name="a416fc50fd45b72da34575af4c76de214"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a416fc50fd45b72da34575af4c76de214">&#9670;&#160;</a></span>printTable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void printTable </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="struct_record.html">Record</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>rows</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a> строка <a class="el" href="_simulation_8cpp_source.html#l00089">89</a></p>
+
+</div>
+</div>
+<a id="a968d906ba782ed1130a54922fac4b256" name="a968d906ba782ed1130a54922fac4b256"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a968d906ba782ed1130a54922fac4b256">&#9670;&#160;</a></span>saveCsv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool saveCsv </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="struct_record.html">Record</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>rows</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>path</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8cpp_source.html">Simulation.cpp</a> строка <a class="el" href="_simulation_8cpp_source.html#l00114">114</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_3b8f5334fb64880bb41881ce5b78ecce.html">src</a></li><li class="navelem"><a class="el" href="_simulation_8h.html">Simulation.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.7 </li>
+  </ul>
+</div>
+</body>
+</html>

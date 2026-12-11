@@ -1,0 +1,445 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.7"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026. Лабораторная работа №3: Файл test/test_pid.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026. Лабораторная работа №3
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором (вариант 1)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.7 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('test__pid_8cpp.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл test_pid.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;gtest/gtest.h&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &quot;<a class="el" href="_p_i_d_8h_source.html">PID.h</a>&quot;</code><br />
+</div>
+<p><a href="test__pid_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a325d3da0910a6b0391f2c33f59bbb6b2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#a325d3da0910a6b0391f2c33f59bbb6b2">TEST</a> (PidTest, ZeroGivesZeroControl)</td></tr>
+<tr class="separator:a325d3da0910a6b0391f2c33f59bbb6b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0eb6e490cad4b9039717a876dea6f17"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#ae0eb6e490cad4b9039717a876dea6f17">TEST</a> (PidTest, PureProportional)</td></tr>
+<tr class="separator:ae0eb6e490cad4b9039717a876dea6f17"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a96156cbfea8361708efa89d475bbf67e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#a96156cbfea8361708efa89d475bbf67e">TEST</a> (PidTest, PureIntegralAccumulates)</td></tr>
+<tr class="separator:a96156cbfea8361708efa89d475bbf67e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc0a141437ebbda4d4f3c687554ab751"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#acc0a141437ebbda4d4f3c687554ab751">TEST</a> (PidTest, PureDerivative)</td></tr>
+<tr class="separator:acc0a141437ebbda4d4f3c687554ab751"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a13c809eddea4cc7b109da505215b07b6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#a13c809eddea4cc7b109da505215b07b6">TEST</a> (PidTest, ConstantErrorSettles)</td></tr>
+<tr class="separator:a13c809eddea4cc7b109da505215b07b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1141d41a4ab760edd1703f86d9e037f8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#a1141d41a4ab760edd1703f86d9e037f8">TEST</a> (PidTest, ActuatorLimits)</td></tr>
+<tr class="separator:a1141d41a4ab760edd1703f86d9e037f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f7197f5c6abcb82bb4c7fe0df77143e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#a5f7197f5c6abcb82bb4c7fe0df77143e">TEST</a> (PidTest, AntiWindup)</td></tr>
+<tr class="separator:a5f7197f5c6abcb82bb4c7fe0df77143e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab385dfc0acf5506ff8217a31d4da6389"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#ab385dfc0acf5506ff8217a31d4da6389">TEST</a> (PidTest, ResetClearsMemory)</td></tr>
+<tr class="separator:ab385dfc0acf5506ff8217a31d4da6389"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab365708e03c0366d043c3ad2e5f32f5b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#ab365708e03c0366d043c3ad2e5f32f5b">TEST</a> (PidTest, GainAccessors)</td></tr>
+<tr class="separator:ab365708e03c0366d043c3ad2e5f32f5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa221de58d9cb1f0c2eda63538dc72ec8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="test__pid_8cpp.html#aa221de58d9cb1f0c2eda63538dc72ec8">TEST</a> (PidTest, InvalidParametersThrow)</td></tr>
+<tr class="separator:aa221de58d9cb1f0c2eda63538dc72ec8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Функции</h2>
+<a id="a1141d41a4ab760edd1703f86d9e037f8" name="a1141d41a4ab760edd1703f86d9e037f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1141d41a4ab760edd1703f86d9e037f8">&#9670;&#160;</a></span>TEST() <span class="overload">[1/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ActuatorLimits&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00048">48</a></p>
+
+</div>
+</div>
+<a id="a5f7197f5c6abcb82bb4c7fe0df77143e" name="a5f7197f5c6abcb82bb4c7fe0df77143e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f7197f5c6abcb82bb4c7fe0df77143e">&#9670;&#160;</a></span>TEST() <span class="overload">[2/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">AntiWindup&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00055">55</a></p>
+
+</div>
+</div>
+<a id="a13c809eddea4cc7b109da505215b07b6" name="a13c809eddea4cc7b109da505215b07b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13c809eddea4cc7b109da505215b07b6">&#9670;&#160;</a></span>TEST() <span class="overload">[3/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ConstantErrorSettles&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00040">40</a></p>
+
+</div>
+</div>
+<a id="ab365708e03c0366d043c3ad2e5f32f5b" name="ab365708e03c0366d043c3ad2e5f32f5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab365708e03c0366d043c3ad2e5f32f5b">&#9670;&#160;</a></span>TEST() <span class="overload">[4/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">GainAccessors&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00073">73</a></p>
+
+</div>
+</div>
+<a id="aa221de58d9cb1f0c2eda63538dc72ec8" name="aa221de58d9cb1f0c2eda63538dc72ec8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa221de58d9cb1f0c2eda63538dc72ec8">&#9670;&#160;</a></span>TEST() <span class="overload">[5/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">InvalidParametersThrow&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00082">82</a></p>
+
+</div>
+</div>
+<a id="acc0a141437ebbda4d4f3c687554ab751" name="acc0a141437ebbda4d4f3c687554ab751"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc0a141437ebbda4d4f3c687554ab751">&#9670;&#160;</a></span>TEST() <span class="overload">[6/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PureDerivative&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00032">32</a></p>
+
+</div>
+</div>
+<a id="a96156cbfea8361708efa89d475bbf67e" name="a96156cbfea8361708efa89d475bbf67e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96156cbfea8361708efa89d475bbf67e">&#9670;&#160;</a></span>TEST() <span class="overload">[7/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PureIntegralAccumulates&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00023">23</a></p>
+
+</div>
+</div>
+<a id="ae0eb6e490cad4b9039717a876dea6f17" name="ae0eb6e490cad4b9039717a876dea6f17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0eb6e490cad4b9039717a876dea6f17">&#9670;&#160;</a></span>TEST() <span class="overload">[8/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PureProportional&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00014">14</a></p>
+
+</div>
+</div>
+<a id="ab385dfc0acf5506ff8217a31d4da6389" name="ab385dfc0acf5506ff8217a31d4da6389"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab385dfc0acf5506ff8217a31d4da6389">&#9670;&#160;</a></span>TEST() <span class="overload">[9/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ResetClearsMemory&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00064">64</a></p>
+
+</div>
+</div>
+<a id="a325d3da0910a6b0391f2c33f59bbb6b2" name="a325d3da0910a6b0391f2c33f59bbb6b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a325d3da0910a6b0391f2c33f59bbb6b2">&#9670;&#160;</a></span>TEST() <span class="overload">[10/10]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PidTest&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ZeroGivesZeroControl&#160;</td>
+          <td class="paramname">&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__pid_8cpp_source.html">test_pid.cpp</a> строка <a class="el" href="test__pid_8cpp_source.html#l00007">7</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_f47661e8204a0003f05fa9e8e4d4af09.html">test</a></li><li class="navelem"><a class="el" href="test__pid_8cpp.html">test_pid.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.7 </li>
+  </ul>
+</div>
+</body>
+</html>
