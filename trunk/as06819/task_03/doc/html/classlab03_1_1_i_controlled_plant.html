@@ -1,0 +1,333 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 20): Класс lab03::IControlledPlant</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 20)<span id="projectnumber">&#160;as06819</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.10, 2.4, 3.8)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classlab03_1_1_i_controlled_plant.html','','classlab03_1_1_i_controlled_plant-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс lab03::IControlledPlant<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Базовый абстрактный интерфейс объекта управления (Plant) для САУ.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="plant__models_8hpp_source.html">plant_models.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:lab03::IControlledPlant:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classlab03_1_1_i_controlled_plant.png" usemap="#lab03_3A_3AIControlledPlant_map" alt=""/>
+  <map id="lab03_3A_3AIControlledPlant_map" name="lab03_3A_3AIControlledPlant_map">
+<area href="classlab03_1_1_differential_quadratic_plant38.html" title="Непрерывный объект с линейно-квадратичным затуханием, интегрируемый методом Эйлера (Модель 3...." alt="lab03::DifferentialQuadraticPlant38" shape="rect" coords="0,56,209,80"/>
+<area href="classlab03_1_1_linear_delay_plant110.html" title="Линейная дискретная модель с запаздыванием управления (Вариант 20, Модель 1.10)." alt="lab03::LinearDelayPlant110" shape="rect" coords="219,56,428,80"/>
+<area href="classlab03_1_1_nonlinear_cos_log_plant24.html" title="Нелинейная дискретная модель с косинусной и логарифмической связями (Вариант 20, Модель 2...." alt="lab03::NonlinearCosLogPlant24" shape="rect" coords="438,56,647,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a080055680f5e44567a8da96f495b7226" id="r_a080055680f5e44567a8da96f495b7226"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a080055680f5e44567a8da96f495b7226">~IControlledPlant</a> ()=default</td></tr>
+<tr class="memitem:a865a1b9c93197f9a9330348a8447e7a3" id="r_a865a1b9c93197f9a9330348a8447e7a3"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#a865a1b9c93197f9a9330348a8447e7a3">step</a> (double controlSignal, double timeStep)=0</td></tr>
+<tr class="memdesc:a865a1b9c93197f9a9330348a8447e7a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет один дискретный шаг расчёта выходной переменной объекта.  <br /></td></tr>
+<tr class="memitem:ac96b659b0a3b9e9ff61e8ff732d2eb31" id="r_ac96b659b0a3b9e9ff61e8ff732d2eb31"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#ac96b659b0a3b9e9ff61e8ff732d2eb31">currentOutput</a> () const noexcept=0</td></tr>
+<tr class="memdesc:ac96b659b0a3b9e9ff61e8ff732d2eb31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее состояние объекта y(tau).  <br /></td></tr>
+<tr class="memitem:ab8b47c885a4a09cf1a6ebb2e2c68d8a6" id="r_ab8b47c885a4a09cf1a6ebb2e2c68d8a6"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#ab8b47c885a4a09cf1a6ebb2e2c68d8a6">reset</a> (double initialOutput)=0</td></tr>
+<tr class="memdesc:ab8b47c885a4a09cf1a6ebb2e2c68d8a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает внутреннее состояние и историю входов объекта к начальному значению.  <br /></td></tr>
+<tr class="memitem:a84a5ec8a3496eec23a98de66ead4e8d3" id="r_a84a5ec8a3496eec23a98de66ead4e8d3"><td class="memItemLeft">virtual std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#a84a5ec8a3496eec23a98de66ead4e8d3">description</a> () const noexcept=0</td></tr>
+<tr class="memdesc:a84a5ec8a3496eec23a98de66ead4e8d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текстовое наименование модели объекта управления.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Базовый абстрактный интерфейс объекта управления (Plant) для САУ. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="plant__models_8hpp_source.html">plant_models.hpp</a> строка <a class="el" href="plant__models_8hpp_source.html#l00026">26</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a080055680f5e44567a8da96f495b7226" name="a080055680f5e44567a8da96f495b7226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a080055680f5e44567a8da96f495b7226">&#9670;&#160;</a></span>~IControlledPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual lab03::IControlledPlant::~IControlledPlant </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="ac96b659b0a3b9e9ff61e8ff732d2eb31" name="ac96b659b0a3b9e9ff61e8ff732d2eb31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac96b659b0a3b9e9ff61e8ff732d2eb31">&#9670;&#160;</a></span>currentOutput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double lab03::IControlledPlant::currentOutput </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее состояние объекта y(tau). </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущая температура / выходная величина. </dd></dl>
+
+<p>Замещается в <a class="el" href="classlab03_1_1_differential_quadratic_plant38.html#ae1826366d06015b28fb505e557bc4dc2">lab03::DifferentialQuadraticPlant38</a>, <a class="el" href="classlab03_1_1_linear_delay_plant110.html#a16bd90ce830a0737d07a0642a3f9b981">lab03::LinearDelayPlant110</a> и <a class="el" href="classlab03_1_1_nonlinear_cos_log_plant24.html#ae941dbc0dc5e0e11206fad3318f823da">lab03::NonlinearCosLogPlant24</a>.</p>
+
+</div>
+</div>
+<a id="a84a5ec8a3496eec23a98de66ead4e8d3" name="a84a5ec8a3496eec23a98de66ead4e8d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84a5ec8a3496eec23a98de66ead4e8d3">&#9670;&#160;</a></span>description()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string_view lab03::IControlledPlant::description </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текстовое наименование модели объекта управления. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строковое представление названия модели. </dd></dl>
+
+<p>Замещается в <a class="el" href="classlab03_1_1_differential_quadratic_plant38.html#a001ead3f4b82102f5ebf7d0e410a2bcb">lab03::DifferentialQuadraticPlant38</a>, <a class="el" href="classlab03_1_1_linear_delay_plant110.html#ac923297b3a35481d912031477437e2c0">lab03::LinearDelayPlant110</a> и <a class="el" href="classlab03_1_1_nonlinear_cos_log_plant24.html#a0894f2991ff53434ee92afbefc94d189">lab03::NonlinearCosLogPlant24</a>.</p>
+
+</div>
+</div>
+<a id="ab8b47c885a4a09cf1a6ebb2e2c68d8a6" name="ab8b47c885a4a09cf1a6ebb2e2c68d8a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8b47c885a4a09cf1a6ebb2e2c68d8a6">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void lab03::IControlledPlant::reset </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>initialOutput</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает внутреннее состояние и историю входов объекта к начальному значению. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">initialOutput</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Замещается в <a class="el" href="classlab03_1_1_differential_quadratic_plant38.html#a0a41bae6cb9bbed928ac507c6ba3fc73">lab03::DifferentialQuadraticPlant38</a>, <a class="el" href="classlab03_1_1_linear_delay_plant110.html#a0a8dae882578b87bc7e3428eb3036627">lab03::LinearDelayPlant110</a> и <a class="el" href="classlab03_1_1_nonlinear_cos_log_plant24.html#afee534d92c279b5be9d69a7dbcab7bc6">lab03::NonlinearCosLogPlant24</a>.</p>
+
+</div>
+</div>
+<a id="a865a1b9c93197f9a9330348a8447e7a3" name="a865a1b9c93197f9a9330348a8447e7a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a865a1b9c93197f9a9330348a8447e7a3">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double lab03::IControlledPlant::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>controlSignal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет один дискретный шаг расчёта выходной переменной объекта. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">controlSignal</td><td>Текущее управляющее воздействие u(tau). </td></tr>
+    <tr><td class="paramname">timeStep</td><td>Шаг дискретизации по времени delta_t (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое значение регулируемой переменной y(tau + 1). </dd></dl>
+
+<p>Замещается в <a class="el" href="classlab03_1_1_differential_quadratic_plant38.html#aded51a9a422bd6928d3302a039b08752">lab03::DifferentialQuadraticPlant38</a>, <a class="el" href="classlab03_1_1_linear_delay_plant110.html#af03f9ea3625b2a5f1ff6e27c802e44d4">lab03::LinearDelayPlant110</a> и <a class="el" href="classlab03_1_1_nonlinear_cos_log_plant24.html#a41007cbe8650cb82c1cd7b7f304afbee">lab03::NonlinearCosLogPlant24</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>src/<a class="el" href="plant__models_8hpp_source.html">plant_models.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacelab03.html">lab03</a></li><li class="navelem"><a href="classlab03_1_1_i_controlled_plant.html">IControlledPlant</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
