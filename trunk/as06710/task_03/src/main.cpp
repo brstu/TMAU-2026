@@ -157,8 +157,8 @@ int main()
     std::ostringstream title;
     title << plant->getName() << " | Kp=" << Kp << " Ki=" << Ki << " Kd=" << Kd << " w=" << w;
     const std::string cmd = "python plot.py results.csv result.png \"" + title.str() + "\"";
-    const int plotRc = std::system(cmd.c_str());
-    if (plotRc != 0)
+    
+    if (const int plotRc = std::system(cmd.c_str()); plotRc != 0)
         std::cerr << "\nНе удалось построить график (python plot.py).\n";
 
 #ifdef _WIN32

@@ -5,11 +5,12 @@
 """
 import csv
 import sys
+import os
 
 import matplotlib.pyplot as plt
 
-csv_path = sys.argv[1] if len(sys.argv) > 1 else "results.csv"
-png_path = sys.argv[2] if len(sys.argv) > 2 else "result.png"
+csv_path = os.path.basename(sys.argv[1]) if len(sys.argv) > 1 else "results.csv"
+png_path = os.path.basename(sys.argv[2]) if len(sys.argv) > 2 else "result.png"
 title = sys.argv[3] if len(sys.argv) > 3 else ""
 
 t, w, u, y, y_open = [], [], [], [], []
