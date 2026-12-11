@@ -1,0 +1,440 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 16): Класс var16_sau::QuadraticDecayEulerPlant34</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 16)<span id="projectnumber">&#160;as06809</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.6, 2.10, 3.4)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classvar16__sau_1_1_quadratic_decay_euler_plant34.html','','classvar16__sau_1_1_quadratic_decay_euler_plant34-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс var16_sau::QuadraticDecayEulerPlant34<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Дифференциальный объект квадратичного затухания, решаемый методом Эйлера (Модель 3.4).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:var16_sau::QuadraticDecayEulerPlant34:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classvar16__sau_1_1_quadratic_decay_euler_plant34.png" usemap="#var16_5Fsau_3A_3AQuadraticDecayEulerPlant34_map" alt=""/>
+  <map id="var16_5Fsau_3A_3AQuadraticDecayEulerPlant34_map" name="var16_5Fsau_3A_3AQuadraticDecayEulerPlant34_map">
+<area href="classvar16__sau_1_1_dynamic_plant_base.html" title="Абстрактный полиморфный интерфейс объекта управления для замкнутой САУ." alt="var16_sau::DynamicPlantBase" shape="rect" coords="0,0,243,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:aded1c69e648619ef8957be6af2d650ad" id="r_aded1c69e648619ef8957be6af2d650ad"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aded1c69e648619ef8957be6af2d650ad">QuadraticDecayEulerPlant34</a> (double a, double startOutput=0.0)</td></tr>
+<tr class="memdesc:aded1c69e648619ef8957be6af2d650ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт объект модели 3.4.  <br /></td></tr>
+<tr class="memitem:a6a79ffdda7c0f1ec824279f9832075e5" id="r_a6a79ffdda7c0f1ec824279f9832075e5"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a6a79ffdda7c0f1ec824279f9832075e5">stepForward</a> (double inputSignal, double timeStep) override</td></tr>
+<tr class="memdesc:a6a79ffdda7c0f1ec824279f9832075e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет расчёт одного дискретного шага объекта управления.  <br /></td></tr>
+<tr class="memitem:a6b6f3e966378427c4ce067ea0300c7aa" id="r_a6b6f3e966378427c4ce067ea0300c7aa"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a6b6f3e966378427c4ce067ea0300c7aa">output</a> () const noexcept override</td></tr>
+<tr class="memdesc:a6b6f3e966378427c4ce067ea0300c7aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее состояние объекта y(tau).  <br /></td></tr>
+<tr class="memitem:a68e3754d2a534c14e6ba253d41208c63" id="r_a68e3754d2a534c14e6ba253d41208c63"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a68e3754d2a534c14e6ba253d41208c63">resetState</a> (double startOutput) override</td></tr>
+<tr class="memdesc:a68e3754d2a534c14e6ba253d41208c63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает состояние и внутреннюю историю объекта к начальному значению.  <br /></td></tr>
+<tr class="memitem:a1809143a13979084e6750faf73e473ed" id="r_a1809143a13979084e6750faf73e473ed"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#a1809143a13979084e6750faf73e473ed">title</a> () const noexcept override</td></tr>
+<tr class="memdesc:a1809143a13979084e6750faf73e473ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текстовое описание математической модели объекта.  <br /></td></tr>
+<tr class="inherit_header pub_methods_classvar16__sau_1_1_dynamic_plant_base"><td colspan="2">Открытые члены унаследованные от <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html">var16_sau::DynamicPlantBase</a></td></tr>
+<tr class="memitem:aff75bf59071789143da3ed82cdfbee88 pub_methods_classvar16__sau_1_1_dynamic_plant_base" id="r_aff75bf59071789143da3ed82cdfbee88"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#aff75bf59071789143da3ed82cdfbee88">~DynamicPlantBase</a> ()=default</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:ae4ee1431189f7d75bc120d45a8290ef6" id="r_ae4ee1431189f7d75bc120d45a8290ef6"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae4ee1431189f7d75bc120d45a8290ef6">a_</a></td></tr>
+<tr class="memitem:a92e9f37322d968f63d34d0857da90e7e" id="r_a92e9f37322d968f63d34d0857da90e7e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Дифференциальный объект квадратичного затухания, решаемый методом Эйлера (Модель 3.4). </p>
+<p>Интегрирует ОДУ: dy/dt = -a * y^2 + u (с учётом управляющего притока в замкнутой САУ). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00120">120</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="aded1c69e648619ef8957be6af2d650ad" name="aded1c69e648619ef8957be6af2d650ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aded1c69e648619ef8957be6af2d650ad">&#9670;&#160;</a></span>QuadraticDecayEulerPlant34()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">var16_sau::QuadraticDecayEulerPlant34::QuadraticDecayEulerPlant34 </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>startOutput</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создаёт объект модели 3.4. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>Коэффициент квадратичного затухания. </td></tr>
+    <tr><td class="paramname">startOutput</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00098">98</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   99</span>    : <a class="code hl_variable" href="#ae4ee1431189f7d75bc120d45a8290ef6">a_</a>(a), <a class="code hl_variable" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a>(startOutput) {</div>
+<div class="line"><span class="lineno">  100</span>    ensureFinite(a, <span class="stringliteral">&quot;a&quot;</span>);</div>
+<div class="line"><span class="lineno">  101</span>    ensureFinite(startOutput, <span class="stringliteral">&quot;startOutput&quot;</span>);</div>
+<div class="line"><span class="lineno">  102</span>}</div>
+<div class="ttc" id="aclassvar16__sau_1_1_quadratic_decay_euler_plant34_html_a92e9f37322d968f63d34d0857da90e7e"><div class="ttname"><a href="#a92e9f37322d968f63d34d0857da90e7e">var16_sau::QuadraticDecayEulerPlant34::y0_</a></div><div class="ttdeci">double y0_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00136">dynamic_plants.hpp:136</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_quadratic_decay_euler_plant34_html_ae4ee1431189f7d75bc120d45a8290ef6"><div class="ttname"><a href="#ae4ee1431189f7d75bc120d45a8290ef6">var16_sau::QuadraticDecayEulerPlant34::a_</a></div><div class="ttdeci">double a_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00135">dynamic_plants.hpp:135</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a6b6f3e966378427c4ce067ea0300c7aa" name="a6b6f3e966378427c4ce067ea0300c7aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b6f3e966378427c4ce067ea0300c7aa">&#9670;&#160;</a></span>output()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::QuadraticDecayEulerPlant34::output </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее состояние объекта y(tau). </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущая регулируемая величина. </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#abb39b182aedc448dca6157c4466e91c7">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00116">116</a></p>
+<div class="fragment"><div class="line"><span class="lineno">  116</span>                                                         {</div>
+<div class="line"><span class="lineno">  117</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a>;</div>
+<div class="line"><span class="lineno">  118</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a68e3754d2a534c14e6ba253d41208c63" name="a68e3754d2a534c14e6ba253d41208c63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68e3754d2a534c14e6ba253d41208c63">&#9670;&#160;</a></span>resetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void var16_sau::QuadraticDecayEulerPlant34::resetState </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>startOutput</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает состояние и внутреннюю историю объекта к начальному значению. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">startOutput</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#af0a9454e3ab785481f4fc402c94f861e">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00120">120</a></p>
+<div class="fragment"><div class="line"><span class="lineno">  120</span>                                                              {</div>
+<div class="line"><span class="lineno">  121</span>    ensureFinite(startOutput, <span class="stringliteral">&quot;startOutput&quot;</span>);</div>
+<div class="line"><span class="lineno">  122</span>    <a class="code hl_variable" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a> = startOutput;</div>
+<div class="line"><span class="lineno">  123</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a6a79ffdda7c0f1ec824279f9832075e5" name="a6a79ffdda7c0f1ec824279f9832075e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a79ffdda7c0f1ec824279f9832075e5">&#9670;&#160;</a></span>stepForward()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::QuadraticDecayEulerPlant34::stepForward </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>inputSignal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет расчёт одного дискретного шага объекта управления. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inputSignal</td><td>Управляющее воздействие u(tau). </td></tr>
+    <tr><td class="paramname">timeStep</td><td>Шаг дискретизации времени delta_t (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое выходное значение y(tau + 1). </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#abce4c74850f0a9538678833d2f146243">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00104">104</a></p>
+<div class="fragment"><div class="line"><span class="lineno">  104</span>                                                                                  {</div>
+<div class="line"><span class="lineno">  105</span>    ensureFinite(inputSignal, <span class="stringliteral">&quot;inputSignal&quot;</span>);</div>
+<div class="line"><span class="lineno">  106</span>    ensureValidDt(timeStep);</div>
+<div class="line"><span class="lineno">  107</span> </div>
+<div class="line"><span class="lineno">  108</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> rate = -<a class="code hl_variable" href="#ae4ee1431189f7d75bc120d45a8290ef6">a_</a> * <a class="code hl_variable" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a> * <a class="code hl_variable" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a> + inputSignal;</div>
+<div class="line"><span class="lineno">  109</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> nextY = <a class="code hl_variable" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a> + timeStep * rate;</div>
+<div class="line"><span class="lineno">  110</span>    ensureFinite(nextY, <span class="stringliteral">&quot;nextY&quot;</span>);</div>
+<div class="line"><span class="lineno">  111</span> </div>
+<div class="line"><span class="lineno">  112</span>    <a class="code hl_variable" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a> = nextY;</div>
+<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a92e9f37322d968f63d34d0857da90e7e">y0_</a>;</div>
+<div class="line"><span class="lineno">  114</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a1809143a13979084e6750faf73e473ed" name="a1809143a13979084e6750faf73e473ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1809143a13979084e6750faf73e473ed">&#9670;&#160;</a></span>title()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view var16_sau::QuadraticDecayEulerPlant34::title </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текстовое описание математической модели объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строковое представление названия модели. </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#ae443f9e8c7dbac663c0907e10c959cb6">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00125">125</a></p>
+<div class="fragment"><div class="line"><span class="lineno">  125</span>                                                                {</div>
+<div class="line"><span class="lineno">  126</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;Model 3.4: Quadratic Self-Decay Differential Plant (Euler)&quot;</span>;</div>
+<div class="line"><span class="lineno">  127</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="ae4ee1431189f7d75bc120d45a8290ef6" name="ae4ee1431189f7d75bc120d45a8290ef6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4ee1431189f7d75bc120d45a8290ef6">&#9670;&#160;</a></span>a_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::QuadraticDecayEulerPlant34::a_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00135">135</a></p>
+
+</div>
+</div>
+<a id="a92e9f37322d968f63d34d0857da90e7e" name="a92e9f37322d968f63d34d0857da90e7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92e9f37322d968f63d34d0857da90e7e">&#9670;&#160;</a></span>y0_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::QuadraticDecayEulerPlant34::y0_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00136">136</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a></li>
+<li>src/<a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacevar16__sau.html">var16_sau</a></li><li class="navelem"><a href="classvar16__sau_1_1_quadratic_decay_euler_plant34.html">QuadraticDecayEulerPlant34</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
