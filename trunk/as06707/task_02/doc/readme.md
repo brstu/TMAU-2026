@@ -34,7 +34,10 @@
   $y_{\tau+1} = a y_\tau + b u_\tau$
 
 * **Model 2.5 (Signum Friction and Exponential Growth):**  
-  $y_{\tau+1} = a y_\tau + b \cdot \operatorname{sign}(u_\tau) \cdot (1 - e^{-\vert u_\tau \vert})$
+
+```math
+y_{\tau+1} = a\,y_\tau + b \cdot \text{sign}(u_\tau) \cdot (1 - e^{-|u_\tau|})
+```
 
 * **Model 3.9 (Bounded Saturation Rate):**  
   $\frac{dy}{dt} = b \cdot \tanh(u)$
