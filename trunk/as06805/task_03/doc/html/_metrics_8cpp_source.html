@@ -1,0 +1,192 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Исходный файл src/Metrics.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_metrics_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">Metrics.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_metrics_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="_metrics_8h.html">Metrics.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;numeric&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetmau_1_1control.html">tmau::control</a> {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="foldopen" id="foldopen00010" data-start="{" data-end="}">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="namespacetmau_1_1control.html#aad16f8130a2e9b196a0a8795b6457b5a">   10</a></span><a class="code hl_struct" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a> <a class="code hl_function" href="namespacetmau_1_1control.html#aad16f8130a2e9b196a0a8795b6457b5a">evaluateMetrics</a>(<span class="keyword">const</span> std::vector&lt;Sample&gt;&amp; samples,</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>                               <span class="keywordtype">double</span> sampleTime,</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>                               <span class="keywordtype">double</span> setpoint,</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>                               <span class="keywordtype">double</span> bandFraction) {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <a class="code hl_struct" href="structtmau_1_1control_1_1_quality_metrics.html">QualityMetrics</a> metrics;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">if</span> (samples.empty()) {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        <span class="keywordflow">return</span> metrics;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    }</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keywordflow">if</span> (!std::isfinite(sampleTime) || sampleTime &lt;= 0.0) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;evaluateMetrics: sampleTime must be positive&quot;</span>);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    }</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">if</span> (!std::isfinite(setpoint)) {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;evaluateMetrics: setpoint must be finite&quot;</span>);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    }</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">if</span> (!std::isfinite(bandFraction) || bandFraction &lt;= 0.0) {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;evaluateMetrics: bandFraction must be positive&quot;</span>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    }</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">double</span> maximumOutput = samples.front().output;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">double</span> maxAbsControl = 0.0;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    std::size_t saturatedSteps = 0;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordtype">double</span> iae = 0.0;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">double</span> ise = 0.0;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1control_1_1_sample.html">Sample</a>&amp; sample : samples) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        maximumOutput = std::max(maximumOutput, sample.output);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        maxAbsControl = std::max(maxAbsControl, std::abs(sample.control));</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">if</span> (sample.saturated) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            ++saturatedSteps;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        }</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        iae += std::abs(sample.error) * sampleTime;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        ise += sample.error * sample.error * sampleTime;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> scale = std::abs(setpoint);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> band = std::max(scale * bandFraction, 1e-9);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    std::size_t lastOutside = samples.size();</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; samples.size(); ++i) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">if</span> (std::abs(samples[i].error) &gt; band) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            lastOutside = i;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#aeebf75ea7c6d48bae141d8ee304ac0f5">settled</a> = lastOutside &lt; samples.size() - 1;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">if</span> (lastOutside == samples.size()) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a15958cb7aadc87a62a8248e8e5554666">settlingTime</a> = 0.0;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#aeebf75ea7c6d48bae141d8ee304ac0f5">settled</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#aeebf75ea7c6d48bae141d8ee304ac0f5">settled</a>) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a15958cb7aadc87a62a8248e8e5554666">settlingTime</a> = samples[lastOutside + 1].time;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a15958cb7aadc87a62a8248e8e5554666">settlingTime</a> = samples.back().time;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">if</span> (scale &gt; 0.0) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a9b6e79d57319d2069344d7c6ca751aed">overshootPercent</a> =</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            std::max(0.0, (maximumOutput - setpoint) / setpoint * 100.0);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">const</span> std::size_t tailSize =</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        std::max&lt;std::size_t&gt;(5, samples.size() / 10);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">const</span> std::size_t effectiveTail = std::min(tailSize, samples.size());</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">const</span> std::size_t tailBegin = samples.size() - effectiveTail;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">double</span> tailSum = 0.0;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">for</span> (std::size_t i = tailBegin; i &lt; samples.size(); ++i) {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        tailSum += samples[i].output;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#af681f7e6e486e29d79dcde5d5b57f1cf">steadyStateError</a> = tailSum / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(effectiveTail) - setpoint;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#ac56e56093face8d10e128b40c320f77d">iae</a> = iae;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a38b62eab193be3eec38d5ef47eb75869">ise</a> = ise;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a9ec8f692fc7829b35cb12cc0d508546e">maxAbsControl</a> = maxAbsControl;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a9dbbe0ef9ae161f75a240762e3f11fa8">saturatedSteps</a> = saturatedSteps;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    metrics.<a class="code hl_variable" href="structtmau_1_1control_1_1_quality_metrics.html#a10d37403bd230216803c78537b8bfdcc">finalOutput</a> = samples.back().output;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">return</span> metrics;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>}</div>
+</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>}  <span class="comment">// namespace tmau::control</span></div>
+<div class="ttc" id="a_metrics_8h_html"><div class="ttname"><a href="_metrics_8h.html">Metrics.h</a></div><div class="ttdoc">Показатели качества переходного процесса.</div></div>
+<div class="ttc" id="anamespacetmau_1_1control_html"><div class="ttname"><a href="namespacetmau_1_1control.html">tmau::control</a></div><div class="ttdef"><b>Определения</b> <a href="_command_line_8cpp_source.html#l00012">CommandLine.cpp:12</a></div></div>
+<div class="ttc" id="anamespacetmau_1_1control_html_aad16f8130a2e9b196a0a8795b6457b5a"><div class="ttname"><a href="namespacetmau_1_1control.html#aad16f8130a2e9b196a0a8795b6457b5a">tmau::control::evaluateMetrics</a></div><div class="ttdeci">QualityMetrics evaluateMetrics(const std::vector&lt; Sample &gt; &amp;samples, double sampleTime, double setpoint, double bandFraction)</div><div class="ttdoc">Рассчитать показатели качества по журналу симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00010">Metrics.cpp:10</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html">tmau::control::QualityMetrics</a></div><div class="ttdoc">Численные показатели качества.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00029">Metrics.h:29</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a10d37403bd230216803c78537b8bfdcc"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a10d37403bd230216803c78537b8bfdcc">tmau::control::QualityMetrics::finalOutput</a></div><div class="ttdeci">double finalOutput</div><div class="ttdoc">Последнее значение y.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00038">Metrics.h:38</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a15958cb7aadc87a62a8248e8e5554666"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a15958cb7aadc87a62a8248e8e5554666">tmau::control::QualityMetrics::settlingTime</a></div><div class="ttdeci">double settlingTime</div><div class="ttdoc">Время установления в 2 %-й зоне, с.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00031">Metrics.h:31</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a38b62eab193be3eec38d5ef47eb75869"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a38b62eab193be3eec38d5ef47eb75869">tmau::control::QualityMetrics::ise</a></div><div class="ttdeci">double ise</div><div class="ttdoc">Интеграл квадрата ошибки.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00035">Metrics.h:35</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a9b6e79d57319d2069344d7c6ca751aed"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a9b6e79d57319d2069344d7c6ca751aed">tmau::control::QualityMetrics::overshootPercent</a></div><div class="ttdeci">double overshootPercent</div><div class="ttdoc">Перерегулирование, %.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00030">Metrics.h:30</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a9dbbe0ef9ae161f75a240762e3f11fa8"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a9dbbe0ef9ae161f75a240762e3f11fa8">tmau::control::QualityMetrics::saturatedSteps</a></div><div class="ttdeci">std::size_t saturatedSteps</div><div class="ttdoc">Число шагов с насыщением.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00037">Metrics.h:37</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_a9ec8f692fc7829b35cb12cc0d508546e"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#a9ec8f692fc7829b35cb12cc0d508546e">tmau::control::QualityMetrics::maxAbsControl</a></div><div class="ttdeci">double maxAbsControl</div><div class="ttdoc">Максимум |u|.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00036">Metrics.h:36</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_ac56e56093face8d10e128b40c320f77d"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#ac56e56093face8d10e128b40c320f77d">tmau::control::QualityMetrics::iae</a></div><div class="ttdeci">double iae</div><div class="ttdoc">Интеграл абсолютной ошибки.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00034">Metrics.h:34</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_aeebf75ea7c6d48bae141d8ee304ac0f5"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#aeebf75ea7c6d48bae141d8ee304ac0f5">tmau::control::QualityMetrics::settled</a></div><div class="ttdeci">bool settled</div><div class="ttdoc">Достигнута ли 2 %-я зона к концу окна.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00032">Metrics.h:32</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_quality_metrics_html_af681f7e6e486e29d79dcde5d5b57f1cf"><div class="ttname"><a href="structtmau_1_1control_1_1_quality_metrics.html#af681f7e6e486e29d79dcde5d5b57f1cf">tmau::control::QualityMetrics::steadyStateError</a></div><div class="ttdeci">double steadyStateError</div><div class="ttdoc">Средняя ошибка в последних 10 % шагов.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00033">Metrics.h:33</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_sample_html"><div class="ttname"><a href="structtmau_1_1control_1_1_sample.html">tmau::control::Sample</a></div><div class="ttdoc">Одна строка журнала симуляции.</div><div class="ttdef"><b>Определения</b> <a href="_metrics_8h_source.html#l00016">Metrics.h:16</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_metrics_8cpp.html">Metrics.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

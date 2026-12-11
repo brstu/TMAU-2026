@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Исходный файл src/PidRegulator.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_pid_regulator_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">PidRegulator.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_pid_regulator_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="_control_types_8h.html">ControlTypes.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetmau_1_1control.html">tmau::control</a> {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"></span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * @file PidRegulator.h</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * @brief Дискретный ПИД-регулятор в инкрементной форме.</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"></span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * @brief Конфигурация регулятора.</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_pid_config.html">   17</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_pid_config.html#a57d9b3ceb68ebdcb142fc43298fd0e46">   18</a></span>    <a class="code hl_struct" href="structtmau_1_1control_1_1_pid_gains.html">PidGains</a> <a class="code hl_variable" href="structtmau_1_1control_1_1_pid_config.html#a57d9b3ceb68ebdcb142fc43298fd0e46">gains</a>{};                        <span class="comment">///&lt; Коэффициенты Kp, Ki, Kd.</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_pid_config.html#a9c18948f128c67b2774fd536b51a9804">   19</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1control_1_1_pid_config.html#a9c18948f128c67b2774fd536b51a9804">sampleTime</a> = 1.0;                 <span class="comment">///&lt; Шаг квантования T0, с.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structtmau_1_1control_1_1_pid_config.html#aac94659323fb85ba7f6005238bc7cfcc">   20</a></span>    <a class="code hl_struct" href="structtmau_1_1control_1_1_actuator_limits.html">ActuatorLimits</a> <a class="code hl_variable" href="structtmau_1_1control_1_1_pid_config.html#aac94659323fb85ba7f6005238bc7cfcc">limits</a>{0.0, 10.0};        <span class="comment">///&lt; Ограничения u.</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
+</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment"></span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment"> * @brief Дискретный ПИД-регулятор с анти-windup.</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> * Реализован инкрементный алгоритм:</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> * \f[</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> *   \Delta u_k = K_p(e_k-e_{k-1}) + K_i T_0 e_k</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> *              + \frac{K_d}{T_0}(e_k-2e_{k-1}+e_{k-2}),</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> * \f]</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> * \f[</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment"> *   u_k = \operatorname{clamp}(u_{k-1} + \Delta u_k, u_{\min}, u_{\max}).</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment"> * \f]</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment"> * При выходе на ограничение приращение ограничивается вместе с выходом:</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment"> * интегральная составляющая не может «разогнать» u за пределы диапазона,</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment"> * а при смене знака ошибки регулятор сразу уменьшает сигнал.</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment"> */</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="};">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_pid_regulator.html">   39</a></span><span class="keyword">class </span><a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#a7e9a9607e4f4643f4d79f1f7dac3125d">PidRegulator</a> {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">public</span>:<span class="comment"></span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">    /**</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">     * @brief Создать регулятор.</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">     * @param config Коэффициенты, шаг квантования и пределы u.</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">     * @throws std::invalid_argument Для неконечных коэффициентов, T0 &lt;= 0</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">     *         или неверных пределов.</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">     */</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#a7e9a9607e4f4643f4d79f1f7dac3125d">PidRegulator</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a>&amp; <a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#aaf2ce838d467f1f65064b22443945d19">config</a>);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment"></span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">    /**</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment">     * @brief Вычислить управляющее воздействие на текущем шаге.</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">     * @param error Ошибка регулирования e[k] = w[k] - y[k].</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">     * @return Ограниченное управляющее воздействие u[k].</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">     * @throws std::invalid_argument Если error не является конечным числом.</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">     */</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#aaf30f02e7c333f2126778d1299fcddf7">update</a>(<span class="keywordtype">double</span> error);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment"></span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment">    /**</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment">     * @brief Сбросить внутреннее состояние регулятора.</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="comment">     */</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#adf878d4fa3e2072eb377aeb868cae22b">reset</a>();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment"></span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">    /// @return Текущее управляющее воздействие.</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_pid_regulator.html#a23bc9ecc6379ab855221318265466bb3">   63</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#a23bc9ecc6379ab855221318265466bb3">output</a>() const noexcept { <span class="keywordflow">return</span> output_; }<span class="comment"></span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">    /// @return Признак насыщения на последнем шаге.</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_pid_regulator.html#a6a4896ef4d760df94d521e4e3b9f4340">   65</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#a6a4896ef4d760df94d521e4e3b9f4340">saturated</a>() const noexcept { <span class="keywordflow">return</span> saturated_; }<span class="comment"></span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment">    /// @return Количество шагов, на которых сработало ограничение.</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_pid_regulator.html#afb64ecefd96d39ba1c3d57fba23493d1">   67</a></span>    std::size_t <a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#afb64ecefd96d39ba1c3d57fba23493d1">saturationCount</a>() const noexcept { <span class="keywordflow">return</span> saturationCount_; }<span class="comment"></span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">    /// @return Конфигурация регулятора.</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="classtmau_1_1control_1_1_pid_regulator.html#aaf2ce838d467f1f65064b22443945d19">   69</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a>&amp; <a class="code hl_function" href="classtmau_1_1control_1_1_pid_regulator.html#aaf2ce838d467f1f65064b22443945d19">config</a>() const noexcept { <span class="keywordflow">return</span> config_; }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <a class="code hl_struct" href="structtmau_1_1control_1_1_pid_config.html">PidConfig</a> config_;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">double</span> output_ = 0.0;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">double</span> previousError_ = 0.0;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">double</span> previousPreviousError_ = 0.0;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordtype">bool</span> saturated_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    std::size_t saturationCount_ = 0;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>};</div>
+</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>}  <span class="comment">// namespace tmau::control</span></div>
+<div class="ttc" id="a_control_types_8h_html"><div class="ttname"><a href="_control_types_8h.html">ControlTypes.h</a></div><div class="ttdoc">Общие перечисления и структуры системы управления.</div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_pid_regulator_html_a23bc9ecc6379ab855221318265466bb3"><div class="ttname"><a href="classtmau_1_1control_1_1_pid_regulator.html#a23bc9ecc6379ab855221318265466bb3">tmau::control::PidRegulator::output</a></div><div class="ttdeci">double output() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="#l00063">PidRegulator.h:63</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_pid_regulator_html_a6a4896ef4d760df94d521e4e3b9f4340"><div class="ttname"><a href="classtmau_1_1control_1_1_pid_regulator.html#a6a4896ef4d760df94d521e4e3b9f4340">tmau::control::PidRegulator::saturated</a></div><div class="ttdeci">bool saturated() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="#l00065">PidRegulator.h:65</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_pid_regulator_html_a7e9a9607e4f4643f4d79f1f7dac3125d"><div class="ttname"><a href="classtmau_1_1control_1_1_pid_regulator.html#a7e9a9607e4f4643f4d79f1f7dac3125d">tmau::control::PidRegulator::PidRegulator</a></div><div class="ttdeci">PidRegulator(const PidConfig &amp;config)</div><div class="ttdoc">Создать регулятор.</div><div class="ttdef"><b>Определения</b> <a href="_pid_regulator_8cpp_source.html#l00020">PidRegulator.cpp:20</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_pid_regulator_html_aaf2ce838d467f1f65064b22443945d19"><div class="ttname"><a href="classtmau_1_1control_1_1_pid_regulator.html#aaf2ce838d467f1f65064b22443945d19">tmau::control::PidRegulator::config</a></div><div class="ttdeci">const PidConfig &amp; config() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="#l00069">PidRegulator.h:69</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_pid_regulator_html_aaf30f02e7c333f2126778d1299fcddf7"><div class="ttname"><a href="classtmau_1_1control_1_1_pid_regulator.html#aaf30f02e7c333f2126778d1299fcddf7">tmau::control::PidRegulator::update</a></div><div class="ttdeci">double update(double error)</div><div class="ttdoc">Вычислить управляющее воздействие на текущем шаге.</div><div class="ttdef"><b>Определения</b> <a href="_pid_regulator_8cpp_source.html#l00038">PidRegulator.cpp:38</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_pid_regulator_html_adf878d4fa3e2072eb377aeb868cae22b"><div class="ttname"><a href="classtmau_1_1control_1_1_pid_regulator.html#adf878d4fa3e2072eb377aeb868cae22b">tmau::control::PidRegulator::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Сбросить внутреннее состояние регулятора.</div><div class="ttdef"><b>Определения</b> <a href="_pid_regulator_8cpp_source.html#l00071">PidRegulator.cpp:71</a></div></div>
+<div class="ttc" id="aclasstmau_1_1control_1_1_pid_regulator_html_afb64ecefd96d39ba1c3d57fba23493d1"><div class="ttname"><a href="classtmau_1_1control_1_1_pid_regulator.html#afb64ecefd96d39ba1c3d57fba23493d1">tmau::control::PidRegulator::saturationCount</a></div><div class="ttdeci">std::size_t saturationCount() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="#l00067">PidRegulator.h:67</a></div></div>
+<div class="ttc" id="anamespacetmau_1_1control_html"><div class="ttname"><a href="namespacetmau_1_1control.html">tmau::control</a></div><div class="ttdef"><b>Определения</b> <a href="_command_line_8cpp_source.html#l00012">CommandLine.cpp:12</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_actuator_limits_html"><div class="ttname"><a href="structtmau_1_1control_1_1_actuator_limits.html">tmau::control::ActuatorLimits</a></div><div class="ttdoc">Физические ограничения управляющего сигнала.</div><div class="ttdef"><b>Определения</b> <a href="_control_types_8h_source.html#l00054">ControlTypes.h:54</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_pid_config_html"><div class="ttname"><a href="structtmau_1_1control_1_1_pid_config.html">tmau::control::PidConfig</a></div><div class="ttdoc">Конфигурация регулятора.</div><div class="ttdef"><b>Определения</b> <a href="#l00017">PidRegulator.h:17</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_pid_config_html_a57d9b3ceb68ebdcb142fc43298fd0e46"><div class="ttname"><a href="structtmau_1_1control_1_1_pid_config.html#a57d9b3ceb68ebdcb142fc43298fd0e46">tmau::control::PidConfig::gains</a></div><div class="ttdeci">PidGains gains</div><div class="ttdoc">Коэффициенты Kp, Ki, Kd.</div><div class="ttdef"><b>Определения</b> <a href="#l00018">PidRegulator.h:18</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_pid_config_html_a9c18948f128c67b2774fd536b51a9804"><div class="ttname"><a href="structtmau_1_1control_1_1_pid_config.html#a9c18948f128c67b2774fd536b51a9804">tmau::control::PidConfig::sampleTime</a></div><div class="ttdeci">double sampleTime</div><div class="ttdoc">Шаг квантования T0, с.</div><div class="ttdef"><b>Определения</b> <a href="#l00019">PidRegulator.h:19</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_pid_config_html_aac94659323fb85ba7f6005238bc7cfcc"><div class="ttname"><a href="structtmau_1_1control_1_1_pid_config.html#aac94659323fb85ba7f6005238bc7cfcc">tmau::control::PidConfig::limits</a></div><div class="ttdeci">ActuatorLimits limits</div><div class="ttdoc">Ограничения u.</div><div class="ttdef"><b>Определения</b> <a href="#l00020">PidRegulator.h:20</a></div></div>
+<div class="ttc" id="astructtmau_1_1control_1_1_pid_gains_html"><div class="ttname"><a href="structtmau_1_1control_1_1_pid_gains.html">tmau::control::PidGains</a></div><div class="ttdoc">Коэффициенты ПИД-регулятора.</div><div class="ttdef"><b>Определения</b> <a href="_control_types_8h_source.html#l00045">ControlTypes.h:45</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_pid_regulator_8h.html">PidRegulator.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

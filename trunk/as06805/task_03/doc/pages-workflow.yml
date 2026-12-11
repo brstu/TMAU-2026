@@ -1,0 +1,64 @@
+# Template for GitHub Pages deployment of the task_03 Doxygen HTML.
+#
+# GitHub reads workflows only from <repository>/.github/workflows, so this
+# file must be copied there as pages.yml. It is kept inside task_03 because
+# the lab must not modify root-level repository files automatically.
+#
+# Repository settings: Settings -> Pages -> Build and deployment ->
+# Source: "GitHub Actions".
+
+name: Deploy task_03 docs
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "trunk/as06805/task_03/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Doxygen
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen
+
+      - name: Generate HTML
+        working-directory: trunk/as06805/task_03
+        run: doxygen Doxyfile
+
+      - name: Disable Jekyll
+        run: touch trunk/as06805/task_03/doc/html/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: trunk/as06805/task_03/doc/html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

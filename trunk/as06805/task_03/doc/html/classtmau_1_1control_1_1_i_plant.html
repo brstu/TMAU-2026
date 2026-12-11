@@ -1,0 +1,356 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1: Класс tmau::control::IPlant</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ, ЛР №3: ПИД-управление объектами ЛР №1<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Вариант 3: линейная модель, трение, ОДУ</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+});
+</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1control_1_1_i_plant.html','','classtmau_1_1control_1_1_i_plant-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">Класс tmau::control::IPlant<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Базовый интерфейс дискретного объекта управления.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_i_plant_8h_source.html">IPlant.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:tmau::control::IPlant:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classtmau_1_1control_1_1_i_plant.png" usemap="#tmau_3A_3Acontrol_3A_3AIPlant_map" alt=""/>
+  <map id="tmau_3A_3Acontrol_3A_3AIPlant_map" name="tmau_3A_3Acontrol_3A_3AIPlant_map">
+<area href="classtmau_1_1control_1_1_friction_plant.html" title="Нелинейный объект с знаковой экспоненциальной характеристикой." alt="tmau::control::FrictionPlant" shape="rect" coords="0,56,160,80"/>
+<area href="classtmau_1_1control_1_1_linear_plant.html" title="Линейное инерционное звено второго порядка." alt="tmau::control::LinearPlant" shape="rect" coords="170,56,330,80"/>
+<area href="classtmau_1_1control_1_1_ode_plant.html" title="Модель дифференциального уравнения (Model 3.7)." alt="tmau::control::OdePlant" shape="rect" coords="340,56,500,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:ab961eac66791a71e35a32af3547157e9" id="r_ab961eac66791a71e35a32af3547157e9"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#ab961eac66791a71e35a32af3547157e9">~IPlant</a> ()=default</td></tr>
+<tr class="memitem:a36e4e9aaaf7299059176369e72e77a61" id="r_a36e4e9aaaf7299059176369e72e77a61"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#a36e4e9aaaf7299059176369e72e77a61">step</a> (double control)=0</td></tr>
+<tr class="memdesc:a36e4e9aaaf7299059176369e72e77a61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполнить один шаг модели.  <br /></td></tr>
+<tr class="memitem:a2aa48672309ca41cad2f0dd6ff5d6244" id="r_a2aa48672309ca41cad2f0dd6ff5d6244"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a2aa48672309ca41cad2f0dd6ff5d6244">reset</a> ()=0</td></tr>
+<tr class="memdesc:a2aa48672309ca41cad2f0dd6ff5d6244"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вернуть объект в начальное состояние (нулевой выход).  <br /></td></tr>
+<tr class="memitem:a781e982a591b002066cc88dd8c0f7d19" id="r_a781e982a591b002066cc88dd8c0f7d19"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#a781e982a591b002066cc88dd8c0f7d19">output</a> () const =0</td></tr>
+<tr class="memdesc:a781e982a591b002066cc88dd8c0f7d19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текущий выход объекта.  <br /></td></tr>
+<tr class="memitem:a1a07313b1d977e1dc942a27c3d1d35f3" id="r_a1a07313b1d977e1dc942a27c3d1d35f3"><td class="memItemLeft">virtual <a class="el" href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1a07313b1d977e1dc942a27c3d1d35f3">kind</a> () const =0</td></tr>
+<tr class="memdesc:a1a07313b1d977e1dc942a27c3d1d35f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вид объекта.  <br /></td></tr>
+<tr class="memitem:a296e76a427393cdea052309009e9289b" id="r_a296e76a427393cdea052309009e9289b"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#a296e76a427393cdea052309009e9289b">sampleTime</a> () const =0</td></tr>
+<tr class="memdesc:a296e76a427393cdea052309009e9289b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Шаг квантования объекта.  <br /></td></tr>
+<tr class="memitem:a31d56d90091dd2054a2b1e01388ad0b9" id="r_a31d56d90091dd2054a2b1e01388ad0b9"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a31d56d90091dd2054a2b1e01388ad0b9">description</a> () const =0</td></tr>
+<tr class="memdesc:a31d56d90091dd2054a2b1e01388ad0b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текстовое описание разностного уравнения.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Базовый интерфейс дискретного объекта управления. </p>
+<p>Объект получает управляющее воздействие <code class="param">control</code> и возвращает выход после одного шага квантования. Реализации хранят собственное состояние и обязаны корректно сбрасываться методом <a class="el" href="#a2aa48672309ca41cad2f0dd6ff5d6244" title="Вернуть объект в начальное состояние (нулевой выход).">reset()</a>. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_i_plant_8h_source.html">IPlant.h</a> строка <a class="el" href="_i_plant_8h_source.html#l00021">21</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="ab961eac66791a71e35a32af3547157e9" name="ab961eac66791a71e35a32af3547157e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab961eac66791a71e35a32af3547157e9">&#9670;&#160;</a></span>~IPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual tmau::control::IPlant::~IPlant </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a31d56d90091dd2054a2b1e01388ad0b9" name="a31d56d90091dd2054a2b1e01388ad0b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31d56d90091dd2054a2b1e01388ad0b9">&#9670;&#160;</a></span>description()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string tmau::control::IPlant::description </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текстовое описание разностного уравнения. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка с коэффициентами модели. </dd></dl>
+
+<p>Замещается в <a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a48036d792f9c8f3ced5868f9686d5132">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#ad14bd4eb3116933851c445843dce4200">tmau::control::LinearPlant</a> и <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#ab913fbe279ba679793103960f41a17a8">tmau::control::OdePlant</a>.</p>
+
+</div>
+</div>
+<a id="a1a07313b1d977e1dc942a27c3d1d35f3" name="a1a07313b1d977e1dc942a27c3d1d35f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a07313b1d977e1dc942a27c3d1d35f3">&#9670;&#160;</a></span>kind()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1">PlantKind</a> tmau::control::IPlant::kind </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вид объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Одно из значений <a class="el" href="namespacetmau_1_1control.html#a318c092a41e35058d21c2f9c2d718ee1" title="Объект управления, взятый из лабораторной работы №1 (вариант 3).">PlantKind</a>. </dd></dl>
+
+<p>Замещается в <a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a759370479841b6ed22cce7e74f3ca1b8">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#ad6fdbf1f3b6d067e3da14658ec1c7c72">tmau::control::LinearPlant</a> и <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#ab8c85d7a80659de0b594f5cb51294035">tmau::control::OdePlant</a>.</p>
+
+</div>
+</div>
+<a id="a781e982a591b002066cc88dd8c0f7d19" name="a781e982a591b002066cc88dd8c0f7d19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a781e982a591b002066cc88dd8c0f7d19">&#9670;&#160;</a></span>output()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double tmau::control::IPlant::output </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текущий выход объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Значение y[k] после последнего шага. </dd></dl>
+
+<p>Замещается в <a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a5b0964be9fc0e9cb93b12f0002cff274">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#af3373c2efcf4135a7910f1865ec7dd51">tmau::control::LinearPlant</a> и <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#aedbf55484668ca9f6e21b91c431ac9d5">tmau::control::OdePlant</a>.</p>
+
+</div>
+</div>
+<a id="a2aa48672309ca41cad2f0dd6ff5d6244" name="a2aa48672309ca41cad2f0dd6ff5d6244"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2aa48672309ca41cad2f0dd6ff5d6244">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void tmau::control::IPlant::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вернуть объект в начальное состояние (нулевой выход). </p>
+
+<p>Замещается в <a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a809ab0c37c7bb7ec54e368603ee11294">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#a9fe0253f29d569b22135424a462e8e72">tmau::control::LinearPlant</a> и <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#a3afc61a3a58c629cbe5b2160877ffb6d">tmau::control::OdePlant</a>.</p>
+
+</div>
+</div>
+<a id="a296e76a427393cdea052309009e9289b" name="a296e76a427393cdea052309009e9289b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a296e76a427393cdea052309009e9289b">&#9670;&#160;</a></span>sampleTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double tmau::control::IPlant::sampleTime </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Шаг квантования объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>T0 в секундах. </dd></dl>
+
+<p>Замещается в <a class="el" href="classtmau_1_1control_1_1_friction_plant.html#ac684cc6a878f5929476300f93bcc93e6">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#a1b8712f2dbbcced99f4200e69fa8116c">tmau::control::LinearPlant</a> и <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#aca62ccbf45357f12fcec0774b39a932c">tmau::control::OdePlant</a>.</p>
+
+</div>
+</div>
+<a id="a36e4e9aaaf7299059176369e72e77a61" name="a36e4e9aaaf7299059176369e72e77a61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36e4e9aaaf7299059176369e72e77a61">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double tmau::control::IPlant::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>control</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполнить один шаг модели. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">control</td><td>Управляющее воздействие u[k]. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Выход объекта y[k+1]. </dd></dl>
+
+<p>Замещается в <a class="el" href="classtmau_1_1control_1_1_friction_plant.html#a5c0241878e0904c9214193f0ec698ae4">tmau::control::FrictionPlant</a>, <a class="el" href="classtmau_1_1control_1_1_linear_plant.html#add372a85ac2904d02a26d95345e538cf">tmau::control::LinearPlant</a> и <a class="el" href="classtmau_1_1control_1_1_ode_plant.html#acbefb5704804323f974879ddf6ab9016">tmau::control::OdePlant</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>src/<a class="el" href="_i_plant_8h_source.html">IPlant.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacetmau.html">tmau</a></li><li class="navelem"><a href="namespacetmau_1_1control.html">control</a></li><li class="navelem"><a href="classtmau_1_1control_1_1_i_plant.html">IPlant</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
