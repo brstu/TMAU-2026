@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ — ПР №3 (Вариант 10): Исходный файл src/TerminalMenu.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ — ПР №3 (Вариант 10)<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">ПИД-регулятор для моделей 3.4, 1.10 и 2.2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_terminal_menu_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">TerminalMenu.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_terminal_menu_8hpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;iosfwd&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetmau_1_1as06811.html">tmau::as06811</a> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_cli_options.html">   18</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1as06811_1_1_cli_options.html">CliOptions</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_cli_options.html#a31a5d9093cfc6eb2fda579d7194b0a86">   19</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_cli_options.html#a31a5d9093cfc6eb2fda579d7194b0a86">headlessBatch</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_cli_options.html#a1978f96e06388a220d7eb201828bb62a">   20</a></span>    std::string <a class="code hl_variable" href="structtmau_1_1as06811_1_1_cli_options.html#a1978f96e06388a220d7eb201828bb62a">exportCsvPath</a>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
+</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classtmau_1_1as06811_1_1_terminal_menu.html">   27</a></span><span class="keyword">class </span><a class="code hl_class" href="classtmau_1_1as06811_1_1_terminal_menu.html">TerminalMenu</a> {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">static</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_cli_options.html">CliOptions</a> <a class="code hl_function" href="classtmau_1_1as06811_1_1_terminal_menu.html#a0e201223fc735de2a353db971e68c8c5">parseArgs</a>(<span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; args);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_function" href="classtmau_1_1as06811_1_1_terminal_menu.html#abb5ed99f0380c92596696fae323c85be">runSession</a>(</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        std::istream&amp; in,</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        std::ostream&amp; out,</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        std::ostream&amp; err,</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_cli_options.html">CliOptions</a>&amp; opts</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    );</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>};</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>} <span class="comment">// namespace tmau::as06811</span></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_terminal_menu_html"><div class="ttname"><a href="classtmau_1_1as06811_1_1_terminal_menu.html">tmau::as06811::TerminalMenu</a></div><div class="ttdoc">Интерактивный и пакетный контроллер запуска экспериментов САУ.</div><div class="ttdef"><b>Определения</b> TerminalMenu.hpp:27</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_terminal_menu_html_a0e201223fc735de2a353db971e68c8c5"><div class="ttname"><a href="classtmau_1_1as06811_1_1_terminal_menu.html#a0e201223fc735de2a353db971e68c8c5">tmau::as06811::TerminalMenu::parseArgs</a></div><div class="ttdeci">static CliOptions parseArgs(const std::vector&lt; std::string &gt; &amp;args)</div><div class="ttdoc">Разбирает аргументы командной строки.</div><div class="ttdef"><b>Определения</b> TerminalMenu.cpp:219</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_terminal_menu_html_abb5ed99f0380c92596696fae323c85be"><div class="ttname"><a href="classtmau_1_1as06811_1_1_terminal_menu.html#abb5ed99f0380c92596696fae323c85be">tmau::as06811::TerminalMenu::runSession</a></div><div class="ttdeci">static int runSession(std::istream &amp;in, std::ostream &amp;out, std::ostream &amp;err, const CliOptions &amp;opts)</div><div class="ttdoc">Запускает либо пакетную демонстрацию (–batch), либо интерактивный диалог.</div><div class="ttdef"><b>Определения</b> TerminalMenu.cpp:239</div></div>
+<div class="ttc" id="anamespacetmau_1_1as06811_html"><div class="ttname"><a href="namespacetmau_1_1as06811.html">tmau::as06811</a></div><div class="ttdef"><b>Определения</b> ControlLoopEngine.cpp:13</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_cli_options_html"><div class="ttname"><a href="structtmau_1_1as06811_1_1_cli_options.html">tmau::as06811::CliOptions</a></div><div class="ttdoc">Параметры запуска консольного приложения.</div><div class="ttdef"><b>Определения</b> TerminalMenu.hpp:18</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_cli_options_html_a1978f96e06388a220d7eb201828bb62a"><div class="ttname"><a href="structtmau_1_1as06811_1_1_cli_options.html#a1978f96e06388a220d7eb201828bb62a">tmau::as06811::CliOptions::exportCsvPath</a></div><div class="ttdeci">std::string exportCsvPath</div><div class="ttdef"><b>Определения</b> TerminalMenu.hpp:20</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_cli_options_html_a31a5d9093cfc6eb2fda579d7194b0a86"><div class="ttname"><a href="structtmau_1_1as06811_1_1_cli_options.html#a31a5d9093cfc6eb2fda579d7194b0a86">tmau::as06811::CliOptions::headlessBatch</a></div><div class="ttdeci">bool headlessBatch</div><div class="ttdef"><b>Определения</b> TerminalMenu.hpp:19</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_terminal_menu_8hpp.html">TerminalMenu.hpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

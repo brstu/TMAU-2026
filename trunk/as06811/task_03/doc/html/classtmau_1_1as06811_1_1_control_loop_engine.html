@@ -1,0 +1,369 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ — ПР №3 (Вариант 10): Класс tmau::as06811::ControlLoopEngine</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ — ПР №3 (Вариант 10)<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">ПИД-регулятор для моделей 3.4, 1.10 и 2.2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1as06811_1_1_control_loop_engine.html','','classtmau_1_1as06811_1_1_control_loop_engine-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс tmau::as06811::ControlLoopEngine</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Статический исполнитель моделирования САУ с поддержкой постоянной и ступенчатой уставки.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_control_loop_engine_8hpp_source.html">ControlLoopEngine.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Открытые статические члены</h2></td></tr>
+<tr class="memitem:a40955ab7bcd6b7b1f1f10779093138dc" id="r_a40955ab7bcd6b7b1f1f10779093138dc"><td class="memItemLeft">static <a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a>&#160;</td><td class="memItemRight"><a class="el" href="#a40955ab7bcd6b7b1f1f10779093138dc">execute</a> (<a class="el" href="classtmau_1_1as06811_1_1_i_plant.html">IPlant</a> &amp;plant, <a class="el" href="class_discrete_pid.html">DiscretePid</a> &amp;pid, const <a class="el" href="structtmau_1_1as06811_1_1_loop_settings.html">LoopSettings</a> &amp;settings)</td></tr>
+<tr class="memdesc:a40955ab7bcd6b7b1f1f10779093138dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет симуляцию при постоянном задающем воздействии.  <br /></td></tr>
+<tr class="memitem:a472bcb293ca3816287165ef90c91e6db" id="r_a472bcb293ca3816287165ef90c91e6db"><td class="memItemLeft">static <a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a>&#160;</td><td class="memItemRight"><a class="el" href="#a472bcb293ca3816287165ef90c91e6db">executeSchedule</a> (<a class="el" href="classtmau_1_1as06811_1_1_i_plant.html">IPlant</a> &amp;plant, <a class="el" href="class_discrete_pid.html">DiscretePid</a> &amp;pid, const <a class="el" href="structtmau_1_1as06811_1_1_loop_settings.html">LoopSettings</a> &amp;settings, const std::vector&lt; double &gt; &amp;schedule)</td></tr>
+<tr class="memdesc:a472bcb293ca3816287165ef90c91e6db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет симуляцию по заданному вектору уставок по тактам.  <br /></td></tr>
+<tr class="memitem:a89af2ee76dbe62a469863c809a99e396" id="r_a89af2ee76dbe62a469863c809a99e396"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a89af2ee76dbe62a469863c809a99e396">exportCsvFile</a> (std::ostream &amp;stream, const <a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> &amp;trace, std::string_view plantSlug)</td></tr>
+<tr class="memdesc:a89af2ee76dbe62a469863c809a99e396"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сохраняет траекторию в CSV-поток для последующей визуализации.  <br /></td></tr>
+<tr class="memitem:a8103067a059190ea695c566eb5fc89d7" id="r_a8103067a059190ea695c566eb5fc89d7"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8103067a059190ea695c566eb5fc89d7">renderConsoleReport</a> (std::ostream &amp;stream, const <a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> &amp;trace)</td></tr>
+<tr class="memdesc:a8103067a059190ea695c566eb5fc89d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Печатает форматированную таблицу переходного процесса.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Статические открытые данные</h2></td></tr>
+<tr class="memitem:abcb5bbe0a68e66cf8c0111b4c11dea17" id="r_abcb5bbe0a68e66cf8c0111b4c11dea17"><td class="memItemLeft">static constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#abcb5bbe0a68e66cf8c0111b4c11dea17">kStabilityCap</a> = 1.0e9</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Статический исполнитель моделирования САУ с поддержкой постоянной и ступенчатой уставки. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a40955ab7bcd6b7b1f1f10779093138dc" name="a40955ab7bcd6b7b1f1f10779093138dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40955ab7bcd6b7b1f1f10779093138dc">&#9670;&#160;</a></span>execute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> tmau::as06811::ControlLoopEngine::execute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtmau_1_1as06811_1_1_i_plant.html">IPlant</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>plant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_discrete_pid.html">DiscretePid</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1as06811_1_1_loop_settings.html">LoopSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет симуляцию при постоянном задающем воздействии. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plant</td><td>Объект управления. </td></tr>
+    <tr><td class="paramname">pid</td><td>Дискретный ПИД-регулятор. </td></tr>
+    <tr><td class="paramname">settings</td><td>Параметры режима А или Б. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Траектория и показатели качества <a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html" title="Результат полного прогона замкнутой САУ: ряд отсчётов и сводные метрики.">LoopTrace</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a472bcb293ca3816287165ef90c91e6db" name="a472bcb293ca3816287165ef90c91e6db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a472bcb293ca3816287165ef90c91e6db">&#9670;&#160;</a></span>executeSchedule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> tmau::as06811::ControlLoopEngine::executeSchedule </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtmau_1_1as06811_1_1_i_plant.html">IPlant</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>plant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_discrete_pid.html">DiscretePid</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1as06811_1_1_loop_settings.html">LoopSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>schedule</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет симуляцию по заданному вектору уставок по тактам. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plant</td><td>Объект управления. </td></tr>
+    <tr><td class="paramname">pid</td><td>Дискретный ПИД-регулятор. </td></tr>
+    <tr><td class="paramname">settings</td><td>Базовые настройки (число шагов берётся из schedule при ByCount). </td></tr>
+    <tr><td class="paramname">schedule</td><td>Последовательность значений уставки w(tau). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Траектория и показатели качества <a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html" title="Результат полного прогона замкнутой САУ: ряд отсчётов и сводные метрики.">LoopTrace</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a89af2ee76dbe62a469863c809a99e396" name="a89af2ee76dbe62a469863c809a99e396"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89af2ee76dbe62a469863c809a99e396">&#9670;&#160;</a></span>exportCsvFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::as06811::ControlLoopEngine::exportCsvFile </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>trace</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>plantSlug</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сохраняет траекторию в CSV-поток для последующей визуализации. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream</td><td>Выходной поток. </td></tr>
+    <tr><td class="paramname">trace</td><td>Результат моделирования. </td></tr>
+    <tr><td class="paramname">plantSlug</td><td>Короткий идентификатор модели. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8103067a059190ea695c566eb5fc89d7" name="a8103067a059190ea695c566eb5fc89d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8103067a059190ea695c566eb5fc89d7">&#9670;&#160;</a></span>renderConsoleReport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void tmau::as06811::ControlLoopEngine::renderConsoleReport </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>trace</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Печатает форматированную таблицу переходного процесса. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream</td><td>Поток вывода. </td></tr>
+    <tr><td class="paramname">trace</td><td>Результат моделирования. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="abcb5bbe0a68e66cf8c0111b4c11dea17" name="abcb5bbe0a68e66cf8c0111b4c11dea17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcb5bbe0a68e66cf8c0111b4c11dea17">&#9670;&#160;</a></span>kStabilityCap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double tmau::as06811::ControlLoopEngine::kStabilityCap = 1.0e9</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="_control_loop_engine_8hpp_source.html">ControlLoopEngine.hpp</a></li>
+<li>src/<a class="el" href="_control_loop_engine_8cpp.html">ControlLoopEngine.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacetmau.html">tmau</a></li><li class="navelem"><a href="namespacetmau_1_1as06811.html">as06811</a></li><li class="navelem"><a href="classtmau_1_1as06811_1_1_control_loop_engine.html">ControlLoopEngine</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
