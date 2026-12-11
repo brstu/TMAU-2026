@@ -1,0 +1,8 @@
+PROJECT_NAME           = "TMAU Task 03 - PID Controller (Variant 11)"
+OUTPUT_DIRECTORY       = doc
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+INPUT                  = src
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+GENERATE_LATEX         = NO
