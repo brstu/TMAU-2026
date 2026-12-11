@@ -20,6 +20,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 FIGURES = ROOT / "doc" / "figures"
 TAU_LABEL = "Шаг дискретного времени tau"
+OUTPUT_LABEL = "y(tau) — выход объекта"
+SETPOINT_LABEL = "y* — задание"
+CONTROL_LABEL = "u(tau) — управление"
+ERROR_LABEL = "e(tau) = y* - y"
+OUTPUT_AXIS_LABEL = "Выход объекта y"
+CONTROL_AXIS_LABEL = "Управление u"
 
 SCENARIOS = {
     "linear_setpoint_1.csv": ("Линейный объект: y* = 1.0", "linear_sp1.png"),
@@ -55,28 +61,59 @@ def load(name: str) -> Tuple[List[int], List[float], List[float], List[float], L
 
 
 def plot_scenario(name: str, title: str, output: str) -> None:
-    tau, setpoint, y, u, _ = load(name)
+    tau, setpoint, y, u, error = load(name)
 
-    figure, (top, bottom) = plt.subplots(
-        2, 1, figsize=(9, 6), sharex=True, gridspec_kw={"height_ratios": [2, 1]}
-    )
+    figure, axis = plt.subplots(figsize=(9, 5))
+    control_axis = axis.twinx()
 
-    top.plot(tau, y, label="y(tau) — выход объекта", color="#1f77b4", linewidth=1.8)
-    top.plot(tau, setpoint, "--", label="y* — задание", color="#d62728", linewidth=1.4)
-    top.set_ylabel("Температура / выход y")
-    top.set_title(title)
-    top.grid(True, alpha=0.3)
-    top.legend(loc="best")
+    axis.plot(tau, y, label=OUTPUT_LABEL, color="#1f77b4", linewidth=1.8)
+    axis.plot(tau, setpoint, "--", label=SETPOINT_LABEL, color="#d62728", linewidth=1.4)
+    axis.plot(tau, error, label=ERROR_LABEL, color="#7f7f7f", linewidth=1.6)
+    axis.axhline(0.0, color="#555555", linestyle=":", linewidth=1.0)
+    control_axis.plot(tau, u, label=CONTROL_LABEL, color="#2ca02c", linewidth=1.6)
 
-    bottom.plot(tau, u, label="u(tau) — управление", color="#2ca02c", linewidth=1.6)
-    bottom.set_xlabel(TAU_LABEL)
-    bottom.set_ylabel("Управление u")
-    bottom.grid(True, alpha=0.3)
-    bottom.legend(loc="best")
+    axis.set_xlabel(TAU_LABEL)
+    axis.set_ylabel(OUTPUT_AXIS_LABEL)
+    control_axis.set_ylabel(CONTROL_AXIS_LABEL)
+    axis.set_title(title)
+    axis.grid(True, alpha=0.3)
+
+    lines = axis.get_legend_handles_labels()[0] + control_axis.get_legend_handles_labels()[0]
+    labels = axis.get_legend_handles_labels()[1] + control_axis.get_legend_handles_labels()[1]
+    axis.legend(lines, labels, loc="best", fontsize=9)
 
     figure.tight_layout()
     figure.savefig(FIGURES / output, dpi=150)
     plt.close(figure)
+
+
+def plot_combined() -> None:
+    """Совмещённый график: все выходы и ошибки наложены на одну координатную
+    плоскость."""
+    present = [name for name in SCENARIOS if (ROOT / name).exists()]
+    if not present:
+        print("[skip] combined: нет CSV-файлов сценариев")
+        return
+
+    figure, axis = plt.subplots(figsize=(11, 6))
+
+    for name in present:
+        tau, _, y, _, error = load(name)
+        label = SCENARIOS[name][0]
+        axis.plot(tau, y, label=f"{label} — выход", linewidth=1.8)
+        axis.plot(tau, error, "--", label=f"{label} — ошибка", linewidth=1.4)
+
+    axis.axhline(0.0, color="#555555", linestyle=":", linewidth=1.0)
+    axis.set_xlabel(TAU_LABEL)
+    axis.set_ylabel(OUTPUT_AXIS_LABEL)
+    axis.set_title("Совмещённые переходные процессы (выход и ошибка)")
+    axis.grid(True, alpha=0.3)
+    axis.legend(loc="best", fontsize=8)
+
+    figure.tight_layout()
+    figure.savefig(FIGURES / "combined.png", dpi=150)
+    plt.close(figure)
+    print(f"[ok] {FIGURES / 'combined.png'}")
 
 
 def plot_tuning() -> None:
@@ -89,7 +126,7 @@ def plot_tuning() -> None:
     axis.axhline(2.0, linestyle="--", color="#555555", linewidth=1.2, label="y* = 2.0")
     axis.set_title("Подбор коэффициентов ПИД-регулятора")
     axis.set_xlabel(TAU_LABEL)
-    axis.set_ylabel("Выход объекта y")
+    axis.set_ylabel(OUTPUT_AXIS_LABEL)
     axis.grid(True, alpha=0.3)
     axis.legend(loc="best")
 
@@ -105,24 +142,26 @@ def plot_interactive() -> None:
         print(f"[skip] {name}: файл не найден, сначала выполните моделирование")
         raise SystemExit(1)
 
-    tau, setpoint, y, u, _ = load(name)
+    tau, setpoint, y, u, error = load(name)
 
-    figure, (top, bottom) = plt.subplots(
-        2, 1, figsize=(9, 6), sharex=True, gridspec_kw={"height_ratios": [2, 1]}
-    )
+    figure, axis = plt.subplots(figsize=(9, 5))
+    control_axis = axis.twinx()
 
-    top.plot(tau, y, label="y(tau) — выход объекта", color="#1f77b4", linewidth=1.8)
-    top.plot(tau, setpoint, "--", label="y* — задание", color="#d62728", linewidth=1.4)
-    top.set_ylabel("Выход объекта y")
-    top.set_title("Результат интерактивного моделирования")
-    top.grid(True, alpha=0.3)
-    top.legend(loc="best")
+    axis.plot(tau, y, label=OUTPUT_LABEL, color="#1f77b4", linewidth=1.8)
+    axis.plot(tau, setpoint, "--", label=SETPOINT_LABEL, color="#d62728", linewidth=1.4)
+    axis.plot(tau, error, label=ERROR_LABEL, color="#7f7f7f", linewidth=1.6)
+    axis.axhline(0.0, color="#555555", linestyle=":", linewidth=1.0)
+    control_axis.plot(tau, u, label=CONTROL_LABEL, color="#2ca02c", linewidth=1.6)
 
-    bottom.plot(tau, u, label="u(tau) — управление", color="#2ca02c", linewidth=1.6)
-    bottom.set_xlabel(TAU_LABEL)
-    bottom.set_ylabel("Управление u")
-    bottom.grid(True, alpha=0.3)
-    bottom.legend(loc="best")
+    axis.set_xlabel(TAU_LABEL)
+    axis.set_ylabel(OUTPUT_AXIS_LABEL)
+    control_axis.set_ylabel(CONTROL_AXIS_LABEL)
+    axis.set_title("Результат интерактивного моделирования")
+    axis.grid(True, alpha=0.3)
+
+    lines = axis.get_legend_handles_labels()[0] + control_axis.get_legend_handles_labels()[0]
+    labels = axis.get_legend_handles_labels()[1] + control_axis.get_legend_handles_labels()[1]
+    axis.legend(lines, labels, loc="best", fontsize=9)
 
     figure.tight_layout()
     output = FIGURES / "interactive_result.png"
@@ -144,6 +183,8 @@ def main() -> None:
             continue
         plot_scenario(name, title, output)
         print(f"[ok] {FIGURES / output}")
+
+    plot_combined()
 
     if all((ROOT / name).exists() for name in TUNING_FILES):
         plot_tuning()
