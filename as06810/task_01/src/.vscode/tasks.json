@@ -1,0 +1,62 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S", "${workspaceFolder}/..",
+                "-B", "${workspaceFolder}/../build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/.."
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: build ControlModels",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/../build",
+                "--config", "Release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/.."
+            },
+            "dependsOn": ["CMake: configure"],
+            "dependsOrder": "sequence",
+            "problemMatcher": ["$msCompile"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "C++17 задаётся в CMakeLists.txt; собираются ВСЕ файлы src/*.cpp."
+        },
+        {
+            "label": "C/C++: build all sources with cl.exe (C++17)",
+            "type": "cppbuild",
+            "command": "cl.exe",
+            "args": [
+                "/nologo",
+                "/EHsc",
+                "/std:c++17",
+                "/utf-8",
+                "/O2",
+                "/I${workspaceFolder}",
+                "/Fe:${workspaceFolder}/ControlModels.exe",
+                "${workspaceFolder}/main.cpp",
+                "${workspaceFolder}/InputSignal.cpp",
+                "${workspaceFolder}/Model1_7.cpp",
+                "${workspaceFolder}/Model2_9.cpp",
+                "${workspaceFolder}/Model3_1.cpp"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$msCompile"],
+            "detail": "Резервный вариант без CMake: /std:c++17 и все .cpp, а не только активный файл."
+        }
+    ]
+}
