@@ -51,11 +51,8 @@ struct Preset {
  */
 class OutputFileError : public std::runtime_error {
 public:
-    /**
-     * @param message описание ошибки.
-     */
-    explicit OutputFileError(const std::string& message)
-        : std::runtime_error(message) {}
+    /// Наследует конструкторы @c std::runtime_error.
+    using std::runtime_error::runtime_error;
 };
 
 const std::array<Preset, 3> kPresets = {{
