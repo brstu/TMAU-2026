@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ — ПР №3 (Вариант 10): Исходный файл src/DiscretePid.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ — ПР №3 (Вариант 10)<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">ПИД-регулятор для моделей 3.4, 1.10 и 2.2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_discrete_pid_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">DiscretePid.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_discrete_pid_8hpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetmau_1_1as06811.html">tmau::as06811</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="struct_regulator_config.html">   16</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1as06811_1_1_regulator_config.html">RegulatorConfig</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_regulator_config.html#aafb5f5bc1c1a20fc03e79a6198e2c843">   18</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_regulator_config.html#aafb5f5bc1c1a20fc03e79a6198e2c843">kp</a> = 1.0;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_regulator_config.html#aeff36d12ba07cca7690133569799fd1c">   20</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_regulator_config.html#aeff36d12ba07cca7690133569799fd1c">ki</a> = 0.0;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_regulator_config.html#ac8ad36957786d0dc0bc73e8d7bb29732">   22</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_regulator_config.html#ac8ad36957786d0dc0bc73e8d7bb29732">kd</a> = 0.0;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_regulator_config.html#a0221437adb3c1a5dbd83d6b0da68ff23">   24</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_regulator_config.html#a0221437adb3c1a5dbd83d6b0da68ff23">dt</a> = 0.1;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_regulator_config.html#a872934e79f08d3d754b675ecabdb35f8">   26</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_regulator_config.html#a872934e79f08d3d754b675ecabdb35f8">uMin</a> = -250.0;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_regulator_config.html#a46e90810c0701f6429adb544fbab4c72">   28</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_regulator_config.html#a46e90810c0701f6429adb544fbab4c72">uMax</a> = 250.0;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_regulator_config.html#af543e6861487d6fd0258847d0e91fa0f">   30</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_regulator_config.html#af543e6861487d6fd0258847d0e91fa0f">enableAntiWindup</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>};</div>
+</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="struct_control_tick.html">   37</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1as06811_1_1_control_tick.html">ControlTick</a> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_control_tick.html#a4c05469ccc3b28dad64e5ce279b701c4">   39</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_control_tick.html#a4c05469ccc3b28dad64e5ce279b701c4">err</a> = 0.0;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_control_tick.html#aeb55f22dd68145216b6d3ce2a087e406">   41</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_control_tick.html#aeb55f22dd68145216b6d3ce2a087e406">pDelta</a> = 0.0;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_control_tick.html#a637a807889999c049b4c0e8d4ea7c694">   43</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_control_tick.html#a637a807889999c049b4c0e8d4ea7c694">iDelta</a> = 0.0;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_control_tick.html#aeffcd4274d83068ceec7b4ab3e05d336">   45</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_control_tick.html#aeffcd4274d83068ceec7b4ab3e05d336">dDelta</a> = 0.0;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_control_tick.html#ab0f536089fad2edf9c32c75e218f0091">   47</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_control_tick.html#ab0f536089fad2edf9c32c75e218f0091">signal</a> = 0.0;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_control_tick.html#abad61643d1f9f49ed1068f5f788457e2">   49</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_control_tick.html#abad61643d1f9f49ed1068f5f788457e2">clamped</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="};">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="class_discrete_pid.html">   56</a></span><span class="keyword">class </span><a class="code hl_function" href="class_discrete_pid.html#a553de68a0f39ecafeca5fd73f8913096">DiscretePid</a> {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classtmau_1_1as06811_1_1_discrete_pid.html#a553de68a0f39ecafeca5fd73f8913096">DiscretePid</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_regulator_config.html">RegulatorConfig</a>&amp; cfg);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">static</span> <a class="code hl_function" href="class_discrete_pid.html#a553de68a0f39ecafeca5fd73f8913096">DiscretePid</a> <a class="code hl_function" href="class_discrete_pid.html#a64e2c55eca8e35aca6029deea5100598">fromTimeParams</a>(</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordtype">double</span> k,</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordtype">double</span> tInt,</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordtype">double</span> tDiff,</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordtype">double</span> dt,</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordtype">double</span> uMin = -250.0,</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordtype">double</span> uMax = 250.0,</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordtype">bool</span> enableAntiWindup = <span class="keyword">true</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    );</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <a class="code hl_struct" href="structtmau_1_1as06811_1_1_control_tick.html">ControlTick</a> <a class="code hl_function" href="class_discrete_pid.html#af0b2818cae2b06eb90bdac83418b9770">evaluate</a>(<span class="keywordtype">double</span> target, <span class="keywordtype">double</span> feedback);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_discrete_pid.html#afe1dd02435618f7cfbb26183737b4da4">clearState</a>();</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="classtmau_1_1as06811_1_1_discrete_pid.html#a682e4a4c9f6ec20ea31a36f95ec096a4">  100</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_regulator_config.html">RegulatorConfig</a>&amp; <a class="code hl_function" href="classtmau_1_1as06811_1_1_discrete_pid.html#a682e4a4c9f6ec20ea31a36f95ec096a4">settings</a>() const noexcept { <span class="keywordflow">return</span> cfg_; }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1as06811_1_1_discrete_pid.html#a5bb3bed95272c71d50083f5bfce2fa6b">coeffQ0</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1as06811_1_1_discrete_pid.html#a72e4aa5bd1ff63c787a995efdcea2c57">coeffQ1</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classtmau_1_1as06811_1_1_discrete_pid.html#aa75c87eea930b6da277411d6a7bc78b5">coeffQ2</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_struct" href="structtmau_1_1as06811_1_1_regulator_config.html">RegulatorConfig</a> cfg_;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordtype">double</span> lastControl_ = 0.0;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    std::array&lt;double, 2&gt; errHist_{0.0, 0.0};</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>};</div>
+</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>} <span class="comment">// namespace tmau::as06811</span></div>
+<div class="ttc" id="aclass_discrete_pid_html_a553de68a0f39ecafeca5fd73f8913096"><div class="ttname"><a href="class_discrete_pid.html#a553de68a0f39ecafeca5fd73f8913096">DiscretePid::DiscretePid</a></div><div class="ttdeci">DiscretePid(const RegulatorConfig &amp;cfg)</div><div class="ttdoc">Создаёт регулятор и проверяет допустимость настроек.</div><div class="ttdef"><b>Определения</b> DiscretePid.cpp:27</div></div>
+<div class="ttc" id="aclass_discrete_pid_html_a64e2c55eca8e35aca6029deea5100598"><div class="ttname"><a href="class_discrete_pid.html#a64e2c55eca8e35aca6029deea5100598">DiscretePid::fromTimeParams</a></div><div class="ttdeci">static DiscretePid fromTimeParams(double k, double tInt, double tDiff, double dt, double uMin=-250.0, double uMax=250.0, bool enableAntiWindup=true)</div><div class="ttdoc">Создаёт регулятор через классические постоянные времени (K, T, Td).</div><div class="ttdef"><b>Определения</b> DiscretePid.cpp:34</div></div>
+<div class="ttc" id="aclass_discrete_pid_html_af0b2818cae2b06eb90bdac83418b9770"><div class="ttname"><a href="class_discrete_pid.html#af0b2818cae2b06eb90bdac83418b9770">DiscretePid::evaluate</a></div><div class="ttdeci">ControlTick evaluate(double target, double feedback)</div><div class="ttdoc">Вычисляет управляющий сигнал на текущем такте.</div><div class="ttdef"><b>Определения</b> DiscretePid.cpp:58</div></div>
+<div class="ttc" id="aclass_discrete_pid_html_afe1dd02435618f7cfbb26183737b4da4"><div class="ttname"><a href="class_discrete_pid.html#afe1dd02435618f7cfbb26183737b4da4">DiscretePid::clearState</a></div><div class="ttdeci">void clearState()</div><div class="ttdoc">Очищает историю ошибок и накопленный уровень управления.</div><div class="ttdef"><b>Определения</b> DiscretePid.cpp:93</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_discrete_pid_html_a553de68a0f39ecafeca5fd73f8913096"><div class="ttname"><a href="classtmau_1_1as06811_1_1_discrete_pid.html#a553de68a0f39ecafeca5fd73f8913096">tmau::as06811::DiscretePid::DiscretePid</a></div><div class="ttdeci">DiscretePid(const RegulatorConfig &amp;cfg)</div><div class="ttdoc">Создаёт регулятор и проверяет допустимость настроек.</div><div class="ttdef"><b>Определения</b> DiscretePid.cpp:27</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_discrete_pid_html_a5bb3bed95272c71d50083f5bfce2fa6b"><div class="ttname"><a href="classtmau_1_1as06811_1_1_discrete_pid.html#a5bb3bed95272c71d50083f5bfce2fa6b">tmau::as06811::DiscretePid::coeffQ0</a></div><div class="ttdeci">double coeffQ0() const</div><div class="ttdoc">Коэффициент q0 разностной формы.</div><div class="ttdef"><b>Определения</b> DiscretePid.cpp:98</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_discrete_pid_html_a682e4a4c9f6ec20ea31a36f95ec096a4"><div class="ttname"><a href="classtmau_1_1as06811_1_1_discrete_pid.html#a682e4a4c9f6ec20ea31a36f95ec096a4">tmau::as06811::DiscretePid::settings</a></div><div class="ttdeci">const RegulatorConfig &amp; settings() const noexcept</div><div class="ttdoc">Возвращает текущую конфигурацию регулятора.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:100</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_discrete_pid_html_a72e4aa5bd1ff63c787a995efdcea2c57"><div class="ttname"><a href="classtmau_1_1as06811_1_1_discrete_pid.html#a72e4aa5bd1ff63c787a995efdcea2c57">tmau::as06811::DiscretePid::coeffQ1</a></div><div class="ttdeci">double coeffQ1() const</div><div class="ttdoc">Коэффициент q1 разностной формы.</div><div class="ttdef"><b>Определения</b> DiscretePid.cpp:102</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_discrete_pid_html_aa75c87eea930b6da277411d6a7bc78b5"><div class="ttname"><a href="classtmau_1_1as06811_1_1_discrete_pid.html#aa75c87eea930b6da277411d6a7bc78b5">tmau::as06811::DiscretePid::coeffQ2</a></div><div class="ttdeci">double coeffQ2() const</div><div class="ttdoc">Коэффициент q2 разностной формы.</div><div class="ttdef"><b>Определения</b> DiscretePid.cpp:106</div></div>
+<div class="ttc" id="anamespacetmau_1_1as06811_html"><div class="ttname"><a href="namespacetmau_1_1as06811.html">tmau::as06811</a></div><div class="ttdef"><b>Определения</b> ControlLoopEngine.cpp:13</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_control_tick_html"><div class="ttname"><a href="structtmau_1_1as06811_1_1_control_tick.html">tmau::as06811::ControlTick</a></div><div class="ttdoc">Результат одного шага вычисления управляющего воздействия.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:37</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_control_tick_html_a4c05469ccc3b28dad64e5ce279b701c4"><div class="ttname"><a href="structtmau_1_1as06811_1_1_control_tick.html#a4c05469ccc3b28dad64e5ce279b701c4">tmau::as06811::ControlTick::err</a></div><div class="ttdeci">double err</div><div class="ttdoc">Ошибка регулирования e = w - y до подачи управления.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:39</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_control_tick_html_a637a807889999c049b4c0e8d4ea7c694"><div class="ttname"><a href="structtmau_1_1as06811_1_1_control_tick.html#a637a807889999c049b4c0e8d4ea7c694">tmau::as06811::ControlTick::iDelta</a></div><div class="ttdeci">double iDelta</div><div class="ttdoc">Интегральная добавка delta_I.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:43</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_control_tick_html_ab0f536089fad2edf9c32c75e218f0091"><div class="ttname"><a href="structtmau_1_1as06811_1_1_control_tick.html#ab0f536089fad2edf9c32c75e218f0091">tmau::as06811::ControlTick::signal</a></div><div class="ttdeci">double signal</div><div class="ttdoc">Выходной сигнал регулятора после ограничения u(tau).</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:47</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_control_tick_html_abad61643d1f9f49ed1068f5f788457e2"><div class="ttname"><a href="structtmau_1_1as06811_1_1_control_tick.html#abad61643d1f9f49ed1068f5f788457e2">tmau::as06811::ControlTick::clamped</a></div><div class="ttdeci">bool clamped</div><div class="ttdoc">Истина, если расчётный сигнал вышел за пределы [uMin, uMax].</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:49</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_control_tick_html_aeb55f22dd68145216b6d3ce2a087e406"><div class="ttname"><a href="structtmau_1_1as06811_1_1_control_tick.html#aeb55f22dd68145216b6d3ce2a087e406">tmau::as06811::ControlTick::pDelta</a></div><div class="ttdeci">double pDelta</div><div class="ttdoc">Пропорциональная добавка delta_P.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:41</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_control_tick_html_aeffcd4274d83068ceec7b4ab3e05d336"><div class="ttname"><a href="structtmau_1_1as06811_1_1_control_tick.html#aeffcd4274d83068ceec7b4ab3e05d336">tmau::as06811::ControlTick::dDelta</a></div><div class="ttdeci">double dDelta</div><div class="ttdoc">Дифференциальная добавка delta_D.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:45</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_regulator_config_html"><div class="ttname"><a href="structtmau_1_1as06811_1_1_regulator_config.html">tmau::as06811::RegulatorConfig</a></div><div class="ttdoc">Параметры настройки дискретного ПИД-регулятора и границ исполнительного механизма.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:16</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_regulator_config_html_a0221437adb3c1a5dbd83d6b0da68ff23"><div class="ttname"><a href="structtmau_1_1as06811_1_1_regulator_config.html#a0221437adb3c1a5dbd83d6b0da68ff23">tmau::as06811::RegulatorConfig::dt</a></div><div class="ttdeci">double dt</div><div class="ttdoc">Период квантования по времени dt (&gt; 0).</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:24</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_regulator_config_html_a46e90810c0701f6429adb544fbab4c72"><div class="ttname"><a href="structtmau_1_1as06811_1_1_regulator_config.html#a46e90810c0701f6429adb544fbab4c72">tmau::as06811::RegulatorConfig::uMax</a></div><div class="ttdeci">double uMax</div><div class="ttdoc">Верхнее ограничение управляющего сигнала uMax.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:28</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_regulator_config_html_a872934e79f08d3d754b675ecabdb35f8"><div class="ttname"><a href="structtmau_1_1as06811_1_1_regulator_config.html#a872934e79f08d3d754b675ecabdb35f8">tmau::as06811::RegulatorConfig::uMin</a></div><div class="ttdeci">double uMin</div><div class="ttdoc">Нижнее ограничение управляющего сигнала uMin.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:26</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_regulator_config_html_aafb5f5bc1c1a20fc03e79a6198e2c843"><div class="ttname"><a href="structtmau_1_1as06811_1_1_regulator_config.html#aafb5f5bc1c1a20fc03e79a6198e2c843">tmau::as06811::RegulatorConfig::kp</a></div><div class="ttdeci">double kp</div><div class="ttdoc">Пропорциональный коэффициент Kp.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:18</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_regulator_config_html_ac8ad36957786d0dc0bc73e8d7bb29732"><div class="ttname"><a href="structtmau_1_1as06811_1_1_regulator_config.html#ac8ad36957786d0dc0bc73e8d7bb29732">tmau::as06811::RegulatorConfig::kd</a></div><div class="ttdeci">double kd</div><div class="ttdoc">Дифференциальный коэффициент Kd.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:22</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_regulator_config_html_aeff36d12ba07cca7690133569799fd1c"><div class="ttname"><a href="structtmau_1_1as06811_1_1_regulator_config.html#aeff36d12ba07cca7690133569799fd1c">tmau::as06811::RegulatorConfig::ki</a></div><div class="ttdeci">double ki</div><div class="ttdoc">Интегральный коэффициент Ki.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:20</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_regulator_config_html_af543e6861487d6fd0258847d0e91fa0f"><div class="ttname"><a href="structtmau_1_1as06811_1_1_regulator_config.html#af543e6861487d6fd0258847d0e91fa0f">tmau::as06811::RegulatorConfig::enableAntiWindup</a></div><div class="ttdeci">bool enableAntiWindup</div><div class="ttdoc">Флаг включения защиты от интегрального насыщения (Anti-windup).</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:30</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_discrete_pid_8hpp.html">DiscretePid.hpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

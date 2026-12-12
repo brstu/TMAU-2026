@@ -1,0 +1,361 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ — ПР №3 (Вариант 10): Класс tmau::as06811::IPlant</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ — ПР №3 (Вариант 10)<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">ПИД-регулятор для моделей 3.4, 1.10 и 2.2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classtmau_1_1as06811_1_1_i_plant.html','','classtmau_1_1as06811_1_1_i_plant-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс tmau::as06811::IPlant<span class="mlabels"><span class="mlabel abstract">abstract</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Единый программный интерфейс объекта управления замкнутой САУ.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_i_plant_8hpp_source.html">IPlant.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:tmau::as06811::IPlant:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classtmau_1_1as06811_1_1_i_plant.png" usemap="#tmau_3A_3Aas06811_3A_3AIPlant_map" alt=""/>
+  <map id="tmau_3A_3Aas06811_3A_3AIPlant_map" name="tmau_3A_3Aas06811_3A_3AIPlant_map">
+<area href="classtmau_1_1as06811_1_1_clamp_plant22.html" title="Нелинейная дискретная модель 2.2 с насыщением входного канала." alt="tmau::as06811::ClampPlant22" shape="rect" coords="0,56,226,80"/>
+<area href="classtmau_1_1as06811_1_1_discrete_plant110.html" title="Линейная дискретная модель 1.10 с запаздыванием входа на два такта." alt="tmau::as06811::DiscretePlant110" shape="rect" coords="236,56,462,80"/>
+<area href="classtmau_1_1as06811_1_1_quadratic_euler_plant34.html" title="Нелинейная дифференциальная модель 3.4 по методу Эйлера с каналом управления." alt="tmau::as06811::QuadraticEulerPlant34" shape="rect" coords="472,56,698,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a2a7287743b156a9cf9f63965387a866a" id="r_a2a7287743b156a9cf9f63965387a866a"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a2a7287743b156a9cf9f63965387a866a">~IPlant</a> ()=default</td></tr>
+<tr class="memdesc:a2a7287743b156a9cf9f63965387a866a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Виртуальный деструктор интерфейса.  <br /></td></tr>
+<tr class="memitem:a5b28711b813ad25de1e77854fe736268" id="r_a5b28711b813ad25de1e77854fe736268"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="#a5b28711b813ad25de1e77854fe736268">advance</a> (double controlSignal)=0</td></tr>
+<tr class="memdesc:a5b28711b813ad25de1e77854fe736268"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вычисляет следующий отсчёт выхода объекта при заданном управлении.  <br /></td></tr>
+<tr class="memitem:a6ddcbda6982c021b0d13e4e269710750" id="r_a6ddcbda6982c021b0d13e4e269710750"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a6ddcbda6982c021b0d13e4e269710750">restart</a> ()=0</td></tr>
+<tr class="memdesc:a6ddcbda6982c021b0d13e4e269710750"><td class="mdescLeft">&#160;</td><td class="mdescRight">Приводит внутренние буферы состояния объекта к нулевым начальным условиям.  <br /></td></tr>
+<tr class="memitem:a8e99911a433cdae99ae79fe42dda37e0" id="r_a8e99911a433cdae99ae79fe42dda37e0"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a8e99911a433cdae99ae79fe42dda37e0">title</a> () const =0</td></tr>
+<tr class="memdesc:a8e99911a433cdae99ae79fe42dda37e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает человекочитаемое наименование объекта на русском языке.  <br /></td></tr>
+<tr class="memitem:a0187c6ea6c545d640ea2d0dccffc48d6" id="r_a0187c6ea6c545d640ea2d0dccffc48d6"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a0187c6ea6c545d640ea2d0dccffc48d6">slug</a> () const =0</td></tr>
+<tr class="memdesc:a0187c6ea6c545d640ea2d0dccffc48d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает безопасный ASCII-идентификатор модели для CSV-заголовка.  <br /></td></tr>
+<tr class="memitem:a8247736dddde8da761e4a0842c5b666f" id="r_a8247736dddde8da761e4a0842c5b666f"><td class="memItemLeft">virtual std::string&#160;</td><td class="memItemRight"><a class="el" href="#a8247736dddde8da761e4a0842c5b666f">describeFormula</a> () const =0</td></tr>
+<tr class="memdesc:a8247736dddde8da761e4a0842c5b666f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Формирует строковое представление разностного уравнения модели.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Единый программный интерфейс объекта управления замкнутой САУ. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a2a7287743b156a9cf9f63965387a866a" name="a2a7287743b156a9cf9f63965387a866a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a7287743b156a9cf9f63965387a866a">&#9670;&#160;</a></span>~IPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual tmau::as06811::IPlant::~IPlant </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Виртуальный деструктор интерфейса. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a5b28711b813ad25de1e77854fe736268" name="a5b28711b813ad25de1e77854fe736268"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b28711b813ad25de1e77854fe736268">&#9670;&#160;</a></span>advance()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual double tmau::as06811::IPlant::advance </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>controlSignal</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вычисляет следующий отсчёт выхода объекта при заданном управлении. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">controlSignal</td><td>Текущее управляющее воздействие u(tau). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Значение регулируемой величины y(tau + 1). </dd></dl>
+
+<p>Замещается в <a class="el" href="class_clamp_plant22.html#a08570bec2850a3d97e3e1deb2210969c">ClampPlant22</a>, <a class="el" href="class_discrete_plant110.html#a5d8701a9d4669f0f3c9c8ccf4cebd91b">DiscretePlant110</a>, <a class="el" href="class_quadratic_euler_plant34.html#a39cd8c182beaabf9ade866a35710b3e7">QuadraticEulerPlant34</a>, <a class="el" href="classtmau_1_1as06811_1_1_clamp_plant22.html#a08570bec2850a3d97e3e1deb2210969c">tmau::as06811::ClampPlant22</a>, <a class="el" href="classtmau_1_1as06811_1_1_discrete_plant110.html#a5d8701a9d4669f0f3c9c8ccf4cebd91b">tmau::as06811::DiscretePlant110</a> и <a class="el" href="classtmau_1_1as06811_1_1_quadratic_euler_plant34.html#a39cd8c182beaabf9ade866a35710b3e7">tmau::as06811::QuadraticEulerPlant34</a>.</p>
+
+</div>
+</div>
+<a id="a8247736dddde8da761e4a0842c5b666f" name="a8247736dddde8da761e4a0842c5b666f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8247736dddde8da761e4a0842c5b666f">&#9670;&#160;</a></span>describeFormula()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string tmau::as06811::IPlant::describeFormula </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Формирует строковое представление разностного уравнения модели. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текстовая формула модели с текущими коэффициентами. </dd></dl>
+
+<p>Замещается в <a class="el" href="class_clamp_plant22.html#a9f217d52ab3bc7668eff04579c95b9d1">ClampPlant22</a>, <a class="el" href="class_discrete_plant110.html#afb78e21a6afbc8ffe80371f18d220e5d">DiscretePlant110</a>, <a class="el" href="class_quadratic_euler_plant34.html#a984e4799659d2055fdbdebb355765b12">QuadraticEulerPlant34</a>, <a class="el" href="classtmau_1_1as06811_1_1_clamp_plant22.html#a9f217d52ab3bc7668eff04579c95b9d1">tmau::as06811::ClampPlant22</a>, <a class="el" href="classtmau_1_1as06811_1_1_discrete_plant110.html#afb78e21a6afbc8ffe80371f18d220e5d">tmau::as06811::DiscretePlant110</a> и <a class="el" href="classtmau_1_1as06811_1_1_quadratic_euler_plant34.html#a984e4799659d2055fdbdebb355765b12">tmau::as06811::QuadraticEulerPlant34</a>.</p>
+
+</div>
+</div>
+<a id="a6ddcbda6982c021b0d13e4e269710750" name="a6ddcbda6982c021b0d13e4e269710750"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ddcbda6982c021b0d13e4e269710750">&#9670;&#160;</a></span>restart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void tmau::as06811::IPlant::restart </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Приводит внутренние буферы состояния объекта к нулевым начальным условиям. </p>
+
+<p>Замещается в <a class="el" href="class_clamp_plant22.html#a1eda4b214d4ced5fbff28eac4d531147">ClampPlant22</a>, <a class="el" href="class_discrete_plant110.html#ab92af2c433c1d1f5e9c6826eb3cc57e8">DiscretePlant110</a>, <a class="el" href="class_quadratic_euler_plant34.html#a8c1a21a9f271f4a073f4cce20286e254">QuadraticEulerPlant34</a>, <a class="el" href="classtmau_1_1as06811_1_1_clamp_plant22.html#a1eda4b214d4ced5fbff28eac4d531147">tmau::as06811::ClampPlant22</a>, <a class="el" href="classtmau_1_1as06811_1_1_discrete_plant110.html#ab92af2c433c1d1f5e9c6826eb3cc57e8">tmau::as06811::DiscretePlant110</a> и <a class="el" href="classtmau_1_1as06811_1_1_quadratic_euler_plant34.html#a8c1a21a9f271f4a073f4cce20286e254">tmau::as06811::QuadraticEulerPlant34</a>.</p>
+
+</div>
+</div>
+<a id="a0187c6ea6c545d640ea2d0dccffc48d6" name="a0187c6ea6c545d640ea2d0dccffc48d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0187c6ea6c545d640ea2d0dccffc48d6">&#9670;&#160;</a></span>slug()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string tmau::as06811::IPlant::slug </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает безопасный ASCII-идентификатор модели для CSV-заголовка. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Короткий строковый тег модели. </dd></dl>
+
+<p>Замещается в <a class="el" href="class_clamp_plant22.html#a4d5dd08905298f0854e224a5649f8696">ClampPlant22</a>, <a class="el" href="class_discrete_plant110.html#a5bf65aff39923f0d4a81729ba3329cda">DiscretePlant110</a>, <a class="el" href="class_quadratic_euler_plant34.html#af7d8af8f8b158e9e792424bba8da561a">QuadraticEulerPlant34</a>, <a class="el" href="classtmau_1_1as06811_1_1_clamp_plant22.html#a4d5dd08905298f0854e224a5649f8696">tmau::as06811::ClampPlant22</a>, <a class="el" href="classtmau_1_1as06811_1_1_discrete_plant110.html#a5bf65aff39923f0d4a81729ba3329cda">tmau::as06811::DiscretePlant110</a> и <a class="el" href="classtmau_1_1as06811_1_1_quadratic_euler_plant34.html#af7d8af8f8b158e9e792424bba8da561a">tmau::as06811::QuadraticEulerPlant34</a>.</p>
+
+</div>
+</div>
+<a id="a8e99911a433cdae99ae79fe42dda37e0" name="a8e99911a433cdae99ae79fe42dda37e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e99911a433cdae99ae79fe42dda37e0">&#9670;&#160;</a></span>title()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::string tmau::as06811::IPlant::title </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает человекочитаемое наименование объекта на русском языке. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Наименование модели для вывода в терминале. </dd></dl>
+
+<p>Замещается в <a class="el" href="class_clamp_plant22.html#af32c2b97dd5a02c4a401c824e0c2e03b">ClampPlant22</a>, <a class="el" href="class_discrete_plant110.html#ab83dd062d2a70c76f37a35db6d59eb2e">DiscretePlant110</a>, <a class="el" href="class_quadratic_euler_plant34.html#ae306d000c1bfb727a2c88e63553fb789">QuadraticEulerPlant34</a>, <a class="el" href="classtmau_1_1as06811_1_1_clamp_plant22.html#af32c2b97dd5a02c4a401c824e0c2e03b">tmau::as06811::ClampPlant22</a>, <a class="el" href="classtmau_1_1as06811_1_1_discrete_plant110.html#ab83dd062d2a70c76f37a35db6d59eb2e">tmau::as06811::DiscretePlant110</a> и <a class="el" href="classtmau_1_1as06811_1_1_quadratic_euler_plant34.html#ae306d000c1bfb727a2c88e63553fb789">tmau::as06811::QuadraticEulerPlant34</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>src/<a class="el" href="_i_plant_8hpp_source.html">IPlant.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacetmau.html">tmau</a></li><li class="navelem"><a href="namespacetmau_1_1as06811.html">as06811</a></li><li class="navelem"><a href="classtmau_1_1as06811_1_1_i_plant.html">IPlant</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
