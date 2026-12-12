@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_p_i_d_co
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ad3907688c93fe33e4a13a20f4cb258ea" id="r_ad3907688c93fe33e4a13a20f4cb258ea"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad3907688c93fe33e4a13a20f4cb258ea">PIDController</a> (double kp, double ki, double kd, double dt, double minOutput=-100.0, double maxOutput=100.0, double minIntegral=-100.0, double maxIntegral=100.0)</td></tr>
+<tr class="memitem:ae7474cfffa0ba88704526e6387457b62" id="r_ae7474cfffa0ba88704526e6387457b62"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae7474cfffa0ba88704526e6387457b62">PIDController</a> (double kp, double ki, double kd, double dt, double minOutput=-100.0, double maxOutput=100.0)</td></tr>
 <tr class="memitem:abd481676eb68c38443af051aa2864451" id="r_abd481676eb68c38443af051aa2864451"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#abd481676eb68c38443af051aa2864451">update</a> (double error)</td></tr>
 <tr class="memitem:ab6adfbffa30414f0a83b95ba999a2fea" id="r_ab6adfbffa30414f0a83b95ba999a2fea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab6adfbffa30414f0a83b95ba999a2fea">reset</a> ()</td></tr>
 </table><table class="memberdecls">
@@ -128,18 +128,21 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a358c698bce43feeb2ec75026fe56fe38" id="r_a358c698bce43feeb2ec75026fe56fe38"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a358c698bce43feeb2ec75026fe56fe38">dt_</a></td></tr>
 <tr class="memitem:a15301f2d53f19b5549b4aba075a4f850" id="r_a15301f2d53f19b5549b4aba075a4f850"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a15301f2d53f19b5549b4aba075a4f850">minOutput_</a></td></tr>
 <tr class="memitem:abe1aef5d92419b2c64dfd5b624284d20" id="r_abe1aef5d92419b2c64dfd5b624284d20"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#abe1aef5d92419b2c64dfd5b624284d20">maxOutput_</a></td></tr>
-<tr class="memitem:a02d974bc24e51c44a88f8c8a6d57dd84" id="r_a02d974bc24e51c44a88f8c8a6d57dd84"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a02d974bc24e51c44a88f8c8a6d57dd84">minIntegral_</a></td></tr>
-<tr class="memitem:a1165a59dae8a8818345de64be1b9ba1a" id="r_a1165a59dae8a8818345de64be1b9ba1a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1165a59dae8a8818345de64be1b9ba1a">maxIntegral_</a></td></tr>
-<tr class="memitem:a07f426a715aec6402a01c4f979af028d" id="r_a07f426a715aec6402a01c4f979af028d"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a07f426a715aec6402a01c4f979af028d">integral_</a> =0.0</td></tr>
-<tr class="memitem:a4e87fdf1542923c06c186e12cd63bfd0" id="r_a4e87fdf1542923c06c186e12cd63bfd0"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4e87fdf1542923c06c186e12cd63bfd0">previousError_</a> =0.0</td></tr>
-<tr class="memitem:a46e9e4dd06146d0b10a72c5c44e3ae58" id="r_a46e9e4dd06146d0b10a72c5c44e3ae58"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a46e9e4dd06146d0b10a72c5c44e3ae58">first_</a> =true</td></tr>
+<tr class="memitem:a02d974bc24e51c44a88f8c8a6d57dd84" id="r_a02d974bc24e51c44a88f8c8a6d57dd84"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a02d974bc24e51c44a88f8c8a6d57dd84">minIntegral_</a> = -100.0</td></tr>
+<tr class="memitem:a1165a59dae8a8818345de64be1b9ba1a" id="r_a1165a59dae8a8818345de64be1b9ba1a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1165a59dae8a8818345de64be1b9ba1a">maxIntegral_</a> = 100.0</td></tr>
+<tr class="memitem:a07f426a715aec6402a01c4f979af028d" id="r_a07f426a715aec6402a01c4f979af028d"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a07f426a715aec6402a01c4f979af028d">integral_</a> = 0.0</td></tr>
+<tr class="memitem:a4e87fdf1542923c06c186e12cd63bfd0" id="r_a4e87fdf1542923c06c186e12cd63bfd0"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4e87fdf1542923c06c186e12cd63bfd0">previousError_</a> = 0.0</td></tr>
+<tr class="memitem:a46e9e4dd06146d0b10a72c5c44e3ae58" id="r_a46e9e4dd06146d0b10a72c5c44e3ae58"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a46e9e4dd06146d0b10a72c5c44e3ae58">first_</a> = true</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="ad3907688c93fe33e4a13a20f4cb258ea" name="ad3907688c93fe33e4a13a20f4cb258ea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad3907688c93fe33e4a13a20f4cb258ea">&#9670;&#160;</a></span>PIDController()</h2>
+<a id="ae7474cfffa0ba88704526e6387457b62" name="ae7474cfffa0ba88704526e6387457b62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7474cfffa0ba88704526e6387457b62">&#9670;&#160;</a></span>PIDController()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">PIDController::PIDController </td>
@@ -169,19 +172,14 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>maxOutput</em></span><span class="paramdefsep"> = </span><span class="paramdefval">100.0</span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>minIntegral</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-100.0</span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>maxIntegral</em></span><span class="paramdefsep"> = </span><span class="paramdefval">100.0</span>&#160;)</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>maxOutput</em></span><span class="paramdefsep"> = </span><span class="paramdefval">100.0</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -254,7 +252,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool PIDController::first_ =true</td>
+          <td class="memname">bool PIDController::first_ = true</td>
         </tr>
       </table>
   </td>
@@ -276,7 +274,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double PIDController::integral_ =0.0</td>
+          <td class="memname">double PIDController::integral_ = 0.0</td>
         </tr>
       </table>
   </td>
@@ -364,7 +362,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double PIDController::maxIntegral_</td>
+          <td class="memname">double PIDController::maxIntegral_ = 100.0</td>
         </tr>
       </table>
   </td>
@@ -408,7 +406,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double PIDController::minIntegral_</td>
+          <td class="memname">double PIDController::minIntegral_ = -100.0</td>
         </tr>
       </table>
   </td>
@@ -452,7 +450,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">double PIDController::previousError_ =0.0</td>
+          <td class="memname">double PIDController::previousError_ = 0.0</td>
         </tr>
       </table>
   </td>

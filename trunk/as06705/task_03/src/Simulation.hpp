@@ -17,7 +17,11 @@ struct SimulationConfig {
 
 struct Sample {
     std::size_t k{};
-    double time{}, setpoint{}, output{}, error{}, control{};
+    double time{};
+    double setpoint{};
+    double output{};
+    double error{};
+    double control{};
 };
 
 class Simulation {

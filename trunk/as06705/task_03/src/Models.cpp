@@ -4,11 +4,17 @@
 ThirdOrderLinear::ThirdOrderLinear(double a1, double a2, double a3, double b)
     : a1_(a1), a2_(a2), a3_(a3), b_(b) { reset(); }
 
-void ThirdOrderLinear::reset() { y0_=y1_=y2_=0.0; }
+void ThirdOrderLinear::reset() {
+    y0_ = 0.0;
+    y1_ = 0.0;
+    y2_ = 0.0;
+}
 
 double ThirdOrderLinear::step(double control, double disturbance) {
     const double next = a1_*y0_ + a2_*y1_ + a3_*y2_ + b_*(control+disturbance);
-    y2_=y1_; y1_=y0_; y0_=next;
+    y2_ = y1_;
+    y1_ = y0_;
+    y0_ = next;
     return y0_;
 }
 

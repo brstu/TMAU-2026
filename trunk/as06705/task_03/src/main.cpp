@@ -16,6 +16,16 @@
 #include <vector>
 
 namespace {
+class CsvFileError final : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+class SimulationResultError final : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
 std::string readLine(const std::string& prompt) {
     std::cout << prompt;
     std::string line;
@@ -32,8 +42,7 @@ double readDouble(const std::string& prompt, double def,
 
         std::istringstream input(line);
         double value{};
-        char extra{};
-        if (!(input >> value) || (input >> extra) ||
+        if (char extra{}; !(input >> value) || (input >> extra) ||
             !std::isfinite(value) || value < minValue || value > maxValue) {
             std::cout << "Ошибка: введите число в диапазоне от "
                       << minValue << " до " << maxValue << ".\n";
@@ -51,8 +60,7 @@ int readInt(const std::string& prompt, int def, int minValue, int maxValue) {
 
         std::istringstream input(line);
         int value{};
-        char extra{};
-        if (!(input >> value) || (input >> extra) ||
+        if (char extra{}; !(input >> value) || (input >> extra) ||
             value < minValue || value > maxValue) {
             std::cout << "Ошибка: введите целое число от "
                       << minValue << " до " << maxValue << ".\n";
@@ -64,14 +72,14 @@ int readInt(const std::string& prompt, int def, int minValue, int maxValue) {
 
 void saveCsv(const std::vector<Sample>& data, const std::string& path) {
     std::ofstream f(path);
-    if (!f) throw std::runtime_error("Не удалось создать CSV-файл: " + path);
+    if (!f) throw CsvFileError("Не удалось создать CSV-файл: " + path);
 
     f << "k,time,setpoint,output,error,control\n" << std::setprecision(12);
     for (const auto& s : data)
         f << s.k << ',' << s.time << ',' << s.setpoint << ','
           << s.output << ',' << s.error << ',' << s.control << '\n';
 
-    if (!f) throw std::runtime_error("Ошибка записи CSV-файла.");
+    if (!f) throw CsvFileError("Ошибка записи CSV-файла.");
 }
 }
 
@@ -119,7 +127,7 @@ int main() {
         Simulation sim(*plant, pid);
         const auto data = sim.run(cfg);
 
-        if (data.empty()) throw std::runtime_error("Симуляция не вернула результатов.");
+        if (data.empty()) throw SimulationResultError("Симуляция не вернула результатов.");
 
         std::cout << "\nОбъект: " << plant->name() << "\n";
         std::cout << std::setw(6) << "k" << std::setw(12) << "time"

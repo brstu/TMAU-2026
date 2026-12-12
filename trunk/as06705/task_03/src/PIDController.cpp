@@ -3,12 +3,10 @@
 #include <stdexcept>
 
 PIDController::PIDController(double kp, double ki, double kd, double dt,
-                             double minOutput, double maxOutput,
-                             double minIntegral, double maxIntegral)
+                             double minOutput, double maxOutput)
     : kp_(kp), ki_(ki), kd_(kd), dt_(dt),
-      minOutput_(minOutput), maxOutput_(maxOutput),
-      minIntegral_(minIntegral), maxIntegral_(maxIntegral) {
-    if (dt_ <= 0.0 || minOutput_ > maxOutput_ || minIntegral_ > maxIntegral_)
+      minOutput_(minOutput), maxOutput_(maxOutput) {
+    if (dt_ <= 0.0 || minOutput_ > maxOutput_)
         throw std::invalid_argument("Invalid PID limits or time step");
 }
 
@@ -20,8 +18,10 @@ double PIDController::update(double error) {
     const double output = std::clamp(raw, minOutput_, maxOutput_);
 
     const bool pushingHigh = raw > maxOutput_ && error > 0.0;
-    const bool pushingLow  = raw < minOutput_ && error < 0.0;
-    if (!pushingHigh && !pushingLow) integral_ = candidateIntegral;
+    if (const bool pushingLow = raw < minOutput_ && error < 0.0;
+        !pushingHigh && !pushingLow) {
+        integral_ = candidateIntegral;
+    }
 
     previousError_=error;
     first_=false;

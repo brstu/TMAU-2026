@@ -185,7 +185,7 @@ start "" "%CD%\doc\html\index.html"
 
 echo.
 echo ==========================================
-echo SUCCESS: All operations completed!
+echo BUILD AND DOCUMENTATION: SUCCESS
 echo ==========================================
 echo.
 echo Build directory: build\
@@ -198,13 +198,21 @@ echo [5/5] Launching program
 echo ==========================================
 echo.
 
-if not exist "build\Release\task_03.exe" (
-    echo ERROR: Program executable not found.
+set "PROGRAM_EXE=%CD%\build\task_03.exe"
+
+if not exist "!PROGRAM_EXE!" (
+    echo ERROR: Program executable was not created at:
+    echo !PROGRAM_EXE!
+    echo Check the CMake build output above.
     pause
     exit /b 1
 )
 
-start "" /wait "build\Release\task_03.exe"
+echo [OK] Program: !PROGRAM_EXE!
+"!PROGRAM_EXE!"
+if errorlevel 1 (
+    echo WARNING: The program returned a non-zero exit code.
+)
 
 echo.
 echo Program execution finished.

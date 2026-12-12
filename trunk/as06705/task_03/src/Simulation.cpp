@@ -25,14 +25,17 @@ std::vector<Sample> Simulation::run(const SimulationConfig& cfg) {
         result.push_back({k, static_cast<double>(k)*cfg.dt,
                           cfg.setpoint, y, nextError, u});
 
-        if (cfg.stopOnTolerance) {
-            if (std::isfinite(nextError) && std::abs(nextError)<=cfg.tolerance)
-                ++stable;
-            else
-                stable=0;
-            if (stable>=cfg.stableSamples) break;
+        if (cfg.stopOnTolerance && std::isfinite(nextError) &&
+            std::abs(nextError) <= cfg.tolerance) {
+            ++stable;
+        } else {
+            stable = 0;
         }
-        if (!std::isfinite(y)) break;
+
+        if (!std::isfinite(y) ||
+            (cfg.stopOnTolerance && stable >= cfg.stableSamples)) {
+            break;
+        }
     }
     return result;
 }

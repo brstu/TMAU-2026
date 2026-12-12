@@ -1,6 +1,6 @@
 var class_p_i_d_controller =
 [
-    [ "PIDController", "class_p_i_d_controller.html#ad3907688c93fe33e4a13a20f4cb258ea", null ],
+    [ "PIDController", "class_p_i_d_controller.html#ae7474cfffa0ba88704526e6387457b62", null ],
     [ "reset", "class_p_i_d_controller.html#ab6adfbffa30414f0a83b95ba999a2fea", null ],
     [ "update", "class_p_i_d_controller.html#abd481676eb68c38443af051aa2864451", null ],
     [ "dt_", "class_p_i_d_controller.html#a358c698bce43feeb2ec75026fe56fe38", null ],
