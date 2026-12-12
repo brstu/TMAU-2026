@@ -8,6 +8,7 @@
  */
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
@@ -45,14 +46,29 @@ struct Preset {
     double w2;            ///< вторая уставка.
 };
 
-const Preset kPresets[] = {
+/**
+ * @brief Ошибка записи файлов с результатами расчёта.
+ */
+class OutputFileError : public std::runtime_error {
+public:
+    /**
+     * @param message описание ошибки.
+     */
+    explicit OutputFileError(const std::string& message)
+        : std::runtime_error(message) {}
+};
+
+const std::array<Preset, 3> kPresets = {{
     {"model14", PlantType::Linear14, {0.98, 0.0, 0.0, 0.1},
      1.0, -100.0, 100.0, 1.0, 10.0, 0.0, 100, 1.0, 2.0},
     {"model26", PlantType::NonLinear26, {0.0, 0.02, 0.1, 0.2},
      1.0, 0.0, 5.0, 0.5, 0.5, 0.0, 80, 1.0, 2.0},
     {"model38", PlantType::DiffEq38, {0.0, 1.0, 0.05, 1.0},
      0.1, -20.0, 20.0, 3.0, 2.0, 0.1, 200, 2.0, 5.0},
-};
+}};
+
+/// Допуски по ошибке для режима Б.
+const std::array<double, 4> kEpsList = {0.5, 0.2, 0.1, 0.05};
 
 const Preset& presetFor(PlantType type) {
     for (const Preset& preset : kPresets) {
@@ -165,7 +181,7 @@ std::string makeName(const std::string& prefix, double w) {
 
 void writeCsvOrThrow(const std::vector<Record>& rows, const std::filesystem::path& path) {
     if (!saveCsv(rows, path.string())) {
-        throw std::runtime_error("cannot write " + path.string());
+        throw OutputFileError("cannot write " + path.string());
     }
 }
 
@@ -198,6 +214,51 @@ SimResult runModeB(const Preset& preset, const PlantParams& params,
     return simulation.runUntilSteady(eps, maxSteps);
 }
 
+/**
+ * @brief Прогоняет режим Б для одной пары «уставка, допуск» и пишет сводку.
+ * @param preset пресет объекта.
+ * @param params коэффициенты объекта.
+ * @param w уставка.
+ * @param eps допуск по ошибке.
+ * @param maxSteps ограничение по числу тактов.
+ * @param summary поток сводной таблицы.
+ * @param dir каталог для CSV-файлов.
+ */
+void writeModeBCase(const Preset& preset, const PlantParams& params, double w,
+                    double eps, int maxSteps, std::ostream& summary,
+                    const std::filesystem::path& dir) {
+    const SimResult result = runModeB(preset, params, w, eps, maxSteps);
+    std::ostringstream caseName;
+    caseName << "modeb_" << preset.key << "_w" << static_cast<int>(w)
+             << "_eps" << static_cast<int>(eps * 100.0);
+    writeSummaryRow(summary, caseName.str(), preset.key, w, "B",
+                    result.rows, result.steady);
+
+    if (std::fabs(eps - 0.1) < 1e-12) {
+        std::ostringstream fileName;
+        fileName << "modeb_" << preset.key << "_w" << static_cast<int>(w)
+                 << "_eps10.csv";
+        writeCsvOrThrow(result.rows, dir / fileName.str());
+    }
+}
+
+/**
+ * @brief Прогоняет все допуски режима Б для одной уставки.
+ * @param preset пресет объекта.
+ * @param params коэффициенты объекта.
+ * @param w уставка.
+ * @param maxSteps ограничение по числу тактов.
+ * @param summary поток сводной таблицы.
+ * @param dir каталог для CSV-файлов.
+ */
+void writeModeBCases(const Preset& preset, const PlantParams& params, double w,
+                     int maxSteps, std::ostream& summary,
+                     const std::filesystem::path& dir) {
+    for (const double eps : kEpsList) {
+        writeModeBCase(preset, params, w, eps, maxSteps, summary, dir);
+    }
+}
+
 std::vector<Record> runFixedGains(const Preset& preset, const PlantParams& params,
                                   double w, int n, double kp, double ki, double kd) {
     PID pid(kp, ki, kd, preset.dt, preset.uMin, preset.uMax);
@@ -211,7 +272,7 @@ void runExamples(const std::string& directory) {
 
     std::ofstream summary(dir / "summary.csv");
     if (!summary) {
-        throw std::runtime_error("cannot create summary.csv");
+        throw OutputFileError("cannot create summary.csv");
     }
     writeSummaryHeader(summary);
 
@@ -274,26 +335,11 @@ void runExamples(const std::string& directory) {
     writeSummaryRow(summary, "tuning14_pid", model14.key, 1.0, "A", tuning14Pid, false);
 
     // Режим Б: допуски и защита по числу шагов для разных уставок.
-    const double epsList[] = {0.5, 0.2, 0.1, 0.05};
     for (const Preset& preset : kPresets) {
         const PlantParams params = defaultParams(preset.type);
         const int maxSteps = (preset.type == PlantType::NonLinear26) ? 300 : 500;
         for (const double w : {preset.w1, preset.w2}) {
-            for (const double eps : epsList) {
-                const SimResult result = runModeB(preset, params, w, eps, maxSteps);
-                std::ostringstream caseName;
-                caseName << "modeb_" << preset.key << "_w" << static_cast<int>(w)
-                         << "_eps" << static_cast<int>(eps * 100.0);
-                writeSummaryRow(summary, caseName.str(), preset.key, w, "B",
-                                result.rows, result.steady);
-
-                if (std::fabs(eps - 0.1) < 1e-12) {
-                    std::ostringstream fileName;
-                    fileName << "modeb_" << preset.key << "_w" << static_cast<int>(w)
-                             << "_eps10.csv";
-                    writeCsvOrThrow(result.rows, dir / fileName.str());
-                }
-            }
+            writeModeBCases(preset, params, w, maxSteps, summary, dir);
         }
     }
 
