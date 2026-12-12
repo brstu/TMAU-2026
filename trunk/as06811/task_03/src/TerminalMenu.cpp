@@ -86,8 +86,7 @@ Numeric readNumberWithDefault(std::istream& in, std::ostream& out, std::string_v
             return fallback;
         }
 
-        Numeric parsed{};
-        if (tryParseNumeric(normalizeNumericToken(trimmed), parsed)) {
+        if (Numeric parsed{}; tryParseNumeric(normalizeNumericToken(trimmed), parsed)) {
             return parsed;
         }
         out << "Некорректный ввод \"" << trimmed << "\". Введите число или нажмите Enter.\n";
@@ -109,8 +108,7 @@ int readChoiceInRange(std::istream& in, std::ostream& out, std::string_view prom
             continue;
         }
 
-        int choice = 0;
-        if (tryParseNumeric(trimmed, choice) && choice >= low && choice <= high) {
+        if (int choice = 0; tryParseNumeric(trimmed, choice) && choice >= low && choice <= high) {
             return choice;
         }
         out << "Введите целое число от " << low << " до " << high << ".\n";
@@ -242,8 +240,7 @@ int executeInteractiveSession(std::istream& in, std::ostream& out, const CliOpti
     out << "\nНастройка ПИД-регулятора (шаг dt = " << dt << "):\n"
         << "  1 - Ввод коэффициентов Kp, Ki, Kd\n"
         << "  2 - Ввод постоянных времени K, T, Td\n";
-    const int pidMode = readChoiceInRange(in, out, "Способ настройки (1-2): ", 1, 2);
-    if (pidMode == 1) {
+    if (const int pidMode = readChoiceInRange(in, out, "Способ настройки (1-2): ", 1, 2); pidMode == 1) {
         pidCfg.kp = readNumberWithDefault(in, out, "Kp", pidCfg.kp);
         pidCfg.ki = readNumberWithDefault(in, out, "Ki", pidCfg.ki);
         pidCfg.kd = readNumberWithDefault(in, out, "Kd", pidCfg.kd);
@@ -262,8 +259,14 @@ int executeInteractiveSession(std::istream& in, std::ostream& out, const CliOpti
     out << "\nПараметры моделирования:\n";
     LoopSettings loopCfg;
     loopCfg.targetLevel = readNumberWithDefault(in, out, "уставку w", 50.0);
-    const int stopChoice = readChoiceInRange(in, out, "Режим останова (1 - Режим А: N тактов, 2 - Режим Б: |e| <= eps): ", 1, 2);
-    if (stopChoice == 1) {
+    if (const int stopChoice = readChoiceInRange(
+            in,
+            out,
+            "Режим останова (1 - Режим А: N тактов, 2 - Режим Б: |e| <= eps): ",
+            1,
+            2
+        );
+        stopChoice == 1) {
         loopCfg.criterion = StopCriterion::ByCount;
         loopCfg.totalSteps = readNumberWithDefault(in, out, "количество шагов N", 45);
     } else {
@@ -285,20 +288,25 @@ int executeInteractiveSession(std::istream& in, std::ostream& out, const CliOpti
 
 CliOptions TerminalMenu::parseArgs(const std::vector<std::string>& args) {
     CliOptions opts;
-    for (std::size_t i = 0; i < args.size(); ++i) {
-        const std::string& token = args[i];
+    bool expectCsvPath = false;
+    for (const std::string& token : args) {
+        if (expectCsvPath) {
+            opts.exportCsvPath = token;
+            expectCsvPath = false;
+            continue;
+        }
         if (token == "--batch") {
             opts.headlessBatch = true;
             continue;
         }
         if (token == "--export-csv") {
-            if (i + 1U >= args.size()) {
-                throw std::invalid_argument("После флага --export-csv необходимо указать путь к файлу.");
-            }
-            opts.exportCsvPath = args[++i];
+            expectCsvPath = true;
             continue;
         }
         throw std::invalid_argument("Неизвестный параметр запуска: " + token);
+    }
+    if (expectCsvPath) {
+        throw std::invalid_argument("После флага --export-csv необходимо указать путь к файлу.");
     }
     return opts;
 }
