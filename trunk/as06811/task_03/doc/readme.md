@@ -79,7 +79,7 @@ $$q_0 = K_p + K_i\,\Delta t + \frac{K_d}{\Delta t}, \qquad q_1 = -\left(K_p + 2\
 Проект `trunk/as06811/task_03` построен на разделении доменной логики, контура симуляции и консольного контроллера под единой корневой сборкой `CMakeLists.txt`:
 
 - `src/IPlant.hpp` — абстрактный интерфейс объекта управления (`advance`, `restart`, `title`, `slug`, `describeFormula`).
-- `src/Variant10Plants.hpp`, `src/Variant10Plants.cpp` — реализации `QuadraticEulerPlant34`, `DiscretePlant110` и `ClampPlant22`.
+- `src/ProcessModels.hpp`, `src/ProcessModels.cpp` — реализации `QuadraticEulerPlant34`, `DiscretePlant110` и `ClampPlant22`.
 - `src/DiscretePid.hpp`, `src/DiscretePid.cpp` — класс `DiscretePid` с пересчётом из $(K, T, T_d)$ через `fromTimeParams` и кольцевым буфером ошибок.
 - `src/ControlLoopEngine.hpp`, `src/ControlLoopEngine.cpp` — статический движок `ControlLoopEngine`, реализующий Режим А (`StopCriterion::ByCount`), Режим Б (`StopCriterion::ByAccuracy`), каскадное расписание `executeSchedule`, контроль устойчивости `LoopDivergenceError` и экспорт CSV.
 - `src/TerminalMenu.hpp`, `src/TerminalMenu.cpp`, `src/app_entry.cpp` — интерактивное меню и пакетный запуск (`--batch`, `--export-csv`).
@@ -121,12 +121,11 @@ $$q_0 = K_p + K_i\,\Delta t + \frac{K_d}{\Delta t}, \qquad q_1 = -\left(K_p + 2\
 
 ## 5. Сборка, тестирование и генерация графиков
 
-Сборка под Windows выполняется автоматически скриптом `run_project.bat` (копирует проект во временный каталог без кириллицы, собирает через CMake + FetchContent Google Test, запускает `ctest` и Doxygen, а также сохраняет CSV пакетного прогона в `out\batch_3_4.csv`):
+Сборка под Windows выполняется автоматически скриптом `run_project.bat` (копирует проект во временный каталог без кириллицы, собирает через CMake + FetchContent Google Test, запускает `ctest`, генерирует графики в `doc\img\` и документацию Doxygen в `doc\html\`), а интерактивный запуск с выводом графика доступен через `src\Build.bat`:
 
 ```bat
 run_project.bat
-py src\build_report_charts.py
-out\pid_v10_app.exe
+src\Build.bat
 ```
 
 Для построения графиков по произвольному CSV используется скрипт `src/plot_trace.py`:

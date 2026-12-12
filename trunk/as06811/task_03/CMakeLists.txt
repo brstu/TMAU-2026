@@ -7,7 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Единая библиотека ядра управления (объекты 1.10, 2.2, 3.4, ПИД и движок контура)
 add_library(pid_v10_lib STATIC
-    src/Variant10Plants.cpp
+    src/ProcessModels.cpp
     src/DiscretePid.cpp
     src/ControlLoopEngine.cpp
     src/TerminalMenu.cpp
@@ -45,3 +45,4 @@ if(BUILD_TESTING)
     include(GoogleTest)
     gtest_discover_tests(pid_v10_tests)
 endif()
+    

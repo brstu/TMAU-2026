@@ -1,6 +1,6 @@
 /**
  * @file suite_loop.cpp
- * @brief Интеграционные и параметризованные тесты замкнутой САУ и консольного меню.
+ * @brief Интеграционные и параметризованные тесты замкнутой САУ и консольного меню (вариант 10).
  */
 
 #include <gtest/gtest.h>
@@ -12,7 +12,7 @@
 #include "ControlLoopEngine.hpp"
 #include "DiscretePid.hpp"
 #include "TerminalMenu.hpp"
-#include "Variant10Plants.hpp"
+#include "ProcessModels.hpp"
 
 using namespace tmau::as06811;
 
@@ -60,7 +60,7 @@ TEST_P(LoopConvergenceParamTest, SettlesInsideToleranceBand) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    Variant10PlantsModeB,
+    ProcessModelsModeB,
     LoopConvergenceParamTest,
     ::testing::Values(
         ModeBCase{1, 13.0, 12.0, 0.9, 0.1, 50.0, 100},
@@ -88,7 +88,7 @@ TEST(ControlLoopEngineSuite, ExecutesMultiStepCascadeAndExportsCsv) {
     std::ostringstream csvOut;
     ControlLoopEngine::exportCsvFile(csvOut, trace, plant.slug());
     const std::string csvText = csvOut.str();
-    EXPECT_NE(csvText.find("# plant=Plant_3_4"), std::string::npos);
+    EXPECT_NE(csvText.find("# plant=Model_3_4"), std::string::npos);
     EXPECT_NE(csvText.find("step,time,setpoint,output,error,control,saturated"), std::string::npos);
 }
 
@@ -116,7 +116,8 @@ TEST(TerminalMenuSuite, RunsBatchAndInteractiveSessions) {
     EXPECT_TRUE(err.str().empty());
     EXPECT_NE(out.str().find("Пакетный расчёт"), std::string::npos);
 
-    std::istringstream interactiveIn("2\n1\n1\n\n\n1\n50\n15\n");
+    // Модель 1.10 (a1=0.6, b1=1.0, b2=0.5), ПИД по Kp/Ki/Kd (Enter -> опт.), u_min/u_max (Enter), w=50, Режим А, 15 тактов
+    std::istringstream interactiveIn("2\n0.6\n1.0\n0.5\n1\n\n\n\n\n\n50\n1\n15\n");
     std::ostringstream interactiveOut;
     std::ostringstream interactiveErr;
     EXPECT_EQ(TerminalMenu::runSession(interactiveIn, interactiveOut, interactiveErr, CliOptions{}), 0);

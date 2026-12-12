@@ -14,7 +14,7 @@ if errorlevel 1 (
 )
 
 echo ==================================================
-echo  [1/3] Синхронизация исходников и сборка (Variant 10)
+echo  [1/3] Синхронизация исходников и сборка
 echo ==================================================
 if not exist "%STAGING_DIR%" mkdir "%STAGING_DIR%"
 robocopy "%PROJECT_ROOT%\src" "%STAGING_DIR%\src" /MIR /NFL /NDL /NJH /NJS >nul
@@ -51,8 +51,27 @@ for %%F in (pid_v10_app.exe pid_v10_tests.exe) do (
 )
 
 echo ==================================================
-echo  [3/3] Генерация Doxygen и пакетный расчёт CSV
+echo  [3/3] Генерация графиков (doc\img) и Doxygen
 echo ==================================================
+set "PY_CMD="
+where py >nul 2>&1
+if not errorlevel 1 (
+    py -c "import matplotlib" >nul 2>&1
+    if not errorlevel 1 set "PY_CMD=py"
+)
+if not defined PY_CMD (
+    where python >nul 2>&1
+    if not errorlevel 1 (
+        python -c "import matplotlib" >nul 2>&1
+        if not errorlevel 1 set "PY_CMD=python"
+    )
+)
+if defined PY_CMD (
+    %PY_CMD% "%PROJECT_ROOT%\src\build_report_charts.py"
+) else (
+    echo [INFO] Python matplotlib не найден — графики doc\img не обновлены.
+)
+
 where doxygen >nul 2>&1
 if not errorlevel 1 (
     pushd "%PROJECT_ROOT%"
@@ -62,10 +81,6 @@ if not errorlevel 1 (
     echo [INFO] Doxygen не найден — шаг генерации HTML-документации пропущен.
 )
 
-if exist "%BIN_OUT%\pid_v10_app.exe" (
-    "%BIN_OUT%\pid_v10_app.exe" --batch --export-csv "%BIN_OUT%\batch_3_4.csv"
-)
-
 echo.
-echo Готово. Исполняемые файлы сохранены в папку out\.
+echo Готово. Графики сохранены в doc\img\. Для интерактивного запуска выполните src\Build.bat.
 pause

@@ -8,7 +8,7 @@ add_library(as06811_pid_core STATIC
     ControlLoopEngine.cpp
     DiscretePid.cpp
     TerminalMenu.cpp
-    Variant10Plants.cpp
+    ProcessModels.cpp
 )
 
 target_include_directories(as06811_pid_core

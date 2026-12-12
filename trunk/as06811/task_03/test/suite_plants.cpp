@@ -9,7 +9,7 @@
 #include <stdexcept>
 #include <vector>
 
-#include "Variant10Plants.hpp"
+#include "ProcessModels.hpp"
 
 using tmau::as06811::ClampPlant22;
 using tmau::as06811::DiscretePlant110;
@@ -48,7 +48,7 @@ INSTANTIATE_TEST_SUITE_P(
     )
 );
 
-TEST(Variant10PlantsSuite, ClampPlantSaturatesInputChannel) {
+TEST(ProcessModelsSuite, ClampPlantSaturatesInputChannel) {
     ClampPlant22 plant(0.5, 2.0, -30.0, 30.0);
 
     EXPECT_DOUBLE_EQ(plant.advance(100.0), 60.0);
@@ -56,12 +56,12 @@ TEST(Variant10PlantsSuite, ClampPlantSaturatesInputChannel) {
 
     plant.restart();
     EXPECT_DOUBLE_EQ(plant.advance(5.0), 10.0);
-    EXPECT_EQ(plant.slug(), "Plant_2_2");
+    EXPECT_EQ(plant.slug(), "Model_2_2");
     EXPECT_FALSE(plant.title().empty());
     EXPECT_FALSE(plant.describeFormula().empty());
 }
 
-TEST(Variant10PlantsSuite, QuadraticEulerIntegratesNonlinearCooling) {
+TEST(ProcessModelsSuite, QuadraticEulerIntegratesNonlinearCooling) {
     QuadraticEulerPlant34 plant(0.002, 0.2, 0.1);
     const double y1 = plant.advance(20.0);
     const double expectedY1 = 0.0 + 0.1 * (-0.002 * 0.0 + 0.2 * 20.0);
@@ -73,10 +73,10 @@ TEST(Variant10PlantsSuite, QuadraticEulerIntegratesNonlinearCooling) {
 
     plant.restart();
     EXPECT_DOUBLE_EQ(plant.advance(0.0), 0.0);
-    EXPECT_EQ(plant.slug(), "Plant_3_4");
+    EXPECT_EQ(plant.slug(), "Model_3_4");
 }
 
-TEST(Variant10PlantsSuite, RejectsInvalidPlantConfiguration) {
+TEST(ProcessModelsSuite, RejectsInvalidPlantConfiguration) {
     EXPECT_THROW(QuadraticEulerPlant34(0.002, 0.2, 0.0), std::invalid_argument);
     EXPECT_THROW(QuadraticEulerPlant34(0.002, 0.2, -0.1), std::invalid_argument);
     EXPECT_THROW(ClampPlant22(0.5, 2.0, 40.0, -10.0), std::invalid_argument);
