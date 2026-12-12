@@ -94,7 +94,7 @@ LoopTrace ControlLoopEngine::execute(IPlant& plant, DiscretePid& pid, const Loop
     const int plannedCount = (settings.criterion == StopCriterion::ByCount)
         ? settings.totalSteps
         : settings.safetyLimit;
-    const std::vector flatSchedule(static_cast<std::size_t>(plannedCount), settings.targetLevel);
+    const std::vector<double> flatSchedule(static_cast<std::size_t>(plannedCount), settings.targetLevel);
     return executeSchedule(plant, pid, settings, flatSchedule);
 }
 
@@ -189,7 +189,7 @@ void ControlLoopEngine::renderConsoleReport(std::ostream& stream, const LoopTrac
            << std::setw(13) << "u(t)"
            << std::setw(10) << "Огр."
            << '\n'
-           << std::string(77, '=') << '\n'
+           << std::string(77, '-') << '\n'
            << std::fixed << std::setprecision(4);
 
     for (const auto& row : trace.samples) {

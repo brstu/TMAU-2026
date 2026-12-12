@@ -1,6 +1,6 @@
 /**
- * @file Variant10Plants.hpp
- * @brief Объекты управления для САУ с ПИД-регулятором.
+ * @file ProcessModels.hpp
+ * @brief Математические модели объектов управления варианта 10 (1.10, 2.2 и 3.4) для САУ с ПИД-регулятором.
  */
 
 #pragma once
@@ -26,7 +26,7 @@ public:
      * @param b1 Коэффициент прямого входа u(tau).
      * @param b2 Коэффициент задержанного входа u(tau - 2).
      */
-    explicit DiscretePlant110(double a1 = 0.6, double b1 = 1.0, double b2 = 0.5);
+    DiscretePlant110(double a1 = 0.6, double b1 = 1.0, double b2 = 0.5);
 
     double advance(double controlSignal) override;
     void restart() override;
@@ -57,7 +57,7 @@ public:
      * @param lowerBound Нижний порог насыщения входа.
      * @param upperBound Верхний порог насыщения входа.
      */
-    explicit ClampPlant22(double a = 0.5, double b = 2.0, double lowerBound = -30.0, double upperBound = 30.0);
+    ClampPlant22(double a = 0.5, double b = 2.0, double lowerBound = -30.0, double upperBound = 30.0);
 
     double advance(double controlSignal) override;
     void restart() override;
@@ -88,7 +88,7 @@ public:
      * @param b Коэффициент нагрева по каналу управления u(t).
      * @param dt Шаг численного интегрирования по времени (> 0).
      */
-    explicit QuadraticEulerPlant34(double a = 0.002, double b = 0.2, double dt = 0.1);
+    QuadraticEulerPlant34(double a = 0.002, double b = 0.2, double dt = 0.1);
 
     double advance(double controlSignal) override;
     void restart() override;

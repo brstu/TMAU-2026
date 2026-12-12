@@ -1,9 +1,9 @@
 /**
- * @file Variant10Plants.cpp
- * @brief Реализация математических моделей объекта управления.
+ * @file ProcessModels.cpp
+ * @brief Реализация математических моделей объекта управления (вариант 10).
  */
 
-#include "Variant10Plants.hpp"
+#include "ProcessModels.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -51,7 +51,7 @@ std::string DiscretePlant110::title() const {
 }
 
 std::string DiscretePlant110::slug() const {
-    return "Plant_1_10";
+    return "Model_1_10";
 }
 
 std::string DiscretePlant110::describeFormula() const {
@@ -91,7 +91,7 @@ std::string ClampPlant22::title() const {
 }
 
 std::string ClampPlant22::slug() const {
-    return "Plant_2_2";
+    return "Model_2_2";
 }
 
 std::string ClampPlant22::describeFormula() const {
@@ -129,7 +129,7 @@ std::string QuadraticEulerPlant34::title() const {
 }
 
 std::string QuadraticEulerPlant34::slug() const {
-    return "Plant_3_4";
+    return "Model_3_4";
 }
 
 std::string QuadraticEulerPlant34::describeFormula() const {
