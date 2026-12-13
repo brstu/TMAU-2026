@@ -1,4 +1,3 @@
-#include <array>
 /**
  * @file main.cpp
  * @brief Точка входа консольного приложения САУ с дискретным ПИД-регулятором (Вариант 20, as06819).
@@ -9,12 +8,14 @@
 #include "plant_models.hpp"
 
 #include <array>
+#include <cctype>
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
-#include <limits>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <string_view>
 
@@ -28,59 +29,76 @@
 namespace {
 
 constexpr int kTableColWidth = 14;
-constexpr double kDefaultUmin = -100.0;
-constexpr double kDefaultUmax = 100.0;
 
-void clearInputBuffer() {
-    std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+std::string trimWhitespace(const std::string& text) {
+    std::size_t start = 0;
+    while (start < text.size() && std::isspace(static_cast<unsigned char>(text[start])) != 0) {
+        ++start;
+    }
+    std::size_t end = text.size();
+    while (end > start && std::isspace(static_cast<unsigned char>(text[end - 1])) != 0) {
+        --end;
+    }
+    return text.substr(start, end - start);
 }
 
-double askDouble(const std::string& prompt) {
-    double val = 0.0;
+double askDoubleWithDefault(const std::string& prompt, double minVal, double maxVal, double defaultVal) {
     while (true) {
-        std::cout << prompt;
-        if (std::cin >> val && std::isfinite(val)) {
-            return val;
-        }
-        if (std::cin.eof()) {
+        std::cout << prompt << " [" << minVal << "; " << maxVal << "] (Enter = " << defaultVal << "): ";
+        std::string line;
+        if (!std::getline(std::cin, line)) {
             throw lab03::PlantDomainError("Поток ввода закрыт пользователем.");
         }
-        std::cout << "Ошибка: введите конечное вещественное число.\n";
-        clearInputBuffer();
+        const std::string clean = trimWhitespace(line);
+        if (clean.empty()) {
+            return defaultVal;
+        }
+        std::istringstream iss(clean);
+        double val = 0.0;
+        char extra = '\0';
+        if ((iss >> val) && !(iss >> extra) && std::isfinite(val) && val >= minVal && val <= maxVal) {
+            return val;
+        }
+        std::cout << "Ошибка: введите вещественное число в диапазоне [" << minVal << "; " << maxVal << "] или нажмите Enter.\n";
     }
 }
 
-int askIntInRange(const std::string& prompt, int minVal, int maxVal) {
-    int val = 0;
+int askIntWithDefault(const std::string& prompt, int minVal, int maxVal, int defaultVal) {
     while (true) {
-        std::cout << prompt;
-        if (std::cin >> val && val >= minVal && val <= maxVal) {
+        std::cout << prompt << " [" << minVal << "; " << maxVal << "] (Enter = " << defaultVal << "): ";
+        std::string line;
+        if (!std::getline(std::cin, line)) {
+            throw lab03::PlantDomainError("Поток ввода прерван пользователем.");
+        }
+        const std::string clean = trimWhitespace(line);
+        if (clean.empty()) {
+            return defaultVal;
+        }
+        std::istringstream iss(clean);
+        int val = 0;
+        char extra = '\0';
+        if ((iss >> val) && !(iss >> extra) && val >= minVal && val <= maxVal) {
             return val;
         }
-        if (std::cin.eof()) {
-            throw lab03::PlantDomainError("Поток ввода закрыт пользователем.");
-        }
-        std::cout << "Ошибка: введите целое число в диапазоне [" << minVal << "; " << maxVal << "].\n";
-        clearInputBuffer();
+        std::cout << "Ошибка: введите целое число в диапазоне [" << minVal << "; " << maxVal << "] или нажмите Enter.\n";
     }
 }
 
 std::unique_ptr<lab03::IControlledPlant> createSelectedPlant(int choice) {
     if (choice == 1) {
-        const double a1 = askDouble("Коэффициент a1 (например, 0.85): ");
-        const double b1 = askDouble("Коэффициент b1 (например, 0.12): ");
-        const double b2 = askDouble("Коэффициент b2 (например, 0.05): ");
+        const double a1 = askDoubleWithDefault("Коэффициент инерционности a1", -10.0, 10.0, 0.85);
+        const double b1 = askDoubleWithDefault("Коэффициент усиления b1", -100.0, 100.0, 0.12);
+        const double b2 = askDoubleWithDefault("Коэффициент запаздывания b2", -100.0, 100.0, 0.05);
         return std::make_unique<lab03::LinearDelayPlant110>(a1, b1, b2);
     }
     if (choice == 2) {
-        const double a = askDouble("Коэффициент a (например, 0.45): ");
-        const double b = askDouble("Коэффициент b (например, 12.0): ");
+        const double a = askDoubleWithDefault("Коэффициент нелинейности a", -100.0, 100.0, 0.45);
+        const double b = askDoubleWithDefault("Коэффициент усиления b", -1000.0, 1000.0, 12.0);
         return std::make_unique<lab03::NonlinearCosLogPlant24>(a, b);
     }
-    const double a1 = askDouble("Коэффициент a1 (например, 0.15): ");
-    const double a2 = askDouble("Коэффициент a2 (например, 0.002): ");
-    const double b = askDouble("Коэффициент b (например, 0.8): ");
+    const double a1 = askDoubleWithDefault("Коэффициент линейной теплоотдачи a1", 0.0, 50.0, 0.15);
+    const double a2 = askDoubleWithDefault("Коэффициент квадратичного затухания a2", 0.0, 10.0, 0.002);
+    const double b = askDoubleWithDefault("Коэффициент эффективности нагревателя b", 0.001, 100.0, 0.8);
     return std::make_unique<lab03::DifferentialQuadraticPlant38>(a1, a2, b);
 }
 
@@ -105,13 +123,31 @@ void printTrajectoryTable(const std::vector<lab03::LoopRecord>& records) {
     }
 }
 
+void launchPlotScript(const std::string& csvFile) {
+    const std::array<std::string, 3> candidates{
+        "plot.py",
+        "../plot.py",
+        "../../plot.py"
+    };
+    for (const auto& script : candidates) {
+        if (std::filesystem::exists(script)) {
+            const std::string cmd = "python \"" + script + "\" \"" + csvFile + "\"";
+            std::cout << "\nПостроение общего графика переходного процесса, ошибки и управления...\n";
+            const int code = std::system(cmd.c_str());
+            if (code != 0) {
+                std::cout << "Примечание: для просмотра графика выполните: python " << script << ' ' << csvFile << '\n';
+            }
+            return;
+        }
+    }
+}
+
 int runDemoSuite() {
     std::filesystem::create_directories("data");
 
-    // 1. Этапы настройки регулятора (П -> ПИ -> ПИД) на дифференциальном объекте 3.8 (уставка 60 C)
     lab03::DifferentialQuadraticPlant38 thermalPlant(0.15, 0.002, 0.8, 20.0);
 
-       struct TuningStage {
+    struct TuningStage {
         const char* file;
         lab03::PidGains gains;
     };
@@ -120,7 +156,6 @@ int runDemoSuite() {
         {"data/tune_pi.csv",  {1.2, 0.35, 0.0,  0.0, 100.0}},
         {"data/tune_pid.csv", {1.5, 0.45, 0.25, 0.0, 100.0}}
     }};
-
 
     for (const auto& stage : tuningStages) {
         lab03::IncrementalPid pid(stage.gains);
@@ -135,7 +170,6 @@ int runDemoSuite() {
         lab03::ClosedLoopSimulator::exportToCsv(stage.file, recs);
     }
 
-    // 2. Разные заданные температуры (45 C, 65 C, 85 C) на модели 3.8 с настроенным ПИД
     for (double targetTemp : {45.0, 65.0, 85.0}) {
         lab03::IncrementalPid pid({1.5, 0.45, 0.25, 0.0, 100.0});
         lab03::ClosedLoopSimulator sim(thermalPlant, pid);
@@ -150,7 +184,6 @@ int runDemoSuite() {
         lab03::ClosedLoopSimulator::exportToCsv(outName, recs);
     }
 
-    // 3. Сравнение линейной модели 1.10 и нелинейной модели 2.4 + Режим Б (допуск epsilon)
     lab03::LinearDelayPlant110 linearPlant(0.85, 0.12, 0.05, 15.0);
     {
         lab03::IncrementalPid pid({1.1, 0.3, 0.15, -100.0, 100.0});
@@ -203,57 +236,52 @@ int main(int argc, char* argv[]) {
 
     try {
         std::cout << "=== Система автоматического управления с ПИД-регулятором (Вариант 20, as06819) ===\n"
+                  << "Подсказка: введите своё значение или нажмите Enter для выбора рекомендуемого.\n\n"
                   << "Выберите объект управления (Plant):\n"
                   << "  1. Модель 1.10 — линейная дискретная система с запаздыванием\n"
                   << "  2. Модель 2.4  — нелинейная косинусно-логарифмическая модель\n"
                   << "  3. Модель 3.8  — дифференциальная модель теплового объекта (метод Эйлера)\n";
-        const int plantChoice = askIntInRange("Номер объекта (1-3): ", 1, 3);
+        const int plantChoice = askIntWithDefault("Номер объекта", 1, 3, 3);
         auto plant = createSelectedPlant(plantChoice);
 
         std::cout << "\nНастройка коэффициентов ПИД-регулятора:\n";
         lab03::PidGains gains;
-        gains.kp = askDouble("Коэффициент Kp: ");
-        gains.ki = askDouble("Коэффициент Ki: ");
-        gains.kd = askDouble("Коэффициент Kd: ");
-        gains.uMin = askDouble("Нижний предел управления u_min (например, -100): ");
-        gains.uMax = askDouble("Верхний предел управления u_max (например, 100): ");
-        lab03::IncrementalPid pid(gains);
-
-        std::cout << "\nВыберите режим работы симуляции:\n"
-                  << "  1. Режим А — фиксированное количество шагов n\n"
-                  << "  2. Режим Б — до достижения установившегося режима |e(tau)| <= epsilon\n";
-        const int modeChoice = askIntInRange("Режим симуляции (1-2): ", 1, 2);
-
-        lab03::SimulationConfig config;
-        config.mode = (modeChoice == 1) ? lab03::SimulationMode::FixedSteps
-                                        : lab03::SimulationMode::SteadyTolerance;
-        config.setpoint = askDouble("Заданное значение температуры w: ");
-        config.initialOutput = askDouble("Начальное значение температуры y0: ");
-        config.timeStep = askDouble("Шаг квантования времени delta_t (> 0): ");
-
-        if (config.mode == lab03::SimulationMode::FixedSteps) {
-            config.maxSteps = askIntInRange("Количество временных шагов n (1-100000): ", 1, 100000);
-        } else {
-            config.tolerance = askDouble("Допустимая абсолютная ошибка epsilon (> 0): ");
-            config.maxSteps = askIntInRange("Максимальный лимит шагов безопасности (10-200000): ", 10, 200000);
-            config.steadyHoldSteps = 3;
-        }
-
-        lab03::ClosedLoopSimulator simulator(*plant, pid);
-        const auto records = simulator.run(config);
-
-        std::cout << "\nОбъект: " << plant->description() << '\n';
-        printTrajectoryTable(records);
-
-        const std::string csvFile = "simulation_output.csv";
-        lab03::ClosedLoopSimulator::exportToCsv(csvFile, records);
-        std::cout << "\nВсего выполнено шагов: " << (records.size() - 1)
-                  << "\nИтоговая ошибка регулирования: " << records.back().error
-                  << "\nРезультаты экспортированы в файл: " << csvFile << '\n';
-    } catch (const std::exception& ex) {
-        std::cerr << "Ошибка выполнения: " << ex.what() << '\n';
-        return 1;
-    }
-
-    return 0;
+        gains.kp = askDoubleWithDefault("Пропорциональный коэффициент Kp", 0.0, 1000.0, 1.5);
+        gains.ki = askDoubleWithDefault("Интегральный коэффициент Ki", 0.0, 1000.0, 0.45);
+        gains.kd = askDoubleWithDefault("Дифференциальный коэффициент Kd", 0.0, 1000.0, 0.25);
+        gains.uMin = askDoubleWithDefault("Нижний предел управления u_min", -10000.0, 0.0, 0.0);
+gains.uMax = askDoubleWithDefault("Верхний предел управления u_max", gains.uMin + 0.001, 10000.0, 100.0);
+lab03::IncrementalPid pid(gains);
+std::cout << "\nВыберите режим работы симуляции:\n"
+<< "  1. Режим А — фиксированное количество шагов n\n"
+<< "  2. Режим Б — до достижения установившегося режима |e(tau)| <= epsilon\n";
+const int modeChoice = askIntWithDefault("Режим симуляции", 1, 2, 1);
+lab03::SimulationConfig config;
+config.mode = (modeChoice == 1) ? lab03::SimulationMode::FixedSteps
+: lab03::SimulationMode::SteadyTolerance;
+config.setpoint = askDoubleWithDefault("Заданное значение температуры w", -500.0, 2000.0, 60.0);
+config.initialOutput = askDoubleWithDefault("Начальное значение температуры y0", -500.0, 2000.0, 20.0);
+config.timeStep = askDoubleWithDefault("Шаг квантования времени delta_t", 0.001, 100.0, 0.5);
+if (config.mode == lab03::SimulationMode::FixedSteps) {
+config.maxSteps = askIntWithDefault("Количество временных шагов n", 1, 100000, 80);
+} else {
+config.tolerance = askDoubleWithDefault("Допустимая абсолютная ошибка epsilon", 0.0001, 100.0, 0.05);
+config.maxSteps = askIntWithDefault("Максимальный лимит шагов безопасности", 10, 200000, 200);
+config.steadyHoldSteps = 3;
+}
+lab03::ClosedLoopSimulator simulator(*plant, pid);
+const auto records = simulator.run(config);
+std::cout << "\nОбъект: " << plant->description() << '\n';
+printTrajectoryTable(records);
+const std::string csvFile = "simulation_output.csv";
+lab03::ClosedLoopSimulator::exportToCsv(csvFile, records);
+std::cout << "\nВсего выполнено шагов: " << (records.size() - 1)
+<< "\nИтоговая ошибка регулирования e(tau): " << records.back().error
+<< "\nРезультаты экспортированы в файл: " << csvFile << '\n';
+launchPlotScript(csvFile);
+} catch (const std::exception& ex) {
+std::cerr << "Ошибка выполнения: " << ex.what() << '\n';
+return 1;
+}
+return 0;
 }
