@@ -53,11 +53,10 @@ double readRealDefault(const std::string& label, double low, double high, double
         if (clean.empty()) {
             return defaultVal;
         }
-                         std::istringstream iss(clean);
-        if (double val = 0.0; (iss >> val) && (iss >> std::ws).eof() && std::isfinite(val) && val >= minVal && val <= maxVal) {
-            return val;
+        std::istringstream iss(clean);
+        if (double value = 0.0; (iss >> value) && (iss >> std::ws).eof() && std::isfinite(value) && value >= low && value <= high) {
+            return value;
         }
-
         std::cout << "Ошибка: введите вещественное число в диапазоне [" << low << "; " << high << "] или нажмите Enter.\n";
     }
 }
@@ -73,13 +72,10 @@ int readIntDefault(const std::string& label, int low, int high, int defaultVal) 
         if (clean.empty()) {
             return defaultVal;
         }
-                        std::istringstream iss(clean);
-        if (int val = 0; (iss >> val) && (iss >> std::ws).eof() && val >= minVal && val <= maxVal) {
-            return val;
+        std::istringstream iss(clean);
+        if (int value = 0; (iss >> value) && (iss >> std::ws).eof() && value >= low && value <= high) {
+            return value;
         }
-
-
-
         std::cout << "Ошибка: допустимо целое число от " << low << " до " << high << " или нажатие Enter.\n";
     }
 }
@@ -131,15 +127,12 @@ void showCombinedChart(const std::string& csvPath) {
         "../../plot.py"
     };
     for (const auto& script : candidates) {
-               if (std::filesystem::exists(script)) {
+        if (std::filesystem::exists(script)) {
             const std::string cmd = "python \"" + script + "\" \"" + csvPath + "\"";
             std::cout << "\nПостроение общего графика переходного процесса, ошибки и управления...\n";
             if (const int exitCode = std::system(cmd.c_str()); exitCode != 0) {
                 std::cout << "Примечание: для построения графика выполните: python " << script << ' ' << csvPath << '\n';
             }
-            return;
-        }
-
             return;
         }
     }
