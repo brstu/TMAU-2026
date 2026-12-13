@@ -53,11 +53,11 @@ double askDoubleWithDefault(const std::string& prompt, double minVal, double max
         if (clean.empty()) {
             return defaultVal;
         }
-                std::istringstream iss(clean);
-        double val = 0.0;
-        if ((iss >> val) && (iss >> std::ws).eof() && std::isfinite(val) && val >= minVal && val <= maxVal) {
+                     std::istringstream iss(clean);
+        if (double val = 0.0; (iss >> val) && (iss >> std::ws).eof() && std::isfinite(val) && val >= minVal && val <= maxVal) {
             return val;
         }
+
 
         std::cout << "Ошибка: введите вещественное число в диапазоне [" << minVal << "; " << maxVal << "] или нажмите Enter.\n";
     }
@@ -74,11 +74,11 @@ int askIntWithDefault(const std::string& prompt, int minVal, int maxVal, int def
         if (clean.empty()) {
             return defaultVal;
         }
-                     std::istringstream iss(clean);
-        int val = 0;
-        if ((iss >> val) && (iss >> std::ws).eof() && val >= minVal && val <= maxVal) {
+                       std::istringstream iss(clean);
+        if (int val = 0; (iss >> val) && (iss >> std::ws).eof() && val >= minVal && val <= maxVal) {
             return val;
         }
+
         std::cout << "Ошибка: введите целое число в диапазоне [" << minVal << "; " << maxVal << "] или нажмите Enter.\n";
     }
 }
