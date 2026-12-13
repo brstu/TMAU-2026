@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.16)
 
 if(POLICY CMP0135)
@@ -11,7 +12,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(CTest)
-option(ENABLE_COVERAGE "Enable gcov-compatible coverage for GCC or Clang" OFF)
+
+option(ENABLE_COVERAGE "Enable code coverage" OFF)
 
 if(BUILD_TESTING)
     include(FetchContent)
@@ -19,10 +21,12 @@ if(BUILD_TESTING)
 
     if(NOT GTest_FOUND)
         set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+
         FetchContent_Declare(
             googletest
             URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.zip
         )
+
         FetchContent_MakeAvailable(googletest)
     endif()
 endif()
@@ -39,11 +43,19 @@ if(BUILD_TESTING)
         test/csv_writer_tests.cpp
     )
 
-    target_link_libraries(TiMAY_Tests PRIVATE timay_core GTest::gtest_main)
+    target_link_libraries(TiMAY_Tests PRIVATE
+        timay_core
+        GTest::gtest_main
+    )
+
+    target_include_directories(TiMAY_Tests PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src
+    )
 
     target_compile_options(TiMAY_Tests PRIVATE
         $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
         $<$<CXX_COMPILER_ID:MSVC>:/W4>
+        $<$<CXX_COMPILER_ID:MSVC>:/utf-8>
     )
 
     if(ENABLE_COVERAGE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
@@ -54,8 +66,10 @@ if(BUILD_TESTING)
     set_target_properties(TiMAY_Tests PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/test"
     )
+
     foreach(CONFIG Debug Release RelWithDebInfo MinSizeRel)
         string(TOUPPER "${CONFIG}" CONFIG_UPPER)
+
         set_target_properties(TiMAY_Tests PROPERTIES
             RUNTIME_OUTPUT_DIRECTORY_${CONFIG_UPPER} "${CMAKE_BINARY_DIR}/test"
         )
