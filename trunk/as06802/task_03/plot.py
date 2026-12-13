@@ -4,7 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 X_TIME_LABEL = "Время t, с"
-
+CONTROL_LABEL = "Управление u(t)"
 def load_csv(csv_file: Path):
     with csv_file.open("r", encoding="utf-8") as handle:
         records = list(csv.DictReader(handle))
@@ -22,7 +22,7 @@ def render_interactive_plot(csv_file: Path, out_img: Path):
     ax.plot(t, w, "--", label="Уставка w(t)", color="black", linewidth=1.8)
     ax.plot(t, y, label="Выход объекта y(t)", color="#2980b9", linewidth=2.4)
     ax.plot(t, e, label="Ошибка e(t) = w(t) - y(t)", color="#e74c3c", linewidth=2.2)
-    ax.plot(t, u, label="Управление u(t)", color="#27ae60", linewidth=2.0)
+    ax.plot(t, u, label=CONTROL_LABEL, color="#27ae60", linewidth=2.0)
 
     ax.axhline(0.0, color="gray", linestyle=":", linewidth=1.0)
     ax.set_title("Переходный процесс, ошибка регулирования и управление САУ (Вариант 17)")
@@ -54,7 +54,7 @@ def render_tuning_plot(data_dir: Path, img_dir: Path):
     top_ax.legend()
 
     bot_ax.set_xlabel(X_TIME_LABEL)
-    bot_ax.set_ylabel("Управление u(t)")
+    bot_ax.set_ylabel(CONTROL_LABEL)
     bot_ax.grid(True)
     bot_ax.legend()
 
@@ -81,7 +81,7 @@ def render_setpoints_plot(data_dir: Path, img_dir: Path):
     top_ax.legend()
 
     bot_ax.set_xlabel(X_TIME_LABEL)
-    bot_ax.set_ylabel("Управление u(t)")
+    bot_ax.set_ylabel(CONTROL_LABEL)
     bot_ax.grid(True)
     bot_ax.legend()
 
