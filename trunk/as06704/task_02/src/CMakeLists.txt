@@ -1,5 +1,9 @@
 
-add_library(timay_core STATIC
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(timay_core_task_02
     model.cpp
     stability_analyzer.cpp
     input_signal.cpp
@@ -7,41 +11,24 @@ add_library(timay_core STATIC
     csv_writer.cpp
 )
 
-target_include_directories(timay_core PUBLIC
+target_include_directories(timay_core_task_02 PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-target_compile_options(timay_core PRIVATE
-    $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
-    $<$<CXX_COMPILER_ID:MSVC>:/W4>
-    $<$<CXX_COMPILER_ID:MSVC>:/utf-8>
-)
-
-if(ENABLE_COVERAGE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    target_compile_options(timay_core PRIVATE --coverage -O0 -g)
-    target_link_options(timay_core INTERFACE --coverage)
+if(MSVC)
+    target_compile_options(timay_core_task_02 PRIVATE /W4)
+else()
+    target_compile_options(timay_core_task_02 PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
-add_executable(TiMAY
+add_executable(TiMAY_task_02
     main.cpp
 )
 
-target_link_libraries(TiMAY PRIVATE timay_core)
-
-target_compile_options(TiMAY PRIVATE
-    $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
-    $<$<CXX_COMPILER_ID:MSVC>:/W4>
-    $<$<CXX_COMPILER_ID:MSVC>:/utf-8>
+target_link_libraries(TiMAY_task_02 PRIVATE
+    timay_core_task_02
 )
 
-set_target_properties(TiMAY PROPERTIES
+set_target_properties(TiMAY_task_02 PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
 )
-
-foreach(CONFIG Debug Release RelWithDebInfo MinSizeRel)
-    string(TOUPPER "${CONFIG}" CONFIG_UPPER)
-
-    set_target_properties(TiMAY PROPERTIES
-        RUNTIME_OUTPUT_DIRECTORY_${CONFIG_UPPER} "${CMAKE_BINARY_DIR}/bin"
-    )
-endforeach()
