@@ -29,12 +29,7 @@ std::vector<Sample> Simulator::run(
 
     result.push_back({ 0, options.setpoint, error, 0.0, y[0] });
 
-    bool reachedTolerance = false;
-
-    for (std::size_t tau = 0;
-        tau < limit && !reachedTolerance;
-        ++tau) {
-
+    for (std::size_t tau = 0; tau < limit; ++tau) {
         u[tau] = controller.calculate(
             options.setpoint,
             y[tau],
@@ -43,23 +38,28 @@ std::vector<Sample> Simulator::run(
 
         const double next = model.nextStep(tau, y, u, options.dt);
 
-        if (!std::isfinite(next)) {
-            break;
+        const bool validNext = std::isfinite(next);
+
+        if (validNext) {
+            y[tau + 1] = next;
+            error = options.setpoint - next;
+
+            result.push_back({
+                tau + 1,
+                options.setpoint,
+                error,
+                u[tau],
+                next
+                });
         }
 
-        y[tau + 1] = next;
-        error = options.setpoint - next;
-
-        result.push_back({
-            tau + 1,
-            options.setpoint,
-            error,
-            u[tau],
-            next
-            });
-
-        reachedTolerance = options.stopOnTolerance &&
+        const bool reachedTolerance = validNext &&
+            options.stopOnTolerance &&
             std::abs(error) <= options.tolerance;
+
+        if (!validNext || reachedTolerance) {
+            break;
+        }
     }
 
     return result;
