@@ -1,11 +1,13 @@
-#define NOMINMAX
 #ifdef _WIN32
+#define NOMINMAX
 #include <windows.h>
 #endif
+
 #include "csv_writer.h"
 #include "input_signal.h"
 #include "model.h"
 #include "simulator.h"
+
 #include <cstdlib>
 #include <filesystem>
 #include <iostream>
@@ -17,92 +19,109 @@
 
 namespace {
 
-    template <typename T>
-    T readNumber(const std::string& prompt) {
-        T value{};
-        while (true) {
-            std::cout << prompt;
-            if (std::cin >> value) {
-                return value;
-            }
-            std::cout << "Некорректный ввод. Попробуйте еще раз.\n";
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+template <typename Value>
+Value requestValue(const std::string& prompt) {
+    Value entered{};
+    for (;;) {
+        std::cout << prompt;
+        if (std::cin >> entered) {
+            return entered;
         }
+        std::cout << "Некорректный ввод. Попробуйте еще раз.\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+}
+
+int requestOption(const std::string& prompt, int first, int last) {
+    int option{};
+    do {
+        option = requestValue<int>(prompt);
+        if (option < first || option > last) {
+            std::cout << "Введите число от " << first << " до " << last << ".\n";
+        }
+    } while (option < first || option > last);
+    return option;
+}
+
+std::unique_ptr<InputSignal> buildSignal(int selected) {
+    if (selected == 1) return std::make_unique<StepSignal>();
+    if (selected == 2) return std::make_unique<ImpulseSignal>();
+    return std::make_unique<HarmonicSignal>();
+}
+
+std::unique_ptr<Model> buildModel(int selected, double& integrationStep) {
+    if (selected == 1) {
+        const double a = requestValue<double>("Коэффициент a (например, 0.8): ");
+        const double b = requestValue<double>("Коэффициент b (например, 0.2): ");
+        int delay = requestValue<int>("Задержка k, целое число >= 1 (например, 1): ");
+        while (delay < 1) {
+            std::cout << "Задержка должна быть не меньше 1.\n";
+            delay = requestValue<int>("Задержка k (например, 1): ");
+        }
+        return std::make_unique<LinearModel12>(a, b, static_cast<std::size_t>(delay));
     }
 
-    int readChoice(const std::string& prompt, int minValue, int maxValue) {
-        while (true) {
-            if (const int choice = readNumber<int>(prompt); choice >= minValue && choice <= maxValue) {
-                return choice;
-            }
-            std::cout << "Введите число от " << minValue
-                << " до " << maxValue << ".\n";
-        }
+    if (selected == 2) {
+        const double a1 = requestValue<double>("Коэффициент a1 (например, 0.1): ");
+        const double a2 = requestValue<double>("Коэффициент a2 (например, 0.2): ");
+        const double b = requestValue<double>("Коэффициент b (например, 0.1): ");
+        return std::make_unique<NonlinearModel26>(a1, a2, b);
     }
 
-    std::unique_ptr<InputSignal> createSignal(int choice) {
-        switch (choice) {
-        case 1:
-            return std::make_unique<StepSignal>();
-        case 2:
-            return std::make_unique<ImpulseSignal>();
-        default:
-            return std::make_unique<HarmonicSignal>();
+    const double a = requestValue<double>("Коэффициент a (например, 0.5): ");
+    const double b = requestValue<double>("Коэффициент b (например, 0.2): ");
+    do {
+        integrationStep = requestValue<double>("Шаг интегрирования dt > 0 (например, 0.1): ");
+        if (integrationStep <= 0.0) {
+            std::cout << "Шаг интегрирования должен быть положительным.\n";
         }
+    } while (integrationStep <= 0.0);
+    return std::make_unique<DifferentialModel310>(a, b);
+}
+
+std::filesystem::path locatePlotFile(const char* programName) {
+    std::vector<std::filesystem::path> origins;
+    std::error_code error;
+    const auto workingDirectory = std::filesystem::current_path(error);
+    if (!error) origins.push_back(workingDirectory);
+
+    if (programName && *programName) {
+        error.clear();
+        const auto executable = std::filesystem::absolute(programName, error);
+        if (!error) origins.push_back(executable.parent_path());
     }
 
-    std::filesystem::path findPlotScript(const char* argv0) {
-        std::vector<std::filesystem::path> searchDirectories;
-        std::error_code error;
-
-        const auto currentDirectory = std::filesystem::current_path(error);
-        if (!error) {
-            searchDirectories.push_back(currentDirectory);
-        }
-
-        if (argv0 != nullptr && *argv0 != '\0') {
+    for (auto folder : origins) {
+        while (!folder.empty()) {
+            const auto possibleScript = folder / "plot.py";
             error.clear();
-            const auto executablePath = std::filesystem::absolute(argv0, error);
-            if (!error) {
-                searchDirectories.push_back(executablePath.parent_path());
+            if (std::filesystem::is_regular_file(possibleScript, error)) {
+                return possibleScript;
             }
+            const auto parent = folder.parent_path();
+            if (parent.empty() || parent == folder) break;
+            folder = parent;
         }
-
-        for (const auto& startDirectory : searchDirectories) {
-            auto directory = startDirectory;
-            while (!directory.empty()) {
-                const auto candidate = directory / "plot.py";
-                error.clear();
-                if (std::filesystem::is_regular_file(candidate, error)) {
-                    return candidate;
-                }
-                const auto parent = directory.parent_path();
-                if (parent == directory || parent.empty()) {
-                    break;
-                }
-                directory = parent;
-            }
-        }
-
-        return {};
     }
+    return {};
+}
 
-    void launchPlot(const std::filesystem::path& plotPath) {
-        std::cout << "\nЗапуск построения графика...\n";
+void displayPlot(const std::filesystem::path& script) {
+    std::cout << "\nЗапуск построения графика...\n";
 #ifdef _WIN32
-        const std::wstring command = L"py \"" + plotPath.wstring() + L"\"";
-        const int result = _wsystem(command.c_str());
+    const std::wstring command = L"py \"" + script.wstring() + L"\"";
+    const int exitCode = _wsystem(command.c_str());
 #else
-        const std::string command = "python3 \"" + plotPath.string() + "\"";
-        const int result = std::system(command.c_str());
+    const std::string command = "python3 \"" + script.string() + "\"";
+    const int exitCode = std::system(command.c_str());
 #endif
-        if (result != 0) {
-            std::cout << "Не удалось построить график. Проверьте Python и Matplotlib.\n";
-        }
+    if (exitCode != 0) {
+        std::cout << "Не удалось построить график. Проверьте Python и Matplotlib.\n";
     }
+}
 
-} // namespace
+}
 
 int main(int argc, char* argv[]) {
 #ifdef _WIN32
@@ -110,118 +129,75 @@ int main(int argc, char* argv[]) {
     SetConsoleOutputCP(65001);
 #endif
 
-    std::cout << "==============================================\n";
-    std::cout << "Лабораторная работа: моделирование объекта\n";
-    std::cout << "Вариант 12: модели 1.2, 2.6 и 3.10\n";
-    std::cout << "==============================================\n\n";
+    std::cout << "==============================================\n"
+              << "Лабораторная работа: моделирование объекта\n"
+              << "Вариант 12: модели 1.2, 2.6 и 3.10\n"
+              << "==============================================\n\n"
+              << "Выберите модель:\n"
+              << "1. Model 1.2 — линейная модель с задержкой управления\n"
+              << "2. Model 2.6 — нелинейная полиномиальная модель\n"
+              << "3. Model 3.10 — дифференциальное уравнение\n";
 
-    std::cout << "Выберите модель:\n";
-    std::cout << "1. Model 1.2 — линейная модель с задержкой управления\n";
-    std::cout << "2. Model 2.6 — нелинейная полиномиальная модель\n";
-    std::cout << "3. Model 3.10 — дифференциальное уравнение\n";
-    const int modelChoice = readChoice("Номер модели (например, 1): ", 1, 3);
+    const int modelChoice = requestOption("Номер модели (например, 1): ", 1, 3);
+    std::cout << "\nВыберите входное воздействие:\n"
+              << "1. Ступенчатое: u(tau) = 1\n"
+              << "2. Импульсное: u(0) = 1, далее 0\n"
+              << "3. Гармоническое: u(tau) = sin(tau)\n";
+    const int signalChoice = requestOption("Номер сигнала (например, 2): ", 1, 3);
 
-    std::cout << "\nВыберите входное воздействие:\n";
-    std::cout << "1. Ступенчатое: u(tau) = 1\n";
-    std::cout << "2. Импульсное: u(0) = 1, далее 0\n";
-    std::cout << "3. Гармоническое: u(tau) = sin(tau)\n";
-    const int signalChoice = readChoice("Номер сигнала (например, 2): ", 1, 3);
-
-    const int enteredSteps = readNumber<int>(
-        "Количество шагов n (например, 50): "
-    );
-    if (enteredSteps < 1 || enteredSteps > 100000) {
+    const int requestedSteps = requestValue<int>("Количество шагов n (например, 50): ");
+    if (requestedSteps < 1 || requestedSteps > 100000) {
         std::cout << "Количество шагов должно быть от 1 до 100000.\n";
         return 1;
     }
+    const auto steps = static_cast<std::size_t>(requestedSteps);
+    const double initialState = requestValue<double>("Начальное значение y(0) (например, 0): ");
 
-    const auto steps = static_cast<std::size_t>(enteredSteps);
-    const double initialY = readNumber<double>(
-        "Начальное значение y(0) (например, 0): "
-    );
+    double integrationStep = 1.0;
+    const auto model = buildModel(modelChoice, integrationStep);
+    const auto signal = buildSignal(signalChoice);
 
-    std::unique_ptr<Model> model;
-    double dt = 1.0;
-
-    if (modelChoice == 1) {
-        const double a = readNumber<double>("Коэффициент a (например, 0.8): ");
-        const double b = readNumber<double>("Коэффициент b (например, 0.2): ");
-        int delay = readNumber<int>("Задержка k, целое число >= 1 (например, 1): ");
-        while (delay < 1) {
-            std::cout << "Задержка должна быть не меньше 1.\n";
-            delay = readNumber<int>("Задержка k (например, 1): ");
-        }
-        model = std::make_unique<LinearModel12>(a, b, static_cast<std::size_t>(delay));
-    }
-    else if (modelChoice == 2) {
-        const double a1 = readNumber<double>("Коэффициент a1 (например, 0.1): ");
-        const double a2 = readNumber<double>("Коэффициент a2 (например, 0.2): ");
-        const double b = readNumber<double>("Коэффициент b (например, 0.1): ");
-        model = std::make_unique<NonlinearModel26>(a1, a2, b);
-    }
-    else {
-        const double a = readNumber<double>("Коэффициент a (например, 0.5): ");
-        const double b = readNumber<double>("Коэффициент b (например, 0.2): ");
-        do {
-            dt = readNumber<double>("Шаг интегрирования dt > 0 (например, 0.1): ");
-            if (dt <= 0.0) {
-                std::cout << "Шаг интегрирования должен быть положительным.\n";
-            }
-        } while (dt <= 0.0);
-        model = std::make_unique<DifferentialModel310>(a, b);
-    }
-
-    const std::unique_ptr<InputSignal> signal = createSignal(signalChoice);
-
-    std::cout << "\nВыбрана модель: " << model->name() << '\n';
-    std::cout << "Входное воздействие: " << signal->name() << '\n';
-    std::cout << "Число шагов: " << steps << ", y(0) = " << initialY << '\n';
+    std::cout << "\nВыбрана модель: " << model->name() << '\n'
+              << "Входное воздействие: " << signal->name() << '\n'
+              << "Число шагов: " << steps << ", y(0) = " << initialState << '\n';
     if (modelChoice == 3) {
-        std::cout << "Шаг интегрирования dt = " << dt << '\n';
+        std::cout << "Шаг интегрирования dt = " << integrationStep << '\n';
     }
 
-    if (const std::string stability = model->stabilityInfo(); !stability.empty()) {
-        std::cout << '\n' << stability << '\n';
+    const std::string stabilityMessage = model->stabilityInfo();
+    if (!stabilityMessage.empty()) {
+        std::cout << '\n' << stabilityMessage << '\n';
     }
 
-    Simulator simulator;
-    const std::vector<Sample> samples = simulator.run(
-        *model, *signal, steps, initialY, dt
-    );
-    if (samples.empty()) {
+    const Simulator engine;
+    const auto data = engine.run(*model, *signal, steps, initialState, integrationStep);
+    if (data.empty()) {
         std::cout << "Нет результатов для сохранения.\n";
         return 1;
     }
+    CsvWriter::printTable(data);
 
-    CsvWriter::printTable(samples);
+    const auto plotScript = locatePlotFile(argc > 0 ? argv[0] : nullptr);
+    std::error_code error;
+    const auto outputFolder = plotScript.empty()
+        ? std::filesystem::current_path(error)
+        : plotScript.parent_path();
+    const auto csvFile = outputFolder / "results.csv";
 
-    const std::filesystem::path plotPath = findPlotScript(
-        argc > 0 ? argv[0] : nullptr
-    );
-    std::filesystem::path csvPath;
-
-    if (!plotPath.empty()) {
-        csvPath = plotPath.parent_path() / "results.csv";
-    }
-    else {
-        std::error_code error;
-        csvPath = std::filesystem::current_path(error) / "results.csv";
+    if (plotScript.empty()) {
         std::cout << "\nПредупреждение: plot.py не найден.\n"
-            << "CSV будет сохранен в рабочую папку программы.\n";
+                  << "CSV будет сохранен в рабочую папку программы.\n";
     }
-
-    if (!CsvWriter::save(csvPath.string(), samples, model->name(), signal->name())) {
-        std::cout << "Не удалось сохранить CSV-файл: " << csvPath.string() << '\n';
+    if (!CsvWriter::save(csvFile.string(), data, model->name(), signal->name())) {
+        std::cout << "Не удалось сохранить CSV-файл: " << csvFile.string() << '\n';
         return 1;
     }
 
-    std::cout << "\nТаблица сохранена в файл: " << csvPath.string() << '\n';
-    if (!plotPath.empty()) {
-        launchPlot(plotPath);
-    }
-    else {
+    std::cout << "\nТаблица сохранена в файл: " << csvFile.string() << '\n';
+    if (plotScript.empty()) {
         std::cout << "Построение графика пропущено: файл plot.py не найден.\n";
+    } else {
+        displayPlot(plotScript);
     }
-
     return 0;
 }

@@ -2,7 +2,6 @@
 
 #include <cmath>
 #include <iostream>
-#include <vector>
 
 std::vector<Sample> Simulator::run(
     const Model& model,
@@ -11,33 +10,39 @@ std::vector<Sample> Simulator::run(
     double initialY,
     double dt
 ) const {
-    std::vector u(steps + 1, 0.0);
-    std::vector y(steps + 1, 0.0);
-    std::vector<Sample> samples;
-    samples.reserve(steps + 1);
+    const std::size_t sampleCount = steps + 1;
+    std::vector<double> inputHistory(sampleCount);
+    std::vector<double> outputHistory(sampleCount, 0.0);
+    std::vector<Sample> result;
+    result.reserve(sampleCount);
 
-    for (std::size_t tau = 0; tau <= steps; ++tau) {
-        u[tau] = signal.value(tau);
+    for (std::size_t index = 0; index < sampleCount; ++index) {
+        inputHistory[index] = signal.value(index);
     }
 
-    y[0] = initialY;
-    samples.push_back({0, u[0], y[0]});
+    outputHistory.front() = initialY;
+    result.push_back(Sample{0, inputHistory.front(), initialY});
 
-    for (std::size_t tau = 0; tau < steps; ++tau) {
-        const double nextY = model.nextStep(tau, y, u, dt);
+    for (std::size_t index = 0; index < steps; ++index) {
+        const double calculated = model.nextStep(
+            index, outputHistory, inputHistory, dt
+        );
 
-        if (!std::isfinite(nextY)) {
-            std::cout
-                << "\nПРЕДУПРЕЖДЕНИЕ: расчет остановлен на шаге "
-                << tau + 1
-                << ", так как значение y стало бесконечным "
-                << "или неопределенным.\n";
+        if (!std::isfinite(calculated)) {
+            std::cout << "\nПРЕДУПРЕЖДЕНИЕ: расчет остановлен на шаге "
+                      << index + 1
+                      << ", так как значение y стало бесконечным "
+                      << "или неопределенным.\n";
             break;
         }
 
-        y[tau + 1] = nextY;
-        samples.push_back({tau + 1, u[tau + 1], y[tau + 1]});
+        outputHistory[index + 1] = calculated;
+        result.push_back(Sample{
+            index + 1,
+            inputHistory[index + 1],
+            outputHistory[index + 1]
+        });
     }
 
-    return samples;
+    return result;
 }

@@ -1,5 +1,5 @@
-#ifndef SIMULATOR_H
-#define SIMULATOR_H
+#ifndef TIMAY_TASK02_SIMULATOR_H
+#define TIMAY_TASK02_SIMULATOR_H
 
 #include "input_signal.h"
 #include "model.h"
@@ -8,9 +8,9 @@
 #include <vector>
 
 struct Sample {
-    std::size_t tau;
-    double input;
-    double output;
+    std::size_t tau{};
+    double input{};
+    double output{};
 };
 
 class Simulator {
@@ -19,7 +19,7 @@ public:
                             const InputSignal& signal,
                             std::size_t steps,
                             double initialY,
-                            double dt) const;
+                            double timeStep) const;
 };
 
 #endif

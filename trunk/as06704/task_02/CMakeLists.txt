@@ -44,7 +44,7 @@ if(BUILD_TESTING)
     )
 
     target_link_libraries(TiMAY_Tests PRIVATE
-        timay_core
+        timay_task02_core
         GTest::gtest_main
     )
 
