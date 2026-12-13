@@ -1,3 +1,4 @@
+
 #ifndef PID_CONTROLLER_H
 #define PID_CONTROLLER_H
 
@@ -14,8 +15,10 @@ struct PidParameters {
 class PidController {
 public:
     explicit PidController(const PidParameters& parameters);
+
     double calculate(double setpoint, double measured, double dt);
     void reset();
+
 private:
     PidParameters parameters_;
     double integral_ = 0.0;
