@@ -56,7 +56,7 @@ double askDoubleWithDefault(const std::string& prompt, double minVal, double max
         std::istringstream iss(clean);
         double val = 0.0;
         char extra = '\0';
-        if ((iss >> val) && !(iss >> extra) && std::isfinite(val) && val >= minVal && val <= maxVal) {
+        if (char extra = '\0'; (iss >> val) && !(iss >> extra) && std::isfinite(val) && val >= minVal && val <= maxVal) {
             return val;
         }
         std::cout << "Ошибка: введите вещественное число в диапазоне [" << minVal << "; " << maxVal << "] или нажмите Enter.\n";
@@ -74,12 +74,12 @@ int askIntWithDefault(const std::string& prompt, int minVal, int maxVal, int def
         if (clean.empty()) {
             return defaultVal;
         }
-        std::istringstream iss(clean);
+                std::istringstream iss(clean);
         int val = 0;
-        char extra = '\0';
-        if ((iss >> val) && !(iss >> extra) && val >= minVal && val <= maxVal) {
+        if (char extra = '\0'; (iss >> val) && !(iss >> extra) && val >= minVal && val <= maxVal) {
             return val;
         }
+
         std::cout << "Ошибка: введите целое число в диапазоне [" << minVal << "; " << maxVal << "] или нажмите Enter.\n";
     }
 }
@@ -130,15 +130,15 @@ void launchPlotScript(const std::string& csvFile) {
         "../../plot.py"
     };
     for (const auto& script : candidates) {
-        if (std::filesystem::exists(script)) {
+               if (std::filesystem::exists(script)) {
             const std::string cmd = "python \"" + script + "\" \"" + csvFile + "\"";
             std::cout << "\nПостроение общего графика переходного процесса, ошибки и управления...\n";
-            const int code = std::system(cmd.c_str());
-            if (code != 0) {
+            if (const int code = std::system(cmd.c_str()); code != 0) {
                 std::cout << "Примечание: для просмотра графика выполните: python " << script << ' ' << csvFile << '\n';
             }
             return;
         }
+
     }
 }
 
