@@ -8,12 +8,14 @@
 #include "thermal_objects.hpp"
 
 #include <array>
+#include <cctype>
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
-#include <limits>
 #include <memory>
+#include <sstream>
 #include <string>
 #include <string_view>
 
@@ -28,57 +30,76 @@ namespace {
 
 constexpr int kColWidth = 14;
 
-void flushInvalidInput() {
-    std::cin.clear();
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+std::string trimLine(const std::string& input) {
+    std::size_t first = 0;
+    while (first < input.size() && std::isspace(static_cast<unsigned char>(input[first])) != 0) {
+        ++first;
+    }
+    std::size_t last = input.size();
+    while (last > first && std::isspace(static_cast<unsigned char>(input[last - 1])) != 0) {
+        --last;
+    }
+    return input.substr(first, last - first);
 }
 
-double readFiniteReal(const std::string& label) {
-    double value = 0.0;
+double readRealDefault(const std::string& label, double low, double high, double defaultVal) {
     while (true) {
-        std::cout << label;
-        if (std::cin >> value && std::isfinite(value)) {
-            return value;
-        }
-        if (std::cin.eof()) {
+        std::cout << label << " [" << low << "; " << high << "] (Enter = " << defaultVal << "): ";
+        std::string line;
+        if (!std::getline(std::cin, line)) {
             throw var17_pid::ObjectStateError("Поток ввода завершён.");
         }
-        std::cout << "Ошибка: введите корректное конечное число.\n";
-        flushInvalidInput();
+        const std::string clean = trimLine(line);
+        if (clean.empty()) {
+            return defaultVal;
+        }
+        std::istringstream iss(clean);
+        double value = 0.0;
+        char extra = '\0';
+        if ((iss >> value) && !(iss >> extra) && std::isfinite(value) && value >= low && value <= high) {
+            return value;
+        }
+        std::cout << "Ошибка: введите вещественное число в диапазоне [" << low << "; " << high << "] или нажмите Enter.\n";
     }
 }
 
-int readBoundedInteger(const std::string& label, int low, int high) {
-    int value = 0;
+int readIntDefault(const std::string& label, int low, int high, int defaultVal) {
     while (true) {
-        std::cout << label;
-        if (std::cin >> value && value >= low && value <= high) {
-            return value;
-        }
-        if (std::cin.eof()) {
+        std::cout << label << " [" << low << "; " << high << "] (Enter = " << defaultVal << "): ";
+        std::string line;
+        if (!std::getline(std::cin, line)) {
             throw var17_pid::ObjectStateError("Поток ввода завершён.");
         }
-        std::cout << "Ошибка: допустимо целое число от " << low << " до " << high << ".\n";
-        flushInvalidInput();
+        const std::string clean = trimLine(line);
+        if (clean.empty()) {
+            return defaultVal;
+        }
+        std::istringstream iss(clean);
+        int value = 0;
+        char extra = '\0';
+        if ((iss >> value) && !(iss >> extra) && value >= low && value <= high) {
+            return value;
+        }
+        std::cout << "Ошибка: допустимо целое число от " << low << " до " << high << " или нажатие Enter.\n";
     }
 }
 
 std::unique_ptr<var17_pid::ThermalObjectBase> buildPlantByChoice(int choice) {
     if (choice == 1) {
-        const double a = readFiniteReal("Коэффициент a (например, 0.85): ");
-        const double b1 = readFiniteReal("Коэффициент b1 (например, 0.12): ");
-        const double b2 = readFiniteReal("Коэффициент b2 (например, 0.06): ");
-        const double b3 = readFiniteReal("Коэффициент b3 (например, 0.02): ");
+        const double a = readRealDefault("Коэффициент инерционности a", -10.0, 10.0, 0.85);
+        const double b1 = readRealDefault("Коэффициент усиления b1", -100.0, 100.0, 0.12);
+        const double b2 = readRealDefault("Коэффициент запаздывания b2", -100.0, 100.0, 0.06);
+        const double b3 = readRealDefault("Коэффициент запаздывания b3", -100.0, 100.0, 0.02);
         return std::make_unique<var17_pid::MultiDelayLinearPlant17>(a, b1, b2, b3);
     }
     if (choice == 2) {
-        const double a = readFiniteReal("Коэффициент a (например, 0.75): ");
-        const double b = readFiniteReal("Коэффициент b (например, 0.001): ");
-        const double c = readFiniteReal("Коэффициент c (например, 0.25): ");
-        const double d = readFiniteReal("Коэффициент d (например, 0.5): ");
+        const double a = readRealDefault("Коэффициент линейного звена a", -100.0, 100.0, 0.75);
+        const double b = readRealDefault("Коэффициент квадратичной связи b", -10.0, 10.0, 0.001);
+        const double c = readRealDefault("Коэффициент прямого управления c", -100.0, 100.0, 0.25);
+        const double d = readRealDefault("Коэффициент гармонического входа d", -100.0, 100.0, 0.5);
         return std::make_unique<var17_pid::QuadraticSinePlant21>(a, b, c, d);
     }
-    const double b = readFiniteReal("Коэффициент b (например, 1.2): ");
+    const double b = readRealDefault("Коэффициент интенсивности b", -100.0, 100.0, 1.2);
     return std::make_unique<var17_pid::HarmonicDriveEulerPlant35>(b);
 }
 
@@ -103,10 +124,28 @@ void displayConsoleTable(const std::vector<var17_pid::StepSnapshot>& snapshots) 
     }
 }
 
+void showCombinedChart(const std::string& csvPath) {
+    const std::array<std::string, 3> candidates{
+        "plot.py",
+        "../plot.py",
+        "../../plot.py"
+    };
+    for (const auto& script : candidates) {
+        if (std::filesystem::exists(script)) {
+            const std::string cmd = "python \"" + script + "\" \"" + csvPath + "\"";
+            std::cout << "\nПостроение общего графика переходного процесса, ошибки и управления...\n";
+            const int exitCode = std::system(cmd.c_str());
+            if (exitCode != 0) {
+                std::cout << "Примечание: для построения графика выполните: python " << script << ' ' << csvPath << '\n';
+            }
+            return;
+        }
+    }
+}
+
 int executeBatchDemo() {
     std::filesystem::create_directories("data");
 
-    // 1. Пошаговая настройка П -> ПИ -> ПИД на модели 1.7 (уставка w = 60 °C)
     var17_pid::MultiDelayLinearPlant17 linearPlant(0.85, 0.12, 0.06, 0.02, 20.0);
 
     struct StageSpec {
@@ -132,7 +171,6 @@ int executeBatchDemo() {
         var17_pid::ControlLoopRunner::writeCsv(st.path, rows);
     }
 
-    // 2. Работа настроенного ПИД при разных заданных температурах (40 °C, 65 °C, 90 °C)
     for (double target : {40.0, 65.0, 90.0}) {
         var17_pid::RecurrentPidController pid({1.5, 0.45, 0.25, -100.0, 100.0});
         var17_pid::ControlLoopRunner runner(linearPlant, pid);
@@ -147,7 +185,6 @@ int executeBatchDemo() {
         var17_pid::ControlLoopRunner::writeCsv(csvName, rows);
     }
 
-    // 3. Нелинейная модель 2.1 (Режим Б: останов по допуску |e| <= 0.05) и дифференциальная модель 3.5
     var17_pid::QuadraticSinePlant21 nonlinearPlant(0.75, 0.001, 0.25, 0.5, 15.0);
     {
         var17_pid::RecurrentPidController pid({1.1, 0.3, 0.12, -100.0, 100.0});
@@ -200,56 +237,52 @@ int main(int argc, char* argv[]) {
 
     try {
         std::cout << "=== Замкнутая САУ с дискретным ПИД-регулятором (Вариант 17, as06802) ===\n"
+                  << "Подсказка: введите своё значение или нажмите Enter для выбора рекомендуемого.\n\n"
                   << "Выберите объект управления (Plant):\n"
                   << "  1. Модель 1.7 — линейная система с многошаговой историей управления\n"
                   << "  2. Модель 2.1 — нелинейная модель с квадратичной связью и синусом\n"
                   << "  3. Модель 3.5 — дифференциальный объект с гармоническим приводом (Эйлер)\n";
-        const int plantId = readBoundedInteger("Номер модели объекта (1-3): ", 1, 3);
+        const int plantId = readIntDefault("Номер модели объекта", 1, 3, 1);
         auto object = buildPlantByChoice(plantId);
 
         std::cout << "\nПараметры настройки ПИД-регулятора:\n";
         var17_pid::ControllerTuning tuning;
-        tuning.kp = readFiniteReal("Коэффициент Kp: ");
-        tuning.ki = readFiniteReal("Коэффициент Ki: ");
-        tuning.kd = readFiniteReal("Коэффициент Kd: ");
-        tuning.lowerLimit = readFiniteReal("Нижний предел сигнала управления u_min: ");
-        tuning.upperLimit = readFiniteReal("Верхний предел сигнала управления u_max: ");
-        var17_pid::RecurrentPidController controller(tuning);
-
-        std::cout << "\nРежим завершения расчёта:\n"
-                  << "  1. Режим А — фиксированное число шагов n\n"
-                  << "  2. Режим Б — останов при достижении точности |e(tau)| <= epsilon\n";
-        const int stopMode = readBoundedInteger("Выберите режим (1-2): ", 1, 2);
-
-        var17_pid::LoopSettings settings;
-        settings.mode = (stopMode == 1) ? var17_pid::RunStopMode::FixedStepCount
-                                        : var17_pid::RunStopMode::ErrorBandSettled;
-        settings.targetValue = readFiniteReal("Заданное значение температуры w: ");
-        settings.initialOutput = readFiniteReal("Начальное состояние объекта y0: ");
-        settings.deltaT = readFiniteReal("Шаг дискретизации времени delta_t (> 0): ");
-
-        if (settings.mode == var17_pid::RunStopMode::FixedStepCount) {
-            settings.stepLimit = readBoundedInteger("Количество шагов n (1-100000): ", 1, 100000);
-        } else {
-            settings.epsilon = readFiniteReal("Допустимая ошибка установившегося режима epsilon (> 0): ");
-            settings.stepLimit = readBoundedInteger("Защитный предел числа тактов (10-200000): ", 10, 200000);
-            settings.holdTicks = 3;
-        }
-
-        var17_pid::ControlLoopRunner runner(*object, controller);
-        const auto snapshots = runner.simulate(settings);
-
-        std::cout << "\nОбъект управления: " << object->name() << '\n';
-        displayConsoleTable(snapshots);
-
-        const std::string csvPath = "pid_trajectory.csv";
-        var17_pid::ControlLoopRunner::writeCsv(csvPath, snapshots);
-        std::cout << "\nВыполнено шагов: " << (snapshots.size() - 1)
-                  << "\nКонечная ошибка регулирования: " << snapshots.back().error
-                  << "\nТаблица сохранена в файл: " << csvPath << '\n';
-    } catch (const std::exception& exc) {
-    std::cerr << "Ошибка выполнения: " << exc.what() << '\n';
-    return 1;
-    }
-    return 0;
-    }
+        tuning.kp = readRealDefault("Пропорциональный коэффициент Kp", 0.0, 1000.0, 1.5);
+        tuning.ki = readRealDefault("Интегральный коэффициент Ki", 0.0, 1000.0, 0.45);
+        tuning.kd = readRealDefault("Дифференциальный коэффициент Kd", 0.0, 1000.0, 0.25);
+tuning.lowerLimit = readRealDefault("Нижний предел сигнала управления u_min", -10000.0, 0.0, -100.0);
+tuning.upperLimit = readRealDefault("Верхний предел сигнала управления u_max", tuning.lowerLimit + 0.001, 10000.0, 100.0);
+var17_pid::RecurrentPidController controller(tuning);
+std::cout << "\nРежим завершения расчёта:\n"
+<< "  1. Режим А — фиксированное число шагов n\n"
+<< "  2. Режим Б — останов при достижении точности |e(tau)| <= epsilon\n";
+const int stopMode = readIntDefault("Выберите режим", 1, 2, 1);
+var17_pid::LoopSettings settings;
+settings.mode = (stopMode == 1) ? var17_pid::RunStopMode::FixedStepCount
+: var17_pid::RunStopMode::ErrorBandSettled;
+settings.targetValue = readRealDefault("Заданное значение температуры w", -500.0, 2000.0, 60.0);
+settings.initialOutput = readRealDefault("Начальное состояние объекта y0", -500.0, 2000.0, 20.0);
+settings.deltaT = readRealDefault("Шаг дискретизации времени delta_t", 0.001, 100.0, 0.5);
+if (settings.mode == var17_pid::RunStopMode::FixedStepCount) {
+settings.stepLimit = readIntDefault("Количество шагов n", 1, 100000, 80);
+} else {
+settings.epsilon = readRealDefault("Допустимая ошибка установившегося режима epsilon", 0.0001, 100.0, 0.05);
+settings.stepLimit = readIntDefault("Защитный предел числа тактов", 10, 200000, 200);
+settings.holdTicks = 3;
+}
+var17_pid::ControlLoopRunner runner(*object, controller);
+const auto snapshots = runner.simulate(settings);
+std::cout << "\nОбъект управления: " << object->name() << '\n';
+displayConsoleTable(snapshots);
+const std::string csvPath = "pid_trajectory.csv";
+var17_pid::ControlLoopRunner::writeCsv(csvPath, snapshots);
+std::cout << "\nВыполнено шагов: " << (snapshots.size() - 1)
+<< "\nКонечная ошибка регулирования e(tau): " << snapshots.back().error
+<< "\nТаблица сохранена в файл: " << csvPath << '\n';
+showCombinedChart(csvPath);
+} catch (const std::exception& exc) {
+std::cerr << "Ошибка выполнения: " << exc.what() << '\n';
+return 1;
+}
+return 0;
+}

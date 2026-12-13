@@ -52,7 +52,15 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 echo =======================================
-echo [STEP 3/3] Execution Finished Successfully!
+echo [STEP 3/3] Starting Interactive Simulation...
 echo =======================================
+
+"%build_path%\src\task03.exe"
+if %ERRORLEVEL% NEQ 0 (
+    echo [ERROR] Application exited with error!
+    popd
+    exit /b %ERRORLEVEL%
+)
+
 popd
 exit /b 0
