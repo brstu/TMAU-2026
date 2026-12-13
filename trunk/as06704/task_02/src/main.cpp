@@ -164,8 +164,8 @@ int main(int argc, char* argv[]) {
         std::cout << "Шаг интегрирования dt = " << integrationStep << '\n';
     }
 
-    const std::string stabilityMessage = model->stabilityInfo();
-    if (!stabilityMessage.empty()) {
+    if (const std::string stabilityMessage = model->stabilityInfo();
+        !stabilityMessage.empty()) {
         std::cout << '\n' << stabilityMessage << '\n';
     }
 

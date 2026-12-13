@@ -11,8 +11,8 @@ std::vector<Sample> Simulator::run(
     double dt
 ) const {
     const std::size_t sampleCount = steps + 1;
-    std::vector<double> inputHistory(sampleCount);
-    std::vector<double> outputHistory(sampleCount, 0.0);
+    auto inputHistory = std::vector<double>(sampleCount);
+    auto outputHistory = std::vector<double>(sampleCount, 0.0);
     std::vector<Sample> result;
     result.reserve(sampleCount);
 
