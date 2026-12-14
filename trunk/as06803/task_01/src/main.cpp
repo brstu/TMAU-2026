@@ -1,6 +1,7 @@
 #include "Model.h"
 
 #include <cstdlib>
+#include <cmath>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -14,6 +15,8 @@
 #include <windows.h>
 #else
 #include <limits.h>
+#include <sys/types.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #endif
 
@@ -64,11 +67,11 @@ double readDouble(const std::string& message, double defaultValue) {
         stream.imbue(std::locale::classic());
         double value;
         char extra;
-        if (stream >> value && !(stream >> extra)) {
+        if (stream >> value && !(stream >> extra) && std::isfinite(value)) {
             return value;
         }
 
-        std::cout << "Введите корректное число.\n";
+        std::cout << "Введите конечное корректное число.\n";
     }
 }
 
@@ -246,20 +249,85 @@ std::string getSourceDirectory(const std::string& executableDirectory) {
     return executableDirectory;
 }
 
-std::string shellQuote(const std::string& value) {
-    std::string result = "'";
-    for (char symbol : value) {
-        if (symbol == '\'') {
-            result += "'\\''";
-        } else {
-            result += symbol;
-        }
+#ifdef _WIN32
+std::wstring utf8ToWide(const std::string& value) {
+    if (value.empty()) {
+        return std::wstring();
     }
-    result += "'";
+
+    const int size = MultiByteToWideChar(
+        CP_UTF8, MB_ERR_INVALID_CHARS, value.c_str(), -1, NULL, 0
+    );
+    if (size <= 0) {
+        return std::wstring();
+    }
+
+    std::wstring result(static_cast<std::size_t>(size), L'\0');
+    if (MultiByteToWideChar(
+            CP_UTF8, MB_ERR_INVALID_CHARS, value.c_str(), -1,
+            &result[0], size) <= 0) {
+        return std::wstring();
+    }
+    result.resize(static_cast<std::size_t>(size - 1));
     return result;
 }
 
-int runPythonPlot(const std::string& scriptPath, const std::string& csvPath,
+std::wstring quoteWindowsArgument(const std::wstring& argument) {
+    std::wstring result = L"\"";
+    std::size_t backslashes = 0;
+
+    for (wchar_t symbol : argument) {
+        if (symbol == L'\\') {
+            ++backslashes;
+        } else if (symbol == L'"') {
+            result.append(backslashes * 2 + 1, L'\\');
+            result += L'"';
+            backslashes = 0;
+        } else {
+            result.append(backslashes, L'\\');
+            backslashes = 0;
+            result += symbol;
+        }
+    }
+
+    result.append(backslashes * 2, L'\\');
+    result += L'"';
+    return result;
+}
+
+int startProcess(const std::wstring& executable,
+                 const std::vector<std::wstring>& arguments,
+                 bool searchInPath = false) {
+    std::wstring commandLine = quoteWindowsArgument(executable);
+    for (const std::wstring& argument : arguments) {
+        commandLine += L" ";
+        commandLine += quoteWindowsArgument(argument);
+    }
+
+    std::vector<wchar_t> mutableCommand(commandLine.begin(), commandLine.end());
+    mutableCommand.push_back(L'\0');
+
+    STARTUPINFOW startupInfo = {};
+    startupInfo.cb = sizeof(startupInfo);
+    PROCESS_INFORMATION processInfo = {};
+
+    if (!CreateProcessW(
+            searchInPath ? NULL : executable.c_str(), mutableCommand.data(),
+            NULL, NULL, FALSE, 0, NULL, NULL, &startupInfo, &processInfo)) {
+        return 1;
+    }
+
+    WaitForSingleObject(processInfo.hProcess, INFINITE);
+    DWORD exitCode = 1;
+    GetExitCodeProcess(processInfo.hProcess, &exitCode);
+    CloseHandle(processInfo.hThread);
+    CloseHandle(processInfo.hProcess);
+    return static_cast<int>(exitCode);
+}
+#endif
+
+int runPythonPlot(const std::string& scriptPath,
+                  const std::string& csvPath,
                   const std::string& imagePath) {
     std::cout << "\nЗапуск Python для построения графика...\n";
     std::cout.flush();
@@ -269,21 +337,69 @@ int runPythonPlot(const std::string& scriptPath, const std::string& csvPath,
         std::cerr << "Не найден Python-файл: " << scriptPath << '\n';
         return 1;
     }
-    scriptFile.close();
 
 #ifdef _WIN32
-    const std::string script = "\"" + scriptPath + "\"";
-    const std::string csv = "\"" + csvPath + "\"";
-    const std::string image = "\"" + imagePath + "\"";
-    if (std::system("py -3 --version >nul 2>nul") == 0) {
-        return std::system(("py -3 " + script + " " + csv + " --output " + image).c_str());
+    const std::wstring script = utf8ToWide(scriptPath);
+    const std::wstring csv = utf8ToWide(csvPath);
+    const std::wstring image = utf8ToWide(imagePath);
+    if (script.empty() || csv.empty() || image.empty()) {
+        std::cerr << "Не удалось преобразовать путь в Unicode.\n";
+        return 1;
     }
-    return std::system(("python " + script + " " + csv + " --output " + image).c_str());
+
+    std::vector<std::wstring> pythonCandidates;
+
+    wchar_t localAppData[MAX_PATH] = {};
+    const DWORD localAppDataLength = GetEnvironmentVariableW(
+        L"LOCALAPPDATA", localAppData, MAX_PATH
+    );
+    if (localAppDataLength > 0 && localAppDataLength < MAX_PATH) {
+        const std::wstring pythonDirectory =
+            std::wstring(localAppData) + L"\\Programs\\Python\\";
+        WIN32_FIND_DATAW findData = {};
+        const std::wstring searchPattern = pythonDirectory + L"Python*";
+        HANDLE findHandle = FindFirstFileW(searchPattern.c_str(), &findData);
+        if (findHandle != INVALID_HANDLE_VALUE) {
+            do {
+                if ((findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0) {
+                    pythonCandidates.push_back(
+                        pythonDirectory + findData.cFileName + L"\\python.exe"
+                    );
+                }
+            } while (FindNextFileW(findHandle, &findData));
+            FindClose(findHandle);
+        }
+    }
+
+    for (const std::wstring& candidate : pythonCandidates) {
+        const DWORD attributes = GetFileAttributesW(candidate.c_str());
+        if (attributes != INVALID_FILE_ATTRIBUTES &&
+            (attributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
+            return startProcess(candidate, {script, csv, L"--output", image});
+        }
+    }
+
+    std::cerr << "Не найден установленный python.exe. Проверьте установку Python.\n";
+    return 1;
 #else
-    const std::string script = shellQuote(scriptPath);
-    const std::string csv = shellQuote(csvPath);
-    const std::string image = shellQuote(imagePath);
-    return std::system(("python3 " + script + " " + csv + " --output " + image).c_str());
+    const pid_t processId = fork();
+    if (processId < 0) {
+        std::cerr << "Не удалось создать процесс Python.\n";
+        return 1;
+    }
+
+    if (processId == 0) {
+        execlp("python3", "python3", scriptPath.c_str(),
+               csvPath.c_str(), "--output", imagePath.c_str(),
+               static_cast<char*>(NULL));
+        _exit(127);
+    }
+
+    int status = 0;
+    if (waitpid(processId, &status, 0) < 0) {
+        return 1;
+    }
+    return WIFEXITED(status) ? WEXITSTATUS(status) : 1;
 #endif
 }
 
