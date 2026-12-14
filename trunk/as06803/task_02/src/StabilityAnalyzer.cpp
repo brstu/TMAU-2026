@@ -31,9 +31,9 @@ StabilityReport StabilityAnalyzer::analyzeModel18(double a1, double a2) {
     }
 
     const double firstMagnitude = std::abs(report.firstRoot);
+    const double secondMagnitude = std::abs(report.secondRoot);
 
-    if (const double secondMagnitude = std::abs(report.secondRoot);
-        firstMagnitude > 1.0 + boundaryTolerance ||
+    if (firstMagnitude > 1.0 + boundaryTolerance ||
         secondMagnitude > 1.0 + boundaryTolerance) {
         report.status = StabilityStatus::Unstable;
     }
@@ -53,13 +53,40 @@ bool StabilityReport::isStable() const {
 }
 
 std::string StabilityReport::message() const {
-    std::ostringstream result;
-    result << std::fixed << std::setprecision(4);
+    const auto sanitize = [](std::string value) {
+        for (char& symbol : value) {
+            const auto character = static_cast<unsigned char>(symbol);
 
-    result << "Корни характеристического уравнения: z1 = " << firstRoot
-        << ", |z1| = " << std::abs(firstRoot)
-        << "; z2 = " << secondRoot
-        << ", |z2| = " << std::abs(secondRoot) << ". ";
+            if (character < 32 || character == 127) {
+                symbol = ' ';
+            }
+        }
+
+        return value;
+        };
+
+    const auto formatNumber = [&sanitize](double value) {
+        std::ostringstream stream;
+        stream << std::fixed << std::setprecision(4) << value;
+        return sanitize(stream.str());
+        };
+
+    const auto formatRoot = [&sanitize, &formatNumber](
+        const std::complex<double>& root) {
+            return sanitize(
+                "(" + formatNumber(root.real()) + "," +
+                formatNumber(root.imag()) + ")"
+            );
+        };
+
+    std::ostringstream result;
+
+    result << "Корни характеристического уравнения: z1 = "
+        << formatRoot(firstRoot)
+        << ", |z1| = " << formatNumber(std::abs(firstRoot))
+        << "; z2 = " << formatRoot(secondRoot)
+        << ", |z2| = " << formatNumber(std::abs(secondRoot))
+        << ". ";
 
     switch (status) {
     case StabilityStatus::Stable:
@@ -79,15 +106,5 @@ std::string StabilityReport::message() const {
         break;
     }
 
-    std::string message = result.str();
-
-    for (char& symbol : message) {
-        const auto value = static_cast<unsigned char>(symbol);
-
-        if (value < 32 || value == 127) {
-            symbol = ' ';
-        }
-    }
-
-    return message;
+    return result.str();
 }

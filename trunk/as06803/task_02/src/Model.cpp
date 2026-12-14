@@ -3,8 +3,6 @@
 #include "StabilityAnalyzer.h"
 
 #include <cmath>
-#include <iomanip>
-#include <sstream>
 
 bool Model::isStable() const {
     return true;
@@ -56,7 +54,8 @@ std::string NonlinearModel210::name() const {
     return "Model 2.10 — нелинейная модель с tanh";
 }
 
-DifferentialModel32::DifferentialModel32(double bValue) : b(bValue) {}
+DifferentialModel32::DifferentialModel32(double bValue) : b(bValue) {
+}
 
 double DifferentialModel32::nextStep(double yCurrent,
     double,
@@ -74,8 +73,10 @@ double getInputValue(InputSignal signal, int tau, double stepAmplitude) {
     switch (signal) {
     case InputSignal::Step:
         return stepAmplitude;
+
     case InputSignal::Impulse:
         return tau == 0 ? 1.0 : 0.0;
+
     case InputSignal::Harmonic:
         return std::sin(static_cast<double>(tau));
     }
@@ -87,8 +88,10 @@ std::string getInputSignalName(InputSignal signal) {
     switch (signal) {
     case InputSignal::Step:
         return "Ступенчатое воздействие";
+
     case InputSignal::Impulse:
         return "Импульсное воздействие";
+
     case InputSignal::Harmonic:
         return "Гармоническое воздействие";
     }
