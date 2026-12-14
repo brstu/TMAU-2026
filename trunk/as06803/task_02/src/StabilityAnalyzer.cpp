@@ -82,7 +82,7 @@ std::string StabilityReport::message() const {
     std::string message = result.str();
 
     for (char& symbol : message) {
-        const unsigned char value = static_cast<unsigned char>(symbol);
+        const auto value = static_cast<unsigned char>(symbol);
 
         if (value < 32 || value == 127) {
             symbol = ' ';
