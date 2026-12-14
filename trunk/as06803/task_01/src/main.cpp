@@ -28,9 +28,11 @@ struct SimulationPoint {
     double output;
 };
 
-int readInt(const std::string& message, int defaultValue, int minValue, int maxValue) {
+int readInt(const std::string& message, int defaultValue,
+    int minValue, int maxValue) {
     while (true) {
-        std::cout << message << " [по умолчанию " << defaultValue << "]: ";
+        std::cout << message << " [по умолчанию "
+            << defaultValue << "]: ";
 
         std::string line;
         std::getline(std::cin, line);
@@ -41,9 +43,8 @@ int readInt(const std::string& message, int defaultValue, int minValue, int maxV
 
         std::stringstream stream(line);
         int value;
-        char extra;
 
-        if (stream >> value && !(stream >> extra) &&
+        if (char extra; stream >> value && !(stream >> extra) &&
             value >= minValue && value <= maxValue) {
             return value;
         }
@@ -55,7 +56,8 @@ int readInt(const std::string& message, int defaultValue, int minValue, int maxV
 
 double readDouble(const std::string& message, double defaultValue) {
     while (true) {
-        std::cout << message << " [по умолчанию " << defaultValue << "]: ";
+        std::cout << message << " [по умолчанию "
+            << defaultValue << "]: ";
 
         std::string line;
         std::getline(std::cin, line);
@@ -74,9 +76,9 @@ double readDouble(const std::string& message, double defaultValue) {
         stream.imbue(std::locale::classic());
 
         double value;
-        char extra;
 
-        if (stream >> value && !(stream >> extra) && std::isfinite(value)) {
+        if (char extra; stream >> value && !(stream >> extra) &&
+            std::isfinite(value)) {
             return value;
         }
 
@@ -121,12 +123,14 @@ std::unique_ptr<Model> createModel(int choice, double& deltaT) {
     return std::make_unique<DifferentialModel32>(b);
 }
 
-std::vector<SimulationPoint> runSimulation(const Model& model,
+std::vector<SimulationPoint> runSimulation(
+    const Model& model,
     InputSignal signal,
     int n,
     double y0,
     double amplitude,
     double deltaT) {
+
     std::vector<SimulationPoint> points;
     points.reserve(static_cast<std::size_t>(n) + 1);
 
@@ -165,7 +169,7 @@ void printTable(const std::vector<SimulationPoint>& points) {
         << " | " << std::setw(20) << "y(tau)" << " |\n";
     std::cout << "+--------+----------------------+----------------------+\n";
 
-    for (const SimulationPoint& point : points) {
+    for (const auto& point : points) {
         std::cout << "| " << std::right << std::setw(6) << point.tau
             << " | " << std::setw(20) << point.input
             << " | " << std::setw(20) << point.output << " |\n";
@@ -189,7 +193,7 @@ bool saveCsv(const std::vector<SimulationPoint>& points,
     file << "model,signal,tau,u_tau,y_tau\n";
     file << std::setprecision(12);
 
-    for (const SimulationPoint& point : points) {
+    for (const auto& point : points) {
         file << '"' << modelName << "\",\"" << signalName << "\","
             << point.tau << ',' << point.input << ',' << point.output << '\n';
     }
@@ -199,30 +203,27 @@ bool saveCsv(const std::vector<SimulationPoint>& points,
 
 std::string getExecutableDirectory(const char* argv0) {
 #ifdef _WIN32
-    std::array<char, MAX_PATH> buffer = {};
+    if (std::array<char, MAX_PATH> buffer = {};
+        const DWORD length = GetModuleFileNameA(
+            nullptr, buffer.data(), MAX_PATH
+        );
+        length > 0 && length < MAX_PATH) {
 
-    const DWORD length = GetModuleFileNameA(
-        nullptr, buffer.data(), MAX_PATH
-    );
-
-    if (length > 0 && length < MAX_PATH) {
         const std::string executablePath(buffer.data(), length);
-        const std::string::size_type position =
-            executablePath.find_last_of("\\/");
 
-        if (position != std::string::npos) {
+        if (const auto position = executablePath.find_last_of("\\/");
+            position != std::string::npos) {
             return executablePath.substr(0, position);
         }
     }
 #else
-    std::array<char, PATH_MAX> buffer = {};
+    if (std::array<char, PATH_MAX> buffer = {};
+        argv0 != nullptr && realpath(argv0, buffer.data()) != nullptr) {
 
-    if (argv0 != nullptr && realpath(argv0, buffer.data()) != nullptr) {
         const std::string executablePath(buffer.data());
-        const std::string::size_type position =
-            executablePath.find_last_of('/');
 
-        if (position != std::string::npos) {
+        if (const auto position = executablePath.find_last_of('/');
+            position != std::string::npos) {
             return executablePath.substr(0, position);
         }
     }
@@ -231,17 +232,16 @@ std::string getExecutableDirectory(const char* argv0) {
     const std::string executablePath =
         argv0 == nullptr ? "model_simulator" : argv0;
 
-    const std::string::size_type position =
-        executablePath.find_last_of("\\/");
-
-    if (position == std::string::npos) {
-        return ".";
+    if (const auto position = executablePath.find_last_of("\\/");
+        position != std::string::npos) {
+        return executablePath.substr(0, position);
     }
 
-    return executablePath.substr(0, position);
+    return ".";
 }
 
-std::string joinPath(const std::string& directory, const std::string& fileName) {
+std::string joinPath(const std::string& directory,
+    const std::string& fileName) {
 #ifdef _WIN32
     const char separator = '\\';
 #else
@@ -252,8 +252,7 @@ std::string joinPath(const std::string& directory, const std::string& fileName) 
         return fileName;
     }
 
-    if (directory[directory.size() - 1] == '/' ||
-        directory[directory.size() - 1] == '\\') {
+    if (directory.back() == '/' || directory.back() == '\\') {
         return directory + fileName;
     }
 
@@ -261,7 +260,7 @@ std::string joinPath(const std::string& directory, const std::string& fileName) 
 }
 
 bool fileExists(const std::string& fileName) {
-    std::ifstream file(fileName.c_str());
+    std::ifstream file(fileName);
     return static_cast<bool>(file);
 }
 
@@ -274,9 +273,8 @@ std::string findPlotScript(const std::string& executableDirectory) {
     }
 
 #ifdef PLOT_SCRIPT_SOURCE_PATH
-    const std::string sourcePath = PLOT_SCRIPT_SOURCE_PATH;
-
-    if (fileExists(sourcePath)) {
+    if (const std::string sourcePath = PLOT_SCRIPT_SOURCE_PATH;
+        fileExists(sourcePath)) {
         return sourcePath;
     }
 #endif
@@ -286,12 +284,13 @@ std::string findPlotScript(const std::string& executableDirectory) {
 
 std::string getSourceDirectory(const std::string& executableDirectory) {
 #ifdef PLOT_SCRIPT_SOURCE_PATH
-    const std::string sourcePath = PLOT_SCRIPT_SOURCE_PATH;
-    const std::string::size_type position =
-        sourcePath.find_last_of("\\/");
+    if (const std::string sourcePath = PLOT_SCRIPT_SOURCE_PATH;
+        !sourcePath.empty()) {
 
-    if (position != std::string::npos) {
-        return sourcePath.substr(0, position);
+        if (const auto position = sourcePath.find_last_of("\\/");
+            position != std::string::npos) {
+            return sourcePath.substr(0, position);
+        }
     }
 #endif
 
@@ -316,7 +315,7 @@ std::wstring utf8ToWide(const std::string& value) {
 
     if (MultiByteToWideChar(
         CP_UTF8, MB_ERR_INVALID_CHARS, value.c_str(), -1,
-        &result[0], size) <= 0) {
+        result.data(), size) <= 0) {
         return std::wstring();
     }
 
@@ -355,7 +354,7 @@ int startProcess(const std::wstring& executable,
     bool searchInPath = false) {
     std::wstring commandLine = quoteWindowsArgument(executable);
 
-    for (const std::wstring& argument : arguments) {
+    for (const auto& argument : arguments) {
         commandLine += L" ";
         commandLine += quoteWindowsArgument(argument);
     }
@@ -397,10 +396,9 @@ int runPythonPlot(const std::string& scriptPath,
     std::cout << "\nЗапуск Python для построения графика...\n";
     std::cout.flush();
 
-    std::ifstream scriptFile(scriptPath.c_str());
-
-    if (!scriptFile) {
-        std::cerr << "Не найден Python-файл: " << scriptPath << '\n';
+    if (std::ifstream scriptFile(scriptPath.c_str()); !scriptFile) {
+        std::cerr << "Не найден Python-файл: "
+            << scriptPath << '\n';
         return 1;
     }
 
@@ -416,13 +414,12 @@ int runPythonPlot(const std::string& scriptPath,
 
     std::vector<std::wstring> pythonCandidates;
 
-    std::array<wchar_t, MAX_PATH> localAppData = {};
+    if (std::array<wchar_t, MAX_PATH> localAppData = {};
+        const DWORD localAppDataLength = GetEnvironmentVariableW(
+            L"LOCALAPPDATA", localAppData.data(), MAX_PATH
+        );
+        localAppDataLength > 0 && localAppDataLength < MAX_PATH) {
 
-    const DWORD localAppDataLength = GetEnvironmentVariableW(
-        L"LOCALAPPDATA", localAppData.data(), MAX_PATH
-    );
-
-    if (localAppDataLength > 0 && localAppDataLength < MAX_PATH) {
         const std::wstring pythonDirectory =
             std::wstring(localAppData.data()) + L"\\Programs\\Python\\";
 
@@ -447,7 +444,7 @@ int runPythonPlot(const std::string& scriptPath,
         }
     }
 
-    for (const std::wstring& candidate : pythonCandidates) {
+    for (const auto& candidate : pythonCandidates) {
         const DWORD attributes = GetFileAttributesW(candidate.c_str());
 
         if (attributes != INVALID_FILE_ATTRIBUTES &&
@@ -517,11 +514,9 @@ int main(int argc, char* argv[]) {
     std::cout << "2. Импульсное: u(0) = 1, u(tau > 0) = 0\n";
     std::cout << "3. Гармоническое: u(tau) = sin(tau)\n";
 
-    const int signalChoice = readInt(
-        "Номер входного воздействия", 1, 1, 3
-    );
-
-    const auto signal = static_cast<InputSignal>(signalChoice);
+    const auto signal = static_cast<InputSignal>(
+        readInt("Номер входного воздействия", 1, 1, 3)
+        );
 
     const int n = readInt("Количество шагов симуляции n", 20, 1, 10000);
     const double y0 = readDouble("Начальное значение y(0)", 0.0);
@@ -575,9 +570,9 @@ int main(int argc, char* argv[]) {
         findPlotScript(executableDirectory);
 
     const std::string modelName = model->name();
-    const std::string signalName = getInputSignalName(signal);
 
-    if (!saveCsv(points, modelName, signalName, csvFile)) {
+    if (const std::string signalName = getInputSignalName(signal);
+        !saveCsv(points, modelName, signalName, csvFile)) {
         std::cerr << "Не удалось сохранить результаты в "
             << csvFile << ".\n";
         return 1;
