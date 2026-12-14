@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.16)
 
 if(POLICY CMP0135)
@@ -38,7 +39,7 @@ if(BUILD_TESTING)
         test/euler_tests.cpp
     )
 
-    target_link_libraries(Variant8_Tests PRIVATE model_core GTest::gtest_main)
+    target_link_libraries(Variant8_Tests PRIVATE model_core_task_02 GTest::gtest_main)
 
     target_compile_options(Variant8_Tests PRIVATE
         $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall;-Wextra;-Wpedantic>
@@ -53,6 +54,7 @@ if(BUILD_TESTING)
     set_target_properties(Variant8_Tests PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/test"
     )
+
     foreach(CONFIG Debug Release RelWithDebInfo MinSizeRel)
         string(TOUPPER "${CONFIG}" CONFIG_UPPER)
         set_target_properties(Variant8_Tests PROPERTIES
