@@ -136,7 +136,7 @@ if errorlevel 1 (
 
 echo.
 echo ==========================================
-echo [4/4] Generating Doxygen documentation
+echo [4/5] Generating Doxygen documentation
 echo ==========================================
 echo.
 
@@ -180,12 +180,8 @@ if not exist "doc\html\index.html" (
 )
 
 echo.
-echo [INFO] Opening HTML documentation in the default browser...
-start "" "%CD%\doc\html\index.html"
-
-echo.
 echo ==========================================
-echo BUILD AND DOCUMENTATION: SUCCESS
+echo DOCUMENTATION GENERATION: SUCCESS
 echo ==========================================
 echo.
 echo Build directory: build\
