@@ -31,14 +31,14 @@ StabilityReport StabilityAnalyzer::analyzeModel18(double a1, double a2) {
     }
 
     const double firstMagnitude = std::abs(report.firstRoot);
-    const double secondMagnitude = std::abs(report.secondRoot);
 
-    if (firstMagnitude > 1.0 + boundaryTolerance ||
+    if (const double secondMagnitude = std::abs(report.secondRoot);
+        firstMagnitude > 1.0 + boundaryTolerance ||
         secondMagnitude > 1.0 + boundaryTolerance) {
         report.status = StabilityStatus::Unstable;
     }
     else if (std::abs(firstMagnitude - 1.0) <= boundaryTolerance ||
-        std::abs(secondMagnitude - 1.0) <= boundaryTolerance) {
+        std::abs(std::abs(report.secondRoot) - 1.0) <= boundaryTolerance) {
         report.status = StabilityStatus::Boundary;
     }
     else {
