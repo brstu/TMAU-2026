@@ -34,6 +34,9 @@ double PidController::calculate(double setpoint, double measured, double dt) {
 }
 
 void PidController::reset() {
-    integral_ = previousError_ = previousPreviousError_ = previousOutput_ = 0.0;
+    integral_ =  0.0;
+        previousPreviousError_ = 0.0;
+previousError_ = 0.0;
+previousOutput_ = 0.0;
     initialized_ = false;
 }
