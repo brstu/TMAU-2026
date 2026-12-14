@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.6)
+cmake_minimum_required(VERSION 3.15)
 add_library(pid_core
     model.cpp
     pid_controller.cpp
