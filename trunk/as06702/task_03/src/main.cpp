@@ -20,8 +20,7 @@ T readValue(const std::string& prompt, const T& defaultValue) {
 
         std::istringstream input(line);
         T value{};
-        char extra;
-        if ((input >> value) && !(input >> extra)) return value;
+        if (char extra{}; (input >> value) && !(input >> extra)) return value;
 
         std::cout << "Некорректное значение. Повторите ввод.\n";
     }
