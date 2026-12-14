@@ -1,8 +1,10 @@
+
 #include "StabilityAnalyzer.h"
 
 #include <cmath>
 #include <iomanip>
 #include <sstream>
+#include <string>
 
 namespace {
     constexpr double boundaryTolerance = 1e-10;
@@ -18,6 +20,7 @@ StabilityReport StabilityAnalyzer::analyzeModel18(double a1, double a2) {
 
     const std::complex<double> discriminant(a1 * a1 + 4.0 * a2, 0.0);
     const std::complex<double> rootPart = std::sqrt(discriminant);
+
     report.firstRoot = (a1 + rootPart) / 2.0;
     report.secondRoot = (a1 - rootPart) / 2.0;
 
@@ -52,6 +55,7 @@ bool StabilityReport::isStable() const {
 std::string StabilityReport::message() const {
     std::ostringstream result;
     result << std::fixed << std::setprecision(4);
+
     result << "Корни характеристического уравнения: z1 = " << firstRoot
         << ", |z1| = " << std::abs(firstRoot)
         << "; z2 = " << secondRoot
@@ -61,15 +65,29 @@ std::string StabilityReport::message() const {
     case StabilityStatus::Stable:
         result << "Система асимптотически устойчива: оба корня находятся внутри единичной окружности.";
         break;
+
     case StabilityStatus::Boundary:
         result << "ПРЕДУПРЕЖДЕНИЕ: система находится на границе устойчивости (|z| = 1).";
         break;
+
     case StabilityStatus::Unstable:
         result << "ПРЕДУПРЕЖДЕНИЕ: система неустойчива, имеется корень за пределами единичной окружности (|z| > 1).";
         break;
+
     case StabilityStatus::InvalidParameters:
         result << "ПРЕДУПРЕЖДЕНИЕ: заданы недопустимые коэффициенты.";
         break;
     }
-    return result.str();
+
+    std::string message = result.str();
+
+    for (char& symbol : message) {
+        const unsigned char value = static_cast<unsigned char>(symbol);
+
+        if (value < 32 || value == 127) {
+            symbol = ' ';
+        }
+    }
+
+    return message;
 }
