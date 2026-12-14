@@ -89,8 +89,9 @@ double getInputValue(InputSignal signal, int tau, double stepAmplitude) {
             return tau == 0 ? 1.0 : 0.0;
         case InputSignal::Harmonic:
             return std::sin(static_cast<double>(tau));
+        default:
+            return 0.0;
     }
-    return 0.0;
 }
 
 std::string getInputSignalName(InputSignal signal) {
@@ -101,6 +102,7 @@ std::string getInputSignalName(InputSignal signal) {
             return "Импульсное воздействие";
         case InputSignal::Harmonic:
             return "Гармоническое воздействие";
+        default:
+            return "Неизвестное воздействие";
     }
-    return "Неизвестное воздействие";
 }
