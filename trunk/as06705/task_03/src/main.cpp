@@ -88,7 +88,6 @@ int main() {
     system("chcp 65001 > nul");
 #endif
     try {
-        std::cout << "Лабораторная работа №3. ПИД-регулятор. Вариант 6\n";
         std::cout << "Объект: 1 - Model 1.6, 2 - Model 2.8, 3 - Model 3.10\n";
         const int choice = readInt("Выбор объекта", 3, 1, 3);
 
