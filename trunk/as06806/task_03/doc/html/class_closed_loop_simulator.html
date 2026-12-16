@@ -3,10 +3,11 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>ПИД-регулятор: Класс ClosedLoopSimulator</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
@@ -16,11 +17,6 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
-mermaid.initialize({ startOnLoad: true, theme: theme });
-</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -39,38 +35,40 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
 </table>
 </div>
 <!-- end header part -->
-<!-- Создано системой Doxygen 1.17.0 -->
+<!-- Создано системой Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
 document.addEventListener('DOMContentLoaded', codefold.init);
 </script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -85,8 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -95,10 +92,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -129,8 +123,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
 Открытые статические члены</h2></td></tr>
 <tr class="memitem:a9ec8796bda867160dc7f51143cbe30aa" id="r_a9ec8796bda867160dc7f51143cbe30aa"><td class="memItemLeft">static <a class="el" href="struct_simulation_result.html">SimulationResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9ec8796bda867160dc7f51143cbe30aa">run</a> (<a class="el" href="class_model.html">Model</a> &amp;model, <a class="el" href="class_pid_controller.html">PidController</a> &amp;controller, const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config)</td></tr>
 <tr class="memdesc:a9ec8796bda867160dc7f51143cbe30aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запускает симуляцию с постоянной уставкой из <a class="el" href="struct_simulation_config.html" title="Настройки запуска замкнутого контура управления.">SimulationConfig</a>.  <br /></td></tr>
-<tr class="memitem:ad9deb9fb10cecdc22ea8ee3dd59059a8" id="r_ad9deb9fb10cecdc22ea8ee3dd59059a8"><td class="memItemLeft">static <a class="el" href="struct_simulation_result.html">SimulationResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad9deb9fb10cecdc22ea8ee3dd59059a8">runWithProfile</a> (<a class="el" href="class_model.html">Model</a> &amp;model, <a class="el" href="class_pid_controller.html">PidController</a> &amp;controller, const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config, const std::function&lt; double(int)&gt; &amp;setpointFn)</td></tr>
-<tr class="memdesc:ad9deb9fb10cecdc22ea8ee3dd59059a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запускает симуляцию с произвольным профилем уставки w(tau).  <br /></td></tr>
+<tr class="memitem:a75a66e26c8b6d1414adedbef1ae88846" id="r_a75a66e26c8b6d1414adedbef1ae88846"><td class="memTemplParams" colspan="2">template&lt;typename SetpointFn&gt; </td></tr>
+<tr class="memitem:a75a66e26c8b6d1414adedbef1ae88846 template"><td class="memItemLeft">static <a class="el" href="struct_simulation_result.html">SimulationResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a75a66e26c8b6d1414adedbef1ae88846">runWithProfile</a> (<a class="el" href="class_model.html">Model</a> &amp;model, <a class="el" href="class_pid_controller.html">PidController</a> &amp;controller, const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config, SetpointFn setpointFn)</td></tr>
+<tr class="memdesc:a75a66e26c8b6d1414adedbef1ae88846"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запускает симуляцию с произвольным профилем уставки w(tau).  <br /></td></tr>
 <tr class="memitem:ab3a7851f46915a8e9f29791014f2c582" id="r_ab3a7851f46915a8e9f29791014f2c582"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ab3a7851f46915a8e9f29791014f2c582">writeCsv</a> (std::ostream &amp;out, const <a class="el" href="struct_simulation_result.html">SimulationResult</a> &amp;result, std::string_view modelCsvName)</td></tr>
 <tr class="memdesc:ab3a7851f46915a8e9f29791014f2c582"><td class="mdescLeft">&#160;</td><td class="mdescRight">Экспортирует результаты моделирования в CSV-поток.  <br /></td></tr>
 <tr class="memitem:a0acbf2a63ceb4ec8c8ca3781fc2d3a95" id="r_a0acbf2a63ceb4ec8c8ca3781fc2d3a95"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a0acbf2a63ceb4ec8c8ca3781fc2d3a95">printTable</a> (std::ostream &amp;out, const <a class="el" href="struct_simulation_result.html">SimulationResult</a> &amp;result)</td></tr>
@@ -140,12 +135,106 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
 Статические открытые данные</h2></td></tr>
 <tr class="memitem:ac9770c08d3ba8d95aac586366cdfc1a9" id="r_ac9770c08d3ba8d95aac586366cdfc1a9"><td class="memItemLeft">static constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#ac9770c08d3ba8d95aac586366cdfc1a9">kDivergenceLimit</a> = 1.0e9</td></tr>
 <tr class="memdesc:ac9770c08d3ba8d95aac586366cdfc1a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Максимально допустимое по модулю значение сигнала перед аварийной остановкой.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Закрытые статические члены</h2></td></tr>
+<tr class="memitem:a0d5be5d9fc9888fe005c98f8d6a1a60a" id="r_a0d5be5d9fc9888fe005c98f8d6a1a60a"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a0d5be5d9fc9888fe005c98f8d6a1a60a">validateConfig</a> (const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config)</td></tr>
+<tr class="memitem:a80babd88fa5775ae39b47c563e311b2a" id="r_a80babd88fa5775ae39b47c563e311b2a"><td class="memItemLeft">static <a class="el" href="struct_closed_loop_point.html">ClosedLoopPoint</a>&#160;</td><td class="memItemRight"><a class="el" href="#a80babd88fa5775ae39b47c563e311b2a">executeStep</a> (<a class="el" href="class_model.html">Model</a> &amp;model, <a class="el" href="class_pid_controller.html">PidController</a> &amp;controller, int stepIndex, double dt, double setpoint, double currentY)</td></tr>
+<tr class="memitem:a7a93bb617a512e9e68133403c14af467" id="r_a7a93bb617a512e9e68133403c14af467"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a7a93bb617a512e9e68133403c14af467">updateSettleState</a> (const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config, double postError, int &amp;settleStreak)</td></tr>
+<tr class="memitem:a34f8634a68fcb860d61fe968da6d36b8" id="r_a34f8634a68fcb860d61fe968da6d36b8"><td class="memItemLeft">static <a class="el" href="struct_control_quality_metrics.html">ControlQualityMetrics</a>&#160;</td><td class="memItemRight"><a class="el" href="#a34f8634a68fcb860d61fe968da6d36b8">computeMetrics</a> (const std::vector&lt; <a class="el" href="struct_closed_loop_point.html">ClosedLoopPoint</a> &gt; &amp;points, double finalSetpoint, bool converged)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
 <div class="textblock"><p>Выполняет пошаговое моделирование объекта управления с ПИД-регулятором. </p>
 
-<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8h_source.html">ClosedLoopSimulator.h</a> строка <a class="el" href="_closed_loop_simulator_8h_source.html#l00114">114</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8h_source.html">ClosedLoopSimulator.h</a> строка <a class="el" href="_closed_loop_simulator_8h_source.html#l00115">115</a></p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a34f8634a68fcb860d61fe968da6d36b8" name="a34f8634a68fcb860d61fe968da6d36b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34f8634a68fcb860d61fe968da6d36b8">&#9670;&#160;</a></span>computeMetrics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_control_quality_metrics.html">ControlQualityMetrics</a> ClosedLoopSimulator::computeMetrics </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="struct_closed_loop_point.html">ClosedLoopPoint</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>points</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>finalSetpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>converged</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00088">88</a></p>
+
+</div>
+</div>
+<a id="a80babd88fa5775ae39b47c563e311b2a" name="a80babd88fa5775ae39b47c563e311b2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80babd88fa5775ae39b47c563e311b2a">&#9670;&#160;</a></span>executeStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_closed_loop_point.html">ClosedLoopPoint</a> ClosedLoopSimulator::executeStep </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_model.html">Model</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_pid_controller.html">PidController</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>controller</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>stepIndex</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>setpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>currentY</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00046">46</a></p>
+
+</div>
+</div>
 <a id="a0acbf2a63ceb4ec8c8ca3781fc2d3a95" name="a0acbf2a63ceb4ec8c8ca3781fc2d3a95"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0acbf2a63ceb4ec8c8ca3781fc2d3a95">&#9670;&#160;</a></span>printTable()</h2>
 
@@ -182,7 +271,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00177">177</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00154">154</a></p>
 
 </div>
 </div>
@@ -229,15 +318,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>Структура <a class="el" href="struct_simulation_result.html" title="Полный результат симуляции: временной ряд и метрики качества.">SimulationResult</a> с таблицей отсчётов и метриками. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00080">80</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00121">121</a></p>
 
 </div>
 </div>
-<a id="ad9deb9fb10cecdc22ea8ee3dd59059a8" name="ad9deb9fb10cecdc22ea8ee3dd59059a8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad9deb9fb10cecdc22ea8ee3dd59059a8">&#9670;&#160;</a></span>runWithProfile()</h2>
+<a id="a75a66e26c8b6d1414adedbef1ae88846" name="a75a66e26c8b6d1414adedbef1ae88846"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75a66e26c8b6d1414adedbef1ae88846">&#9670;&#160;</a></span>runWithProfile()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<div class="memtemplate">
+template&lt;typename SetpointFn&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
@@ -260,17 +351,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const std::function&lt; double(int)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>setpointFn</em></span>&#160;)</td>
+          <td class="paramtype">SetpointFn</td>          <td class="paramname"><span class="paramname"><em>setpointFn</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 <p>Запускает симуляцию с произвольным профилем уставки w(tau). </p>
+<dl class="tparams"><dt>Параметры шаблона</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">SetpointFn</td><td>Тип вызываемого объекта (double(int)) для уставки w(tau). </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="params"><dt>Аргументы</dt><dd>
   <table class="params">
     <tr><td class="paramname">model</td><td>Объект управления. </td></tr>
@@ -282,7 +379,70 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
 </dl>
 <dl class="section return"><dt>Возвращает</dt><dd>Структура <a class="el" href="struct_simulation_result.html" title="Полный результат симуляции: временной ряд и метрики качества.">SimulationResult</a> с точками и метриками. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00093">93</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8h_source.html">ClosedLoopSimulator.h</a> строка <a class="el" href="_closed_loop_simulator_8h_source.html#l00143">143</a></p>
+
+</div>
+</div>
+<a id="a7a93bb617a512e9e68133403c14af467" name="a7a93bb617a512e9e68133403c14af467"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a93bb617a512e9e68133403c14af467">&#9670;&#160;</a></span>updateSettleState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ClosedLoopSimulator::updateSettleState </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>postError</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int &amp;</td>          <td class="paramname"><span class="paramname"><em>settleStreak</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00072">72</a></p>
+
+</div>
+</div>
+<a id="a0d5be5d9fc9888fe005c98f8d6a1a60a" name="a0d5be5d9fc9888fe005c98f8d6a1a60a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d5be5d9fc9888fe005c98f8d6a1a60a">&#9670;&#160;</a></span>validateConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ClosedLoopSimulator::validateConfig </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00028">28</a></p>
 
 </div>
 </div>
@@ -328,7 +488,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
   </dd>
 </dl>
 
-<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00157">157</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8cpp_source.html">ClosedLoopSimulator.cpp</a> строка <a class="el" href="_closed_loop_simulator_8cpp_source.html#l00134">134</a></p>
 
 </div>
 </div>
@@ -355,7 +515,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
 
 <p>Максимально допустимое по модулю значение сигнала перед аварийной остановкой. </p>
 
-<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8h_source.html">ClosedLoopSimulator.h</a> строка <a class="el" href="_closed_loop_simulator_8h_source.html#l00117">117</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_closed_loop_simulator_8h_source.html">ClosedLoopSimulator.h</a> строка <a class="el" href="_closed_loop_simulator_8h_source.html#l00118">118</a></p>
 
 </div>
 </div>
@@ -377,7 +537,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('class_closed_l
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="class_closed_loop_simulator.html">ClosedLoopSimulator</a></li>
-    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

@@ -3,10 +3,11 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>ПИД-регулятор: Исходный файл src/PidController.h</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
 <link href="navtree.css" rel="stylesheet" type="text/css"/>
@@ -16,11 +17,6 @@
 <link href="search/search.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
-<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
-mermaid.initialize({ startOnLoad: true, theme: theme });
-</script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 </head>
 <body>
@@ -39,38 +35,40 @@ mermaid.initialize({ startOnLoad: true, theme: theme });
 </table>
 </div>
 <!-- end header part -->
-<!-- Создано системой Doxygen 1.17.0 -->
+<!-- Создано системой Doxygen 1.18.0 -->
 <script type="text/javascript">
 let searchBox = new SearchBox("searchBox", "search/",'.html');
 </script>
 <script type="text/javascript">
 document.addEventListener('DOMContentLoaded', codefold.init);
 </script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-document.addEventListener('DOMContentLoaded', () => {
-  initMenu('',true);
-  init_search();
-});
-</script>
 <div id="main-nav-mobile">
 <div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
 <label class="main-menu-btn" for="main-menu-state">
 <span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
-<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+<span id="searchBoxPos1"></span>
 </div>
 </div><!-- main-nav-mobile -->
 <div id="main-nav">
   <ul class="sm sm-dox" id="main-menu">
-    <li id="searchBoxPos2" style="float:right">
+    <li id="searchBoxPos2">
         <div id="MSearchBox" class="MSearchBoxInactive">
         <span class="left">
-          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
-          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
-               onfocus="searchBox.OnSearchFieldFocus(true)" 
-               onblur="searchBox.OnSearchFieldFocus(false)" 
-               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
           </span><span class="right">
             <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
           </span>
@@ -85,8 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div id="nav-sync" class="sync"></div>
     </div>
   </div>
-  <div id="splitbar" style="-moz-user-select:none;" 
-       class="ui-resizable-handle">
+  <div id="splitbar" class="ui-resizable-handle">
   </div>
 </div>
 <script type="text/javascript">
@@ -95,10 +92,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pid_controlle
 <div id="container">
 <div id="doc-content">
 <!-- window showing the filter options -->
-<div id="MSearchSelectWindow"
-     onmouseover="return searchBox.OnSearchSelectShow()"
-     onmouseout="return searchBox.OnSearchSelectHide()"
-     onkeydown="return searchBox.OnSearchSelectKey(event)">
+<div id="MSearchSelectWindow">
 </div>
 
 <!-- iframe showing the search results (closed by default) -->
@@ -187,11 +181,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pid_controlle
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>};</div>
 </div>
 <div class="ttc" id="aclass_pid_controller_html_a18598000c7af0b7a6bbd7d3e2e09e77d"><div class="ttname"><a href="class_pid_controller.html#a18598000c7af0b7a6bbd7d3e2e09e77d">PidController::gains_</a></div><div class="ttdeci">PidGains gains_</div><div class="ttdef"><b>Определения</b> <a href="#l00118">PidController.h:118</a></div></div>
-<div class="ttc" id="aclass_pid_controller_html_a1db6ee7b1f367ccbfad9fd9f718f56eb"><div class="ttname"><a href="class_pid_controller.html#a1db6ee7b1f367ccbfad9fd9f718f56eb">PidController::q1</a></div><div class="ttdeci">double q1() const</div><div class="ttdoc">Возвращает коэффициент q1 инкрементного представления.</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00108">PidController.cpp:108</a></div></div>
-<div class="ttc" id="aclass_pid_controller_html_a4be9eefa36ca3bdae68a1acd5c104e01"><div class="ttname"><a href="class_pid_controller.html#a4be9eefa36ca3bdae68a1acd5c104e01">PidController::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Сбрасывает память регулятора (u_{tau-1}, e_{tau-1}, e_{tau-2}).</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00098">PidController.cpp:98</a></div></div>
-<div class="ttc" id="aclass_pid_controller_html_a6e8e645171bf9067be5499c333cfb2f1"><div class="ttname"><a href="class_pid_controller.html#a6e8e645171bf9067be5499c333cfb2f1">PidController::q2</a></div><div class="ttdeci">double q2() const</div><div class="ttdoc">Возвращает коэффициент q2 инкрементного представления.</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00112">PidController.cpp:112</a></div></div>
+<div class="ttc" id="aclass_pid_controller_html_a1db6ee7b1f367ccbfad9fd9f718f56eb"><div class="ttname"><a href="class_pid_controller.html#a1db6ee7b1f367ccbfad9fd9f718f56eb">PidController::q1</a></div><div class="ttdeci">double q1() const</div><div class="ttdoc">Возвращает коэффициент q1 инкрементного представления.</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00107">PidController.cpp:107</a></div></div>
+<div class="ttc" id="aclass_pid_controller_html_a4be9eefa36ca3bdae68a1acd5c104e01"><div class="ttname"><a href="class_pid_controller.html#a4be9eefa36ca3bdae68a1acd5c104e01">PidController::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Сбрасывает память регулятора (u_{tau-1}, e_{tau-1}, e_{tau-2}).</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00097">PidController.cpp:97</a></div></div>
+<div class="ttc" id="aclass_pid_controller_html_a6e8e645171bf9067be5499c333cfb2f1"><div class="ttname"><a href="class_pid_controller.html#a6e8e645171bf9067be5499c333cfb2f1">PidController::q2</a></div><div class="ttdeci">double q2() const</div><div class="ttdoc">Возвращает коэффициент q2 инкрементного представления.</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00111">PidController.cpp:111</a></div></div>
 <div class="ttc" id="aclass_pid_controller_html_a6fc3253066c8224a0f7606600e6d2cea"><div class="ttname"><a href="class_pid_controller.html#a6fc3253066c8224a0f7606600e6d2cea">PidController::fromTimeConstants</a></div><div class="ttdeci">static PidController fromTimeConstants(double k, double ti, double td, double dt, double uMin=-250.0, double uMax=250.0, bool antiWindup=true)</div><div class="ttdoc">Создаёт ПИД-регулятор из классических постоянных (K, T, Td).</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00036">PidController.cpp:36</a></div></div>
-<div class="ttc" id="aclass_pid_controller_html_a790b4ae0eee5434f18774e547775b5d8"><div class="ttname"><a href="class_pid_controller.html#a790b4ae0eee5434f18774e547775b5d8">PidController::q0</a></div><div class="ttdeci">double q0() const</div><div class="ttdoc">Возвращает коэффициент q0 инкрементного представления.</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00104">PidController.cpp:104</a></div></div>
+<div class="ttc" id="aclass_pid_controller_html_a790b4ae0eee5434f18774e547775b5d8"><div class="ttname"><a href="class_pid_controller.html#a790b4ae0eee5434f18774e547775b5d8">PidController::q0</a></div><div class="ttdeci">double q0() const</div><div class="ttdoc">Возвращает коэффициент q0 инкрементного представления.</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00103">PidController.cpp:103</a></div></div>
 <div class="ttc" id="aclass_pid_controller_html_a8d4d07f4fd41ef1cc1f25ec58e837f72"><div class="ttname"><a href="class_pid_controller.html#a8d4d07f4fd41ef1cc1f25ec58e837f72">PidController::PidController</a></div><div class="ttdeci">PidController(const PidGains &amp;gains)</div><div class="ttdoc">Создаёт ПИД-регулятор по заданным коэффициентам (Kp, Ki, Kd).</div><div class="ttdef"><b>Определения</b> <a href="_pid_controller_8cpp_source.html#l00029">PidController.cpp:29</a></div></div>
 <div class="ttc" id="aclass_pid_controller_html_a9ac5b27be07c3e1d6cdef74af025608b"><div class="ttname"><a href="class_pid_controller.html#a9ac5b27be07c3e1d6cdef74af025608b">PidController::gains</a></div><div class="ttdeci">const PidGains &amp; gains() const</div><div class="ttdoc">Возвращает текущую конфигурацию регулятора.</div><div class="ttdef"><b>Определения</b> <a href="#l00113">PidController.h:113</a></div></div>
 <div class="ttc" id="aclass_pid_controller_html_a9c99761a38e47e2b7d1133490d088dac"><div class="ttname"><a href="class_pid_controller.html#a9c99761a38e47e2b7d1133490d088dac">PidController::ePrev2_</a></div><div class="ttdeci">double ePrev2_</div><div class="ttdef"><b>Определения</b> <a href="#l00121">PidController.h:121</a></div></div>
@@ -220,7 +214,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_pid_controlle
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_pid_controller_8h.html">PidController.h</a></li>
-    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>
 </body>

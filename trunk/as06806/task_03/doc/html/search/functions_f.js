@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['_7emodel_0',['~Model',['../class_model.html#a2efbe4ec768191fa70ad86f260ec2fd6',1,'Model']]]
+  ['validateconfig_0',['validateConfig',['../class_closed_loop_simulator.html#a0d5be5d9fc9888fe005c98f8d6a1a60a',1,'ClosedLoopSimulator']]]
 ];
