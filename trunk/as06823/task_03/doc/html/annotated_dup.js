@@ -26,5 +26,6 @@ var annotated_dup =
     [ "SimulationError", "class_simulation_error.html", null ],
     [ "SimulationPoint", "struct_simulation_point.html", "struct_simulation_point" ],
     [ "SimulationResult", "struct_simulation_result.html", "struct_simulation_result" ],
+    [ "SimulationResultError", "class_simulation_result_error.html", null ],
     [ "SimulationStepCountTest", "class_simulation_step_count_test.html", null ]
 ];

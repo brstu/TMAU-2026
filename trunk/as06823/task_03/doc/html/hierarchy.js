@@ -2,6 +2,9 @@ var hierarchy =
 [
     [ "generate_demo_plots.Experiment", "classgenerate__demo__plots_1_1_experiment.html", null ],
     [ "generate_demo_plots.IncrementalPID", "classgenerate__demo__plots_1_1_incremental_p_i_d.html", null ],
+    [ "std::logic_error", null, [
+      [ "SimulationResultError", "class_simulation_result_error.html", null ]
+    ] ],
     [ "Model16Config", "struct_model16_config.html", null ],
     [ "Model28Config", "struct_model28_config.html", null ],
     [ "Model310Config", "struct_model310_config.html", null ],

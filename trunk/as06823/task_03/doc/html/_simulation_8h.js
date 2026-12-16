@@ -1,9 +1,10 @@
 var _simulation_8h =
 [
+    [ "SimulationResultError", "class_simulation_result_error.html", null ],
+    [ "SimulationError", "class_simulation_error.html", null ],
     [ "SimulationConfig", "struct_simulation_config.html", "struct_simulation_config" ],
     [ "SimulationPoint", "struct_simulation_point.html", "struct_simulation_point" ],
     [ "SimulationResult", "struct_simulation_result.html", "struct_simulation_result" ],
-    [ "SimulationError", "class_simulation_error.html", null ],
     [ "Simulation", "class_simulation.html", "class_simulation" ],
     [ "SimulationMode", "_simulation_8h.html#a2c385f642822975febcc3c48fb9605bd", [
       [ "FixedSteps", "_simulation_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc", null ],

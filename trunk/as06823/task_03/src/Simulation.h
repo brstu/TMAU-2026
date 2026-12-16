@@ -20,12 +20,28 @@ enum class SimulationMode {
 };
 
 /**
- * @brief Причина остановки.
+ * @brief Причина остановки симуляции.
  */
 enum class SimulationStopReason {
     FixedStepCountReached,
     ToleranceReached,
     MaximumStepsReached
+};
+
+/**
+ * @brief Специализированная ошибка доступа к результатам симуляции.
+ */
+class SimulationResultError final : public std::logic_error {
+public:
+    using std::logic_error::logic_error;
+};
+
+/**
+ * @brief Специализированная ошибка выполнения симуляции.
+ */
+class SimulationError final : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
 };
 
 /**
@@ -71,17 +87,27 @@ struct SimulationResult {
     SimulationStopReason stopReason =
         SimulationStopReason::FixedStepCountReached;
 
+    /**
+     * @brief Возвращает количество выполненных шагов.
+     */
     std::size_t stepsExecuted() const noexcept {
         return points.empty() ? 0 : points.size() - 1;
     }
 
+    /**
+     * @brief Проверяет достижение заданной точности.
+     */
     bool reachedTolerance() const noexcept {
         return stopReason == SimulationStopReason::ToleranceReached;
     }
 
+    /**
+     * @brief Возвращает последний результат моделирования.
+     * @throws SimulationResultError Если результаты отсутствуют.
+     */
     const SimulationPoint& lastPoint() const {
         if (points.empty()) {
-            throw std::logic_error(
+            throw SimulationResultError(
                 "Результаты моделирования отсутствуют."
             );
         }
@@ -91,20 +117,14 @@ struct SimulationResult {
 };
 
 /**
- * @brief Ошибка симуляции.
- */
-class SimulationError final : public std::runtime_error {
-public:
-    using std::runtime_error::runtime_error;
-};
-
-/**
  * @brief Замкнутая система управления с ПИД-регулятором.
  */
 class Simulation {
 public:
     /**
      * @brief Создаёт симуляцию для выбранного объекта.
+     * @param plant Объект управления.
+     * @param pidConfig Конфигурация ПИД-регулятора.
      */
     Simulation(
         std::unique_ptr<Plant> plant,
@@ -124,6 +144,8 @@ public:
 
     /**
      * @brief Выполняет симуляцию.
+     * @param config Параметры моделирования.
+     * @return Полный результат моделирования.
      */
     SimulationResult run(const SimulationConfig& config) {
         validateConfig(config);
@@ -135,6 +157,7 @@ public:
         SimulationResult result;
 
         const double dt = controller_.getConfig().dt;
+
         const double initialError =
             config.setpoint - config.initialTemperature;
 
@@ -159,6 +182,9 @@ public:
         return result;
     }
 
+    /**
+     * @brief Возвращает название объекта управления.
+     */
     std::string plantName() const {
         return plant_->name();
     }
@@ -170,11 +196,16 @@ private:
     std::unique_ptr<Plant> openLoopPlant_;
     PIDController controller_;
 
+    /**
+     * @brief Проверяет корректность конфигурации симуляции.
+     * @throws std::invalid_argument При некорректных параметрах.
+     */
     static void validateConfig(const SimulationConfig& config) {
         if (!std::isfinite(config.setpoint) ||
             !std::isfinite(config.initialTemperature) ||
             !std::isfinite(config.disturbance) ||
             !std::isfinite(config.openLoopControl)) {
+
             throw std::invalid_argument(
                 "Параметры симуляции должны быть конечными."
             );
@@ -190,6 +221,7 @@ private:
         else if (config.mode == SimulationMode::UntilTolerance) {
             if (!std::isfinite(config.tolerance) ||
                 config.tolerance <= 0.0) {
+
                 throw std::invalid_argument(
                     "Допуск должен быть положительным."
                 );
@@ -197,8 +229,10 @@ private:
 
             if (config.maxSteps == 0 ||
                 config.settlingSamples == 0) {
+
                 throw std::invalid_argument(
-                    "Число шагов и контрольных отсчётов должно быть больше нуля."
+                    "Число шагов и контрольных отсчётов "
+                    "должно быть больше нуля."
                 );
             }
         }
@@ -211,6 +245,11 @@ private:
 
     /**
      * @brief Выполняет один шаг замкнутой и разомкнутой систем.
+     * @param config Конфигурация моделирования.
+     * @param step Номер шага.
+     * @param dt Временной интервал.
+     * @return Результат текущего шага.
+     * @throws SimulationError Если получены некорректные результаты.
      */
     SimulationPoint executeStep(
         const SimulationConfig& config,
@@ -239,6 +278,7 @@ private:
 
         if (!std::isfinite(error) ||
             !std::isfinite(time)) {
+
             throw SimulationError(
                 "Получены некорректные результаты симуляции."
             );
@@ -256,6 +296,9 @@ private:
         };
     }
 
+    /**
+     * @brief Выполняет моделирование с фиксированным числом шагов.
+     */
     void runFixedSteps(
         const SimulationConfig& config,
         SimulationResult& result,
@@ -271,6 +314,9 @@ private:
             SimulationStopReason::FixedStepCountReached;
     }
 
+    /**
+     * @brief Выполняет моделирование до достижения заданной точности.
+     */
     void runUntilTolerance(
         const SimulationConfig& config,
         SimulationResult& result,
@@ -278,7 +324,10 @@ private:
     ) {
         std::size_t consecutiveSamples = 0;
 
-        for (std::size_t step = 1; step <= config.maxSteps; ++step) {
+        for (std::size_t step = 1;
+             step <= config.maxSteps;
+             ++step) {
+
             const SimulationPoint point =
                 executeStep(config, step, dt);
 
@@ -294,6 +343,7 @@ private:
             if (consecutiveSamples >= config.settlingSamples) {
                 result.stopReason =
                     SimulationStopReason::ToleranceReached;
+
                 return;
             }
         }

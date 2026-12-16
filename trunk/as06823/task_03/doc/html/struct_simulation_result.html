@@ -127,8 +127,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_simulat
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Открытые члены</h2></td></tr>
 <tr class="memitem:acd99aef90bcb8c490594a186a2511fe9" id="r_acd99aef90bcb8c490594a186a2511fe9"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#acd99aef90bcb8c490594a186a2511fe9">stepsExecuted</a> () const noexcept</td></tr>
+<tr class="memdesc:acd99aef90bcb8c490594a186a2511fe9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает количество выполненных шагов.  <br /></td></tr>
 <tr class="memitem:a95365de80376beddb54424af2f016abe" id="r_a95365de80376beddb54424af2f016abe"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a95365de80376beddb54424af2f016abe">reachedTolerance</a> () const noexcept</td></tr>
+<tr class="memdesc:a95365de80376beddb54424af2f016abe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Проверяет достижение заданной точности.  <br /></td></tr>
 <tr class="memitem:abf7603122bf4c2cdd1d27a7036462310" id="r_abf7603122bf4c2cdd1d27a7036462310"><td class="memItemLeft">const <a class="el" href="struct_simulation_point.html">SimulationPoint</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abf7603122bf4c2cdd1d27a7036462310">lastPoint</a> () const</td></tr>
+<tr class="memdesc:abf7603122bf4c2cdd1d27a7036462310"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает последний результат моделирования.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Открытые атрибуты</h2></td></tr>
@@ -138,7 +141,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_simulat
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
 <div class="textblock"><p>Полный результат симуляции. </p>
 
-<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00068">68</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00084">84</a></p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
 <a id="abf7603122bf4c2cdd1d27a7036462310" name="abf7603122bf4c2cdd1d27a7036462310"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abf7603122bf4c2cdd1d27a7036462310">&#9670;&#160;</a></span>lastPoint()</h2>
@@ -163,9 +166,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_simulat
 </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00082">82</a></p>
+<p>Возвращает последний результат моделирования. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="class_simulation_result_error.html" title="Специализированная ошибка доступа к результатам симуляции.">SimulationResultError</a></td><td>Если результаты отсутствуют. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00069">points</a>.</p>
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00108">108</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00085">points</a>.</p>
 
 <p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00537">printSummary()</a>.</p>
 
@@ -194,9 +205,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_simulat
 </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00078">78</a></p>
+<p>Проверяет достижение заданной точности. </p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00071">stopReason</a> и <a class="el" href="_simulation_8h_source.html#l00027">ToleranceReached</a>.</p>
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00100">100</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00087">stopReason</a> и <a class="el" href="_simulation_8h_source.html#l00027">ToleranceReached</a>.</p>
 
 </div>
 </div>
@@ -223,9 +236,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_simulat
 </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00074">74</a></p>
+<p>Возвращает количество выполненных шагов. </p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00069">points</a>.</p>
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00093">93</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00085">points</a>.</p>
 
 <p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00537">printSummary()</a>.</p>
 
@@ -244,9 +259,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_simulat
       </table>
 </div><div class="memdoc">
 
-<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00069">69</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00085">85</a></p>
 
-<p class="reference">Используется в <a class="el" href="_simulation_8h_source.html#l00082">lastPoint()</a>, <a class="el" href="_result_exporter_8h_source.html#l00028">ResultExporter::printTable()</a>, <a class="el" href="_simulation_8h_source.html#l00128">Simulation::run()</a>, <a class="el" href="_simulation_8h_source.html#l00259">Simulation::runFixedSteps()</a>, <a class="el" href="_simulation_8h_source.html#l00274">Simulation::runUntilTolerance()</a>, <a class="el" href="test__exporter_8cpp_source.html#l00016">ResultExporterTest::SetUp()</a>, <a class="el" href="_simulation_8h_source.html#l00074">stepsExecuted()</a>, <a class="el" href="_result_exporter_8h_source.html#l00157">ResultExporter::validate()</a> и <a class="el" href="_result_exporter_8h_source.html#l00085">ResultExporter::writeCSV()</a>.</p>
+<p class="reference">Используется в <a class="el" href="_simulation_8h_source.html#l00108">lastPoint()</a>, <a class="el" href="_result_exporter_8h_source.html#l00028">ResultExporter::printTable()</a>, <a class="el" href="_simulation_8h_source.html#l00150">Simulation::run()</a>, <a class="el" href="_simulation_8h_source.html#l00302">Simulation::runFixedSteps()</a>, <a class="el" href="_simulation_8h_source.html#l00320">Simulation::runUntilTolerance()</a>, <a class="el" href="test__exporter_8cpp_source.html#l00016">ResultExporterTest::SetUp()</a>, <a class="el" href="_simulation_8h_source.html#l00093">stepsExecuted()</a>, <a class="el" href="_result_exporter_8h_source.html#l00157">ResultExporter::validate()</a> и <a class="el" href="_result_exporter_8h_source.html#l00085">ResultExporter::writeCSV()</a>.</p>
 
 </div>
 </div>
@@ -265,9 +280,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_simulat
 <div class="line"><a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f">SimulationStopReason::FixedStepCountReached</a></div>
 <div class="ttc" id="a_simulation_8h_html_a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f"><div class="ttname"><a href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f">SimulationStopReason::FixedStepCountReached</a></div><div class="ttdeci">@ FixedStepCountReached</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00026">Simulation.h:26</a></div></div>
 </div><!-- fragment -->
-<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00071">71</a></p>
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00087">87</a></p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00537">printSummary()</a>, <a class="el" href="_simulation_8h_source.html#l00078">reachedTolerance()</a>, <a class="el" href="_simulation_8h_source.html#l00259">Simulation::runFixedSteps()</a> и <a class="el" href="_simulation_8h_source.html#l00274">Simulation::runUntilTolerance()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00537">printSummary()</a>, <a class="el" href="_simulation_8h_source.html#l00100">reachedTolerance()</a>, <a class="el" href="_simulation_8h_source.html#l00302">Simulation::runFixedSteps()</a> и <a class="el" href="_simulation_8h_source.html#l00320">Simulation::runUntilTolerance()</a>.</p>
 
 </div>
 </div>

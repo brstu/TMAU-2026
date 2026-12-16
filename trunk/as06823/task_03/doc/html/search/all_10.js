@@ -13,11 +13,12 @@ var searchData=
   ['simulationmode_10',['SimulationMode',['../_simulation_8h.html#a2c385f642822975febcc3c48fb9605bd',1,'Simulation.h']]],
   ['simulationpoint_11',['SimulationPoint',['../struct_simulation_point.html',1,'']]],
   ['simulationresult_12',['SimulationResult',['../struct_simulation_result.html',1,'']]],
-  ['simulationstepcounttest_13',['SimulationStepCountTest',['../class_simulation_step_count_test.html',1,'']]],
-  ['simulationstopreason_14',['SimulationStopReason',['../_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61',1,'Simulation.h']]],
-  ['sort_5fcolumns_5fby_5ftime_15',['sort_columns_by_time',['../namespaceplot__result.html#a5906895c5d19762a526856dff093166b',1,'plot_result']]],
-  ['step_16',['step',['../struct_simulation_point.html#a30fbdcad7c40d816321bafa033c2c871',1,'SimulationPoint::step'],['../class_plant.html#ae84972a65807148381aab17ef1e388f1',1,'Plant::step()'],['../class_model16.html#a944b0acde11b5f5473c2409457974638',1,'Model16::step()'],['../class_model28.html#ac54cc761c6ce4f26dd9fa9bcb745f0f8',1,'Model28::step()'],['../class_model310.html#a07f50506f8f5d558288f69a9f5b1def1',1,'Model310::step()']]],
-  ['steps_17',['steps',['../struct_simulation_config.html#adf46a52d5300b553871225b4f236f1db',1,'SimulationConfig']]],
-  ['stepsexecuted_18',['stepsExecuted',['../struct_simulation_result.html#acd99aef90bcb8c490594a186a2511fe9',1,'SimulationResult']]],
-  ['stopreason_19',['stopReason',['../struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0',1,'SimulationResult']]]
+  ['simulationresulterror_13',['SimulationResultError',['../class_simulation_result_error.html',1,'']]],
+  ['simulationstepcounttest_14',['SimulationStepCountTest',['../class_simulation_step_count_test.html',1,'']]],
+  ['simulationstopreason_15',['SimulationStopReason',['../_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61',1,'Simulation.h']]],
+  ['sort_5fcolumns_5fby_5ftime_16',['sort_columns_by_time',['../namespaceplot__result.html#a5906895c5d19762a526856dff093166b',1,'plot_result']]],
+  ['step_17',['step',['../struct_simulation_point.html#a30fbdcad7c40d816321bafa033c2c871',1,'SimulationPoint::step'],['../class_plant.html#ae84972a65807148381aab17ef1e388f1',1,'Plant::step()'],['../class_model16.html#a944b0acde11b5f5473c2409457974638',1,'Model16::step()'],['../class_model28.html#ac54cc761c6ce4f26dd9fa9bcb745f0f8',1,'Model28::step()'],['../class_model310.html#a07f50506f8f5d558288f69a9f5b1def1',1,'Model310::step()']]],
+  ['steps_18',['steps',['../struct_simulation_config.html#adf46a52d5300b553871225b4f236f1db',1,'SimulationConfig']]],
+  ['stepsexecuted_19',['stepsExecuted',['../struct_simulation_result.html#acd99aef90bcb8c490594a186a2511fe9',1,'SimulationResult']]],
+  ['stopreason_20',['stopReason',['../struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0',1,'SimulationResult']]]
 ];
