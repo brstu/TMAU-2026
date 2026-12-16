@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['build_5fexperiments_0',['build_experiments',['../namespacegenerate__demo__plots.html#af3e3d18f5b2fdbe7321d764ff8cd469a',1,'generate_demo_plots']]]
+  ['append_5fcsv_5frow_0',['append_csv_row',['../namespaceplot__result.html#a3340e0928e43328b4a041a387a147e56',1,'plot_result']]]
 ];

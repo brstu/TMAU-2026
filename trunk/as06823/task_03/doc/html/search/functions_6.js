@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['instantiate_5ftest_5fsuite_5fp_0',['INSTANTIATE_TEST_SUITE_P',['../test__plants_8cpp.html#a04a273e66af2d0a2a63562651b362522',1,'INSTANTIATE_TEST_SUITE_P(DifferentParameters, Model310ParameterizedTest, ::testing::Values(std::make_tuple(0.0, 1.0, 0.1, 0.0, 0.0, 0.0, 0.1), std::make_tuple(1.0, 0.0, 0.1, 10.0, 5.0, 0.0, 9.5), std::make_tuple(0.5, 2.0, 0.2, 4.0, 1.0, 3.0, 4.8))):&#160;test_plants.cpp'],['../test__simulation_8cpp.html#a99cf73204436fa9ef9477894a774570d',1,'INSTANTIATE_TEST_SUITE_P(DifferentStepCounts, SimulationStepCountTest, ::testing::Values(0u, 1u, 5u, 10u, 50u)):&#160;test_simulation.cpp']]]
+  ['getconfig_0',['getConfig',['../class_p_i_d_controller.html#aa81dc0bd5294f75fe4bb8fe1b58ffa62',1,'PIDController']]],
+  ['geterror_1',['getError',['../class_p_i_d_controller.html#abdf21f33c61dc8ca17c2a74cba21b508',1,'PIDController']]],
+  ['getoutput_2',['getOutput',['../class_p_i_d_controller.html#ad7bef406811fdbe97788ad6c8c7de832',1,'PIDController']]]
 ];

@@ -136,6 +136,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div>
 <p><a href="main_8cpp_source.html">См. исходные тексты.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:ApplicationError" id="r_ApplicationError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_application_error.html">ApplicationError</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Специализированная ошибка пользовательского приложения.  <a href="class_application_error.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
 <tr class="memitem:a2e5fa6b168e174465a10eadfd66fe416" id="r_a2e5fa6b168e174465a10eadfd66fe416"><td class="memItemLeft">std::filesystem::path&#160;</td><td class="memItemRight"><a class="el" href="#a2e5fa6b168e174465a10eadfd66fe416">findProjectRoot</a> ()</td></tr>
@@ -167,7 +172,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 <tr class="memitem:a8ddbb70edc19cfe09a447c262ec274e8" id="r_a8ddbb70edc19cfe09a447c262ec274e8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8ddbb70edc19cfe09a447c262ec274e8">runApplication</a> ()</td></tr>
 <tr class="memdesc:a8ddbb70edc19cfe09a447c262ec274e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Основной сценарий приложения.  <br /></td></tr>
 <tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
-<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Точка входа.  <br /></td></tr>
+<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Точка входа в приложение.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
 <a id="a8fc53f8d22ad3c71a84267494fd34daf" name="a8fc53f8d22ad3c71a84267494fd34daf"></a>
@@ -186,12 +191,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Позволяет выбрать одну или три заданные температуры. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Список заданных температур. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00413">413</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00445">445</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00445">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00229">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00148">readDouble()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00445">chooseSetpoints()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -211,12 +217,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Настраивает вид П-, ПИ- или ПИД-регулятора. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dt</td><td>Шаг дискретизации. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Заполненная конфигурация регулятора. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00368">368</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00399">399</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00015">PIDConfig::dt</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00013">PIDConfig::kd</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00012">PIDConfig::ki</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00011">PIDConfig::kp</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00018">PIDConfig::maxOutput</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00017">PIDConfig::minOutput</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00399">configurePID()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00015">PIDConfig::dt</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00013">PIDConfig::kd</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00012">PIDConfig::ki</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00011">PIDConfig::kp</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00018">PIDConfig::maxOutput</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00017">PIDConfig::minOutput</a>, <a class="el" href="main_8cpp_source.html#l00229">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00148">readDouble()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00399">configurePID()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -240,12 +253,26 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Создаёт выбранную модель с параметрами пользователя. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">type</td><td>Тип объекта управления. </td></tr>
+    <tr><td class="paramname">dt</td><td>Шаг дискретизации. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Указатель на созданный объект управления. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="class_application_error.html" title="Специализированная ошибка пользовательского приложения.">ApplicationError</a></td><td>Если передан неизвестный тип модели. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00298">298</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00329">329</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00167">Model28Config::a</a>, <a class="el" href="_plant_8h_source.html#l00250">Model310Config::a</a>, <a class="el" href="_plant_8h_source.html#l00079">Model16Config::a1</a>, <a class="el" href="_plant_8h_source.html#l00080">Model16Config::a2</a>, <a class="el" href="_plant_8h_source.html#l00081">Model16Config::a3</a>, <a class="el" href="_plant_8h_source.html#l00082">Model16Config::b</a>, <a class="el" href="_plant_8h_source.html#l00168">Model28Config::b</a>, <a class="el" href="_plant_8h_source.html#l00251">Model310Config::b</a>, <a class="el" href="_plant_8h_source.html#l00169">Model28Config::c</a>, <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a>, <a class="el" href="_plant_8h_source.html#l00252">Model310Config::dt</a>, <a class="el" href="_plant_8h_source.html#l00020">Model16</a>, <a class="el" href="_plant_8h_source.html#l00021">Model28</a>, <a class="el" href="_plant_8h_source.html#l00022">Model310</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00167">Model28Config::a</a>, <a class="el" href="_plant_8h_source.html#l00250">Model310Config::a</a>, <a class="el" href="_plant_8h_source.html#l00079">Model16Config::a1</a>, <a class="el" href="_plant_8h_source.html#l00080">Model16Config::a2</a>, <a class="el" href="_plant_8h_source.html#l00081">Model16Config::a3</a>, <a class="el" href="_plant_8h_source.html#l00082">Model16Config::b</a>, <a class="el" href="_plant_8h_source.html#l00168">Model28Config::b</a>, <a class="el" href="_plant_8h_source.html#l00251">Model310Config::b</a>, <a class="el" href="_plant_8h_source.html#l00169">Model28Config::c</a>, <a class="el" href="main_8cpp_source.html#l00329">configurePlant()</a>, <a class="el" href="_plant_8h_source.html#l00252">Model310Config::dt</a>, <a class="el" href="_plant_8h_source.html#l00020">Model16</a>, <a class="el" href="_plant_8h_source.html#l00021">Model28</a>, <a class="el" href="_plant_8h_source.html#l00022">Model310</a>, <a class="el" href="main_8cpp_source.html#l00229">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00148">readDouble()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00329">configurePlant()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -265,12 +292,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Настраивает режим симуляции. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Конфигурация моделирования. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00461">461</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00490">490</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="_simulation_8h_source.html#l00018">FixedSteps</a>, <a class="el" href="_simulation_8h_source.html#l00047">SimulationConfig::maxSteps</a>, <a class="el" href="_simulation_8h_source.html#l00035">SimulationConfig::mode</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a>, <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>, <a class="el" href="main_8cpp_source.html#l00167">readSize()</a>, <a class="el" href="_simulation_8h_source.html#l00048">SimulationConfig::settlingSamples</a>, <a class="el" href="_simulation_8h_source.html#l00044">SimulationConfig::steps</a>, <a class="el" href="_simulation_8h_source.html#l00046">SimulationConfig::tolerance</a> и <a class="el" href="_simulation_8h_source.html#l00019">UntilTolerance</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00490">configureSimulation()</a>, <a class="el" href="_simulation_8h_source.html#l00018">FixedSteps</a>, <a class="el" href="_simulation_8h_source.html#l00047">SimulationConfig::maxSteps</a>, <a class="el" href="_simulation_8h_source.html#l00035">SimulationConfig::mode</a>, <a class="el" href="main_8cpp_source.html#l00229">readChoice()</a>, <a class="el" href="main_8cpp_source.html#l00148">readDouble()</a>, <a class="el" href="main_8cpp_source.html#l00188">readSize()</a>, <a class="el" href="_simulation_8h_source.html#l00048">SimulationConfig::settlingSamples</a>, <a class="el" href="_simulation_8h_source.html#l00044">SimulationConfig::steps</a>, <a class="el" href="_simulation_8h_source.html#l00046">SimulationConfig::tolerance</a> и <a class="el" href="_simulation_8h_source.html#l00019">UntilTolerance</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00490">configureSimulation()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -290,12 +318,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Определяет вид регулятора по его коэффициентам. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">config</td><td>Конфигурация ПИД-регулятора. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Обозначение P, PI или PID. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00283">283</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00310">310</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00283">controllerName()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00013">PIDConfig::kd</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00012">PIDConfig::ki</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00310">controllerName()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00013">PIDConfig::kd</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00012">PIDConfig::ki</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00283">controllerName()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00310">controllerName()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -315,12 +350,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Формирует часть имени файла из числа. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Числовое значение. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка, пригодная для имени файла. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00249">249</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00274">274</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00249">filenameNumber()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00274">filenameNumber()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00249">filenameNumber()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00274">filenameNumber()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -340,12 +382,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Определяет корневой каталог task_03. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Абсолютный путь к корневому каталогу проекта. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="class_application_error.html" title="Специализированная ошибка пользовательского приложения.">ApplicationError</a></td><td>Если каталог проекта определить не удалось. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00079">79</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00092">92</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00079">findProjectRoot()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00092">findProjectRoot()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00079">findProjectRoot()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00092">findProjectRoot()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -364,13 +413,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
       </table>
 </div><div class="memdoc">
 
-<p>Точка входа. </p>
+<p>Точка входа в приложение. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>0 при успешном выполнении, 1 при ошибке. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00653">653</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00685">685</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00653">main()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00685">main()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00653">main()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00685">main()</a>.</p>
 
 </div>
 </div>
@@ -390,12 +440,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Возвращает краткое обозначение объекта в имени файла. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">type</td><td>Тип выбранной математической модели. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Обозначение модели. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="class_application_error.html" title="Специализированная ошибка пользовательского приложения.">ApplicationError</a></td><td>Если передан неизвестный тип модели. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00228">228</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00251">251</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00020">Model16</a>, <a class="el" href="_plant_8h_source.html#l00021">Model28</a>, <a class="el" href="_plant_8h_source.html#l00022">Model310</a> и <a class="el" href="main_8cpp_source.html#l00228">plantFileName()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00020">Model16</a>, <a class="el" href="_plant_8h_source.html#l00021">Model28</a>, <a class="el" href="_plant_8h_source.html#l00022">Model310</a> и <a class="el" href="main_8cpp_source.html#l00251">plantFileName()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00228">plantFileName()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00251">plantFileName()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -419,12 +482,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Выводит сводку результатов. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>Результат моделирования. </td></tr>
+    <tr><td class="paramname">setpoint</td><td>Заданное значение. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00508">508</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00537">537</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00026">FixedStepCountReached</a>, <a class="el" href="_simulation_8h_source.html#l00082">SimulationResult::lastPoint()</a>, <a class="el" href="_simulation_8h_source.html#l00028">MaximumStepsReached</a>, <a class="el" href="main_8cpp_source.html#l00508">printSummary()</a>, <a class="el" href="_simulation_8h_source.html#l00074">SimulationResult::stepsExecuted()</a>, <a class="el" href="_simulation_8h_source.html#l00071">SimulationResult::stopReason</a> и <a class="el" href="_simulation_8h_source.html#l00027">ToleranceReached</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00026">FixedStepCountReached</a>, <a class="el" href="_simulation_8h_source.html#l00082">SimulationResult::lastPoint()</a>, <a class="el" href="_simulation_8h_source.html#l00028">MaximumStepsReached</a>, <a class="el" href="main_8cpp_source.html#l00537">printSummary()</a>, <a class="el" href="_simulation_8h_source.html#l00074">SimulationResult::stepsExecuted()</a>, <a class="el" href="_simulation_8h_source.html#l00071">SimulationResult::stopReason</a> и <a class="el" href="_simulation_8h_source.html#l00027">ToleranceReached</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00508">printSummary()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00537">printSummary()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -453,12 +523,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Читает выбор из ограниченного диапазона. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prompt</td><td>Текст приглашения к вводу. </td></tr>
+    <tr><td class="paramname">minimum</td><td>Минимальное допустимое значение. </td></tr>
+    <tr><td class="paramname">maximum</td><td>Максимальное допустимое значение. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Выбранное значение. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00205">205</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00229">229</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00167">readSize()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00229">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00188">readSize()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00445">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00399">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00329">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00490">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00229">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -482,12 +561,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Читает конечное вещественное число. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prompt</td><td>Текст приглашения к вводу. </td></tr>
+    <tr><td class="paramname">defaultValue</td><td>Значение по умолчанию. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Введённое или стандартное значение. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00129">129</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00148">148</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00148">readDouble()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00445">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00399">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00329">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00490">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00148">readDouble()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>
@@ -507,12 +594,25 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Читает строку из консоли. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prompt</td><td>Текст приглашения к вводу. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Введённая строка. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="class_application_error.html" title="Специализированная ошибка пользовательского приложения.">ApplicationError</a></td><td>Если чтение из консоли завершилось ошибкой. </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00112">112</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00128">128</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00112">readLine()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00128">readLine()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00112">readLine()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00128">readLine()</a>.</p>
 
 </div>
 </div>
@@ -536,12 +636,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 </div><div class="memdoc">
 
 <p>Читает неотрицательное целое число. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prompt</td><td>Текст приглашения к вводу. </td></tr>
+    <tr><td class="paramname">defaultValue</td><td>Значение по умолчанию. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Введённое или стандартное значение. </dd></dl>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00167">167</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00188">188</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00167">readSize()</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00188">readSize()</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00167">readSize()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00490">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00229">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00188">readSize()</a>.</p>
 
 </div>
 </div>
@@ -562,11 +670,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html
 
 <p>Основной сценарий приложения. </p>
 
-<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00545">545</a></p>
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00576">576</a></p>
 
-<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00283">controllerName()</a>, <a class="el" href="_simulation_8h_source.html#l00039">SimulationConfig::disturbance</a>, <a class="el" href="_result_exporter_8h_source.html#l00120">ResultExporter::exportCSV()</a>, <a class="el" href="main_8cpp_source.html#l00249">filenameNumber()</a>, <a class="el" href="main_8cpp_source.html#l00079">findProjectRoot()</a>, <a class="el" href="_simulation_8h_source.html#l00038">SimulationConfig::initialTemperature</a>, <a class="el" href="_simulation_8h_source.html#l00042">SimulationConfig::openLoopControl</a>, <a class="el" href="main_8cpp_source.html#l00228">plantFileName()</a>, <a class="el" href="main_8cpp_source.html#l00508">printSummary()</a>, <a class="el" href="_result_exporter_8h_source.html#l00028">ResultExporter::printTable()</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a>, <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>, <a class="el" href="_simulation_8h_source.html#l00128">Simulation::run()</a>, <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a> и <a class="el" href="_simulation_8h_source.html#l00037">SimulationConfig::setpoint</a>.</p>
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00445">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00399">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00329">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00490">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00310">controllerName()</a>, <a class="el" href="_simulation_8h_source.html#l00039">SimulationConfig::disturbance</a>, <a class="el" href="_result_exporter_8h_source.html#l00120">ResultExporter::exportCSV()</a>, <a class="el" href="main_8cpp_source.html#l00274">filenameNumber()</a>, <a class="el" href="main_8cpp_source.html#l00092">findProjectRoot()</a>, <a class="el" href="_simulation_8h_source.html#l00038">SimulationConfig::initialTemperature</a>, <a class="el" href="_simulation_8h_source.html#l00042">SimulationConfig::openLoopControl</a>, <a class="el" href="main_8cpp_source.html#l00251">plantFileName()</a>, <a class="el" href="main_8cpp_source.html#l00537">printSummary()</a>, <a class="el" href="_result_exporter_8h_source.html#l00028">ResultExporter::printTable()</a>, <a class="el" href="main_8cpp_source.html#l00229">readChoice()</a>, <a class="el" href="main_8cpp_source.html#l00148">readDouble()</a>, <a class="el" href="_simulation_8h_source.html#l00128">Simulation::run()</a>, <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a> и <a class="el" href="_simulation_8h_source.html#l00037">SimulationConfig::setpoint</a>.</p>
 
-<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00653">main()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00685">main()</a> и <a class="el" href="main_8cpp_source.html#l00576">runApplication()</a>.</p>
 
 </div>
 </div>

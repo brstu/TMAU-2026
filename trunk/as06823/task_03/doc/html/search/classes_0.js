@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['experiment_0',['Experiment',['../classgenerate__demo__plots_1_1_experiment.html',1,'generate_demo_plots']]]
+  ['applicationerror_0',['ApplicationError',['../class_application_error.html',1,'']]]
 ];

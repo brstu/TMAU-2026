@@ -5,6 +5,7 @@ var annotated_dup =
       [ "Experiment", "classgenerate__demo__plots_1_1_experiment.html", "classgenerate__demo__plots_1_1_experiment" ],
       [ "IncrementalPID", "classgenerate__demo__plots_1_1_incremental_p_i_d.html", "classgenerate__demo__plots_1_1_incremental_p_i_d" ]
     ] ],
+    [ "ApplicationError", "class_application_error.html", null ],
     [ "Model16", "class_model16.html", "class_model16" ],
     [ "Model16Config", "struct_model16_config.html", "struct_model16_config" ],
     [ "Model28", "class_model28.html", "class_model28" ],

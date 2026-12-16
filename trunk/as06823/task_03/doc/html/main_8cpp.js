@@ -1,5 +1,6 @@
 var main_8cpp =
 [
+    [ "ApplicationError", "class_application_error.html", null ],
     [ "chooseSetpoints", "main_8cpp.html#a8fc53f8d22ad3c71a84267494fd34daf", null ],
     [ "configurePID", "main_8cpp.html#a53731c1719012e147ceb8af85d6926ba", null ],
     [ "configurePlant", "main_8cpp.html#a06b68fd1de5e1a976e2c342a6cc4007c", null ],

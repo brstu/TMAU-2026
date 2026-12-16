@@ -15,6 +15,7 @@ var hierarchy =
     ] ],
     [ "ResultExporter", "class_result_exporter.html", null ],
     [ "std::runtime_error", null, [
+      [ "ApplicationError", "class_application_error.html", null ],
       [ "PlantCalculationError", "class_plant_calculation_error.html", null ],
       [ "ResultExportError", "class_result_export_error.html", null ],
       [ "SimulationError", "class_simulation_error.html", null ]

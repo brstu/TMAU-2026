@@ -74,10 +74,23 @@
 #include <vector>
 
 /**
+ * @brief Специализированная ошибка пользовательского приложения.
+ *
+ * Используется для ошибок чтения пользовательского ввода,
+ * определения каталогов и настройки сценария моделирования.
+ */
+class ApplicationError final : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+/**
  * @brief Определяет корневой каталог task_03.
+ * @return Абсолютный путь к корневому каталогу проекта.
+ * @throws ApplicationError Если каталог проекта определить не удалось.
  */
 std::filesystem::path findProjectRoot() {
-    std::vector<std::filesystem::path> starts = {
+    const std::vector<std::filesystem::path> starts = {
         std::filesystem::current_path(),
         std::filesystem::path(__FILE__).parent_path()
     };
@@ -101,13 +114,16 @@ std::filesystem::path findProjectRoot() {
         }
     }
 
-    throw std::runtime_error(
+    throw ApplicationError(
         "Не удалось определить каталог task_03."
     );
 }
 
 /**
  * @brief Читает строку из консоли.
+ * @param prompt Текст приглашения к вводу.
+ * @return Введённая строка.
+ * @throws ApplicationError Если чтение из консоли завершилось ошибкой.
  */
 std::string readLine(const std::string& prompt) {
     std::cout << prompt;
@@ -115,7 +131,7 @@ std::string readLine(const std::string& prompt) {
     std::string line;
 
     if (!std::getline(std::cin, line)) {
-        throw std::runtime_error(
+        throw ApplicationError(
             "Ошибка чтения данных из консоли."
         );
     }
@@ -125,6 +141,9 @@ std::string readLine(const std::string& prompt) {
 
 /**
  * @brief Читает конечное вещественное число.
+ * @param prompt Текст приглашения к вводу.
+ * @param defaultValue Значение по умолчанию.
+ * @return Введённое или стандартное значение.
  */
 double readDouble(
     const std::string& prompt,
@@ -137,7 +156,7 @@ double readDouble(
         std::string line;
 
         if (!std::getline(std::cin, line)) {
-            throw std::runtime_error(
+            throw ApplicationError(
                 "Ошибка чтения числа."
             );
         }
@@ -147,9 +166,8 @@ double readDouble(
         }
 
         std::istringstream input(line);
-        double value = 0.0;
 
-        if (input >> value) {
+        if (double value = 0.0; input >> value) {
             input >> std::ws;
 
             if (input.eof() && std::isfinite(value)) {
@@ -163,6 +181,9 @@ double readDouble(
 
 /**
  * @brief Читает неотрицательное целое число.
+ * @param prompt Текст приглашения к вводу.
+ * @param defaultValue Значение по умолчанию.
+ * @return Введённое или стандартное значение.
  */
 std::size_t readSize(
     const std::string& prompt,
@@ -175,7 +196,7 @@ std::size_t readSize(
         std::string line;
 
         if (!std::getline(std::cin, line)) {
-            throw std::runtime_error(
+            throw ApplicationError(
                 "Ошибка чтения целого числа."
             );
         }
@@ -185,9 +206,8 @@ std::size_t readSize(
         }
 
         std::istringstream input(line);
-        long long value = -1;
 
-        if (input >> value) {
+        if (long long value = -1; input >> value) {
             input >> std::ws;
 
             if (input.eof() && value >= 0) {
@@ -201,6 +221,10 @@ std::size_t readSize(
 
 /**
  * @brief Читает выбор из ограниченного диапазона.
+ * @param prompt Текст приглашения к вводу.
+ * @param minimum Минимальное допустимое значение.
+ * @param maximum Максимальное допустимое значение.
+ * @return Выбранное значение.
  */
 std::size_t readChoice(
     const std::string& prompt,
@@ -208,12 +232,8 @@ std::size_t readChoice(
     std::size_t maximum
 ) {
     while (true) {
-        const std::size_t choice = readSize(
-            prompt,
-            minimum
-        );
-
-        if (choice >= minimum && choice <= maximum) {
+        if (const std::size_t choice = readSize(prompt, minimum);
+            choice >= minimum && choice <= maximum) {
             return choice;
         }
 
@@ -224,6 +244,9 @@ std::size_t readChoice(
 
 /**
  * @brief Возвращает краткое обозначение объекта в имени файла.
+ * @param type Тип выбранной математической модели.
+ * @return Обозначение модели.
+ * @throws ApplicationError Если передан неизвестный тип модели.
  */
 std::string plantFileName(PlantType type) {
     switch (type) {
@@ -237,7 +260,7 @@ std::string plantFileName(PlantType type) {
             return "model310";
 
         default:
-            throw std::invalid_argument(
+            throw ApplicationError(
                 "Неизвестный тип объекта."
             );
     }
@@ -245,6 +268,8 @@ std::string plantFileName(PlantType type) {
 
 /**
  * @brief Формирует часть имени файла из числа.
+ * @param value Числовое значение.
+ * @return Строка, пригодная для имени файла.
  */
 std::string filenameNumber(double value) {
     std::ostringstream stream;
@@ -279,6 +304,8 @@ std::string filenameNumber(double value) {
 
 /**
  * @brief Определяет вид регулятора по его коэффициентам.
+ * @param config Конфигурация ПИД-регулятора.
+ * @return Обозначение P, PI или PID.
  */
 std::string controllerName(const PIDConfig& config) {
     if (config.ki == 0.0 && config.kd == 0.0) {
@@ -294,6 +321,10 @@ std::string controllerName(const PIDConfig& config) {
 
 /**
  * @brief Создаёт выбранную модель с параметрами пользователя.
+ * @param type Тип объекта управления.
+ * @param dt Шаг дискретизации.
+ * @return Указатель на созданный объект управления.
+ * @throws ApplicationError Если передан неизвестный тип модели.
  */
 std::unique_ptr<Plant> configurePlant(
     PlantType type,
@@ -303,13 +334,11 @@ std::unique_ptr<Plant> configurePlant(
     std::cout << "1. Да\n";
     std::cout << "2. Ввести самостоятельно\n";
 
-    const std::size_t choice = readChoice(
+    const bool custom = readChoice(
         "Ваш выбор",
         1,
         2
-    );
-
-    const bool custom = choice == 2;
+    ) == 2;
 
     switch (type) {
         case PlantType::Model16: {
@@ -356,7 +385,7 @@ std::unique_ptr<Plant> configurePlant(
         }
 
         default:
-            throw std::invalid_argument(
+            throw ApplicationError(
                 "Неизвестный тип объекта."
             );
     }
@@ -364,6 +393,8 @@ std::unique_ptr<Plant> configurePlant(
 
 /**
  * @brief Настраивает вид П-, ПИ- или ПИД-регулятора.
+ * @param dt Шаг дискретизации.
+ * @return Заполненная конфигурация регулятора.
  */
 PIDConfig configurePID(double dt) {
     PIDConfig config;
@@ -409,6 +440,7 @@ PIDConfig configurePID(double dt) {
 
 /**
  * @brief Позволяет выбрать одну или три заданные температуры.
+ * @return Список заданных температур.
  */
 std::vector<double> chooseSetpoints() {
     std::cout << "\n========================================\n";
@@ -417,13 +449,11 @@ std::vector<double> chooseSetpoints() {
     std::cout << "1. Одна температура\n";
     std::cout << "2. Сравнить 10, 20 и 30 градусов\n";
 
-    const std::size_t choice = readChoice(
-        "Ваш выбор",
-        1,
-        2
-    );
-
-    if (choice == 2) {
+    if (const std::size_t choice = readChoice(
+            "Ваш выбор",
+            1,
+            2
+        ); choice == 2) {
         return {10.0, 20.0, 30.0};
     }
 
@@ -432,13 +462,11 @@ std::vector<double> chooseSetpoints() {
     std::cout << "3. 30 градусов\n";
     std::cout << "4. Ввести своё значение\n";
 
-    const std::size_t temperatureChoice = readChoice(
-        "Ваш выбор",
-        1,
-        4
-    );
-
-    switch (temperatureChoice) {
+    switch (const std::size_t temperatureChoice = readChoice(
+                "Ваш выбор",
+                1,
+                4
+            ); temperatureChoice) {
         case 1:
             return {10.0};
 
@@ -457,6 +485,7 @@ std::vector<double> chooseSetpoints() {
 
 /**
  * @brief Настраивает режим симуляции.
+ * @return Конфигурация моделирования.
  */
 SimulationConfig configureSimulation() {
     SimulationConfig config;
@@ -467,13 +496,11 @@ SimulationConfig configureSimulation() {
     std::cout << "1. Режим A — фиксированное количество шагов\n";
     std::cout << "2. Режим Б — до достижения точности\n";
 
-    const std::size_t choice = readChoice(
-        "Ваш выбор",
-        1,
-        2
-    );
-
-    if (choice == 1) {
+    if (const std::size_t choice = readChoice(
+            "Ваш выбор",
+            1,
+            2
+        ); choice == 1) {
         config.mode = SimulationMode::FixedSteps;
         config.steps = readSize(
             "Количество шагов",
@@ -504,6 +531,8 @@ SimulationConfig configureSimulation() {
 
 /**
  * @brief Выводит сводку результатов.
+ * @param result Результат моделирования.
+ * @param setpoint Заданное значение.
  */
 void printSummary(
     const SimulationResult& result,
@@ -514,13 +543,15 @@ void printSummary(
     std::cout << "\n========================================\n";
     std::cout << "             ИТОГИ СИМУЛЯЦИИ\n";
     std::cout << "========================================\n";
-
     std::cout << "Задание: " << setpoint << '\n';
     std::cout << "Число шагов: " << result.stepsExecuted() << '\n';
+
     std::cout << "Температура с регулятором: "
               << last.temperature << '\n';
+
     std::cout << "Температура без регулятора: "
               << last.openLoopTemperature << '\n';
+
     std::cout << "Итоговая ошибка: " << last.error << '\n';
     std::cout << "Управление: " << last.control << '\n';
 
@@ -563,7 +594,7 @@ void runApplication() {
     );
 
     if (dt <= 0.0) {
-        throw std::invalid_argument(
+        throw ApplicationError(
             "Шаг дискретизации должен быть положительным."
         );
     }
@@ -642,13 +673,14 @@ void runApplication() {
     std::cout << "============================================\n";
 
     std::cout << "\nДля построения графиков запустите:\n";
-    std::cout << "python \"" 
-              << (projectRoot / "src" / "plot_results.py")
+    std::cout << "python \""
+              << (projectRoot / "src" / "plot_result.py")
               << "\"\n";
 }
 
 /**
- * @brief Точка входа.
+ * @brief Точка входа в приложение.
+ * @return 0 при успешном выполнении, 1 при ошибке.
  */
 int main() {
     try {
@@ -658,6 +690,7 @@ int main() {
         std::cerr << "\nОШИБКА: "
                   << exception.what()
                   << '\n';
+
         return 1;
     }
 

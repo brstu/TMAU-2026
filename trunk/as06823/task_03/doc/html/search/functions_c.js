@@ -1,10 +1,14 @@
 var searchData=
 [
-  ['safe_5ffilename_0',['safe_filename',['../namespaceplot__result.html#a5af4ef24ab134b7722c111079f41e1d3',1,'plot_result']]],
-  ['save_5fcomparison_5fplot_1',['save_comparison_plot',['../namespacegenerate__demo__plots.html#a5327db9d3521a4df9acd93166f936678',1,'generate_demo_plots']]],
-  ['save_5fexperiment_5fplot_2',['save_experiment_plot',['../namespacegenerate__demo__plots.html#a999f539752d0db63009dc88cecce8fe3',1,'generate_demo_plots']]],
-  ['setup_3',['SetUp',['../class_result_exporter_test.html#ad83be3971610b346169e13c8f17a0f3b',1,'ResultExporterTest::SetUp()'],['../class_p_i_d_controller_test.html#af8fa4b148b938b47055695be84251e50',1,'PIDControllerTest::SetUp()']]],
-  ['simulation_4',['Simulation',['../class_simulation.html#a20d84aaf02df4b5f222f7bedb08d43d4',1,'Simulation']]],
-  ['step_5',['step',['../class_plant.html#ae84972a65807148381aab17ef1e388f1',1,'Plant::step()'],['../class_model16.html#a944b0acde11b5f5473c2409457974638',1,'Model16::step()'],['../class_model28.html#ac54cc761c6ce4f26dd9fa9bcb745f0f8',1,'Model28::step()'],['../class_model310.html#a07f50506f8f5d558288f69a9f5b1def1',1,'Model310::step()']]],
-  ['stepsexecuted_6',['stepsExecuted',['../struct_simulation_result.html#acd99aef90bcb8c490594a186a2511fe9',1,'SimulationResult']]]
+  ['reachedtolerance_0',['reachedTolerance',['../struct_simulation_result.html#a95365de80376beddb54424af2f016abe',1,'SimulationResult']]],
+  ['readchoice_1',['readChoice',['../main_8cpp.html#a10c23a06a76f1f116fe64f8f938d5dae',1,'main.cpp']]],
+  ['readdouble_2',['readDouble',['../main_8cpp.html#abab3808c487217c21ade81fc23130330',1,'main.cpp']]],
+  ['readline_3',['readLine',['../main_8cpp.html#a1a3c35a00d0c782d2e7e8e91f915adee',1,'main.cpp']]],
+  ['readsize_4',['readSize',['../main_8cpp.html#ae9163b3a9bd9f4e373ea9b4e0bbdbdd9',1,'main.cpp']]],
+  ['reset_5',['reset',['../class_p_i_d_controller.html#a246a3a33197adbc8481540e7b9ad8b06',1,'PIDController::reset()'],['../class_plant.html#a9bc85ba98ddd5598cc946adde1e836ee',1,'Plant::reset()'],['../class_model16.html#a078330d1582731f63bf91c17cc014784',1,'Model16::reset()'],['../class_model28.html#af80b830d591f9df06ec6b1a423357350',1,'Model28::reset()'],['../class_model310.html#aaff50158b7e407e11404461bfd667450',1,'Model310::reset()']]],
+  ['run_6',['run',['../class_simulation.html#a7d7c446250144c5589d1821cfc8c83fd',1,'Simulation']]],
+  ['run_5fexperiment_7',['run_experiment',['../namespacegenerate__demo__plots.html#a9f01829a9430667a7c07e41e76b01b61',1,'generate_demo_plots']]],
+  ['runapplication_8',['runApplication',['../main_8cpp.html#a8ddbb70edc19cfe09a447c262ec274e8',1,'main.cpp']]],
+  ['runfixedsteps_9',['runFixedSteps',['../class_simulation.html#ae9df2e02d80f8a7ef1c96dce596629b3',1,'Simulation']]],
+  ['rununtiltolerance_10',['runUntilTolerance',['../class_simulation.html#ab68966ffc346e6225bbbcfef344d877d',1,'Simulation']]]
 ];

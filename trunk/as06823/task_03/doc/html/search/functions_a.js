@@ -1,9 +1,4 @@
 var searchData=
 [
-  ['parse_5farguments_0',['parse_arguments',['../namespaceplot__result.html#a2763eeff163e034b2a232b409175d3f8',1,'plot_result']]],
-  ['pidcontroller_1',['PIDController',['../class_p_i_d_controller.html#a1e9963d9b4dd6265e3fe9dad5669403f',1,'PIDController']]],
-  ['plantfilename_2',['plantFileName',['../main_8cpp.html#a73ce6f847d0050c87d87a239b2cc567f',1,'main.cpp']]],
-  ['plantname_3',['plantName',['../class_simulation.html#acd88aea80d2c0a57bff94da012f28a84',1,'Simulation']]],
-  ['printsummary_4',['printSummary',['../main_8cpp.html#a081a81003ba90f5861b93510dbb03c9d',1,'main.cpp']]],
-  ['printtable_5',['printTable',['../class_result_exporter.html#a32f487d3803354bb4b1dab9774c2abbe',1,'ResultExporter']]]
+  ['name_0',['name',['../class_plant.html#ae7a211d71bfe0bae7db45f368a341ede',1,'Plant::name()'],['../class_model16.html#a937adbe43da4181f712ea690388045e7',1,'Model16::name()'],['../class_model28.html#a7be03af4cb235fd3a51b8e35dc573222',1,'Model28::name()'],['../class_model310.html#a643f1a4c38e86195368df35cc046d08c',1,'Model310::name()']]]
 ];
