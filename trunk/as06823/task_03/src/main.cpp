@@ -90,9 +90,9 @@ public:
  * @throws ApplicationError Если каталог проекта определить не удалось.
  */
 std::filesystem::path findProjectRoot() {
-    const std::vector<std::filesystem::path> starts = {
-        std::filesystem::current_path(),
-        std::filesystem::path(__FILE__).parent_path()
+    const std::vector starts = {
+    std::filesystem::current_path(),
+    std::filesystem::path(__FILE__).parent_path()
     };
 
     for (const auto& start : starts) {
