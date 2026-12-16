@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Дискретный ПИД-регулятор</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Дискретный ПИД-регулятор </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="introduction"></a>
+Описание проекта</h1>
+<p>Программная реализация дискретного ПИД-регулятора для исследования трёх объектов управления.</p>
+<p>Программа позволяет выбирать объект управления, задавать коэффициенты регулятора, выполнять моделирование и анализировать полученные результаты.</p>
+<h1 class="doxsection"><a class="anchor" id="models"></a>
+Математические модели</h1>
+<p>В программе реализованы следующие объекты:</p>
+<ul>
+<li>Модель 1.6 — линейная дискретная модель третьего порядка.</li>
+<li>Модель 2.8 — нелинейная дискретная модель.</li>
+<li>Модель 3.10 — непрерывная модель, решаемая методом Эйлера.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="controller"></a>
+ПИД-регулятор</h1>
+<p>Регулятор реализован в дискретной приращённой форме. Предусмотрено ограничение управляющего воздействия.</p>
+<h1 class="doxsection"><a class="anchor" id="architecture"></a>
+Архитектура программы</h1>
+<p>Основные компоненты:</p>
+<ul>
+<li><a class="el" href="class_p_i_d_controller.html" title="Инкрементный дискретный ПИД-регулятор.">PIDController</a> — реализация ПИД-регулятора.</li>
+<li><a class="el" href="class_plant.html" title="Интерфейс объекта управления.">Plant</a> — базовый интерфейс объектов управления.</li>
+<li><a class="el" href="class_model16.html" title="Линейная дискретная модель третьего порядка.">Model16</a>, <a class="el" href="class_model28.html" title="Нелинейная модель с логистической составляющей.">Model28</a>, <a class="el" href="class_model310.html" title="Дифференциальная модель, решаемая методом Эйлера.">Model310</a> — реализации математических моделей.</li>
+<li><a class="el" href="class_simulation.html" title="Замкнутая система управления с ПИД-регулятором.">Simulation</a> — организация процесса моделирования.</li>
+<li><a class="el" href="class_result_exporter.html" title="Вывод и сохранение результатов симуляции.">ResultExporter</a> — вывод и сохранение результатов.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="visualization"></a>
+Визуализация</h1>
+<p>Для анализа переходных процессов предусмотрены два Python-скрипта:</p>
+<ul>
+<li><a class="el" href="plot__result_8py.html">plot_result.py</a> — построение графиков по результатам C++-программы.</li>
+<li><a class="el" href="generate__demo__plots_8py.html">generate_demo_plots.py</a> — создание демонстрационных графиков.</li>
+</ul>
+<p>Примеры переходных процессов:</p>
+<div class="image">
+<img src="example_model16_pid.png" alt=""/>
+<div class="caption">
+Модель 1.6</div></div>
+ <div class="image">
+<img src="example_model28_pid.png" alt=""/>
+<div class="caption">
+Модель 2.8</div></div>
+ <div class="image">
+<img src="example_model310_pid.png" alt=""/>
+<div class="caption">
+Модель 3.10</div></div>
+ <div class="image">
+<img src="example_all_models_comparison.png" alt=""/>
+<div class="caption">
+Сравнение моделей</div></div>
+<h1 class="doxsection"><a class="anchor" id="testing"></a>
+Тестирование</h1>
+<p>Для автоматизированной проверки используются Google Test.</p>
+<h1 class="doxsection"><a class="anchor" id="documentation"></a>
+Документация</h1>
+<p>Документация сформирована средствами Doxygen. </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

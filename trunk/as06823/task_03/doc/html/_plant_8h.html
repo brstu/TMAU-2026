@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Файл Z:/src/Plant.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_plant_8h.html','',''); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл Plant.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+</div>
+<p><a href="_plant_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:PlantCalculationError" id="r_PlantCalculationError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_plant_calculation_error.html">PlantCalculationError</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ошибка вычислений объекта управления.  <a href="class_plant_calculation_error.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Plant" id="r_Plant"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_plant.html">Plant</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Интерфейс объекта управления.  <a href="class_plant.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Model16Config" id="r_Model16Config"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_model16_config.html">Model16Config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Параметры Model 1.6.  <a href="struct_model16_config.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Model16" id="r_Model16"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_model16.html">Model16</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Линейная дискретная модель третьего порядка.  <a href="class_model16.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Model28Config" id="r_Model28Config"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_model28_config.html">Model28Config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Параметры Model 2.8.  <a href="struct_model28_config.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Model28" id="r_Model28"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_model28.html">Model28</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Нелинейная модель с логистической составляющей.  <a href="class_model28.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Model310Config" id="r_Model310Config"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_model310_config.html">Model310Config</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Параметры Model 3.10.  <a href="struct_model310_config.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Model310" id="r_Model310"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_model310.html">Model310</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Дифференциальная модель, решаемая методом Эйлера.  <a href="class_model310.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a8743e475d2b07b95770e561332188de0" id="r_a8743e475d2b07b95770e561332188de0"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a8743e475d2b07b95770e561332188de0">PlantType</a> { <a class="el" href="#a8743e475d2b07b95770e561332188de0a0e12de8591749f39c085520896c59916">Model16</a> = 1
+, <a class="el" href="#a8743e475d2b07b95770e561332188de0ac9deced09ce857a784ee94a403cd4452">Model28</a> = 2
+, <a class="el" href="#a8743e475d2b07b95770e561332188de0a313c30da33f09968d511cbd3aca55ce9">Model310</a> = 3
+ }</td></tr>
+<tr class="memdesc:a8743e475d2b07b95770e561332188de0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Тип математической модели.  <a href="#a8743e475d2b07b95770e561332188de0">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a555f6a26c548636b5afcd2a1b426104c" id="r_a555f6a26c548636b5afcd2a1b426104c"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_plant.html">Plant</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a555f6a26c548636b5afcd2a1b426104c">createPlant</a> (<a class="el" href="#a8743e475d2b07b95770e561332188de0">PlantType</a> type)</td></tr>
+<tr class="memdesc:a555f6a26c548636b5afcd2a1b426104c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт объект управления заданного типа.  <br /></td></tr>
+</table>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Перечисления</h2>
+<a id="a8743e475d2b07b95770e561332188de0" name="a8743e475d2b07b95770e561332188de0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8743e475d2b07b95770e561332188de0">&#9670;&#160;</a></span>PlantType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a8743e475d2b07b95770e561332188de0">PlantType</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Тип математической модели. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a8743e475d2b07b95770e561332188de0a0e12de8591749f39c085520896c59916" name="a8743e475d2b07b95770e561332188de0a0e12de8591749f39c085520896c59916"></a>Model16&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a8743e475d2b07b95770e561332188de0ac9deced09ce857a784ee94a403cd4452" name="a8743e475d2b07b95770e561332188de0ac9deced09ce857a784ee94a403cd4452"></a>Model28&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a8743e475d2b07b95770e561332188de0a313c30da33f09968d511cbd3aca55ce9" name="a8743e475d2b07b95770e561332188de0a313c30da33f09968d511cbd3aca55ce9"></a>Model310&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_8h_source.html">Plant.h</a> строка <a class="el" href="_plant_8h_source.html#l00019">19</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="a555f6a26c548636b5afcd2a1b426104c" name="a555f6a26c548636b5afcd2a1b426104c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a555f6a26c548636b5afcd2a1b426104c">&#9670;&#160;</a></span>createPlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="class_plant.html">Plant</a> &gt; createPlant </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a8743e475d2b07b95770e561332188de0">PlantType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создаёт объект управления заданного типа. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_8h_source.html">Plant.h</a> строка <a class="el" href="_plant_8h_source.html#l00334">334</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00334">createPlant()</a>, <a class="el" href="_plant_8h_source.html#l00020">Model16</a>, <a class="el" href="_plant_8h_source.html#l00021">Model28</a> и <a class="el" href="_plant_8h_source.html#l00022">Model310</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_plant_8h_source.html#l00334">createPlant()</a>, <a class="el" href="test__plants_8cpp_source.html#l00189">TEST()</a> и <a class="el" href="test__plants_8cpp_source.html#l00206">TEST()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_plant_8h.html">Plant.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

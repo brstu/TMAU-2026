@@ -1,0 +1,294 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Структура SimulationPoint</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_simulation_point.html','','struct_simulation_point-members'); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура SimulationPoint</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Результат одного временного шага.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_simulation_8h_source.html">Simulation.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:a30fbdcad7c40d816321bafa033c2c871" id="r_a30fbdcad7c40d816321bafa033c2c871"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a30fbdcad7c40d816321bafa033c2c871">step</a> = 0</td></tr>
+<tr class="memitem:ae8eee2878b054ebf88d972d50845c9c9" id="r_ae8eee2878b054ebf88d972d50845c9c9"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae8eee2878b054ebf88d972d50845c9c9">time</a> = 0.0</td></tr>
+<tr class="memitem:a4cb15c895c12f6e3eaf64a9efe6ba626" id="r_a4cb15c895c12f6e3eaf64a9efe6ba626"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4cb15c895c12f6e3eaf64a9efe6ba626">setpoint</a> = 0.0</td></tr>
+<tr class="memitem:abb83a7e849280d91b7c75e0094eb279e" id="r_abb83a7e849280d91b7c75e0094eb279e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#abb83a7e849280d91b7c75e0094eb279e">temperature</a> = 0.0</td></tr>
+<tr class="memitem:a2fcc5b24899d5026a440e374e8572649" id="r_a2fcc5b24899d5026a440e374e8572649"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a2fcc5b24899d5026a440e374e8572649">error</a> = 0.0</td></tr>
+<tr class="memitem:a2cd7be8992c3043dc79289375ad7cccf" id="r_a2cd7be8992c3043dc79289375ad7cccf"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a2cd7be8992c3043dc79289375ad7cccf">control</a> = 0.0</td></tr>
+<tr class="memitem:a7064266c9e84cea8a6bc098b38f75345" id="r_a7064266c9e84cea8a6bc098b38f75345"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a7064266c9e84cea8a6bc098b38f75345">disturbance</a> = 0.0</td></tr>
+<tr class="memitem:a8ef2f588f3009c14e6494cf9adbec488" id="r_a8ef2f588f3009c14e6494cf9adbec488"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8ef2f588f3009c14e6494cf9adbec488">openLoopTemperature</a> = 0.0</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Результат одного временного шага. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00054">54</a></p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a2cd7be8992c3043dc79289375ad7cccf" name="a2cd7be8992c3043dc79289375ad7cccf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cd7be8992c3043dc79289375ad7cccf">&#9670;&#160;</a></span>control</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SimulationPoint::control = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00060">60</a></p>
+
+</div>
+</div>
+<a id="a7064266c9e84cea8a6bc098b38f75345" name="a7064266c9e84cea8a6bc098b38f75345"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7064266c9e84cea8a6bc098b38f75345">&#9670;&#160;</a></span>disturbance</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SimulationPoint::disturbance = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00061">61</a></p>
+
+</div>
+</div>
+<a id="a2fcc5b24899d5026a440e374e8572649" name="a2fcc5b24899d5026a440e374e8572649"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fcc5b24899d5026a440e374e8572649">&#9670;&#160;</a></span>error</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SimulationPoint::error = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00059">59</a></p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8h_source.html#l00274">Simulation::runUntilTolerance()</a>.</p>
+
+</div>
+</div>
+<a id="a8ef2f588f3009c14e6494cf9adbec488" name="a8ef2f588f3009c14e6494cf9adbec488"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ef2f588f3009c14e6494cf9adbec488">&#9670;&#160;</a></span>openLoopTemperature</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SimulationPoint::openLoopTemperature = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00062">62</a></p>
+
+</div>
+</div>
+<a id="a4cb15c895c12f6e3eaf64a9efe6ba626" name="a4cb15c895c12f6e3eaf64a9efe6ba626"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cb15c895c12f6e3eaf64a9efe6ba626">&#9670;&#160;</a></span>setpoint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SimulationPoint::setpoint = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00057">57</a></p>
+
+</div>
+</div>
+<a id="a30fbdcad7c40d816321bafa033c2c871" name="a30fbdcad7c40d816321bafa033c2c871"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30fbdcad7c40d816321bafa033c2c871">&#9670;&#160;</a></span>step</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t SimulationPoint::step = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00055">55</a></p>
+
+</div>
+</div>
+<a id="abb83a7e849280d91b7c75e0094eb279e" name="abb83a7e849280d91b7c75e0094eb279e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb83a7e849280d91b7c75e0094eb279e">&#9670;&#160;</a></span>temperature</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SimulationPoint::temperature = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00058">58</a></p>
+
+</div>
+</div>
+<a id="ae8eee2878b054ebf88d972d50845c9c9" name="ae8eee2878b054ebf88d972d50845c9c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8eee2878b054ebf88d972d50845c9c9">&#9670;&#160;</a></span>time</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double SimulationPoint::time = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00056">56</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов структуры находятся в файле:<ul>
+<li>Z:/src/<a class="el" href="_simulation_8h_source.html">Simulation.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_simulation_point.html">SimulationPoint</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

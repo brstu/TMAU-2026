@@ -1,0 +1,591 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Файл Z:/src/main.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html','',''); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл main.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_plant_8h_source.html">Plant.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_simulation_8h_source.html">Simulation.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_result_exporter_8h_source.html">ResultExporter.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;filesystem&gt;</code><br />
+<code>#include &lt;iomanip&gt;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div>
+<p><a href="main_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a2e5fa6b168e174465a10eadfd66fe416" id="r_a2e5fa6b168e174465a10eadfd66fe416"><td class="memItemLeft">std::filesystem::path&#160;</td><td class="memItemRight"><a class="el" href="#a2e5fa6b168e174465a10eadfd66fe416">findProjectRoot</a> ()</td></tr>
+<tr class="memdesc:a2e5fa6b168e174465a10eadfd66fe416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Определяет корневой каталог task_03.  <br /></td></tr>
+<tr class="memitem:a1a3c35a00d0c782d2e7e8e91f915adee" id="r_a1a3c35a00d0c782d2e7e8e91f915adee"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a1a3c35a00d0c782d2e7e8e91f915adee">readLine</a> (const std::string &amp;prompt)</td></tr>
+<tr class="memdesc:a1a3c35a00d0c782d2e7e8e91f915adee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Читает строку из консоли.  <br /></td></tr>
+<tr class="memitem:abab3808c487217c21ade81fc23130330" id="r_abab3808c487217c21ade81fc23130330"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#abab3808c487217c21ade81fc23130330">readDouble</a> (const std::string &amp;prompt, double defaultValue)</td></tr>
+<tr class="memdesc:abab3808c487217c21ade81fc23130330"><td class="mdescLeft">&#160;</td><td class="mdescRight">Читает конечное вещественное число.  <br /></td></tr>
+<tr class="memitem:ae9163b3a9bd9f4e373ea9b4e0bbdbdd9" id="r_ae9163b3a9bd9f4e373ea9b4e0bbdbdd9"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#ae9163b3a9bd9f4e373ea9b4e0bbdbdd9">readSize</a> (const std::string &amp;prompt, std::size_t defaultValue)</td></tr>
+<tr class="memdesc:ae9163b3a9bd9f4e373ea9b4e0bbdbdd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Читает неотрицательное целое число.  <br /></td></tr>
+<tr class="memitem:a10c23a06a76f1f116fe64f8f938d5dae" id="r_a10c23a06a76f1f116fe64f8f938d5dae"><td class="memItemLeft">std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#a10c23a06a76f1f116fe64f8f938d5dae">readChoice</a> (const std::string &amp;prompt, std::size_t minimum, std::size_t maximum)</td></tr>
+<tr class="memdesc:a10c23a06a76f1f116fe64f8f938d5dae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Читает выбор из ограниченного диапазона.  <br /></td></tr>
+<tr class="memitem:a73ce6f847d0050c87d87a239b2cc567f" id="r_a73ce6f847d0050c87d87a239b2cc567f"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a73ce6f847d0050c87d87a239b2cc567f">plantFileName</a> (<a class="el" href="_plant_8h.html#a8743e475d2b07b95770e561332188de0">PlantType</a> type)</td></tr>
+<tr class="memdesc:a73ce6f847d0050c87d87a239b2cc567f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает краткое обозначение объекта в имени файла.  <br /></td></tr>
+<tr class="memitem:ad31aa9845f8b0758daf3fa8899207f2a" id="r_ad31aa9845f8b0758daf3fa8899207f2a"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ad31aa9845f8b0758daf3fa8899207f2a">filenameNumber</a> (double value)</td></tr>
+<tr class="memdesc:ad31aa9845f8b0758daf3fa8899207f2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Формирует часть имени файла из числа.  <br /></td></tr>
+<tr class="memitem:ac2c2c463b4dd7f85874af0b7dc15bbc1" id="r_ac2c2c463b4dd7f85874af0b7dc15bbc1"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ac2c2c463b4dd7f85874af0b7dc15bbc1">controllerName</a> (const <a class="el" href="struct_p_i_d_config.html">PIDConfig</a> &amp;config)</td></tr>
+<tr class="memdesc:ac2c2c463b4dd7f85874af0b7dc15bbc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Определяет вид регулятора по его коэффициентам.  <br /></td></tr>
+<tr class="memitem:a06b68fd1de5e1a976e2c342a6cc4007c" id="r_a06b68fd1de5e1a976e2c342a6cc4007c"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="class_plant.html">Plant</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a06b68fd1de5e1a976e2c342a6cc4007c">configurePlant</a> (<a class="el" href="_plant_8h.html#a8743e475d2b07b95770e561332188de0">PlantType</a> type, double dt)</td></tr>
+<tr class="memdesc:a06b68fd1de5e1a976e2c342a6cc4007c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт выбранную модель с параметрами пользователя.  <br /></td></tr>
+<tr class="memitem:a53731c1719012e147ceb8af85d6926ba" id="r_a53731c1719012e147ceb8af85d6926ba"><td class="memItemLeft"><a class="el" href="struct_p_i_d_config.html">PIDConfig</a>&#160;</td><td class="memItemRight"><a class="el" href="#a53731c1719012e147ceb8af85d6926ba">configurePID</a> (double dt)</td></tr>
+<tr class="memdesc:a53731c1719012e147ceb8af85d6926ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Настраивает вид П-, ПИ- или ПИД-регулятора.  <br /></td></tr>
+<tr class="memitem:a8fc53f8d22ad3c71a84267494fd34daf" id="r_a8fc53f8d22ad3c71a84267494fd34daf"><td class="memItemLeft">std::vector&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a8fc53f8d22ad3c71a84267494fd34daf">chooseSetpoints</a> ()</td></tr>
+<tr class="memdesc:a8fc53f8d22ad3c71a84267494fd34daf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Позволяет выбрать одну или три заданные температуры.  <br /></td></tr>
+<tr class="memitem:a98724bcc22d53481ccb58b8786c01d1b" id="r_a98724bcc22d53481ccb58b8786c01d1b"><td class="memItemLeft"><a class="el" href="struct_simulation_config.html">SimulationConfig</a>&#160;</td><td class="memItemRight"><a class="el" href="#a98724bcc22d53481ccb58b8786c01d1b">configureSimulation</a> ()</td></tr>
+<tr class="memdesc:a98724bcc22d53481ccb58b8786c01d1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Настраивает режим симуляции.  <br /></td></tr>
+<tr class="memitem:a081a81003ba90f5861b93510dbb03c9d" id="r_a081a81003ba90f5861b93510dbb03c9d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a081a81003ba90f5861b93510dbb03c9d">printSummary</a> (const <a class="el" href="struct_simulation_result.html">SimulationResult</a> &amp;result, double setpoint)</td></tr>
+<tr class="memdesc:a081a81003ba90f5861b93510dbb03c9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выводит сводку результатов.  <br /></td></tr>
+<tr class="memitem:a8ddbb70edc19cfe09a447c262ec274e8" id="r_a8ddbb70edc19cfe09a447c262ec274e8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8ddbb70edc19cfe09a447c262ec274e8">runApplication</a> ()</td></tr>
+<tr class="memdesc:a8ddbb70edc19cfe09a447c262ec274e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Основной сценарий приложения.  <br /></td></tr>
+<tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
+<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Точка входа.  <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="a8fc53f8d22ad3c71a84267494fd34daf" name="a8fc53f8d22ad3c71a84267494fd34daf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fc53f8d22ad3c71a84267494fd34daf">&#9670;&#160;</a></span>chooseSetpoints()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; double &gt; chooseSetpoints </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Позволяет выбрать одну или три заданные температуры. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00413">413</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="a53731c1719012e147ceb8af85d6926ba" name="a53731c1719012e147ceb8af85d6926ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53731c1719012e147ceb8af85d6926ba">&#9670;&#160;</a></span>configurePID()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_p_i_d_config.html">PIDConfig</a> configurePID </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Настраивает вид П-, ПИ- или ПИД-регулятора. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00368">368</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00015">PIDConfig::dt</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00013">PIDConfig::kd</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00012">PIDConfig::ki</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00011">PIDConfig::kp</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00018">PIDConfig::maxOutput</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00017">PIDConfig::minOutput</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="a06b68fd1de5e1a976e2c342a6cc4007c" name="a06b68fd1de5e1a976e2c342a6cc4007c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06b68fd1de5e1a976e2c342a6cc4007c">&#9670;&#160;</a></span>configurePlant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="class_plant.html">Plant</a> &gt; configurePlant </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_plant_8h.html#a8743e475d2b07b95770e561332188de0">PlantType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт выбранную модель с параметрами пользователя. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00298">298</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00167">Model28Config::a</a>, <a class="el" href="_plant_8h_source.html#l00250">Model310Config::a</a>, <a class="el" href="_plant_8h_source.html#l00079">Model16Config::a1</a>, <a class="el" href="_plant_8h_source.html#l00080">Model16Config::a2</a>, <a class="el" href="_plant_8h_source.html#l00081">Model16Config::a3</a>, <a class="el" href="_plant_8h_source.html#l00082">Model16Config::b</a>, <a class="el" href="_plant_8h_source.html#l00168">Model28Config::b</a>, <a class="el" href="_plant_8h_source.html#l00251">Model310Config::b</a>, <a class="el" href="_plant_8h_source.html#l00169">Model28Config::c</a>, <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a>, <a class="el" href="_plant_8h_source.html#l00252">Model310Config::dt</a>, <a class="el" href="_plant_8h_source.html#l00020">Model16</a>, <a class="el" href="_plant_8h_source.html#l00021">Model28</a>, <a class="el" href="_plant_8h_source.html#l00022">Model310</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="a98724bcc22d53481ccb58b8786c01d1b" name="a98724bcc22d53481ccb58b8786c01d1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98724bcc22d53481ccb58b8786c01d1b">&#9670;&#160;</a></span>configureSimulation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_simulation_config.html">SimulationConfig</a> configureSimulation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Настраивает режим симуляции. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00461">461</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="_simulation_8h_source.html#l00018">FixedSteps</a>, <a class="el" href="_simulation_8h_source.html#l00047">SimulationConfig::maxSteps</a>, <a class="el" href="_simulation_8h_source.html#l00035">SimulationConfig::mode</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a>, <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>, <a class="el" href="main_8cpp_source.html#l00167">readSize()</a>, <a class="el" href="_simulation_8h_source.html#l00048">SimulationConfig::settlingSamples</a>, <a class="el" href="_simulation_8h_source.html#l00044">SimulationConfig::steps</a>, <a class="el" href="_simulation_8h_source.html#l00046">SimulationConfig::tolerance</a> и <a class="el" href="_simulation_8h_source.html#l00019">UntilTolerance</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="ac2c2c463b4dd7f85874af0b7dc15bbc1" name="ac2c2c463b4dd7f85874af0b7dc15bbc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2c2c463b4dd7f85874af0b7dc15bbc1">&#9670;&#160;</a></span>controllerName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string controllerName </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_p_i_d_config.html">PIDConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Определяет вид регулятора по его коэффициентам. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00283">283</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00283">controllerName()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00013">PIDConfig::kd</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00012">PIDConfig::ki</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00283">controllerName()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="ad31aa9845f8b0758daf3fa8899207f2a" name="ad31aa9845f8b0758daf3fa8899207f2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad31aa9845f8b0758daf3fa8899207f2a">&#9670;&#160;</a></span>filenameNumber()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string filenameNumber </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Формирует часть имени файла из числа. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00249">249</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00249">filenameNumber()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00249">filenameNumber()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="a2e5fa6b168e174465a10eadfd66fe416" name="a2e5fa6b168e174465a10eadfd66fe416"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e5fa6b168e174465a10eadfd66fe416">&#9670;&#160;</a></span>findProjectRoot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::filesystem::path findProjectRoot </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Определяет корневой каталог task_03. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00079">79</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00079">findProjectRoot()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00079">findProjectRoot()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="ae66f6b31b5ad750f1fe042a706a4e3d4" name="ae66f6b31b5ad750f1fe042a706a4e3d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66f6b31b5ad750f1fe042a706a4e3d4">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Точка входа. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00653">653</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00653">main()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00653">main()</a>.</p>
+
+</div>
+</div>
+<a id="a73ce6f847d0050c87d87a239b2cc567f" name="a73ce6f847d0050c87d87a239b2cc567f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73ce6f847d0050c87d87a239b2cc567f">&#9670;&#160;</a></span>plantFileName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string plantFileName </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_plant_8h.html#a8743e475d2b07b95770e561332188de0">PlantType</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Возвращает краткое обозначение объекта в имени файла. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00228">228</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00020">Model16</a>, <a class="el" href="_plant_8h_source.html#l00021">Model28</a>, <a class="el" href="_plant_8h_source.html#l00022">Model310</a> и <a class="el" href="main_8cpp_source.html#l00228">plantFileName()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00228">plantFileName()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="a081a81003ba90f5861b93510dbb03c9d" name="a081a81003ba90f5861b93510dbb03c9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a081a81003ba90f5861b93510dbb03c9d">&#9670;&#160;</a></span>printSummary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void printSummary </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_simulation_result.html">SimulationResult</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>setpoint</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Выводит сводку результатов. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00508">508</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_simulation_8h_source.html#l00026">FixedStepCountReached</a>, <a class="el" href="_simulation_8h_source.html#l00082">SimulationResult::lastPoint()</a>, <a class="el" href="_simulation_8h_source.html#l00028">MaximumStepsReached</a>, <a class="el" href="main_8cpp_source.html#l00508">printSummary()</a>, <a class="el" href="_simulation_8h_source.html#l00074">SimulationResult::stepsExecuted()</a>, <a class="el" href="_simulation_8h_source.html#l00071">SimulationResult::stopReason</a> и <a class="el" href="_simulation_8h_source.html#l00027">ToleranceReached</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00508">printSummary()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="a10c23a06a76f1f116fe64f8f938d5dae" name="a10c23a06a76f1f116fe64f8f938d5dae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10c23a06a76f1f116fe64f8f938d5dae">&#9670;&#160;</a></span>readChoice()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t readChoice </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>minimum</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>maximum</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Читает выбор из ограниченного диапазона. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00205">205</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00167">readSize()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="abab3808c487217c21ade81fc23130330" name="abab3808c487217c21ade81fc23130330"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abab3808c487217c21ade81fc23130330">&#9670;&#160;</a></span>readDouble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double readDouble </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>defaultValue</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Читает конечное вещественное число. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00129">129</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+<a id="a1a3c35a00d0c782d2e7e8e91f915adee" name="a1a3c35a00d0c782d2e7e8e91f915adee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a3c35a00d0c782d2e7e8e91f915adee">&#9670;&#160;</a></span>readLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string readLine </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Читает строку из консоли. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00112">112</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00112">readLine()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00112">readLine()</a>.</p>
+
+</div>
+</div>
+<a id="ae9163b3a9bd9f4e373ea9b4e0bbdbdd9" name="ae9163b3a9bd9f4e373ea9b4e0bbdbdd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9163b3a9bd9f4e373ea9b4e0bbdbdd9">&#9670;&#160;</a></span>readSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t readSize </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>defaultValue</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Читает неотрицательное целое число. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00167">167</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00167">readSize()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a> и <a class="el" href="main_8cpp_source.html#l00167">readSize()</a>.</p>
+
+</div>
+</div>
+<a id="a8ddbb70edc19cfe09a447c262ec274e8" name="a8ddbb70edc19cfe09a447c262ec274e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ddbb70edc19cfe09a447c262ec274e8">&#9670;&#160;</a></span>runApplication()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void runApplication </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Основной сценарий приложения. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00545">545</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="main_8cpp_source.html#l00413">chooseSetpoints()</a>, <a class="el" href="main_8cpp_source.html#l00368">configurePID()</a>, <a class="el" href="main_8cpp_source.html#l00298">configurePlant()</a>, <a class="el" href="main_8cpp_source.html#l00461">configureSimulation()</a>, <a class="el" href="main_8cpp_source.html#l00283">controllerName()</a>, <a class="el" href="_simulation_8h_source.html#l00039">SimulationConfig::disturbance</a>, <a class="el" href="_result_exporter_8h_source.html#l00120">ResultExporter::exportCSV()</a>, <a class="el" href="main_8cpp_source.html#l00249">filenameNumber()</a>, <a class="el" href="main_8cpp_source.html#l00079">findProjectRoot()</a>, <a class="el" href="_simulation_8h_source.html#l00038">SimulationConfig::initialTemperature</a>, <a class="el" href="_simulation_8h_source.html#l00042">SimulationConfig::openLoopControl</a>, <a class="el" href="main_8cpp_source.html#l00228">plantFileName()</a>, <a class="el" href="main_8cpp_source.html#l00508">printSummary()</a>, <a class="el" href="_result_exporter_8h_source.html#l00028">ResultExporter::printTable()</a>, <a class="el" href="main_8cpp_source.html#l00205">readChoice()</a>, <a class="el" href="main_8cpp_source.html#l00129">readDouble()</a>, <a class="el" href="_simulation_8h_source.html#l00128">Simulation::run()</a>, <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a> и <a class="el" href="_simulation_8h_source.html#l00037">SimulationConfig::setpoint</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="main_8cpp_source.html#l00653">main()</a> и <a class="el" href="main_8cpp_source.html#l00545">runApplication()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="main_8cpp.html">main.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
