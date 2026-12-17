@@ -14,8 +14,7 @@ inline bool readIntValue(std::istream& in, std::ostream& out,
     if (!std::getline(in, line)) return false;
     std::istringstream parser(line);
     int value{};
-    std::string extra;
-    if (parser >> value && !(parser >> extra) && value >= minValue && value <= maxValue) {
+    if (std::string extra; parser >> value && !(parser >> extra) && value >= minValue && value <= maxValue) {
         result = value;
         return true;
     }
@@ -32,8 +31,7 @@ inline bool readDoubleValue(std::istream& in, std::ostream& out,
     if (line.empty()) { result = defaultValue; return true; }
     std::istringstream parser(line);
     double value{};
-    std::string extra;
-    if (parser >> value && !(parser >> extra) && std::isfinite(value) && (!positive || value > 0.0)) {
+    if (std::string extra; parser >> value && !(parser >> extra) && std::isfinite(value) && (!positive || value > 0.0)) {
         result = value;
         return true;
     }

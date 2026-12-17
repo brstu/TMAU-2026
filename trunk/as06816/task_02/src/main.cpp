@@ -32,8 +32,7 @@ std::string readLine(const std::string& prompt) {
 
 int readInt(const std::string& prompt, int minValue, int maxValue) {
     while (true) {
-        int value{};
-        if (readIntValue(std::cin, std::cout, prompt, minValue, maxValue, value)) return value;
+        if (int value{}; readIntValue(std::cin, std::cout, prompt, minValue, maxValue, value)) return value;
         if (!std::cin) { std::cout << "\nВвод завершён. Выход.\n"; std::exit(0); }
     }
 }
@@ -43,8 +42,7 @@ double readDouble(const std::string& name, double defaultValue, bool positive = 
     while (true) {
         std::ostringstream prompt;
         prompt << "  " << name << " [" << defaultValue << "]: ";
-        double value{};
-        if (readDoubleValue(std::cin, std::cout, prompt.str(), defaultValue, positive, value)) return value;
+        if (double value{}; readDoubleValue(std::cin, std::cout, prompt.str(), defaultValue, positive, value)) return value;
         if (!std::cin) { std::cout << "\nВвод завершён. Выход.\n"; std::exit(0); }
     }
 }
@@ -52,7 +50,10 @@ double readDouble(const std::string& name, double defaultValue, bool positive = 
 // Ввод параметров выбранной модели; создание объекта выполняет Application.h.
 std::unique_ptr<Model> readModelParameters(int modelNumber) {
     std::cout << "\nПараметры модели (Enter - значение по умолчанию):\n";
-    double a = 0.6, b = 1.0, c = 0.2, dt = 0.1;
+    double a = 0.6;
+    double b = 1.0;
+    double c = 0.2;
+    double dt = 0.1;
     if (modelNumber == 1) {
         a = readDouble("a", 0.6);
         b = readDouble("b", 1.0);
