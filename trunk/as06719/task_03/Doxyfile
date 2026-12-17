@@ -1,0 +1,65 @@
+# Название проекта
+PROJECT_NAME           = "Task 03 - PID Control (Variant 10)"
+PROJECT_BRIEF          = "Automatic control systems: PID controller and mathematical models"
+PROJECT_NUMBER         = "3.0"
+
+# Папки проекта
+OUTPUT_DIRECTORY       = doc
+INPUT                  = src doc/readme.md
+IMAGE_PATH             = doc/images
+
+# Обработка файлов
+FILE_PATTERNS          = *.h *.cpp *.md
+RECURSIVE              = YES
+INPUT_ENCODING         = UTF-8
+USE_MDFILE_AS_MAINPAGE = doc/readme.md
+
+# Markdown
+MARKDOWN_SUPPORT       = YES
+AUTOLINK_SUPPORT       = YES
+
+# Документация исходного кода
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+FULL_PATH_NAMES        = NO
+
+# HTML-документация
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = AUTO_LIGHT
+HTML_DYNAMIC_MENUS     = YES
+GENERATE_TREEVIEW      = YES
+
+# Математические формулы
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+MATHJAX_FORMAT         = SVG
+MATHJAX_RELPATH        = https://cdn.jsdelivr.net/npm/mathjax@3
+
+# Дополнительные инструменты
+HAVE_DOT               = NO
+GENERATE_LATEX         = NO
+
+# Проверка документации
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_AS_ERROR          = NO
+WARN_NO_PARAMDOC       = NO
+
+# Язык и форматирование
+OUTPUT_LANGUAGE        = Russian
+DOXYFILE_ENCODING      = UTF-8
+TAB_SIZE               = 4
+
+# Дополнительные списки
+GENERATE_TODOLIST      = YES
+GENERATE_TESTLIST      = YES
+GENERATE_BUGLIST       = YES
+GENERATE_DEPRECATEDLIST = YES
+
+# Скрыть служебный вывод
+QUIET                  = YES

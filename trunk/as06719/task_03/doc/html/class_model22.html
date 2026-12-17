@@ -1,0 +1,363 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 03 - PID Control (Variant 10): Класс Model22</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 03 - PID Control (Variant 10)<span id="projectnumber">&#160;3.0</span>
+   </div>
+   <div id="projectbrief">Automatic control systems: PID controller and mathematical models</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_model22.html','','class_model22-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс Model22</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Нелинейная математическая модель 2.2.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_model_8h_source.html">Model.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:Model22:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_model22.png" usemap="#Model22_map" alt=""/>
+  <map id="Model22_map" name="Model22_map">
+<area href="class_model.html" title="Базовый абстрактный класс математической модели." alt="Model" shape="rect" coords="0,0,61,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a2bb7591ab4235acc5c04fbff80561f08" id="r_a2bb7591ab4235acc5c04fbff80561f08"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2bb7591ab4235acc5c04fbff80561f08">Model22</a> (double a, double b, double uMin=-1.0, double uMax=1.0)</td></tr>
+<tr class="memdesc:a2bb7591ab4235acc5c04fbff80561f08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт нелинейную модель 2.2.  <br /></td></tr>
+<tr class="memitem:ad7bef98077f9db3fac8254c899d274e6" id="r_ad7bef98077f9db3fac8254c899d274e6"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ad7bef98077f9db3fac8254c899d274e6">step</a> (double u, double dt) override</td></tr>
+<tr class="memdesc:ad7bef98077f9db3fac8254c899d274e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет шаг моделирования модели 2.2.  <br /></td></tr>
+<tr class="memitem:a0e06253e71d2a5351eae47766e68cdc2" id="r_a0e06253e71d2a5351eae47766e68cdc2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0e06253e71d2a5351eae47766e68cdc2">reset</a> (double initial) override</td></tr>
+<tr class="memdesc:a0e06253e71d2a5351eae47766e68cdc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Устанавливает начальное состояние модели.  <br /></td></tr>
+<tr class="memitem:a3cf55f6298a12abcb20b7219f93150f1" id="r_a3cf55f6298a12abcb20b7219f93150f1"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a3cf55f6298a12abcb20b7219f93150f1">getOutput</a> () const override</td></tr>
+<tr class="memdesc:a3cf55f6298a12abcb20b7219f93150f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее выходное значение модели.  <br /></td></tr>
+<tr class="inherit_header pub_methods_class_model"><td colspan="2">Открытые члены унаследованные от <a class="el" href="class_model.html">Model</a></td></tr>
+<tr class="memitem:a2efbe4ec768191fa70ad86f260ec2fd6 pub_methods_class_model" id="r_a2efbe4ec768191fa70ad86f260ec2fd6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_model.html#a2efbe4ec768191fa70ad86f260ec2fd6">~Model</a> ()=default</td></tr>
+<tr class="memdesc:a2efbe4ec768191fa70ad86f260ec2fd6 pub_methods_class_model"><td class="mdescLeft">&#160;</td><td class="mdescRight">Виртуальный деструктор базового класса.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Нелинейная математическая модель 2.2. </p>
+<p>Разностное уравнение: y(t+1) = a*y(t) + b*sat(u(t)).</p>
+<p>Управляющее воздействие ограничивается заданными пределами. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_model_8h_source.html">Model.h</a> строка <a class="el" href="_model_8h_source.html#l00089">89</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a2bb7591ab4235acc5c04fbff80561f08" name="a2bb7591ab4235acc5c04fbff80561f08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bb7591ab4235acc5c04fbff80561f08">&#9670;&#160;</a></span>Model22()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Model22::Model22 </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>uMin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>uMax</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт нелинейную модель 2.2. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>Коэффициент при текущем выходном значении. </td></tr>
+    <tr><td class="paramname">b</td><td>Коэффициент при управляющем воздействии. </td></tr>
+    <tr><td class="paramname">uMin</td><td>Минимальное допустимое управление. </td></tr>
+    <tr><td class="paramname">uMax</td><td>Максимальное допустимое управление. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_model_8cpp_source.html">Model.cpp</a> строка <a class="el" href="_model_8cpp_source.html#l00040">40</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   42</span>    : a(a), b(b), uMin(uMin), uMax(uMax), y(0.0) {</div>
+<div class="line"><span class="lineno">   43</span> </div>
+<div class="line"><span class="lineno">   44</span>    <span class="keywordflow">if</span> (uMin &gt; uMax) {</div>
+<div class="line"><span class="lineno">   45</span>        <span class="keywordflow">throw</span> std::invalid_argument(</div>
+<div class="line"><span class="lineno">   46</span>            <span class="stringliteral">&quot;Минимальное управление не может быть больше максимального&quot;</span></div>
+<div class="line"><span class="lineno">   47</span>        );</div>
+<div class="line"><span class="lineno">   48</span>    }</div>
+<div class="line"><span class="lineno">   49</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a3cf55f6298a12abcb20b7219f93150f1" name="a3cf55f6298a12abcb20b7219f93150f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cf55f6298a12abcb20b7219f93150f1">&#9670;&#160;</a></span>getOutput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model22::getOutput </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее выходное значение модели. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущее выходное значение. </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#aac4760ef37cd58dcf34285eddd763f66">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_model_8cpp_source.html">Model.cpp</a> строка <a class="el" href="_model_8cpp_source.html#l00065">65</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   65</span>                                {</div>
+<div class="line"><span class="lineno">   66</span>    <span class="keywordflow">return</span> y;</div>
+<div class="line"><span class="lineno">   67</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a0e06253e71d2a5351eae47766e68cdc2" name="a0e06253e71d2a5351eae47766e68cdc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e06253e71d2a5351eae47766e68cdc2">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Model22::reset </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>initial</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Устанавливает начальное состояние модели. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">initial</td><td>Начальное выходное значение. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Замещает <a class="el" href="class_model.html#abff3e6fb051ba9609e16930e38b60059">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_model_8cpp_source.html">Model.cpp</a> строка <a class="el" href="_model_8cpp_source.html#l00061">61</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   61</span>                                  {</div>
+<div class="line"><span class="lineno">   62</span>    y = initial;</div>
+<div class="line"><span class="lineno">   63</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad7bef98077f9db3fac8254c899d274e6" name="ad7bef98077f9db3fac8254c899d274e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7bef98077f9db3fac8254c899d274e6">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model22::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>u</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет шаг моделирования модели 2.2. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">u</td><td>Управляющее воздействие. </td></tr>
+    <tr><td class="paramname">dt</td><td>Шаг моделирования по времени. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое выходное значение модели. </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#adfd5aa89b81626c0993fb3ac243e54ed">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_model_8cpp_source.html">Model.cpp</a> строка <a class="el" href="_model_8cpp_source.html#l00051">51</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   51</span>                                        {</div>
+<div class="line"><span class="lineno">   52</span>    (void)dt;</div>
+<div class="line"><span class="lineno">   53</span> </div>
+<div class="line"><span class="lineno">   54</span>    <span class="keywordtype">double</span> saturatedU = std::clamp(u, uMin, uMax);</div>
+<div class="line"><span class="lineno">   55</span> </div>
+<div class="line"><span class="lineno">   56</span>    y = a * y + b * saturatedU;</div>
+<div class="line"><span class="lineno">   57</span> </div>
+<div class="line"><span class="lineno">   58</span>    <span class="keywordflow">return</span> y;</div>
+<div class="line"><span class="lineno">   59</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li><a class="el" href="_model_8h_source.html">Model.h</a></li>
+<li><a class="el" href="_model_8cpp_source.html">Model.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_model22.html">Model22</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
