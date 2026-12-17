@@ -34,7 +34,14 @@
     - $y_{\tau+1} = a_1y_{\tau}+a_2y_{\tau-1}+b_1u_{\tau}+b_2u_{\tau-1}$
 - Нелинейная модель: "Model 2.2 (Actuator Saturation Non-linearity)"
     - $y_{\tau+1} = ay_{\tau}+b*sat(u_{\tau})$
-    - $$\text{where } \text{sat}(u) = \begin{cases} U_{\max}, & u > U_{\max} \\ u, & U_{\min} \le u \le U_{\max} \\ U_{\min}, & u < U_{\min} \end{cases}$$
+      
+```math
+\text{where } \text{sat}(u) = \begin{cases} U_{\max}, & u > U_{\max} \\
+u, & U_{\min} \le u \le U_{\max} \\
+U_{\min}, & u < U_{\min}
+\end{cases}
+```
+
 - Дифференциальное уравнение: Model 3.6 "(Cubic Growth and Control)"
     - $\frac{dy}{dt}=ay^3+bu$
     - для этой модели используется метод эйлера: $y_{\tau+1}=y_{\tau}+dt*(ay^3+bu)$
