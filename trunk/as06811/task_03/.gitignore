@@ -1,0 +1,12 @@
+build/
+out/
+cmake-build-*/
+doc/html/api/
+*.exe
+*.obj
+*.o
+*.a
+*.csv
+__pycache__/
+.vs/
+.vscode/
