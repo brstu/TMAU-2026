@@ -22,6 +22,7 @@ TIME_AXIS_LABEL = "Время t, с"
 OUTPUT_LABEL = "Выход y(t)"
 CONTROL_LABEL = "Управление u(t)"
 ERROR_LABEL = "Ошибка e(t) = w − y"
+ERROR_PLOT_TITLE = "Ошибка e(t)"
 SATURATION_LABEL = "Насыщение u"
 TOLERANCE_PERCENT = 2.0
 MODEL_EPS = 0.05
@@ -237,7 +238,7 @@ def plot_plant_comparison(root_dir: Path, img_dir: Path):
         e14.plot(t0, err0, label=metrics_label(t0, w0, y0, err0), color="#c0392b", linewidth=1.6)
         e14.axhline(0.0, color=COLOR_W, linewidth=1)
         ax14.set_title("Model 1.4, режим А\n(реакция на приращение u)")
-        e14.set_title("Ошибка e(t)")
+        e14.set_title(ERROR_PLOT_TITLE)
         e14.set_xlabel(TIME_AXIS_LABEL)
         e14.set_ylabel("e(t)")
         e14.grid(True)
@@ -258,7 +259,7 @@ def plot_plant_comparison(root_dir: Path, img_dir: Path):
         e28.plot(t1, err1, label=metrics_label(t1, w1, y1, err1, MODEL_EPS), color="#8e44ad", linewidth=1.6)
         e28.axhline(0.0, color=COLOR_W, linewidth=1)
         ax28.set_title(f"Model 2.8, режим Б\nостанов t={t1[-1]:.1f} с, |e|<=0.05")
-        e28.set_title("Ошибка e(t)")
+        e28.set_title(ERROR_PLOT_TITLE)
         e28.set_xlabel(TIME_AXIS_LABEL)
         e28.set_ylabel("e(t)")
         e28.grid(True)
@@ -279,7 +280,7 @@ def plot_plant_comparison(root_dir: Path, img_dir: Path):
         e32.plot(t2, err2, label=metrics_label(t2, w2, y2, err2, MODEL_EPS), color="#e67e22", linewidth=1.6)
         e32.axhline(0.0, color=COLOR_W, linewidth=1)
         ax32.set_title(f"Model 3.2, режим Б\nостанов t={t2[-1]:.1f} с, |e|<=0.05")
-        e32.set_title("Ошибка e(t)")
+        e32.set_title(ERROR_PLOT_TITLE)
         e32.set_xlabel(TIME_AXIS_LABEL)
         e32.set_ylabel("e(t)")
         e32.grid(True)
