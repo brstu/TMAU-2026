@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-// y_(t+1) = a*y_t + b*(u_t - u_(t-1))
+/// Модель 1.4 — линейная дискретная модель (уравнение возвращает formula()).
 class Model14Linear final : public Model {
 private:
     double a_;
@@ -30,7 +30,7 @@ public:
     double coefficientB() const { return b_; }
 };
 
-// y_(t+1) = a*y_t*(1-y_t) + b*u_t + c*sin(y_(t-1)*u_t)
+/// Модель 2.8 — нелинейная логистическая модель (уравнение возвращает formula()).
 class Model28Nonlinear final : public Model {
 private:
     double a_;
@@ -59,7 +59,7 @@ public:
     double coefficientC() const { return c_; }
 };
 
-// dy/dt = b*u; Euler: y_(t+1) = y_t + dt*b*u_t
+/// Модель 3.2 — дифференциальное уравнение, шаг по методу Эйлера (уравнение возвращает formula()).
 class Model32Differential final : public Model {
 private:
     double b_;
