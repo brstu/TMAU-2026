@@ -1,0 +1,313 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 2): Исходный файл src/plot_results.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 2)<span id="projectnumber">&#160;as06812</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.2, 2.4, 3.6)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('plot__results_8py_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">plot_results.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="plot__results_8py.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespaceplot__results.html">    1</a></span><span class="keyword">import</span> csv</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="keyword">import</span> glob</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> os</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> re</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> matplotlib</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>matplotlib.use(<span class="stringliteral">&quot;Agg&quot;</span>)</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> matplotlib.pyplot <span class="keyword">as</span> plt</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#a985961005107f7d3f0ae48ada6cfd705">   10</a></span>CURVE_COLORS = [<span class="stringliteral">&quot;#1f77b4&quot;</span>, <span class="stringliteral">&quot;#ff7f0e&quot;</span>, <span class="stringliteral">&quot;#9467bd&quot;</span>, <span class="stringliteral">&quot;#d62728&quot;</span>]</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#aa192bfc0f172c7eab7399a3c796ef14d">   11</a></span>FREE_RESPONSE_COLOR = <span class="stringliteral">&quot;#2ca02c&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#aeac01140d73456bcf172c4b62d1e390b">   12</a></span>TIME_LABEL = <span class="stringliteral">&quot;Время t, с&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="foldopen" id="foldopen00014" data-start="" data-end="">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#a03ee4338d19d735749059f179b6a5db9">   14</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplot__results.html#a03ee4338d19d735749059f179b6a5db9">load_journal</a>(path):</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    journal = {<span class="stringliteral">&quot;time&quot;</span>: [], <span class="stringliteral">&quot;setpoint&quot;</span>: [], <span class="stringliteral">&quot;output&quot;</span>: [], <span class="stringliteral">&quot;error&quot;</span>: [], <span class="stringliteral">&quot;control&quot;</span>: []}</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keyword">with</span> open(path, newline=<span class="stringliteral">&quot;&quot;</span>, encoding=<span class="stringliteral">&quot;utf-8&quot;</span>) <span class="keyword">as</span> stream:</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="keywordflow">for</span> row <span class="keywordflow">in</span> csv.DictReader(stream):</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>            journal[<span class="stringliteral">&quot;time&quot;</span>].append(float(row[<span class="stringliteral">&quot;time&quot;</span>]))</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>            journal[<span class="stringliteral">&quot;setpoint&quot;</span>].append(float(row[<span class="stringliteral">&quot;setpoint&quot;</span>]))</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>            journal[<span class="stringliteral">&quot;output&quot;</span>].append(float(row[<span class="stringliteral">&quot;output&quot;</span>]))</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>            journal[<span class="stringliteral">&quot;error&quot;</span>].append(float(row[<span class="stringliteral">&quot;error&quot;</span>]))</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>            journal[<span class="stringliteral">&quot;control&quot;</span>].append(float(row[<span class="stringliteral">&quot;control&quot;</span>]))</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">return</span> journal</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+</div>
+<div class="foldopen" id="foldopen00025" data-start="" data-end="">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#aaf8d3ca69c5b5a619378f3890888ed91">   25</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplot__results.html#aaf8d3ca69c5b5a619378f3890888ed91">setpoint_from_name</a>(path):</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    match = re.search(<span class="stringliteral">r&quot;_w(-?\d+(?:\.\d+)?)\.csv$&quot;</span>, os.path.basename(path))</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">if</span> match:</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="keywordflow">return</span> float(match.group(1))</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">return</span> 0.0</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+</div>
+<div class="foldopen" id="foldopen00031" data-start="" data-end="">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#a4b97b799b7e37035c574c03c455c4ab9">   31</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplot__results.html#a4b97b799b7e37035c574c03c455c4ab9">plot_transients_of_plant</a>(model, closed_paths, free_path, out_dir):</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    figure, axes = plt.subplots(</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        2, 1, sharex=<span class="keyword">True</span>, figsize=(9, 7),</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        gridspec_kw={<span class="stringliteral">&quot;height_ratios&quot;</span>: [2.0, 1.0]},</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    )</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    ordered = sorted(closed_paths, key=setpoint_from_name)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">for</span> index, path <span class="keywordflow">in</span> enumerate(ordered):</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        journal = <a class="code hl_function" href="namespaceplot__results.html#a03ee4338d19d735749059f179b6a5db9">load_journal</a>(path)</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        w = <a class="code hl_function" href="namespaceplot__results.html#aaf8d3ca69c5b5a619378f3890888ed91">setpoint_from_name</a>(path)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        color = CURVE_COLORS[index % len(CURVE_COLORS)]</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        axes[0].plot(journal[<span class="stringliteral">&quot;time&quot;</span>], journal[<span class="stringliteral">&quot;output&quot;</span>], color=color, linewidth=1.8,</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                     label=<span class="stringliteral">&quot;y(t) при w = %g&quot;</span> % w)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        axes[0].axhline(w, color=color, linestyle=<span class="stringliteral">&quot;:&quot;</span>, linewidth=1.0, alpha=0.7)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        axes[1].plot(journal[<span class="stringliteral">&quot;time&quot;</span>], journal[<span class="stringliteral">&quot;control&quot;</span>], color=color, linewidth=1.4,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                     label=<span class="stringliteral">&quot;u(t) при w = %g&quot;</span> % w)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">if</span> free_path:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        journal = <a class="code hl_function" href="namespaceplot__results.html#a03ee4338d19d735749059f179b6a5db9">load_journal</a>(free_path)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        axes[0].plot(journal[<span class="stringliteral">&quot;time&quot;</span>], journal[<span class="stringliteral">&quot;output&quot;</span>], color=FREE_RESPONSE_COLOR,</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                     linestyle=<span class="stringliteral">&quot;--&quot;</span>, linewidth=1.6, label=<span class="stringliteral">&quot;объект без регулятора&quot;</span>)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    axes[0].set_ylabel(<span class="stringliteral">&quot;Выход y(t)&quot;</span>)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    axes[0].set_title(<span class="stringliteral">&quot;Семейство переходных процессов, %s&quot;</span> % model)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    axes[0].grid(<span class="keyword">True</span>, alpha=0.3)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    axes[0].legend(fontsize=8, loc=<span class="stringliteral">&quot;lower right&quot;</span>)</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    axes[1].set_ylabel(<span class="stringliteral">&quot;Управление u(t)&quot;</span>)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    axes[1].set_xlabel(TIME_LABEL)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    axes[1].grid(<span class="keyword">True</span>, alpha=0.3)</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    axes[1].legend(fontsize=8, loc=<span class="stringliteral">&quot;lower right&quot;</span>)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    figure.tight_layout()</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    out_path = os.path.join(out_dir, <span class="stringliteral">&quot;transient_%s.png&quot;</span> % model)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    figure.savefig(out_path, dpi=170, bbox_inches=<span class="stringliteral">&quot;tight&quot;</span>)</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    plt.close(figure)</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    print(<span class="stringliteral">&quot;  сохранено: %s&quot;</span> % out_path)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+</div>
+<div class="foldopen" id="foldopen00068" data-start="" data-end="">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#a242cce884a129df1f4c23de901087f48">   68</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplot__results.html#a242cce884a129df1f4c23de901087f48">plot_gain_tuning</a>(doc_dir, out_dir):</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    stages = [</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        (<span class="stringliteral">&quot;tune_p.csv&quot;</span>, <span class="stringliteral">&quot;П-регулятор (Ki = 0, Kd = 0)&quot;</span>, <span class="stringliteral">&quot;#e67e22&quot;</span>),</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        (<span class="stringliteral">&quot;tune_pi.csv&quot;</span>, <span class="stringliteral">&quot;ПИ-регулятор (Kd = 0)&quot;</span>, <span class="stringliteral">&quot;#2980b9&quot;</span>),</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        (<span class="stringliteral">&quot;tune_pid.csv&quot;</span>, <span class="stringliteral">&quot;ПИД-регулятор&quot;</span>, <span class="stringliteral">&quot;#27ae60&quot;</span>),</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    ]</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    present = [s <span class="keywordflow">for</span> s <span class="keywordflow">in</span> stages <span class="keywordflow">if</span> os.path.exists(os.path.join(doc_dir, s[0]))]</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">if</span> len(present) &lt; 2:</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        print(<span class="stringliteral">&quot;  файлы этапов настройки не найдены, график пропущен&quot;</span>)</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">return</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    figure, axes = plt.subplots(</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        2, 1, sharex=<span class="keyword">True</span>, figsize=(9, 7),</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        gridspec_kw={<span class="stringliteral">&quot;height_ratios&quot;</span>: [2.0, 1.0]},</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    )</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    first = <a class="code hl_function" href="namespaceplot__results.html#a03ee4338d19d735749059f179b6a5db9">load_journal</a>(os.path.join(doc_dir, present[0][0]))</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    w = first[<span class="stringliteral">&quot;setpoint&quot;</span>][0]</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">for</span> name, label, color <span class="keywordflow">in</span> present:</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        journal = <a class="code hl_function" href="namespaceplot__results.html#a03ee4338d19d735749059f179b6a5db9">load_journal</a>(os.path.join(doc_dir, name))</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        axes[0].plot(journal[<span class="stringliteral">&quot;time&quot;</span>], journal[<span class="stringliteral">&quot;output&quot;</span>], color=color, linewidth=2.0,</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                     label=label)</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        axes[1].plot(journal[<span class="stringliteral">&quot;time&quot;</span>], journal[<span class="stringliteral">&quot;control&quot;</span>], color=color, linewidth=1.6,</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                     label=label)</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    axes[0].axhline(w, color=<span class="stringliteral">&quot;black&quot;</span>, linestyle=<span class="stringliteral">&quot;--&quot;</span>, linewidth=1.0,</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                    label=<span class="stringliteral">&quot;задание w = %g&quot;</span> % w)</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    axes[0].set_ylabel(<span class="stringliteral">&quot;Выход y(t)&quot;</span>)</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    axes[0].set_title(<span class="stringliteral">&quot;Последовательная настройка: П -&gt; ПИ -&gt; ПИД&quot;</span>)</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    axes[0].grid(<span class="keyword">True</span>, alpha=0.3)</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    axes[0].legend(fontsize=8, loc=<span class="stringliteral">&quot;lower right&quot;</span>)</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    axes[1].set_ylabel(<span class="stringliteral">&quot;Управление u(t)&quot;</span>)</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    axes[1].set_xlabel(TIME_LABEL)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    axes[1].grid(<span class="keyword">True</span>, alpha=0.3)</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    axes[1].legend(fontsize=8, loc=<span class="stringliteral">&quot;lower right&quot;</span>)</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    figure.tight_layout()</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    out_path = os.path.join(out_dir, <span class="stringliteral">&quot;tuning_stages.png&quot;</span>)</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    figure.savefig(out_path, dpi=170, bbox_inches=<span class="stringliteral">&quot;tight&quot;</span>)</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    plt.close(figure)</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    print(<span class="stringliteral">&quot;  сохранено: %s&quot;</span> % out_path)</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+</div>
+<div class="foldopen" id="foldopen00108" data-start="" data-end="">
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#af97e8cba3c674e383d444d4a34ec0afc">  108</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplot__results.html#af97e8cba3c674e383d444d4a34ec0afc">plot_settling_run</a>(doc_dir, out_dir):</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    path = os.path.join(doc_dir, <span class="stringliteral">&quot;mode_b.csv&quot;</span>)</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keywordflow">if</span> <span class="keywordflow">not</span> os.path.exists(path):</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        print(<span class="stringliteral">&quot;  файл mode_b.csv не найден, график пропущен&quot;</span>)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">return</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    journal = <a class="code hl_function" href="namespaceplot__results.html#a03ee4338d19d735749059f179b6a5db9">load_journal</a>(path)</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    figure, axes = plt.subplots(</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        2, 1, sharex=<span class="keyword">True</span>, figsize=(9, 7),</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        gridspec_kw={<span class="stringliteral">&quot;height_ratios&quot;</span>: [2.0, 1.0]},</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    )</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    axes[0].plot(journal[<span class="stringliteral">&quot;time&quot;</span>], journal[<span class="stringliteral">&quot;output&quot;</span>], color=CURVE_COLORS[0],</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>                 linewidth=2.0, label=<span class="stringliteral">&quot;y(t)&quot;</span>)</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    axes[0].axhline(journal[<span class="stringliteral">&quot;setpoint&quot;</span>][0], color=<span class="stringliteral">&quot;black&quot;</span>, linestyle=<span class="stringliteral">&quot;--&quot;</span>,</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>                    linewidth=1.0, label=<span class="stringliteral">&quot;задание w&quot;</span>)</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    axes[0].plot(journal[<span class="stringliteral">&quot;time&quot;</span>][-1], journal[<span class="stringliteral">&quot;output&quot;</span>][-1], <span class="stringliteral">&quot;o&quot;</span>, color=<span class="stringliteral">&quot;#d62728&quot;</span>,</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>                 markersize=6, label=<span class="stringliteral">&quot;останов на t = %.2f с&quot;</span> % journal[<span class="stringliteral">&quot;time&quot;</span>][-1])</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    axes[0].set_ylabel(<span class="stringliteral">&quot;Выход y(t)&quot;</span>)</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    axes[0].set_title(<span class="stringliteral">&quot;Режим Б: завершение прогона в зоне порога ошибки&quot;</span>)</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    axes[0].grid(<span class="keyword">True</span>, alpha=0.3)</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    axes[0].legend(fontsize=8, loc=<span class="stringliteral">&quot;lower right&quot;</span>)</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    axes[1].plot(journal[<span class="stringliteral">&quot;time&quot;</span>], journal[<span class="stringliteral">&quot;error&quot;</span>], color=<span class="stringliteral">&quot;#d62728&quot;</span>, linewidth=1.6,</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>                 label=<span class="stringliteral">&quot;e(t)&quot;</span>)</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    axes[1].axhline(0.0, color=<span class="stringliteral">&quot;black&quot;</span>, linewidth=0.8)</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    axes[1].set_ylabel(<span class="stringliteral">&quot;Ошибка e(t)&quot;</span>)</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    axes[1].set_xlabel(TIME_LABEL)</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    axes[1].grid(<span class="keyword">True</span>, alpha=0.3)</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    axes[1].legend(fontsize=8, loc=<span class="stringliteral">&quot;lower right&quot;</span>)</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    figure.tight_layout()</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    out_path = os.path.join(out_dir, <span class="stringliteral">&quot;mode_b.png&quot;</span>)</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    figure.savefig(out_path, dpi=170, bbox_inches=<span class="stringliteral">&quot;tight&quot;</span>)</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    plt.close(figure)</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    print(<span class="stringliteral">&quot;  сохранено: %s&quot;</span> % out_path)</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
+</div>
+<div class="foldopen" id="foldopen00143" data-start="" data-end="">
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="namespaceplot__results.html#a51af30a60f9f02777c6396b8247e356f">  143</a></span><span class="keyword">def </span><a class="code hl_function" href="namespaceplot__results.html#a51af30a60f9f02777c6396b8247e356f">main</a>():</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    script_dir = os.path.dirname(os.path.abspath(__file__))</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    doc_dir = os.path.normpath(os.path.join(script_dir, <span class="stringliteral">&quot;..&quot;</span>, <span class="stringliteral">&quot;doc&quot;</span>))</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    out_dir = os.path.join(doc_dir, <span class="stringliteral">&quot;img&quot;</span>)</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    os.makedirs(out_dir, exist_ok=<span class="keyword">True</span>)</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    groups = {}</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keywordflow">for</span> path <span class="keywordflow">in</span> glob.glob(os.path.join(doc_dir, <span class="stringliteral">&quot;*_pid_w*.csv&quot;</span>)):</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        model = os.path.basename(path).split(<span class="stringliteral">&quot;_pid_w&quot;</span>)[0]</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        groups.setdefault(model, []).append(path)</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    free_by_model = {}</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordflow">for</span> path <span class="keywordflow">in</span> glob.glob(os.path.join(doc_dir, <span class="stringliteral">&quot;*_openloop.csv&quot;</span>)):</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        model = os.path.basename(path).replace(<span class="stringliteral">&quot;_openloop.csv&quot;</span>, <span class="stringliteral">&quot;&quot;</span>)</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        free_by_model[model] = path</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordflow">for</span> model, paths <span class="keywordflow">in</span> sorted(groups.items()):</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        <a class="code hl_function" href="namespaceplot__results.html#a4b97b799b7e37035c574c03c455c4ab9">plot_transients_of_plant</a>(model, paths, free_by_model.get(model), out_dir)</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <a class="code hl_function" href="namespaceplot__results.html#a242cce884a129df1f4c23de901087f48">plot_gain_tuning</a>(doc_dir, out_dir)</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <a class="code hl_function" href="namespaceplot__results.html#af97e8cba3c674e383d444d4a34ec0afc">plot_settling_run</a>(doc_dir, out_dir)</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    print(<span class="stringliteral">&quot;Готово.&quot;</span>)</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordflow">return</span> 0</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
+</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordflow">raise</span> SystemExit(<a class="code hl_function" href="namespaceplot__results.html#a51af30a60f9f02777c6396b8247e356f">main</a>())</div>
+<div class="ttc" id="anamespaceplot__results_html_a03ee4338d19d735749059f179b6a5db9"><div class="ttname"><a href="namespaceplot__results.html#a03ee4338d19d735749059f179b6a5db9">plot_results.load_journal</a></div><div class="ttdeci">load_journal(path)</div><div class="ttdef"><b>Определения</b> <a href="#l00014">plot_results.py:14</a></div></div>
+<div class="ttc" id="anamespaceplot__results_html_a242cce884a129df1f4c23de901087f48"><div class="ttname"><a href="namespaceplot__results.html#a242cce884a129df1f4c23de901087f48">plot_results.plot_gain_tuning</a></div><div class="ttdeci">plot_gain_tuning(doc_dir, out_dir)</div><div class="ttdef"><b>Определения</b> <a href="#l00068">plot_results.py:68</a></div></div>
+<div class="ttc" id="anamespaceplot__results_html_a4b97b799b7e37035c574c03c455c4ab9"><div class="ttname"><a href="namespaceplot__results.html#a4b97b799b7e37035c574c03c455c4ab9">plot_results.plot_transients_of_plant</a></div><div class="ttdeci">plot_transients_of_plant(model, closed_paths, free_path, out_dir)</div><div class="ttdef"><b>Определения</b> <a href="#l00031">plot_results.py:31</a></div></div>
+<div class="ttc" id="anamespaceplot__results_html_a51af30a60f9f02777c6396b8247e356f"><div class="ttname"><a href="namespaceplot__results.html#a51af30a60f9f02777c6396b8247e356f">plot_results.main</a></div><div class="ttdeci">main()</div><div class="ttdef"><b>Определения</b> <a href="#l00143">plot_results.py:143</a></div></div>
+<div class="ttc" id="anamespaceplot__results_html_aaf8d3ca69c5b5a619378f3890888ed91"><div class="ttname"><a href="namespaceplot__results.html#aaf8d3ca69c5b5a619378f3890888ed91">plot_results.setpoint_from_name</a></div><div class="ttdeci">setpoint_from_name(path)</div><div class="ttdef"><b>Определения</b> <a href="#l00025">plot_results.py:25</a></div></div>
+<div class="ttc" id="anamespaceplot__results_html_af97e8cba3c674e383d444d4a34ec0afc"><div class="ttname"><a href="namespaceplot__results.html#af97e8cba3c674e383d444d4a34ec0afc">plot_results.plot_settling_run</a></div><div class="ttdeci">plot_settling_run(doc_dir, out_dir)</div><div class="ttdef"><b>Определения</b> <a href="#l00108">plot_results.py:108</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="plot__results_8py.html">plot_results.py</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
