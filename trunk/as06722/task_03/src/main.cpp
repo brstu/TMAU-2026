@@ -247,10 +247,10 @@ int runExamples(bool runPlot) {
 
     vector<ExperimentSpec> experiments;
 
-    auto add = [&](const string& name, int plant, double setpoint, StopMode mode,
+    auto add = [&](string_view name, int plant, double setpoint, StopMode mode,
                    double kp, double ki, double kd) {
         ExperimentSpec spec = defaultExperiment(plant, setpoint, mode);
-        spec.name = name;
+        spec.name = string(name);
         spec.kp = kp;
         spec.ki = ki;
         spec.kd = kd;

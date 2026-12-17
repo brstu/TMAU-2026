@@ -362,10 +362,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp_sour
 <div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
 <div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    vector&lt;ExperimentSpec&gt; experiments;</div>
 <div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keyword">auto</span> add = [&amp;](<span class="keyword">const</span> <span class="keywordtype">string</span>&amp; name, <span class="keywordtype">int</span> plant, <span class="keywordtype">double</span> setpoint, <a class="code hl_enumeration" href="_simulation_8h.html#a101044cd284f03f086536ee9d2e87d64">StopMode</a> mode,</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keyword">auto</span> add = [&amp;](string_view name, <span class="keywordtype">int</span> plant, <span class="keywordtype">double</span> setpoint, <a class="code hl_enumeration" href="_simulation_8h.html#a101044cd284f03f086536ee9d2e87d64">StopMode</a> mode,</div>
 <div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>                   <span class="keywordtype">double</span> kp, <span class="keywordtype">double</span> ki, <span class="keywordtype">double</span> kd) {</div>
 <div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        ExperimentSpec spec = defaultExperiment(plant, setpoint, mode);</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        spec.name = name;</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        spec.name = string(name);</div>
 <div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        spec.kp = kp;</div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        spec.ki = ki;</div>
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        spec.kd = kd;</div>
