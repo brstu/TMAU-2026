@@ -104,8 +104,7 @@ std::pair<double, double> Console::readLimits() {
 
 SimConfig Console::readConfig() {
     SimConfig config;
-    const int mode = readChoice("\nРежим: 1 - А (n шагов), 2 - Б (до |e| <= epsilon). Выбор: ", 2);
-    if (mode == 1) {
+    if (const int mode = readChoice("\nРежим: 1 - А (n шагов), 2 - Б (до |e| <= epsilon). Выбор: ", 2); mode == 1) {
         config.mode = Mode::FixedSteps;
         config.steps = readSteps();
     } else {
