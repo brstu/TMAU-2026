@@ -98,9 +98,9 @@ $$e_k = w_k - y_k.$$
 
 $$\Delta u_k = K_p\left(e_k - e_{k-1}\right) + K_i T_0 e_k + \frac{K_d}{T_0}\left(e_k - 2e_{k-1} + e_{k-2}\right),$$
 
-$$u_k = \operatorname{clamp}\left(u_{k-1} + \Delta u_k,\ u_{\min},\ u_{\max}\right).$$
+$$u_k = \mathrm{clamp}\left(u_{k-1} + \Delta u_k,\ u_{\min},\ u_{\max}\right).$$
 
-Начальное состояние: $u_0 = \operatorname{clamp}(0, u_{\min}, u_{\max})$,
+Начальное состояние: $u_0 = \mathrm{clamp}(0, u_{\min}, u_{\max})$,
 $e_{-1} = e_{-2} = 0$. По умолчанию $u_{\min} = 0$, $u_{\max} = 10$.
 
 ### Ограничение и анти-windup
