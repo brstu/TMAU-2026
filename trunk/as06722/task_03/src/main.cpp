@@ -14,6 +14,7 @@
 #include <optional>
 #include <sstream>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #ifdef _WIN32
@@ -39,7 +40,6 @@ struct ExperimentSpec {
     double a = 0.8;
     double b = 1.0;
     double c = 0.1;
-    string csvPath;
     bool printTable = false;
 };
 
@@ -132,8 +132,7 @@ void printTable(const vector<SimulationRow>& rows) {
     }
 }
 
-void printSummary(const ExperimentSpec& spec, const SimulationSummary& summary) {
-    cout << "Эксперимент: " << spec.name << " (" << plantName(spec) << ")\n";
+void printSummary(const SimulationSummary& summary) {
     cout << "  Шагов: " << summary.steps
          << ", установилась: " << (summary.settled ? "да" : "нет")
          << ", перерегулирование: " << fixed << setprecision(2) << summary.overshootPercent << " %\n";
@@ -144,7 +143,7 @@ void printSummary(const ExperimentSpec& spec, const SimulationSummary& summary) 
          << ", ошибка в конце: " << summary.finalError << "\n";
 }
 
-SimulationSummary runExperiment(const ExperimentSpec& spec, bool printResults) {
+SimulationSummary runExperiment(const ExperimentSpec& spec, const string& csvPath, bool printResults) {
     unique_ptr<Model> model = makePlant(spec);
     PidController pid(spec.kp, spec.ki, spec.kd, spec.config.dt, spec.uMin, spec.uMax, true);
     SimulationSummary summary;
@@ -156,10 +155,10 @@ SimulationSummary runExperiment(const ExperimentSpec& spec, bool printResults) {
         cout << '\n';
     }
     if (printResults) {
-        printSummary(spec, summary);
+        printSummary(summary);
     }
 
-    if (!CsvLogger::write(spec.csvPath, rows)) {
+    if (!CsvLogger::write(csvPath, rows)) {
         cerr << "Не удалось записать CSV-файл.\n";
     }
     return summary;
@@ -255,7 +254,6 @@ int runExamples(bool runPlot) {
         spec.kp = kp;
         spec.ki = ki;
         spec.kd = kd;
-        spec.csvPath = (dataDir / (name + ".csv")).string();
         experiments.push_back(spec);
     };
 
@@ -274,7 +272,8 @@ int runExamples(bool runPlot) {
     cout << "  ДЕМОНСТРАЦИОННЫЕ ЭКСПЕРИМЕНТЫ (ВАРИАНТ 14)\n";
     cout << "============================================================\n";
     for (const ExperimentSpec& spec : experiments) {
-        runExperiment(spec, true);
+        cout << "Эксперимент: " << spec.name << " (" << plantName(spec) << ")\n";
+        runExperiment(spec, (dataDir / (spec.name + ".csv")).string(), true);
         cout << '\n';
     }
 
@@ -322,47 +321,48 @@ int runInteractive() {
     spec.kd = readDouble("Kd", spec.kd);
     spec.uMin = readDouble("Нижняя граница управления", spec.uMin);
     spec.uMax = readDouble("Верхняя граница управления", spec.uMax);
-    spec.csvPath = "results.csv";
     spec.printTable = true;
 
-    runExperiment(spec, true);
+    cout << "Эксперимент: interactive\n";
+    runExperiment(spec, "results.csv", true);
 
     cout << "\nПостроение графика...\n";
     runPlotScript("results.csv");
     return 0;
 }
 
-bool parseValueOption(const string& key, const string& value, CliOptions& options) {
+bool parseValueOption(string_view key, string_view value, CliOptions& options) {
+    const string text(value);
     if (key == "--plant") {
-        options.plant = stoi(value);
+        options.plant = stoi(text);
     } else if (key == "--mode") {
-        options.mode = (value == "B" || value == "b")
+        options.mode = (text == "B" || text == "b")
                            ? StopMode::Tolerance
                            : StopMode::FixedSteps;
     } else if (key == "--steps") {
-        options.steps = stoi(value);
+        options.steps = stoi(text);
     } else if (key == "--dt") {
-        options.dt = stod(value);
+        options.dt = stod(text);
     } else if (key == "--setpoint") {
-        options.setpoint = stod(value);
+        options.setpoint = stod(text);
     } else if (key == "--epsilon") {
-        options.epsilon = stod(value);
+        options.epsilon = stod(text);
     } else if (key == "--kp") {
-        options.kp = stod(value);
+        options.kp = stod(text);
     } else if (key == "--ki") {
-        options.ki = stod(value);
+        options.ki = stod(text);
     } else if (key == "--kd") {
-        options.kd = stod(value);
+        options.kd = stod(text);
     } else if (key == "--umin") {
-        options.uMin = stod(value);
+        options.uMin = stod(text);
     } else if (key == "--umax") {
-        options.uMax = stod(value);
+        options.uMax = stod(text);
     } else if (key == "--a") {
-        options.a = stod(value);
+        options.a = stod(text);
     } else if (key == "--b") {
-        options.b = stod(value);
+        options.b = stod(text);
     } else if (key == "--c") {
-        options.c = stod(value);
+        options.c = stod(text);
     } else {
         return false;
     }
@@ -410,7 +410,6 @@ ExperimentSpec buildSpec(const CliOptions& options) {
     ExperimentSpec spec = defaultExperiment(options.plant, options.setpoint, options.mode);
     spec.name = "cli";
     spec.printTable = !options.quiet;
-    spec.csvPath = "results.csv";
     if (options.steps.has_value()) spec.config.maxSteps = *options.steps;
     if (options.dt.has_value()) spec.config.dt = *options.dt;
     if (options.epsilon.has_value()) spec.config.epsilon = *options.epsilon;
@@ -456,8 +455,9 @@ int main(int argc, char* argv[]) {
     cout << "  СИСТЕМА АВТОМАТИЧЕСКОГО УПРАВЛЕНИЯ — ВАРИАНТ 14\n";
     cout << "  " << plantName(spec) << ", режим "
          << (spec.config.mode == StopMode::Tolerance ? "Б" : "А") << '\n';
+    cout << "Эксперимент: cli (" << plantName(spec) << ")\n";
 
-    runExperiment(spec, true);
+    runExperiment(spec, "results.csv", true);
 
     cout << "\nCSV сохранён: results.csv\n";
     if (!options.noPlot) {

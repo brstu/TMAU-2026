@@ -37,9 +37,9 @@ double PidController::update(double setpoint, double measured) {
     const double rawOutput = kp_ * error + ki_ * integralCandidate + kd_ * derivative;
     const double limitedOutput = clamp(rawOutput);
 
-    const bool saturated = (rawOutput > uMax_ && error > 0.0)
-                        || (rawOutput < uMin_ && error < 0.0);
-    if (!antiWindup_ || !saturated) {
+    if (const bool saturated = (rawOutput > uMax_ && error > 0.0)
+                            || (rawOutput < uMin_ && error < 0.0);
+        !antiWindup_ || !saturated) {
         integral_ = integralCandidate;
     }
 
