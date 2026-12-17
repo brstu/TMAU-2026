@@ -1,0 +1,239 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU LR3 Variant 14: Исходный файл src/Models.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU LR3 Variant 14
+   </div>
+   <div id="projectbrief">PID controller, simulation modes, Doxygen documentation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_models_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Models.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_models_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="_model_8h.html">Model.h</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span></div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="class_model14_linear.html">   14</a></span><span class="keyword">class </span><a class="code hl_function" href="class_model14_linear.html#aaed79274f79bcebfc935e64627d8db10">Model14Linear</a> final : <span class="keyword">public</span> <a class="code hl_class" href="class_model.html">Model</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordtype">double</span> a_;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordtype">double</span> b_;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="class_model14_linear.html#aaed79274f79bcebfc935e64627d8db10">   20</a></span>    <a class="code hl_function" href="class_model14_linear.html#aaed79274f79bcebfc935e64627d8db10">Model14Linear</a>(<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b) : a_(a), b_(b) {}</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="class_model14_linear.html#a154489e00c56d7c896e24f4f6b1e55c3">   22</a></span>    std::string <a class="code hl_function" href="class_model14_linear.html#a154489e00c56d7c896e24f4f6b1e55c3">name</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;Model 1.4 — дискретный интегратор с потерями&quot;</span>; }</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="class_model14_linear.html#ac432f929b2d2fd5ea7780ac0b5ddfc8d">   23</a></span>    std::string <a class="code hl_function" href="class_model14_linear.html#ac432f929b2d2fd5ea7780ac0b5ddfc8d">formula</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;y(t+1) = a*y(t) + b*(u(t) - u(t-1))&quot;</span>; }</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_model14_linear.html#a95878e7e6065bd667f0fd59afd09c187">   25</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model14_linear.html#a95878e7e6065bd667f0fd59afd09c187">nextStep</a>(<span class="keywordtype">int</span> tau,</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>                    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; y,</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>                    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; u,</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>                    <span class="keywordtype">double</span>)<span class="keyword"> const override </span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> previousU = (tau &gt; 0) ? u[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(tau - 1)] : 0.0;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordflow">return</span> a_ * y[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(tau)]</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>             + b_ * (u[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(tau)] - previousU);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    }</div>
+</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="class_model14_linear.html#a0ca5bb021e7ad22391c4a8b81f67960a">   34</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model14_linear.html#a0ca5bb021e7ad22391c4a8b81f67960a">coefficientA</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> a_; }</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="class_model14_linear.html#a5d615b7d412fcc02f9ff9d2346e08b4d">   35</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model14_linear.html#a5d615b7d412fcc02f9ff9d2346e08b4d">coefficientB</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> b_; }</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00044" data-start="{" data-end="};">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_model28_nonlinear.html">   44</a></span><span class="keyword">class </span><a class="code hl_function" href="class_model28_nonlinear.html#af39f9956d4e32974aec6876918140a33">Model28Nonlinear</a> final : <span class="keyword">public</span> <a class="code hl_class" href="class_model.html">Model</a> {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">double</span> a_;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">double</span> b_;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">double</span> c_;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="class_model28_nonlinear.html#af39f9956d4e32974aec6876918140a33">   51</a></span>    <a class="code hl_function" href="class_model28_nonlinear.html#af39f9956d4e32974aec6876918140a33">Model28Nonlinear</a>(<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b, <span class="keywordtype">double</span> c) : a_(a), b_(b), c_(c) {}</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="class_model28_nonlinear.html#a771f821274f5a0bcba9d67dc1bd3562e">   53</a></span>    std::string <a class="code hl_function" href="class_model28_nonlinear.html#a771f821274f5a0bcba9d67dc1bd3562e">name</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;Model 2.8 — логистическая модель с возмущением&quot;</span>; }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="class_model28_nonlinear.html#a4f459d9ff794b287ec441d274fef2e0d">   54</a></span>    std::string <a class="code hl_function" href="class_model28_nonlinear.html#a4f459d9ff794b287ec441d274fef2e0d">formula</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;y(t+1) = a*y(t)*(1-y(t)) + b*u(t) + c*sin(y(t-1)*u(t))&quot;</span>; }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="}">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="class_model28_nonlinear.html#a353a75cef753a49963aa32702c6124df">   56</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model28_nonlinear.html#a353a75cef753a49963aa32702c6124df">nextStep</a>(<span class="keywordtype">int</span> tau,</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; y,</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; u,</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                    <span class="keywordtype">double</span>)<span class="keyword"> const override </span>{</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keyword">const</span> <span class="keyword">auto</span> index = <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(tau);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> previousY = (tau &gt; 0) ? y[index - 1] : y[0];</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">return</span> a_ * y[index] * (1.0 - y[index])</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>             + b_ * u[index]</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>             + c_ * std::sin(previousY * u[index]);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    }</div>
+</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="class_model28_nonlinear.html#a705a464cd225fefed4c68db1ddecd0d4">   67</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model28_nonlinear.html#a705a464cd225fefed4c68db1ddecd0d4">coefficientA</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> a_; }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="class_model28_nonlinear.html#a8517d92f17e0f2059d74abd3b9c9b6d3">   68</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model28_nonlinear.html#a8517d92f17e0f2059d74abd3b9c9b6d3">coefficientB</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> b_; }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="class_model28_nonlinear.html#a8a94c68ceb2545a58e2252659bdbe08b">   69</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model28_nonlinear.html#a8a94c68ceb2545a58e2252659bdbe08b">coefficientC</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> c_; }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>};</div>
+</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span></div>
+<div class="foldopen" id="foldopen00077" data-start="{" data-end="};">
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="class_model32_differential.html">   77</a></span><span class="keyword">class </span><a class="code hl_function" href="class_model32_differential.html#a91e92435c4c055d83048e0e3a50d8fa1">Model32Differential</a> final : <span class="keyword">public</span> <a class="code hl_class" href="class_model.html">Model</a> {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">double</span> b_;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="class_model32_differential.html#a91e92435c4c055d83048e0e3a50d8fa1">   82</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_model32_differential.html#a91e92435c4c055d83048e0e3a50d8fa1">Model32Differential</a>(<span class="keywordtype">double</span> b) : b_(b) {}</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="class_model32_differential.html#a169fbf57370ab347a9005514dbfed802">   84</a></span>    std::string <a class="code hl_function" href="class_model32_differential.html#a169fbf57370ab347a9005514dbfed802">name</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;Model 3.2 — постоянное входное воздействие&quot;</span>; }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="class_model32_differential.html#a1b5dc038d90275e540f868bed58c07d7">   85</a></span>    std::string <a class="code hl_function" href="class_model32_differential.html#a1b5dc038d90275e540f868bed58c07d7">formula</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> <span class="stringliteral">&quot;dy/dt = b*u; Euler: y(t+1) = y(t) + dt*b*u(t)&quot;</span>; }</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="class_model32_differential.html#ac2112c57201699f46d9b2f456cc22942">   87</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model32_differential.html#ac2112c57201699f46d9b2f456cc22942">nextStep</a>(<span class="keywordtype">int</span> tau,</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; y,</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                    <span class="keyword">const</span> std::vector&lt;double&gt;&amp; u,</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                    <span class="keywordtype">double</span> dt)<span class="keyword"> const override </span>{</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keyword">const</span> <span class="keyword">auto</span> index = <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(tau);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">return</span> y[index] + dt * b_ * u[index];</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
+</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="class_model32_differential.html#a472515f774f1a2027361255717b76be5">   95</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_model32_differential.html#a472515f774f1a2027361255717b76be5">coefficientB</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> b_; }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>};</div>
+</div>
+<div class="ttc" id="a_model_8h_html"><div class="ttname"><a href="_model_8h.html">Model.h</a></div></div>
+<div class="ttc" id="aclass_model14_linear_html_a0ca5bb021e7ad22391c4a8b81f67960a"><div class="ttname"><a href="class_model14_linear.html#a0ca5bb021e7ad22391c4a8b81f67960a">Model14Linear::coefficientA</a></div><div class="ttdeci">double coefficientA() const</div><div class="ttdef"><b>Определения</b> <a href="#l00034">Models.h:34</a></div></div>
+<div class="ttc" id="aclass_model14_linear_html_a154489e00c56d7c896e24f4f6b1e55c3"><div class="ttname"><a href="class_model14_linear.html#a154489e00c56d7c896e24f4f6b1e55c3">Model14Linear::name</a></div><div class="ttdeci">std::string name() const override</div><div class="ttdoc">Человекочитаемое название модели.</div><div class="ttdef"><b>Определения</b> <a href="#l00022">Models.h:22</a></div></div>
+<div class="ttc" id="aclass_model14_linear_html_a5d615b7d412fcc02f9ff9d2346e08b4d"><div class="ttname"><a href="class_model14_linear.html#a5d615b7d412fcc02f9ff9d2346e08b4d">Model14Linear::coefficientB</a></div><div class="ttdeci">double coefficientB() const</div><div class="ttdef"><b>Определения</b> <a href="#l00035">Models.h:35</a></div></div>
+<div class="ttc" id="aclass_model14_linear_html_a95878e7e6065bd667f0fd59afd09c187"><div class="ttname"><a href="class_model14_linear.html#a95878e7e6065bd667f0fd59afd09c187">Model14Linear::nextStep</a></div><div class="ttdeci">double nextStep(int tau, const std::vector&lt; double &gt; &amp;y, const std::vector&lt; double &gt; &amp;u, double) const override</div><div class="ttdoc">Вычисляет y(tau + 1).</div><div class="ttdef"><b>Определения</b> <a href="#l00025">Models.h:25</a></div></div>
+<div class="ttc" id="aclass_model14_linear_html_aaed79274f79bcebfc935e64627d8db10"><div class="ttname"><a href="class_model14_linear.html#aaed79274f79bcebfc935e64627d8db10">Model14Linear::Model14Linear</a></div><div class="ttdeci">Model14Linear(double a, double b)</div><div class="ttdef"><b>Определения</b> <a href="#l00020">Models.h:20</a></div></div>
+<div class="ttc" id="aclass_model14_linear_html_ac432f929b2d2fd5ea7780ac0b5ddfc8d"><div class="ttname"><a href="class_model14_linear.html#ac432f929b2d2fd5ea7780ac0b5ddfc8d">Model14Linear::formula</a></div><div class="ttdeci">std::string formula() const override</div><div class="ttdoc">Формула модели для вывода в консоль и отчёт.</div><div class="ttdef"><b>Определения</b> <a href="#l00023">Models.h:23</a></div></div>
+<div class="ttc" id="aclass_model28_nonlinear_html_a353a75cef753a49963aa32702c6124df"><div class="ttname"><a href="class_model28_nonlinear.html#a353a75cef753a49963aa32702c6124df">Model28Nonlinear::nextStep</a></div><div class="ttdeci">double nextStep(int tau, const std::vector&lt; double &gt; &amp;y, const std::vector&lt; double &gt; &amp;u, double) const override</div><div class="ttdoc">Вычисляет y(tau + 1).</div><div class="ttdef"><b>Определения</b> <a href="#l00056">Models.h:56</a></div></div>
+<div class="ttc" id="aclass_model28_nonlinear_html_a4f459d9ff794b287ec441d274fef2e0d"><div class="ttname"><a href="class_model28_nonlinear.html#a4f459d9ff794b287ec441d274fef2e0d">Model28Nonlinear::formula</a></div><div class="ttdeci">std::string formula() const override</div><div class="ttdoc">Формула модели для вывода в консоль и отчёт.</div><div class="ttdef"><b>Определения</b> <a href="#l00054">Models.h:54</a></div></div>
+<div class="ttc" id="aclass_model28_nonlinear_html_a705a464cd225fefed4c68db1ddecd0d4"><div class="ttname"><a href="class_model28_nonlinear.html#a705a464cd225fefed4c68db1ddecd0d4">Model28Nonlinear::coefficientA</a></div><div class="ttdeci">double coefficientA() const</div><div class="ttdef"><b>Определения</b> <a href="#l00067">Models.h:67</a></div></div>
+<div class="ttc" id="aclass_model28_nonlinear_html_a771f821274f5a0bcba9d67dc1bd3562e"><div class="ttname"><a href="class_model28_nonlinear.html#a771f821274f5a0bcba9d67dc1bd3562e">Model28Nonlinear::name</a></div><div class="ttdeci">std::string name() const override</div><div class="ttdoc">Человекочитаемое название модели.</div><div class="ttdef"><b>Определения</b> <a href="#l00053">Models.h:53</a></div></div>
+<div class="ttc" id="aclass_model28_nonlinear_html_a8517d92f17e0f2059d74abd3b9c9b6d3"><div class="ttname"><a href="class_model28_nonlinear.html#a8517d92f17e0f2059d74abd3b9c9b6d3">Model28Nonlinear::coefficientB</a></div><div class="ttdeci">double coefficientB() const</div><div class="ttdef"><b>Определения</b> <a href="#l00068">Models.h:68</a></div></div>
+<div class="ttc" id="aclass_model28_nonlinear_html_a8a94c68ceb2545a58e2252659bdbe08b"><div class="ttname"><a href="class_model28_nonlinear.html#a8a94c68ceb2545a58e2252659bdbe08b">Model28Nonlinear::coefficientC</a></div><div class="ttdeci">double coefficientC() const</div><div class="ttdef"><b>Определения</b> <a href="#l00069">Models.h:69</a></div></div>
+<div class="ttc" id="aclass_model28_nonlinear_html_af39f9956d4e32974aec6876918140a33"><div class="ttname"><a href="class_model28_nonlinear.html#af39f9956d4e32974aec6876918140a33">Model28Nonlinear::Model28Nonlinear</a></div><div class="ttdeci">Model28Nonlinear(double a, double b, double c)</div><div class="ttdef"><b>Определения</b> <a href="#l00051">Models.h:51</a></div></div>
+<div class="ttc" id="aclass_model32_differential_html_a169fbf57370ab347a9005514dbfed802"><div class="ttname"><a href="class_model32_differential.html#a169fbf57370ab347a9005514dbfed802">Model32Differential::name</a></div><div class="ttdeci">std::string name() const override</div><div class="ttdoc">Человекочитаемое название модели.</div><div class="ttdef"><b>Определения</b> <a href="#l00084">Models.h:84</a></div></div>
+<div class="ttc" id="aclass_model32_differential_html_a1b5dc038d90275e540f868bed58c07d7"><div class="ttname"><a href="class_model32_differential.html#a1b5dc038d90275e540f868bed58c07d7">Model32Differential::formula</a></div><div class="ttdeci">std::string formula() const override</div><div class="ttdoc">Формула модели для вывода в консоль и отчёт.</div><div class="ttdef"><b>Определения</b> <a href="#l00085">Models.h:85</a></div></div>
+<div class="ttc" id="aclass_model32_differential_html_a472515f774f1a2027361255717b76be5"><div class="ttname"><a href="class_model32_differential.html#a472515f774f1a2027361255717b76be5">Model32Differential::coefficientB</a></div><div class="ttdeci">double coefficientB() const</div><div class="ttdef"><b>Определения</b> <a href="#l00095">Models.h:95</a></div></div>
+<div class="ttc" id="aclass_model32_differential_html_a91e92435c4c055d83048e0e3a50d8fa1"><div class="ttname"><a href="class_model32_differential.html#a91e92435c4c055d83048e0e3a50d8fa1">Model32Differential::Model32Differential</a></div><div class="ttdeci">Model32Differential(double b)</div><div class="ttdef"><b>Определения</b> <a href="#l00082">Models.h:82</a></div></div>
+<div class="ttc" id="aclass_model32_differential_html_ac2112c57201699f46d9b2f456cc22942"><div class="ttname"><a href="class_model32_differential.html#ac2112c57201699f46d9b2f456cc22942">Model32Differential::nextStep</a></div><div class="ttdeci">double nextStep(int tau, const std::vector&lt; double &gt; &amp;y, const std::vector&lt; double &gt; &amp;u, double dt) const override</div><div class="ttdoc">Вычисляет y(tau + 1).</div><div class="ttdef"><b>Определения</b> <a href="#l00087">Models.h:87</a></div></div>
+<div class="ttc" id="aclass_model_html"><div class="ttname"><a href="class_model.html">Model</a></div><div class="ttdoc">Базовый класс математической модели объекта управления.</div><div class="ttdef"><b>Определения</b> <a href="_model_8h_source.html#l00012">Model.h:12</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_models_8h.html">Models.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
