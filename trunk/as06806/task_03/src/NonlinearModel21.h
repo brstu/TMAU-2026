@@ -1,28 +1,30 @@
 /**
  * @file NonlinearModel21.h
- * @brief Нелинейная дискретная модель объекта управления (Модель 2.1).
+ * @brief Нелинейный объект управления с квадратичным торможением и синусоидальным запаздыванием.
  */
 
 #pragma once
+
+#include <string>
 
 #include "Model.h"
 
 /**
  * @class NonlinearModel21
- * @brief Нелинейный объект с квадратичной обратной связью и гармоникой входа:
+ * @brief Реализация Модели 2.1 со структурированным хранением коэффициентов и фазовой памяти:
  *        y(t+1) = a*y(t) - b*y(t-1)^2 + c*u(t) + d*sin(u(t-1)).
  */
-class NonlinearModel21 : public Model {
+class NonlinearModel21 final : public Model {
 public:
     /**
-     * @brief Создаёт экземпляр нелинейной модели 2.1.
-     * @param a Коэффициент линейного члена y(t).
-     * @param b Коэффициент квадратичной нелинейности y(t-1)^2.
-     * @param c Коэффициент прямого усиления по u(t).
-     * @param d Амплитуда синусоидальной составляющей u(t-1).
-     * @param y0 Начальное значение y(0).
-     * @param yMinus1 Предыстория y(-1).
-     * @param uMinus1 Предыстория u(-1).
+     * @brief Конструирует объект 2.1 с набором коэффициентов и начальных условий.
+     * @param a Коэффициент линейной инерции при y(t).
+     * @param b Вес квадратичной обратной связи по y(t-1)^2.
+     * @param c Коэффициент прямого прохождения входного сигнала u(t).
+     * @param d Амплитуда тригонометрического слагаемого от u(t-1).
+     * @param y0 Начальный выход y(0).
+     * @param yMinus1 Предыдущий выход y(-1).
+     * @param uMinus1 Предыдущее управление u(-1).
      */
     NonlinearModel21(
         double a,
@@ -34,30 +36,28 @@ public:
         double uMinus1 = 0.0
     );
 
-    /** @copydoc Model::step */
-    double step(double u) override;
-
-    /** @copydoc Model::reset */
     void reset() override;
+    double step(double controlSignal) override;
 
-    /** @copydoc Model::name */
     std::string name() const override;
-
-    /** @copydoc Model::csvName */
     std::string csvName() const override;
-
-    /** @copydoc Model::equation */
     std::string equation() const override;
 
 private:
-    double a_;
-    double b_;
-    double c_;
-    double d_;
-    double y0_;
-    double yMinus1Init_;
-    double uMinus1Init_;
-    double yTau_;
-    double yTauMinus1_;
-    double uTauMinus1_;
+    struct Coefficients {
+        double linearY;
+        double quadraticY;
+        double directU;
+        double sineLagU;
+    };
+
+    struct PhaseMemory {
+        double currentY;
+        double delayedY;
+        double delayedU;
+    };
+
+    Coefficients coeffs_;
+    PhaseMemory origin_;
+    PhaseMemory runtime_;
 };

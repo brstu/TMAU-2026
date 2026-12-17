@@ -1,11 +1,26 @@
 /**
  * @file NonlinearModel21.cpp
- * @brief Реализация нелинейного объекта управления 2.1.
+ * @brief Расчётный модуль нелинейной Модели 2.1 для контура ПИД-регулирования.
  */
 
 #include "NonlinearModel21.h"
 
 #include <cmath>
+#include <sstream>
+
+namespace {
+
+double computeLinearChannel(double yNow, double uNow, double linearWeight, double driveWeight) {
+    return linearWeight * yNow + driveWeight * uNow;
+}
+
+double computeNonlinearTerm(double yLag, double uLag, double quadWeight, double sineWeight) {
+    const double quadraticFeedback = quadWeight * (yLag * yLag);
+    const double harmonicDisturbance = sineWeight * std::sin(uLag);
+    return harmonicDisturbance - quadraticFeedback;
+}
+
+} // namespace
 
 NonlinearModel21::NonlinearModel21(
     double a,
@@ -16,36 +31,32 @@ NonlinearModel21::NonlinearModel21(
     double yMinus1,
     double uMinus1
 )
-    : a_(a),
-      b_(b),
-      c_(c),
-      d_(d),
-      y0_(y0),
-      yMinus1Init_(yMinus1),
-      uMinus1Init_(uMinus1),
-      yTau_(y0),
-      yTauMinus1_(yMinus1),
-      uTauMinus1_(uMinus1) {
-}
-
-double NonlinearModel21::step(double u) {
-    const double yNext =
-        a_ * yTau_
-        - b_ * yTauMinus1_ * yTauMinus1_
-        + c_ * u
-        + d_ * std::sin(uTauMinus1_);
-
-    yTauMinus1_ = yTau_;
-    yTau_ = yNext;
-    uTauMinus1_ = u;
-
-    return yNext;
+    : coeffs_{a, b, c, d},
+      origin_{y0, yMinus1, uMinus1},
+      runtime_(origin_) {
 }
 
 void NonlinearModel21::reset() {
-    yTau_ = y0_;
-    yTauMinus1_ = yMinus1Init_;
-    uTauMinus1_ = uMinus1Init_;
+    runtime_ = origin_;
+}
+
+double NonlinearModel21::step(double controlSignal) {
+    const double baseResponse = computeLinearChannel(
+        runtime_.currentY,
+        controlSignal,
+        coeffs_.linearY,
+        coeffs_.directU
+    );
+    const double nonlinearShift = computeNonlinearTerm(
+        runtime_.delayedY,
+        runtime_.delayedU,
+        coeffs_.quadraticY,
+        coeffs_.sineLagU
+    );
+    const double nextY = baseResponse + nonlinearShift;
+
+    runtime_ = PhaseMemory{nextY, runtime_.currentY, controlSignal};
+    return nextY;
 }
 
 std::string NonlinearModel21::name() const {
@@ -57,5 +68,9 @@ std::string NonlinearModel21::csvName() const {
 }
 
 std::string NonlinearModel21::equation() const {
-    return "y(t+1) = a*y(t) - b*y(t-1)^2 + c*u(t) + d*sin(u(t-1))";
+    std::ostringstream desc;
+    desc << "y[k+1] = " << coeffs_.linearY << "*y[k] - " << coeffs_.quadraticY
+         << "*y[k-1]^2 + " << coeffs_.directU << "*u[k] + " << coeffs_.sineLagU
+         << "*sin(u[k-1])";
+    return desc.str();
 }

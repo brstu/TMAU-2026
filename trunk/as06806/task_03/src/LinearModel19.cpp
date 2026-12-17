@@ -1,11 +1,29 @@
 /**
  * @file LinearModel19.cpp
- * @brief Реализация линейного объекта управления 1.9.
+ * @brief Векторизованная по окну памяти реализация Модели 1.9 (вариант 9).
  */
 
 #include "LinearModel19.h"
 
+#include <algorithm>
+#include <numeric>
 #include <sstream>
+
+namespace {
+
+double computeWeightedHistory(
+    const std::array<double, 3>& coeffs,
+    const std::array<double, 3>& history
+) {
+    return std::inner_product(coeffs.cbegin(), coeffs.cend(), history.cbegin(), 0.0);
+}
+
+void pushWindowSample(std::array<double, 3>& window, double newestOutput) {
+    std::rotate(window.rbegin(), window.rbegin() + 1, window.rend());
+    window.front() = newestOutput;
+}
+
+} // namespace
 
 LinearModel19::LinearModel19(
     double a1,
@@ -16,36 +34,21 @@ LinearModel19::LinearModel19(
     double yMinus1,
     double yMinus2
 )
-    : a1_(a1),
-      a2_(a2),
-      a3_(a3),
-      b1_(b1),
-      y0_(y0),
-      yMinus1Init_(yMinus1),
-      yMinus2Init_(yMinus2),
-      yTau_(y0),
-      yTauMinus1_(yMinus1),
-      yTauMinus2_(yMinus2) {
-}
-
-double LinearModel19::step(double u) {
-    const double yNext =
-        a1_ * yTau_
-        + a2_ * yTauMinus1_
-        + a3_ * yTauMinus2_
-        + b1_ * u;
-
-    yTauMinus2_ = yTauMinus1_;
-    yTauMinus1_ = yTau_;
-    yTau_ = yNext;
-
-    return yNext;
+    : arCoeffs_{a1, a2, a3},
+      inputGain_(b1),
+      seedState_{y0, yMinus1, yMinus2},
+      stateWindow_(seedState_) {
 }
 
 void LinearModel19::reset() {
-    yTau_ = y0_;
-    yTauMinus1_ = yMinus1Init_;
-    yTauMinus2_ = yMinus2Init_;
+    stateWindow_ = seedState_;
+}
+
+double LinearModel19::step(double controlSignal) {
+    const double predicted =
+        computeWeightedHistory(arCoeffs_, stateWindow_) + inputGain_ * controlSignal;
+    pushWindowSample(stateWindow_, predicted);
+    return predicted;
 }
 
 std::string LinearModel19::name() const {
@@ -57,8 +60,9 @@ std::string LinearModel19::csvName() const {
 }
 
 std::string LinearModel19::equation() const {
-    std::ostringstream os;
-    os << "y(t+1) = " << a1_ << "*y(t) + " << a2_ << "*y(t-1) + "
-       << a3_ << "*y(t-2) + " << b1_ << "*u(t)";
-    return os.str();
+    std::ostringstream formula;
+    formula << "y[k+1] = (" << arCoeffs_[0] << ")*y[k] + (" << arCoeffs_[1]
+            << ")*y[k-1] + (" << arCoeffs_[2] << ")*y[k-2] + (" << inputGain_
+            << ")*u[k]";
+    return formula.str();
 }

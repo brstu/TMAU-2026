@@ -1,25 +1,28 @@
 /**
  * @file LinearModel19.h
- * @brief Линейная дискретная модель объекта управления (Модель 1.9).
+ * @brief Авторегрессионная линейная модель третьего порядка (Модель 1.9).
  */
 
 #pragma once
+
+#include <array>
+#include <string>
 
 #include "Model.h"
 
 /**
  * @class LinearModel19
- * @brief Линейный объект третьего порядка:
+ * @brief Линейное дискретное звено 3-го порядка на основе кольцевого сдвига памяти:
  *        y(t+1) = a1*y(t) + a2*y(t-1) + a3*y(t-2) + b1*u(t).
  */
-class LinearModel19 : public Model {
+class LinearModel19 final : public Model {
 public:
     /**
-     * @brief Создаёт экземпляр линейной модели 1.9.
-     * @param a1 Коэффициент при y(t).
-     * @param a2 Коэффициент при y(t-1).
-     * @param a3 Коэффициент при y(t-2).
-     * @param b1 Коэффициент усиления по входу u(t).
+     * @brief Инициализирует коэффициенты регрессии и начальную предысторию выходов.
+     * @param a1 Вес текущего выхода y(t).
+     * @param a2 Вес выхода с задержкой на 1 такт y(t-1).
+     * @param a3 Вес выхода с задержкой на 2 такта y(t-2).
+     * @param b1 Прямой коэффициент усиления входного сигнала u(t).
      * @param y0 Начальное значение y(0).
      * @param yMinus1 Предыстория y(-1).
      * @param yMinus2 Предыстория y(-2).
@@ -34,30 +37,16 @@ public:
         double yMinus2 = 0.0
     );
 
-    /** @copydoc Model::step */
-    double step(double u) override;
-
-    /** @copydoc Model::reset */
     void reset() override;
+    double step(double controlSignal) override;
 
-    /** @copydoc Model::name */
     std::string name() const override;
-
-    /** @copydoc Model::csvName */
     std::string csvName() const override;
-
-    /** @copydoc Model::equation */
     std::string equation() const override;
 
 private:
-    double a1_;
-    double a2_;
-    double a3_;
-    double b1_;
-    double y0_;
-    double yMinus1Init_;
-    double yMinus2Init_;
-    double yTau_;
-    double yTauMinus1_;
-    double yTauMinus2_;
+    std::array<double, 3> arCoeffs_;
+    double inputGain_;
+    std::array<double, 3> seedState_;
+    std::array<double, 3> stateWindow_;
 };

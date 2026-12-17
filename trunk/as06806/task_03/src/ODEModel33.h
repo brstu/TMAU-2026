@@ -1,56 +1,52 @@
 /**
  * @file ODEModel33.h
- * @brief Дискретизированная модель ОДУ первого порядка (Модель 3.3).
+ * @brief Разностная аппроксимация ОДУ первого порядка по явному методу Эйлера (Модель 3.3).
  */
 
 #pragma once
+
+#include <string>
 
 #include "Model.h"
 
 /**
  * @class ODEModel33
- * @brief Тепловой / инерционный объект первого порядка dy/dt = -a*y + b*u,
- *        аппроксимированный явным методом Эйлера с шагом deltaT.
+ * @brief Тепловое инерционное звено dy/dt = -a*y + b*u с предвычисленными параметрами шага.
  */
-class ODEModel33 : public Model {
+class ODEModel33 final : public Model {
 public:
     /**
-     * @brief Создаёт экземпляр модели ОДУ 3.3.
-     * @param a Коэффициент затухания (обратная постоянная времени).
-     * @param b Коэффициент усиления по управлению.
-     * @param deltaT Шаг квантования времени (> 0).
-     * @param y0 Начальная температура объекта.
-     * @throws std::invalid_argument Если deltaT <= 0.
+     * @brief Создаёт дискретный интегратор Эйлера для ОДУ 1-го порядка.
+     * @param a Параметр естественного охлаждения / затухания.
+     * @param b Коэффициент передачи по каналу нагрева u(t).
+     * @param deltaT Период квантования времени (> 0).
+     * @param y0 Начальное состояние (температура при t = 0).
+     * @throws std::invalid_argument Если deltaT не положителен или не конечен.
      */
     ODEModel33(double a, double b, double deltaT, double y0 = 0.0);
 
-    /** @copydoc Model::step */
-    double step(double u) override;
-
-    /** @copydoc Model::reset */
     void reset() override;
+    double step(double controlSignal) override;
 
-    /** @copydoc Model::name */
     std::string name() const override;
-
-    /** @copydoc Model::csvName */
     std::string csvName() const override;
-
-    /** @copydoc Model::equation */
     std::string equation() const override;
 
     /**
-     * @brief Возвращает шаг дискретизации модели.
-     * @return Значение шага времени deltaT.
+     * @brief Возвращает заданный интервал дискретизации по времени.
      */
     double timeStep() const {
-        return deltaT_;
+        return spec_.dt;
     }
 
 private:
-    double a_;
-    double b_;
-    double deltaT_;
-    double y0_;
-    double yTau_;
+    struct Spec {
+        double decay;
+        double gain;
+        double dt;
+        double initialOutput;
+    };
+
+    Spec spec_;
+    double stateOutput_;
 };

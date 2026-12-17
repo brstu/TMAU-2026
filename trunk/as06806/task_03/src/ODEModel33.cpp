@@ -1,32 +1,38 @@
 /**
  * @file ODEModel33.cpp
- * @brief Реализация тепловой модели ОДУ 3.3 методом Эйлера.
+ * @brief Реализация численного интегрирования ОДУ 3.3 методом Эйлера.
  */
 
 #include "ODEModel33.h"
 
+#include <cmath>
 #include <sstream>
 #include <stdexcept>
 
-ODEModel33::ODEModel33(double a, double b, double deltaT, double y0)
-    : a_(a),
-      b_(b),
-      deltaT_(deltaT),
-      y0_(y0),
-      yTau_(y0) {
-    if (deltaT_ <= 0.0) {
-        throw std::invalid_argument("Шаг времени deltaT должен быть положительным.");
+namespace {
+
+double validatedDeltaT(double dt) {
+    if (!std::isfinite(dt) || dt <= 0.0) {
+        throw std::invalid_argument("Интервал квантования deltaT должен быть положительным числом.");
     }
+    return dt;
 }
 
-double ODEModel33::step(double u) {
-    const double yNext = yTau_ + deltaT_ * (-a_ * yTau_ + b_ * u);
-    yTau_ = yNext;
-    return yNext;
+} // namespace
+
+ODEModel33::ODEModel33(double a, double b, double deltaT, double y0)
+    : spec_{a, b, validatedDeltaT(deltaT), y0},
+      stateOutput_(y0) {
 }
 
 void ODEModel33::reset() {
-    yTau_ = y0_;
+    stateOutput_ = spec_.initialOutput;
+}
+
+double ODEModel33::step(double controlSignal) {
+    const double derivative = spec_.gain * controlSignal - spec_.decay * stateOutput_;
+    stateOutput_ += spec_.dt * derivative;
+    return stateOutput_;
 }
 
 std::string ODEModel33::name() const {
@@ -38,7 +44,8 @@ std::string ODEModel33::csvName() const {
 }
 
 std::string ODEModel33::equation() const {
-    std::ostringstream os;
-    os << "y(t+1) = y(t) + " << deltaT_ << "*(-" << a_ << "*y(t) + " << b_ << "*u(t))";
-    return os.str();
+    std::ostringstream text;
+    text << "y[k+1] = y[k] + " << spec_.dt << "*(" << spec_.gain
+         << "*u[k] - " << spec_.decay << "*y[k])";
+    return text.str();
 }
