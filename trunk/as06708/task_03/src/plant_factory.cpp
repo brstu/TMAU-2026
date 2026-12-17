@@ -69,12 +69,14 @@ std::unique_ptr<IModel> createPlant(const PlantConfig& config) {
 }
 
 std::string_view plantTypeName(PlantType type) noexcept {
+    using enum PlantType;
+
     switch (type) {
-    case PlantType::Linear:
+    case Linear:
         return "Линейная модель (Model 1.8)";
-    case PlantType::Nonlinear:
+    case Nonlinear:
         return "Нелинейная модель (Model 2.2)";
-    case PlantType::Differential:
+    case Differential:
         return "Дифференциальная модель (Model 3.6)";
     }
     return "Неизвестная модель";

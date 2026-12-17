@@ -41,6 +41,7 @@ _SHOW_REQUESTED = "--show" in sys.argv
 if not _SHOW_REQUESTED:
     matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.table import Table  # noqa: E402
 
 plt.rcParams["font.family"] = "DejaVu Sans"
 plt.rcParams["axes.unicode_minus"] = False
@@ -52,6 +53,10 @@ COLOR_OUTPUT = "#1f77b4"
 COLOR_CONTROL = "#2ca02c"
 COLOR_ERROR = "#9467bd"
 COLOR_BAND = "#ff7f0e"
+
+# Axis and legend labels reused across several figures.
+LABEL_TIME = "Время, с"
+LABEL_CONTROL = "Управление u"
 
 
 def read_csv(path: Path) -> Dict[str, List[float]]:
@@ -117,7 +122,7 @@ def _plot_temperature_and_control(
             linewidth=1.8, label="Задание w")
     ax.plot(time, data["y"], color=COLOR_OUTPUT, linewidth=2.0,
             label="Выход y")
-    ax.set_xlabel("Время, с")
+    ax.set_xlabel(LABEL_TIME)
     ax.set_ylabel("Температура, °C")
     ax.set_title(title, fontsize=11)
     ax.grid(True, alpha=0.35)
@@ -125,8 +130,8 @@ def _plot_temperature_and_control(
     if show_control:
         control_axis = ax.twinx()
         control_axis.plot(time, data["u"], color=COLOR_CONTROL,
-                          linewidth=1.2, alpha=0.85, label="Управление u")
-        control_axis.set_ylabel("Управление u", color=COLOR_CONTROL)
+                          linewidth=1.2, alpha=0.85, label=LABEL_CONTROL)
+        control_axis.set_ylabel(LABEL_CONTROL, color=COLOR_CONTROL)
         control_axis.tick_params(axis="y", colors=COLOR_CONTROL)
         lines1, labels1 = ax.get_legend_handles_labels()
         lines2, labels2 = control_axis.get_legend_handles_labels()
@@ -149,7 +154,7 @@ def plot_single(csv_path: Path, output: Path, title: str,
     ax_bottom.plot(data["time_s"], data["error"], color=COLOR_ERROR,
                    linewidth=1.6, label="Ошибка e = w - y")
     ax_bottom.axhline(0.0, color="black", linewidth=0.8, alpha=0.6)
-    ax_bottom.set_xlabel("Время, с")
+    ax_bottom.set_xlabel(LABEL_TIME)
     ax_bottom.set_ylabel("Ошибка, °C")
     ax_bottom.grid(True, alpha=0.35)
     ax_bottom.legend(loc="best", fontsize=8)
@@ -244,7 +249,7 @@ def plot_pid_terms(results_dir: Path, out_dir: Path) -> None:
     )
     ax_top.plot(data["time_s"], data["u"], color=COLOR_CONTROL,
                 linewidth=1.8, label="u = P + I + D")
-    ax_top.set_ylabel("Управление u")
+    ax_top.set_ylabel(LABEL_CONTROL)
     ax_top.grid(True, alpha=0.35)
     ax_top.legend(loc="best", fontsize=8)
 
@@ -255,12 +260,41 @@ def plot_pid_terms(results_dir: Path, out_dir: Path) -> None:
     ax_bottom.plot(data["time_s"], data["d"], label="D-составляющая",
                    linewidth=1.5)
     ax_bottom.axhline(0.0, color="black", linewidth=0.8, alpha=0.6)
-    ax_bottom.set_xlabel("Время, с")
+    ax_bottom.set_xlabel(LABEL_TIME)
     ax_bottom.set_ylabel("Составляющие ПИД")
     ax_bottom.grid(True, alpha=0.35)
     ax_bottom.legend(loc="best", fontsize=8)
     _finish_figure(fig, out_dir / "pid_terms.png",
                    "Составляющие ПИД-регулятора (линейная модель)")
+
+
+def _format_metric_cell(column: str, value: str) -> str:
+    """Format a single value of the summary metrics table."""
+    if column in {"kp", "ki", "kd"}:
+        return f"{float(value):g}"
+    if column == "overshoot_percent":
+        return f"{float(value):.2f}"
+    if column == "settling_time_s":
+        number = float(value)
+        return "—" if number < 0 else f"{number:.2f}"
+    if column == "steady_state_error":
+        return f"{float(value):.4f}"
+    if column == "iae":
+        return f"{float(value):.3f}"
+    return value
+
+
+def _style_metrics_table(table: Table) -> None:
+    """Apply font, scale and row colours to a Matplotlib table."""
+    table.auto_set_font_size(False)
+    table.set_fontsize(7.5)
+    table.scale(1.0, 1.3)
+    for (row_index, _column_index), cell in table.get_celld().items():
+        if row_index == 0:
+            cell.set_facecolor("#dbe9f6")
+            cell.set_text_props(fontweight="bold")
+        elif row_index % 2 == 0:
+            cell.set_facecolor("#f5f7fa")
 
 
 def plot_metrics_table(results_dir: Path, out_dir: Path) -> None:
@@ -281,39 +315,16 @@ def plot_metrics_table(results_dir: Path, out_dir: Path) -> None:
     headers = ["Опыт", "Режим", "Kp", "Ki", "Kd", "Шагов",
                "Перерег., %", "t уст., с", "e уст.", "IAE"]
 
-    cell_text = []
-    for row in rows:
-        line = []
-        for column in columns:
-            value = row.get(column, "")
-            if column in {"kp", "ki", "kd"}:
-                line.append(f"{float(value):g}")
-            elif column == "overshoot_percent":
-                line.append(f"{float(value):.2f}")
-            elif column == "settling_time_s":
-                number = float(value)
-                line.append("—" if number < 0 else f"{number:.2f}")
-            elif column == "steady_state_error":
-                line.append(f"{float(value):.4f}")
-            elif column == "iae":
-                line.append(f"{float(value):.3f}")
-            else:
-                line.append(value)
-        cell_text.append(line)
+    cell_text = [
+        [_format_metric_cell(column, row.get(column, "")) for column in columns]
+        for row in rows
+    ]
 
     fig, axis = plt.subplots(figsize=(15, 0.45 * len(rows) + 1.2))
     axis.axis("off")
     table = axis.table(cellText=cell_text, colLabels=headers,
                        loc="center", cellLoc="center")
-    table.auto_set_font_size(False)
-    table.set_fontsize(7.5)
-    table.scale(1.0, 1.3)
-    for (row_index, column_index), cell in table.get_celld().items():
-        if row_index == 0:
-            cell.set_facecolor("#dbe9f6")
-            cell.set_text_props(fontweight="bold")
-        elif row_index % 2 == 0:
-            cell.set_facecolor("#f5f7fa")
+    _style_metrics_table(table)
     _finish_figure(fig, out_dir / "metrics_table.png",
                    "Сводные показатели качества переходных процессов")
 
@@ -344,7 +355,7 @@ def generate_report(results_dir: Path, out_dir: Path) -> None:
     print("All report figures generated.")
 
 
-def main() -> int:
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="single-run CSV file")
     parser.add_argument("--out", type=Path, help="single-run output PNG")
@@ -362,18 +373,16 @@ def main() -> int:
 
     if args.report:
         generate_report(args.results_dir, args.out_dir)
-        return 0
-
-    if args.csv is None or args.out is None:
+    elif args.csv is not None and args.out is not None:
+        if not args.csv.exists():
+            parser.error(f"CSV file not found: {args.csv}")
+        plot_single(args.csv, args.out, _repair_mojibake(args.title),
+                    show=args.show)
+        if args.show:
+            plt.show(block=True)
+    else:
         parser.error("--csv and --out are required in single-run mode")
-    if not args.csv.exists():
-        parser.error(f"CSV file not found: {args.csv}")
-    plot_single(args.csv, args.out, _repair_mojibake(args.title),
-                show=args.show)
-    if args.show:
-        plt.show(block=True)
-    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()

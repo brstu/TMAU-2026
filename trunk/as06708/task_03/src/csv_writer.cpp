@@ -4,7 +4,9 @@
  */
 #include "csv_writer.hpp"
 
+#include <cstddef>
 #include <filesystem>
+#include <format>
 #include <fstream>
 #include <iomanip>
 #include <ostream>
@@ -26,8 +28,9 @@ namespace {
  */
 std::size_t utf8Length(std::string_view text) {
     std::size_t length = 0;
-    for (const unsigned char byte : text) {
-        if ((byte & 0xC0u) != 0x80u) {
+    for (const char character : text) {
+        const auto byte = static_cast<std::byte>(character);
+        if ((std::to_integer<unsigned int>(byte) & 0xC0u) != 0x80u) {
             ++length;
         }
     }
@@ -42,8 +45,7 @@ std::size_t utf8Length(std::string_view text) {
  */
 std::string padRight(std::string_view text, std::size_t width) {
     std::string result(text);
-    const std::size_t length = utf8Length(text);
-    if (length < width) {
+    if (const std::size_t length = utf8Length(text); length < width) {
         result.append(width - length, ' ');
     }
     return result;
@@ -56,11 +58,11 @@ std::string padRight(std::string_view text, std::size_t width) {
  * @return Padded string.
  */
 std::string padLeft(std::string_view text, std::size_t width) {
-    const std::size_t length = utf8Length(text);
-    if (length >= width) {
-        return std::string(text);
+    std::string result(text);
+    if (const std::size_t length = utf8Length(text); length < width) {
+        result.insert(0, width - length, ' ');
     }
-    return std::string(width - length, ' ') + std::string(text);
+    return result;
 }
 
 /**
@@ -102,23 +104,17 @@ void printTable(std::ostream& os, const SimulationResult& result) {
        << '\n';
     os << std::string(118, '-') << '\n';
 
-    os << std::fixed;
     for (const SimulationSample& sample : result.samples) {
-        os << std::left << std::setw(8) << sample.step
-           << std::right << std::setw(10) << std::setprecision(3) << sample.time
-           << std::setw(11) << std::setprecision(4) << sample.setpoint
-           << std::setw(11) << std::setprecision(4) << sample.y
-           << std::setw(11) << std::setprecision(4) << sample.error
-           << std::setw(11) << std::setprecision(4) << sample.u
-           << std::setw(11) << std::setprecision(4) << sample.p
-           << std::setw(11) << std::setprecision(4) << sample.i
-           << std::setw(11) << std::setprecision(4) << sample.d
-           << std::setw(8) << (sample.saturated ? "да" : "нет")
-           << '\n';
+        os << std::format(
+            "{:<8}{:>10.3f}{:>11.4f}{:>11.4f}{:>11.4f}{:>11.4f}"
+            "{:>11.4f}{:>11.4f}{:>11.4f}{:>8}\n",
+            sample.step, sample.time, sample.setpoint, sample.y,
+            sample.error, sample.u, sample.p, sample.i, sample.d,
+            padLeft(sample.saturated ? "да" : "нет", 8));
     }
     os << std::string(118, '=') << '\n';
-    os << "Шагов: " << result.stepsExecuted
-       << ", конечная ошибка: " << std::setprecision(6) << result.finalError;
+    os << std::format("Шагов: {}, конечная ошибка: {:.6f}",
+                      result.stepsExecuted, result.finalError);
     if (result.mode == SimulationMode::UntilSteady) {
         os << ", установившийся режим: "
            << (result.steadyReached ? "достигнут" : "не достигнут");
@@ -128,8 +124,8 @@ void printTable(std::ostream& os, const SimulationResult& result) {
 
 bool writeCsv(const std::string& path, const SimulationResult& result,
               std::string* error) {
-    const std::string directoryError = ensureParentDirectory(path);
-    if (!directoryError.empty()) {
+    if (const std::string directoryError = ensureParentDirectory(path);
+        !directoryError.empty()) {
         if (error != nullptr) {
             *error = directoryError;
         }
@@ -171,8 +167,8 @@ bool writeCsv(const std::string& path, const SimulationResult& result,
 
 bool writeTextTable(const std::string& path, const SimulationResult& result,
                     std::string* error) {
-    const std::string directoryError = ensureParentDirectory(path);
-    if (!directoryError.empty()) {
+    if (const std::string directoryError = ensureParentDirectory(path);
+        !directoryError.empty()) {
         if (error != nullptr) {
             *error = directoryError;
         }

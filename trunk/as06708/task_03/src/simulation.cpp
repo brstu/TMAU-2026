@@ -13,6 +13,15 @@ namespace tmau {
 namespace {
 
 /**
+ * @brief Outcome of checking the stopping conditions at one simulation step.
+ */
+enum class StepOutcome {
+    Continue, ///< Simulation should continue.
+    Steady,   ///< Steady-state window reached in Mode B.
+    Diverged  ///< Plant output became non-finite.
+};
+
+/**
  * @brief Validate simulation parameters.
  * @param config Simulation configuration.
  * @throws std::invalid_argument if a parameter is invalid.
@@ -52,6 +61,30 @@ void validateConfig(const SimulationConfig& config) {
                 "Plant input lower limit must not exceed the upper limit");
         }
     }
+}
+
+/**
+ * @brief Check whether the Mode B steady-state stopping rule is satisfied.
+ * @param config Simulation configuration.
+ * @param error Current regulation error.
+ * @param consecutiveInsideBand Counter of consecutive samples inside the band.
+ * @return @c StepOutcome::Steady when the window is reached, otherwise
+ *         @c StepOutcome::Continue.
+ */
+StepOutcome checkSteadyState(const SimulationConfig& config, double error,
+                             std::size_t& consecutiveInsideBand) {
+    if (config.mode != SimulationMode::UntilSteady) {
+        return StepOutcome::Continue;
+    }
+    if (std::abs(error) > config.epsilon) {
+        consecutiveInsideBand = 0;
+        return StepOutcome::Continue;
+    }
+    ++consecutiveInsideBand;
+    if (consecutiveInsideBand >= config.steadyWindow) {
+        return StepOutcome::Steady;
+    }
+    return StepOutcome::Continue;
 }
 
 } // namespace
@@ -98,30 +131,32 @@ SimulationResult runSimulation(IModel& plant, PidController& controller,
 
         // Mode B: the error has to remain inside the epsilon band for the
         // requested number of consecutive samples.
-        if (config.mode == SimulationMode::UntilSteady) {
-            if (std::abs(error) <= config.epsilon) {
-                ++consecutiveInsideBand;
-                if (consecutiveInsideBand >= config.steadyWindow) {
-                    result.steadyReached = true;
-                    break;
-                }
+        StepOutcome outcome =
+            checkSteadyState(config, error, consecutiveInsideBand);
+        if (outcome == StepOutcome::Continue) {
+            // The plant equation is evaluated with the control signal
+            // calculated at the current step, exactly as in a real
+            // sampled-data system.
+            const double yNext = plant.next_step(y, yPrev, u, uPrev);
+            if (!std::isfinite(yNext)) {
+                // Stop gracefully and keep the samples collected so far so
+                // that the caller can still print and save a partial result.
+                outcome = StepOutcome::Diverged;
             } else {
-                consecutiveInsideBand = 0;
+                yPrev = y;
+                y = yNext;
+                uPrev = u;
             }
         }
 
-        // The plant equation is evaluated with the control signal calculated
-        // at the current step, exactly as in a real sampled-data system.
-        const double yNext = plant.next_step(y, yPrev, u, uPrev);
-        if (!std::isfinite(yNext)) {
-            // Stop gracefully and keep the samples collected so far so that
-            // the caller can still print and save a partial result.
-            result.diverged = true;
+        if (outcome != StepOutcome::Continue) {
+            if (outcome == StepOutcome::Steady) {
+                result.steadyReached = true;
+            } else {
+                result.diverged = true;
+            }
             break;
         }
-        yPrev = y;
-        y = yNext;
-        uPrev = u;
     }
 
     result.stepsExecuted = result.samples.size();

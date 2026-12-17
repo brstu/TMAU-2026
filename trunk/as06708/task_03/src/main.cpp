@@ -15,10 +15,12 @@
 #include <cmath>
 #include <cstdlib>
 #include <filesystem>
+#include <format>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -48,54 +50,88 @@ using tmau::SimulationMetrics;
 using tmau::SimulationMode;
 using tmau::SimulationResult;
 
+// Output files of the single interactive experiment have fixed names and do
+// not depend on user input.
+constexpr const char* kSingleCsvPath = "results/simulation.csv";
+constexpr const char* kSinglePlotPath = "doc/images/simulation.png";
+
 /**
  * @brief Parameters of one simulation run.
  */
 struct RunSettings {
-    PlantConfig plant;                 ///< Plant type and coefficients.
-    PidConfig pid;                     ///< PID gains and output limits.
-    SimulationConfig simulation;       ///< Mode, setpoint and stopping rules.
-    std::string csvPath = "results/simulation.csv"; ///< CSV destination.
+    PlantConfig plant;           ///< Plant type and coefficients.
+    PidConfig pid;               ///< PID gains and output limits.
+    SimulationConfig simulation; ///< Mode, setpoint and stopping rules.
 };
 
 /**
- * @brief Convert a string to a double and validate the full token.
+ * @brief Parse an integer token and validate the full token.
  * @param text Input token.
- * @return Parsed value.
- * @throws std::invalid_argument if the token is not a complete finite number.
+ * @return Parsed value or @c std::nullopt if the token is invalid.
  */
-double parseDouble(const std::string& text) {
-    std::size_t consumed = 0;
-    const double value = std::stod(text, &consumed);
-    if (consumed != text.size() || !std::isfinite(value)) {
-        throw std::invalid_argument("Invalid number: '" + text + "'");
+std::optional<int> tryParseInt(const std::string& text) noexcept {
+    try {
+        std::size_t consumed = 0;
+        const int value = std::stoi(text, &consumed);
+        if (consumed != text.size()) {
+            return std::nullopt;
+        }
+        return value;
+    } catch (const std::invalid_argument&) {
+        return std::nullopt;
+    } catch (const std::out_of_range&) {
+        return std::nullopt;
     }
-    return value;
 }
 
 /**
- * @brief Convert a string to a non-negative size_t.
+ * @brief Parse a finite double and validate the full token.
  * @param text Input token.
- * @return Parsed value.
- * @throws std::invalid_argument if the token is not a complete unsigned integer.
+ * @return Parsed value or @c std::nullopt if the token is invalid.
  */
-std::size_t parseSize(const std::string& text) {
+std::optional<double> tryParseDouble(const std::string& text) noexcept {
+    try {
+        std::size_t consumed = 0;
+        const double value = std::stod(text, &consumed);
+        if (consumed != text.size() || !std::isfinite(value)) {
+            return std::nullopt;
+        }
+        return value;
+    } catch (const std::invalid_argument&) {
+        return std::nullopt;
+    } catch (const std::out_of_range&) {
+        return std::nullopt;
+    }
+}
+
+/**
+ * @brief Parse a non-negative size_t and validate the full token.
+ * @param text Input token.
+ * @return Parsed value or @c std::nullopt if the token is invalid.
+ */
+std::optional<std::size_t> tryParseSize(const std::string& text) noexcept {
     if (text.empty() || text.front() == '-') {
-        throw std::invalid_argument("Invalid integer: '" + text + "'");
+        return std::nullopt;
     }
 
-    std::size_t consumed = 0;
-    const unsigned long long value = std::stoull(text, &consumed);
-    if (consumed != text.size()) {
-        throw std::invalid_argument("Invalid integer: '" + text + "'");
-    }
-    if constexpr (sizeof(std::size_t) < sizeof(unsigned long long)) {
-        if (value > static_cast<unsigned long long>(
-                        std::numeric_limits<std::size_t>::max())) {
-            throw std::invalid_argument("Integer is too large: '" + text + "'");
+    try {
+        std::size_t consumed = 0;
+        const unsigned long long value = std::stoull(text, &consumed);
+        if (consumed != text.size()) {
+            return std::nullopt;
         }
+        if constexpr (sizeof(std::size_t) < sizeof(unsigned long long)) {
+            if (value > static_cast<unsigned long long>(
+                            std::numeric_limits<std::size_t>::max())) {
+                return std::nullopt;
+            }
+        }
+        return static_cast<std::size_t>(value);
+    } catch (const std::invalid_argument&) {
+        return std::nullopt;
+    } catch (const std::out_of_range&) {
+        return std::nullopt;
     }
-    return static_cast<std::size_t>(value);
 }
 
 /**
@@ -170,12 +206,11 @@ int runSingle(const RunSettings& settings) {
                      "будут сохранены.\n";
     }
 
-    std::string error;
-    if (!tmau::writeCsv(settings.csvPath, result, &error)) {
+    if (std::string error; !tmau::writeCsv(kSingleCsvPath, result, &error)) {
         std::cerr << "Ошибка записи CSV: " << error << '\n';
         return 2;
     }
-    std::cout << "CSV сохранён: " << settings.csvPath << '\n';
+    std::cout << "CSV сохранён: " << kSingleCsvPath << '\n';
     return 0;
 }
 
@@ -218,7 +253,7 @@ void buildPlot(const std::string& csvPath, const std::string& plotPath) {
  * @param resultsDir Directory for CSV files.
  * @return Process exit code.
  */
-int runDemo(const std::string& resultsDir) {
+int runDemo(const std::filesystem::path& resultsDir) {
     struct DemoCase {
         std::string name;
         PlantType plant;
@@ -247,51 +282,61 @@ int runDemo(const std::string& resultsDir) {
 
     std::vector<DemoCase> cases;
     for (const double setpoint : {0.5, 1.0, 1.5}) {
-        cases.push_back({"linear_sp" + std::to_string(setpoint), PlantType::Linear,
-                         setpoint, linearPid,
-                         makeSimulation(SimulationMode::FixedSteps, setpoint, 200)});
+        cases.emplace_back(
+            std::format("linear_sp{:.6f}", setpoint), PlantType::Linear,
+            setpoint, linearPid,
+            makeSimulation(SimulationMode::FixedSteps, setpoint, 200));
     }
     for (const double setpoint : {0.5, 1.0, 2.0}) {
-        cases.push_back({"nonlinear_sp" + std::to_string(setpoint),
-                         PlantType::Nonlinear, setpoint, nonlinearPid,
-                         makeSimulation(SimulationMode::FixedSteps, setpoint, 200)});
+        cases.emplace_back(
+            std::format("nonlinear_sp{:.6f}", setpoint), PlantType::Nonlinear,
+            setpoint, nonlinearPid,
+            makeSimulation(SimulationMode::FixedSteps, setpoint, 200));
     }
     for (const double setpoint : {0.5, 1.0, 1.5}) {
-        cases.push_back({"differential_sp" + std::to_string(setpoint),
-                         PlantType::Differential, setpoint, differentialPid,
-                         makeSimulation(SimulationMode::FixedSteps, setpoint, 500)});
+        cases.emplace_back(
+            std::format("differential_sp{:.6f}", setpoint),
+            PlantType::Differential, setpoint, differentialPid,
+            makeSimulation(SimulationMode::FixedSteps, setpoint, 500));
     }
 
     // PID tuning stages for the linear plant (sequential tuning method).
-    cases.push_back({"linear_tune_p", PlantType::Linear, 1.0,
-                     PidConfig{6.0, 0.0, 0.0, 0.1, 0.0, 10.0, true},
-                     makeSimulation(SimulationMode::FixedSteps, 1.0, 200)});
-    cases.push_back({"linear_tune_pi", PlantType::Linear, 1.0,
-                     PidConfig{6.0, 2.0, 0.0, 0.1, 0.0, 10.0, true},
-                     makeSimulation(SimulationMode::FixedSteps, 1.0, 200)});
-    cases.push_back({"linear_tune_pid", PlantType::Linear, 1.0,
-                     linearPid,
-                     makeSimulation(SimulationMode::FixedSteps, 1.0, 200)});
+    cases.emplace_back(
+        "linear_tune_p", PlantType::Linear, 1.0,
+        PidConfig{6.0, 0.0, 0.0, 0.1, 0.0, 10.0, true},
+        makeSimulation(SimulationMode::FixedSteps, 1.0, 200));
+    cases.emplace_back(
+        "linear_tune_pi", PlantType::Linear, 1.0,
+        PidConfig{6.0, 2.0, 0.0, 0.1, 0.0, 10.0, true},
+        makeSimulation(SimulationMode::FixedSteps, 1.0, 200));
+    cases.emplace_back(
+        "linear_tune_pid", PlantType::Linear, 1.0, linearPid,
+        makeSimulation(SimulationMode::FixedSteps, 1.0, 200));
 
     // PID tuning stages for the differential plant.
-    cases.push_back({"differential_tune_p", PlantType::Differential, 1.0,
-                     PidConfig{20.0, 0.0, 0.0, 0.1, 0.0, 10.0, true},
-                     makeSimulation(SimulationMode::FixedSteps, 1.0, 500)});
-    cases.push_back({"differential_tune_pi", PlantType::Differential, 1.0,
-                     PidConfig{20.0, 1.0, 0.0, 0.1, 0.0, 10.0, true},
-                     makeSimulation(SimulationMode::FixedSteps, 1.0, 500)});
-    cases.push_back({"differential_tune_pid", PlantType::Differential, 1.0,
-                     differentialPid,
-                     makeSimulation(SimulationMode::FixedSteps, 1.0, 500)});
+    cases.emplace_back(
+        "differential_tune_p", PlantType::Differential, 1.0,
+        PidConfig{20.0, 0.0, 0.0, 0.1, 0.0, 10.0, true},
+        makeSimulation(SimulationMode::FixedSteps, 1.0, 500));
+    cases.emplace_back(
+        "differential_tune_pi", PlantType::Differential, 1.0,
+        PidConfig{20.0, 1.0, 0.0, 0.1, 0.0, 10.0, true},
+        makeSimulation(SimulationMode::FixedSteps, 1.0, 500));
+    cases.emplace_back(
+        "differential_tune_pid", PlantType::Differential, 1.0,
+        differentialPid,
+        makeSimulation(SimulationMode::FixedSteps, 1.0, 500));
 
     // Mode B demonstrations.
-    cases.push_back({"linear_mode_b", PlantType::Linear, 1.0, linearPid,
-                     makeSimulation(SimulationMode::UntilSteady, 1.0, 0)});
-    cases.push_back({"nonlinear_mode_b", PlantType::Nonlinear, 1.0, nonlinearPid,
-                     makeSimulation(SimulationMode::UntilSteady, 1.0, 0)});
-    cases.push_back({"differential_mode_b", PlantType::Differential, 1.0,
-                     differentialPid,
-                     makeSimulation(SimulationMode::UntilSteady, 1.0, 0)});
+    cases.emplace_back(
+        "linear_mode_b", PlantType::Linear, 1.0, linearPid,
+        makeSimulation(SimulationMode::UntilSteady, 1.0, 0));
+    cases.emplace_back(
+        "nonlinear_mode_b", PlantType::Nonlinear, 1.0, nonlinearPid,
+        makeSimulation(SimulationMode::UntilSteady, 1.0, 0));
+    cases.emplace_back(
+        "differential_mode_b", PlantType::Differential, 1.0, differentialPid,
+        makeSimulation(SimulationMode::UntilSteady, 1.0, 0));
 
     std::error_code ec;
     std::filesystem::create_directories(resultsDir, ec);
@@ -321,9 +366,9 @@ int runDemo(const std::string& resultsDir) {
             tmau::computeMetrics(result, simulation.dt);
 
         const std::filesystem::path csvPath =
-            std::filesystem::path(resultsDir) / (demo.name + ".csv");
-        std::string error;
-        if (!tmau::writeCsv(csvPath.string(), result, &error)) {
+            resultsDir / (demo.name + ".csv");
+        if (std::string error;
+            !tmau::writeCsv(csvPath.string(), result, &error)) {
             std::cerr << "Ошибка записи '" << csvPath.string() << "': " << error
                       << '\n';
             return 2;
@@ -340,12 +385,10 @@ int runDemo(const std::string& resultsDir) {
                 << metrics.ise << ','
                 << (result.steadyReached ? 1 : 0) << '\n';
 
-        std::cout << std::left << std::setw(24) << demo.name
-                  << " шагов=" << std::setw(5) << result.stepsExecuted
-                  << " перерег.=" << std::setw(8) << std::setprecision(3)
-                  << metrics.overshootPercent
-                  << " ошибка=" << std::setprecision(5)
-                  << metrics.steadyStateError;
+        std::cout << std::format(
+            "{:<24} шагов={:<5} перерег.={:<8.3g} ошибка={:.5g}",
+            demo.name, result.stepsExecuted, metrics.overshootPercent,
+            metrics.steadyStateError);
         if (result.diverged) {
             std::cout << " [расходимость]";
         }
@@ -353,7 +396,7 @@ int runDemo(const std::string& resultsDir) {
     }
 
     const std::filesystem::path summaryPath =
-        std::filesystem::path(resultsDir) / "demo_metrics.csv";
+        resultsDir / "demo_metrics.csv";
     std::ofstream summaryFile(summaryPath);
     if (!summaryFile.is_open()) {
         std::cerr << "Не удалось записать " << summaryPath.string() << '\n';
@@ -400,15 +443,9 @@ int readInt(const std::string& prompt, int defaultValue, int minValue,
         if (line.empty()) {
             return defaultValue;
         }
-        try {
-            std::size_t consumed = 0;
-            const int value = std::stoi(line, &consumed);
-            if (consumed == line.size() && value >= minValue &&
-                value <= maxValue) {
-                return value;
-            }
-        } catch (const std::exception&) {
-            // Fall through to the error message.
+        if (const auto value = tryParseInt(line);
+            value && *value >= minValue && *value <= maxValue) {
+            return *value;
         }
         std::cout << "Ошибка: введите целое число от " << minValue << " до "
                   << maxValue << ".\n";
@@ -428,11 +465,10 @@ double readDouble(const std::string& prompt, double defaultValue) {
         if (line.empty()) {
             return defaultValue;
         }
-        try {
-            return parseDouble(line);
-        } catch (const std::exception&) {
-            std::cout << "Ошибка: введите число.\n";
+        if (const auto value = tryParseDouble(line)) {
+            return *value;
         }
+        std::cout << "Ошибка: введите число.\n";
     }
 }
 
@@ -449,13 +485,8 @@ std::size_t readSize(const std::string& prompt, std::size_t defaultValue) {
         if (line.empty()) {
             return defaultValue;
         }
-        try {
-            const std::size_t value = parseSize(line);
-            if (value > 0) {
-                return value;
-            }
-        } catch (const std::exception&) {
-            // Fall through to the error message.
+        if (const auto value = tryParseSize(line); value && *value > 0) {
+            return *value;
         }
         std::cout << "Ошибка: введите положительное целое число.\n";
     }
@@ -518,16 +549,18 @@ SimulationMode chooseMode() {
  * @return Controller configuration with default gains and limits.
  */
 PidConfig defaultPidConfig(PlantType type, double dt) {
+    using enum PlantType;
+
     PidConfig config;
     config.dt = dt;
     switch (type) {
-    case PlantType::Differential:
+    case Differential:
         config.kp = 20.0;
         config.ki = 1.0;
         config.kd = 0.2;
         break;
-    case PlantType::Linear:
-    case PlantType::Nonlinear:
+    case Linear:
+    case Nonlinear:
         config.kp = 6.0;
         config.ki = 2.0;
         config.kd = 0.1;
@@ -622,15 +655,14 @@ int runSingleExperiment() {
     }
 
     std::cout << '\n';
-    const int status = runSingle(settings);
-    if (status != 0) {
+    if (const int status = runSingle(settings); status != 0) {
         return status;
     }
 
     // Show the result immediately after the simulation.  The script also
     // saves the PNG, so the report figure remains available.
     std::cout << '\n';
-    buildPlot(settings.csvPath, "doc/images/simulation.png");
+    buildPlot(kSingleCsvPath, kSinglePlotPath);
     return 0;
 }
 
@@ -649,7 +681,7 @@ int runInteractive() {
         return 0;
     }
     if (mode == 2) {
-        return runDemo("results");
+        return runDemo(std::filesystem::path{"results"});
     }
     return runSingleExperiment();
 }

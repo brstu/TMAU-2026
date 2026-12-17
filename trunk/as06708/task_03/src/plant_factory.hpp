@@ -36,7 +36,7 @@ enum class PlantType {
 struct PlantConfig {
     PlantType type = PlantType::Linear; ///< Selected plant.
 
-    // Linear model: y[k+1] = a1*y[k] + a2*y[k-1] + b1*u[k] + b2*u[k-1]
+    // Coefficients of the generalized autoregressive linear model.
     double a1 = 0.8;   ///< Coefficient @f$a_1@f$ of the linear model.
     double a2 = 0.1;   ///< Coefficient @f$a_2@f$ of the linear model.
     double b1 = 0.12;  ///< Coefficient @f$b_1@f$ of the linear model.
