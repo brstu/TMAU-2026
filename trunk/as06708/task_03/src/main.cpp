@@ -444,7 +444,7 @@ int readInt(const std::string& prompt, int defaultValue, int minValue,
             return defaultValue;
         }
         if (const auto value = tryParseInt(line);
-            value && *value >= minValue && *value <= maxValue) {
+            value.has_value() && *value >= minValue && *value <= maxValue) {
             return *value;
         }
         std::cout << "Ошибка: введите целое число от " << minValue << " до "
@@ -465,7 +465,7 @@ double readDouble(const std::string& prompt, double defaultValue) {
         if (line.empty()) {
             return defaultValue;
         }
-        if (const auto value = tryParseDouble(line)) {
+        if (const auto value = tryParseDouble(line); value.has_value()) {
             return *value;
         }
         std::cout << "Ошибка: введите число.\n";
@@ -485,7 +485,8 @@ std::size_t readSize(const std::string& prompt, std::size_t defaultValue) {
         if (line.empty()) {
             return defaultValue;
         }
-        if (const auto value = tryParseSize(line); value && *value > 0) {
+        if (const auto value = tryParseSize(line);
+            value.has_value() && *value > 0) {
             return *value;
         }
         std::cout << "Ошибка: введите положительное целое число.\n";

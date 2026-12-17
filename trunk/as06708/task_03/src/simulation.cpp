@@ -73,18 +73,20 @@ void validateConfig(const SimulationConfig& config) {
  */
 StepOutcome checkSteadyState(const SimulationConfig& config, double error,
                              std::size_t& consecutiveInsideBand) {
+    using enum StepOutcome;
+
     if (config.mode != SimulationMode::UntilSteady) {
-        return StepOutcome::Continue;
+        return Continue;
     }
     if (std::abs(error) > config.epsilon) {
         consecutiveInsideBand = 0;
-        return StepOutcome::Continue;
+        return Continue;
     }
     ++consecutiveInsideBand;
     if (consecutiveInsideBand >= config.steadyWindow) {
-        return StepOutcome::Steady;
+        return Steady;
     }
-    return StepOutcome::Continue;
+    return Continue;
 }
 
 } // namespace
@@ -131,9 +133,11 @@ SimulationResult runSimulation(IModel& plant, PidController& controller,
 
         // Mode B: the error has to remain inside the epsilon band for the
         // requested number of consecutive samples.
+        using enum StepOutcome;
+
         StepOutcome outcome =
             checkSteadyState(config, error, consecutiveInsideBand);
-        if (outcome == StepOutcome::Continue) {
+        if (outcome == Continue) {
             // The plant equation is evaluated with the control signal
             // calculated at the current step, exactly as in a real
             // sampled-data system.
@@ -141,7 +145,7 @@ SimulationResult runSimulation(IModel& plant, PidController& controller,
             if (!std::isfinite(yNext)) {
                 // Stop gracefully and keep the samples collected so far so
                 // that the caller can still print and save a partial result.
-                outcome = StepOutcome::Diverged;
+                outcome = Diverged;
             } else {
                 yPrev = y;
                 y = yNext;
@@ -149,8 +153,8 @@ SimulationResult runSimulation(IModel& plant, PidController& controller,
             }
         }
 
-        if (outcome != StepOutcome::Continue) {
-            if (outcome == StepOutcome::Steady) {
+        if (outcome != Continue) {
+            if (outcome == Steady) {
                 result.steadyReached = true;
             } else {
                 result.diverged = true;
