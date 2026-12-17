@@ -1,0 +1,13 @@
+PROJECT_NAME           = "TiMAY Variant 12 Task 03"
+OUTPUT_DIRECTORY       = doc
+INPUT                  = src
+RECURSIVE              = YES
+FILE_PATTERNS           = *.h *.cpp
+GENERATE_HTML           = YES
+HTML_OUTPUT             = html
+GENERATE_LATEX          = NO
+EXTRACT_ALL             = YES
+JAVADOC_AUTOBRIEF       = YES
+QUIET                   = YES
+WARNINGS                = YES
+WARN_IF_UNDOCUMENTED    = NO
