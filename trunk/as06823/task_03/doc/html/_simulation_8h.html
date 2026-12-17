@@ -1,0 +1,240 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Файл Z:/src/Simulation.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_simulation_8h.html','',''); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл Simulation.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_plant_8h_source.html">Plant.h</a>&quot;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div>
+<p><a href="_simulation_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:SimulationResultError" id="r_SimulationResultError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_simulation_result_error.html">SimulationResultError</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Специализированная ошибка доступа к результатам симуляции.  <a href="class_simulation_result_error.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:SimulationError" id="r_SimulationError"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_simulation_error.html">SimulationError</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Специализированная ошибка выполнения симуляции.  <a href="class_simulation_error.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:SimulationConfig" id="r_SimulationConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_simulation_config.html">SimulationConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конфигурация симуляции.  <a href="struct_simulation_config.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:SimulationPoint" id="r_SimulationPoint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_simulation_point.html">SimulationPoint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Результат одного временного шага.  <a href="struct_simulation_point.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:SimulationResult" id="r_SimulationResult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_simulation_result.html">SimulationResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Полный результат симуляции.  <a href="struct_simulation_result.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Simulation" id="r_Simulation"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_simulation.html">Simulation</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Замкнутая система управления с ПИД-регулятором.  <a href="class_simulation.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a2c385f642822975febcc3c48fb9605bd" id="r_a2c385f642822975febcc3c48fb9605bd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a> { <a class="el" href="#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">FixedSteps</a>
+, <a class="el" href="#a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0">UntilTolerance</a>
+ }</td></tr>
+<tr class="memdesc:a2c385f642822975febcc3c48fb9605bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Режим симуляции.  <a href="#a2c385f642822975febcc3c48fb9605bd">Подробнее...</a><br /></td></tr>
+<tr class="memitem:a65d0918b4d43ee94942f090d79b77e61" id="r_a65d0918b4d43ee94942f090d79b77e61"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a65d0918b4d43ee94942f090d79b77e61">SimulationStopReason</a> { <a class="el" href="#a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f">FixedStepCountReached</a>
+, <a class="el" href="#a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6">ToleranceReached</a>
+, <a class="el" href="#a65d0918b4d43ee94942f090d79b77e61a81dcecf274b3054e8d9945b1683a7780">MaximumStepsReached</a>
+ }</td></tr>
+<tr class="memdesc:a65d0918b4d43ee94942f090d79b77e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Причина остановки симуляции.  <a href="#a65d0918b4d43ee94942f090d79b77e61">Подробнее...</a><br /></td></tr>
+</table>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Перечисления</h2>
+<a id="a2c385f642822975febcc3c48fb9605bd" name="a2c385f642822975febcc3c48fb9605bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c385f642822975febcc3c48fb9605bd">&#9670;&#160;</a></span>SimulationMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Режим симуляции. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc" name="a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc"></a>FixedSteps&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0" name="a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0"></a>UntilTolerance&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00017">17</a></p>
+
+</div>
+</div>
+<a id="a65d0918b4d43ee94942f090d79b77e61" name="a65d0918b4d43ee94942f090d79b77e61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65d0918b4d43ee94942f090d79b77e61">&#9670;&#160;</a></span>SimulationStopReason</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a65d0918b4d43ee94942f090d79b77e61">SimulationStopReason</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Причина остановки симуляции. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f" name="a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f"></a>FixedStepCountReached&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6" name="a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6"></a>ToleranceReached&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a65d0918b4d43ee94942f090d79b77e61a81dcecf274b3054e8d9945b1683a7780" name="a65d0918b4d43ee94942f090d79b77e61a81dcecf274b3054e8d9945b1683a7780"></a>MaximumStepsReached&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="_simulation_8h_source.html">Simulation.h</a> строка <a class="el" href="_simulation_8h_source.html#l00025">25</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_simulation_8h.html">Simulation.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Пространство имен plot_result</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('namespaceplot__result.html','',''); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Пространство имен plot_result</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a0be267abd5e2c126de42d6ee85349b31" id="r_a0be267abd5e2c126de42d6ee85349b31"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#a0be267abd5e2c126de42d6ee85349b31">validate_csv_header</a> (list[str]|None fieldnames)</td></tr>
+<tr class="memitem:a906957d971181d64bbf5bf6e76a9f45d" id="r_a906957d971181d64bbf5bf6e76a9f45d"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a906957d971181d64bbf5bf6e76a9f45d">parse_numeric_cell</a> (str|None raw_value, str column_name, int row_number)</td></tr>
+<tr class="memitem:ad48f1a640f64ea3caa8d06425c558cf6" id="r_ad48f1a640f64ea3caa8d06425c558cf6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad48f1a640f64ea3caa8d06425c558cf6">is_empty_row</a> (dict[str, str|None]|None row)</td></tr>
+<tr class="memitem:a3340e0928e43328b4a041a387a147e56" id="r_a3340e0928e43328b4a041a387a147e56"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#a3340e0928e43328b4a041a387a147e56">append_csv_row</a> (dict[str, list[float]] columns, dict[str, str|None]|None row, int row_number)</td></tr>
+<tr class="memitem:a5906895c5d19762a526856dff093166b" id="r_a5906895c5d19762a526856dff093166b"><td class="memItemLeft">dict[str, list[float]]&#160;</td><td class="memItemRight"><a class="el" href="#a5906895c5d19762a526856dff093166b">sort_columns_by_time</a> (dict[str, list[float]] columns)</td></tr>
+<tr class="memitem:ae1405db5f6ee7c5dacb46dc69b0f6d11" id="r_ae1405db5f6ee7c5dacb46dc69b0f6d11"><td class="memItemLeft">dict[str, list[float]]&#160;</td><td class="memItemRight"><a class="el" href="#ae1405db5f6ee7c5dacb46dc69b0f6d11">load_csv</a> (Path path)</td></tr>
+<tr class="memitem:a5af4ef24ab134b7722c111079f41e1d3" id="r_a5af4ef24ab134b7722c111079f41e1d3"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a5af4ef24ab134b7722c111079f41e1d3">safe_filename</a> (str value)</td></tr>
+<tr class="memitem:a1a9600db5c0446e05b75fe6a33d0a426" id="r_a1a9600db5c0446e05b75fe6a33d0a426"><td class="memItemLeft">Path&#160;</td><td class="memItemRight"><a class="el" href="#a1a9600db5c0446e05b75fe6a33d0a426">create_plot</a> (Path csv_path, dict[str, list[float]] data)</td></tr>
+<tr class="memitem:a2763eeff163e034b2a232b409175d3f8" id="r_a2763eeff163e034b2a232b409175d3f8"><td class="memItemLeft">argparse.Namespace&#160;</td><td class="memItemRight"><a class="el" href="#a2763eeff163e034b2a232b409175d3f8">parse_arguments</a> ()</td></tr>
+<tr class="memitem:a411acbeb8ae628b68a46d807e589b047" id="r_a411acbeb8ae628b68a46d807e589b047"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a411acbeb8ae628b68a46d807e589b047">process_csv_file</a> (Path csv_path)</td></tr>
+<tr class="memitem:a2c75451e06dfe2ee02da0b184d15e49c" id="r_a2c75451e06dfe2ee02da0b184d15e49c"><td class="memItemLeft">list[Path]&#160;</td><td class="memItemRight"><a class="el" href="#a2c75451e06dfe2ee02da0b184d15e49c">find_csv_files</a> (Path results_dir)</td></tr>
+<tr class="memitem:a7431cb90017e54fe695b23d4190db046" id="r_a7431cb90017e54fe695b23d4190db046"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7431cb90017e54fe695b23d4190db046">main</a> ()</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Переменные</h2></td></tr>
+<tr class="memitem:afe700581bce353cdf6af453aeedbc13a" id="r_afe700581bce353cdf6af453aeedbc13a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afe700581bce353cdf6af453aeedbc13a">file</a></td></tr>
+<tr class="memitem:aeee5ef473d8277a84f48a1754df2b0ca" id="r_aeee5ef473d8277a84f48a1754df2b0ca"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aeee5ef473d8277a84f48a1754df2b0ca">PROJECT_DIR</a> = Path(__file__).resolve().parents[1]</td></tr>
+<tr class="memitem:a78aecfa97e2e3574955f57c9496f0936" id="r_a78aecfa97e2e3574955f57c9496f0936"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a78aecfa97e2e3574955f57c9496f0936">DEFAULT_RESULTS_DIR</a> = <a class="el" href="#aeee5ef473d8277a84f48a1754df2b0ca">PROJECT_DIR</a> / &quot;build&quot; / &quot;results&quot;</td></tr>
+<tr class="memitem:af41fe686e5350b470f5d9cb40e4abb40" id="r_af41fe686e5350b470f5d9cb40e4abb40"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#af41fe686e5350b470f5d9cb40e4abb40">IMAGE_DIR</a> = <a class="el" href="#aeee5ef473d8277a84f48a1754df2b0ca">PROJECT_DIR</a> / &quot;doc&quot; / &quot;img&quot;</td></tr>
+<tr class="memitem:ae941ccb81b1f0ae71f2e37e34452d75d" id="r_ae941ccb81b1f0ae71f2e37e34452d75d"><td class="memItemLeft">tuple&#160;</td><td class="memItemRight"><a class="el" href="#ae941ccb81b1f0ae71f2e37e34452d75d">REQUIRED_COLUMNS</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><pre class="fragment">Build plots from CSV files exported by the task_03 C++ application.
+
+Expected CSV columns:
+    step,time,setpoint,open_loop_temperature,temperature,error,control,disturbance
+
+Run from the task_03 project root:
+    python src/plot_result.py
+
+Generated PNG files are saved to doc/img with the prefix ``actual_``.
+This script only reads existing CSV files and never creates synthetic data.
+</pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="a3340e0928e43328b4a041a387a147e56" name="a3340e0928e43328b4a041a387a147e56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3340e0928e43328b4a041a387a147e56">&#9670;&#160;</a></span>append_csv_row()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None append_csv_row </td>
+          <td>(</td>
+          <td class="paramtype">dict[str, list[float]]</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dict[str, str | None] | None</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row_number</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Append one validated row to all corresponding data columns.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00100">100</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="plot__result_8py_source.html#l00092">is_empty_row()</a> и <a class="el" href="plot__result_8py_source.html#l00069">parse_numeric_cell()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00130">load_csv()</a>.</p>
+
+</div>
+</div>
+<a id="a1a9600db5c0446e05b75fe6a33d0a426" name="a1a9600db5c0446e05b75fe6a33d0a426"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a9600db5c0446e05b75fe6a33d0a426">&#9670;&#160;</a></span>create_plot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> Path create_plot </td>
+          <td>(</td>
+          <td class="paramtype">Path</td>          <td class="paramname"><span class="paramname"><em>csv_path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">dict[str, list[float]]</td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Create and save a two-panel plot for one real simulation.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00161">161</a></p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00245">process_csv_file()</a>.</p>
+
+</div>
+</div>
+<a id="a2c75451e06dfe2ee02da0b184d15e49c" name="a2c75451e06dfe2ee02da0b184d15e49c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c75451e06dfe2ee02da0b184d15e49c">&#9670;&#160;</a></span>find_csv_files()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> list[Path] find_csv_files </td>
+          <td>(</td>
+          <td class="paramtype">Path</td>          <td class="paramname"><span class="paramname"><em>results_dir</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Return sorted CSV files from the result directory.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00267">267</a></p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00281">main()</a>.</p>
+
+</div>
+</div>
+<a id="ad48f1a640f64ea3caa8d06425c558cf6" name="ad48f1a640f64ea3caa8d06425c558cf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad48f1a640f64ea3caa8d06425c558cf6">&#9670;&#160;</a></span>is_empty_row()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> bool is_empty_row </td>
+          <td>(</td>
+          <td class="paramtype">dict[str, str | None] | None</td>          <td class="paramname"><span class="paramname"><em>row</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Return True when a CSV row is missing or contains only empty cells.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00092">92</a></p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00104">append_csv_row()</a>.</p>
+
+</div>
+</div>
+<a id="ae1405db5f6ee7c5dacb46dc69b0f6d11" name="ae1405db5f6ee7c5dacb46dc69b0f6d11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1405db5f6ee7c5dacb46dc69b0f6d11">&#9670;&#160;</a></span>load_csv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> dict[str, list[float]] load_csv </td>
+          <td>(</td>
+          <td class="paramtype">Path</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Read and validate one simulation result CSV file.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00130">130</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="plot__result_8py_source.html#l00104">append_csv_row()</a>, <a class="el" href="plot__result_8py_source.html#l00117">sort_columns_by_time()</a> и <a class="el" href="plot__result_8py_source.html#l00049">validate_csv_header()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00245">process_csv_file()</a>.</p>
+
+</div>
+</div>
+<a id="a7431cb90017e54fe695b23d4190db046" name="a7431cb90017e54fe695b23d4190db046"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7431cb90017e54fe695b23d4190db046">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> int main </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Generate plots for all valid CSV files in the result directory.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00281">281</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="plot__result_8py_source.html#l00267">find_csv_files()</a>, <a class="el" href="plot__result_8py_source.html#l00281">main()</a>, <a class="el" href="plot__result_8py_source.html#l00229">parse_arguments()</a> и <a class="el" href="plot__result_8py_source.html#l00245">process_csv_file()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00281">main()</a>.</p>
+
+</div>
+</div>
+<a id="a2763eeff163e034b2a232b409175d3f8" name="a2763eeff163e034b2a232b409175d3f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2763eeff163e034b2a232b409175d3f8">&#9670;&#160;</a></span>parse_arguments()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> argparse.Namespace parse_arguments </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Parse command-line arguments.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00229">229</a></p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00281">main()</a>.</p>
+
+</div>
+</div>
+<a id="a906957d971181d64bbf5bf6e76a9f45d" name="a906957d971181d64bbf5bf6e76a9f45d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a906957d971181d64bbf5bf6e76a9f45d">&#9670;&#160;</a></span>parse_numeric_cell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> float parse_numeric_cell </td>
+          <td>(</td>
+          <td class="paramtype">str | None</td>          <td class="paramname"><span class="paramname"><em>raw_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>column_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>row_number</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Parse one CSV cell and reject empty, invalid, or non-finite values.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00065">65</a></p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00104">append_csv_row()</a>.</p>
+
+</div>
+</div>
+<a id="a411acbeb8ae628b68a46d807e589b047" name="a411acbeb8ae628b68a46d807e589b047"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a411acbeb8ae628b68a46d807e589b047">&#9670;&#160;</a></span>process_csv_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> bool process_csv_file </td>
+          <td>(</td>
+          <td class="paramtype">Path</td>          <td class="paramname"><span class="paramname"><em>csv_path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Build a plot for one CSV file; return whether it was successful.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00245">245</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="plot__result_8py_source.html#l00161">create_plot()</a> и <a class="el" href="plot__result_8py_source.html#l00130">load_csv()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00281">main()</a>.</p>
+
+</div>
+</div>
+<a id="a5af4ef24ab134b7722c111079f41e1d3" name="a5af4ef24ab134b7722c111079f41e1d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5af4ef24ab134b7722c111079f41e1d3">&#9670;&#160;</a></span>safe_filename()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> str safe_filename </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Convert a CSV stem to a safe filename component.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00150">150</a></p>
+
+</div>
+</div>
+<a id="a5906895c5d19762a526856dff093166b" name="a5906895c5d19762a526856dff093166b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5906895c5d19762a526856dff093166b">&#9670;&#160;</a></span>sort_columns_by_time()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> dict[str, list[float]] sort_columns_by_time </td>
+          <td>(</td>
+          <td class="paramtype">dict[str, list[float]]</td>          <td class="paramname"><span class="paramname"><em>columns</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Sort every data series by time while keeping rows aligned.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00115">115</a></p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00130">load_csv()</a>.</p>
+
+</div>
+</div>
+<a id="a0be267abd5e2c126de42d6ee85349b31" name="a0be267abd5e2c126de42d6ee85349b31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0be267abd5e2c126de42d6ee85349b31">&#9670;&#160;</a></span>validate_csv_header()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None validate_csv_header </td>
+          <td>(</td>
+          <td class="paramtype">list[str] | None</td>          <td class="paramname"><span class="paramname"><em>fieldnames</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Validate the presence of the CSV header and all required columns.</pre> 
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00049">49</a></p>
+
+<p class="reference">Используется в <a class="el" href="plot__result_8py_source.html#l00130">load_csv()</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Переменные</h2>
+<a id="a78aecfa97e2e3574955f57c9496f0936" name="a78aecfa97e2e3574955f57c9496f0936"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78aecfa97e2e3574955f57c9496f0936">&#9670;&#160;</a></span>DEFAULT_RESULTS_DIR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">str plot_result.DEFAULT_RESULTS_DIR = <a class="el" href="#aeee5ef473d8277a84f48a1754df2b0ca">PROJECT_DIR</a> / &quot;build&quot; / &quot;results&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00034">34</a></p>
+
+</div>
+</div>
+<a id="afe700581bce353cdf6af453aeedbc13a" name="afe700581bce353cdf6af453aeedbc13a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe700581bce353cdf6af453aeedbc13a">&#9670;&#160;</a></span>file</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">plot_result.file</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00028">28</a></p>
+
+</div>
+</div>
+<a id="af41fe686e5350b470f5d9cb40e4abb40" name="af41fe686e5350b470f5d9cb40e4abb40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af41fe686e5350b470f5d9cb40e4abb40">&#9670;&#160;</a></span>IMAGE_DIR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">str plot_result.IMAGE_DIR = <a class="el" href="#aeee5ef473d8277a84f48a1754df2b0ca">PROJECT_DIR</a> / &quot;doc&quot; / &quot;img&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00035">35</a></p>
+
+</div>
+</div>
+<a id="aeee5ef473d8277a84f48a1754df2b0ca" name="aeee5ef473d8277a84f48a1754df2b0ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeee5ef473d8277a84f48a1754df2b0ca">&#9670;&#160;</a></span>PROJECT_DIR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">plot_result.PROJECT_DIR = Path(__file__).resolve().parents[1]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00033">33</a></p>
+
+</div>
+</div>
+<a id="ae941ccb81b1f0ae71f2e37e34452d75d" name="ae941ccb81b1f0ae71f2e37e34452d75d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae941ccb81b1f0ae71f2e37e34452d75d">&#9670;&#160;</a></span>REQUIRED_COLUMNS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">tuple plot_result.REQUIRED_COLUMNS</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Инициализатор</b><div class="fragment"><div class="line">=  (</div>
+<div class="line">    <span class="stringliteral">&quot;step&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;time&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;setpoint&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;open_loop_temperature&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;temperature&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;error&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;control&quot;</span>,</div>
+<div class="line">    <span class="stringliteral">&quot;disturbance&quot;</span>,</div>
+<div class="line">)</div>
+</div><!-- fragment -->
+<p class="definition">См. определение в файле <a class="el" href="plot__result_8py_source.html">plot_result.py</a> строка <a class="el" href="plot__result_8py_source.html#l00037">37</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespaceplot__result.html">plot_result</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

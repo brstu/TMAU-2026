@@ -1,0 +1,560 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Класс PIDController</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_p_i_d_controller.html','','class_p_i_d_controller-members'); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс PIDController</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Инкрементный дискретный ПИД-регулятор.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a1e9963d9b4dd6265e3fe9dad5669403f" id="r_a1e9963d9b4dd6265e3fe9dad5669403f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1e9963d9b4dd6265e3fe9dad5669403f">PIDController</a> (const <a class="el" href="struct_p_i_d_config.html">PIDConfig</a> &amp;config)</td></tr>
+<tr class="memdesc:a1e9963d9b4dd6265e3fe9dad5669403f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструирует регулятор.  <br /></td></tr>
+<tr class="memitem:af8180143eab260d3d77a4ed986fabba8" id="r_af8180143eab260d3d77a4ed986fabba8"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af8180143eab260d3d77a4ed986fabba8">calculate</a> (double setpoint, double measurement)</td></tr>
+<tr class="memdesc:af8180143eab260d3d77a4ed986fabba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Рассчитывает управляющее воздействие.  <br /></td></tr>
+<tr class="memitem:a246a3a33197adbc8481540e7b9ad8b06" id="r_a246a3a33197adbc8481540e7b9ad8b06"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a246a3a33197adbc8481540e7b9ad8b06">reset</a> (double initialOutput=0.0)</td></tr>
+<tr class="memdesc:a246a3a33197adbc8481540e7b9ad8b06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает состояние регулятора.  <br /></td></tr>
+<tr class="memitem:ad7bef406811fdbe97788ad6c8c7de832" id="r_ad7bef406811fdbe97788ad6c8c7de832"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ad7bef406811fdbe97788ad6c8c7de832">getOutput</a> () const noexcept</td></tr>
+<tr class="memitem:abdf21f33c61dc8ca17c2a74cba21b508" id="r_abdf21f33c61dc8ca17c2a74cba21b508"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#abdf21f33c61dc8ca17c2a74cba21b508">getError</a> () const noexcept</td></tr>
+<tr class="memitem:aa81dc0bd5294f75fe4bb8fe1b58ffa62" id="r_aa81dc0bd5294f75fe4bb8fe1b58ffa62"><td class="memItemLeft">const <a class="el" href="struct_p_i_d_config.html">PIDConfig</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa81dc0bd5294f75fe4bb8fe1b58ffa62">getConfig</a> () const noexcept</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Закрытые члены</h2></td></tr>
+<tr class="memitem:ab1a1a5583cad315e512de94d77ce0300" id="r_ab1a1a5583cad315e512de94d77ce0300"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab1a1a5583cad315e512de94d77ce0300">validateConfig</a> () const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:addab555e713306fb12801afca1e4553e" id="r_addab555e713306fb12801afca1e4553e"><td class="memItemLeft"><a class="el" href="struct_p_i_d_config.html">PIDConfig</a>&#160;</td><td class="memItemRight"><a class="el" href="#addab555e713306fb12801afca1e4553e">config_</a></td></tr>
+<tr class="memitem:a4e87fdf1542923c06c186e12cd63bfd0" id="r_a4e87fdf1542923c06c186e12cd63bfd0"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4e87fdf1542923c06c186e12cd63bfd0">previousError_</a> = 0.0</td></tr>
+<tr class="memitem:a27917d289f826e37eea126add25aa704" id="r_a27917d289f826e37eea126add25aa704"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a27917d289f826e37eea126add25aa704">previousPreviousError_</a> = 0.0</td></tr>
+<tr class="memitem:af278ea1eaa70618ac1c7a9c119f80190" id="r_af278ea1eaa70618ac1c7a9c119f80190"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af278ea1eaa70618ac1c7a9c119f80190">previousOutput_</a> = 0.0</td></tr>
+<tr class="memitem:aaec9e87d3769f3b8e647cce8519b4731" id="r_aaec9e87d3769f3b8e647cce8519b4731"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aaec9e87d3769f3b8e647cce8519b4731">currentError_</a> = 0.0</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Инкрементный дискретный ПИД-регулятор. </p>
+<p>Использует приращение управляющего воздействия:</p>
+<p>du(k) = Kp*(e(k)-e(k-1))</p><ul>
+<li>Ki*dt*e(k)</li>
+<li>Kd/dt*(e(k)-2e(k-1)+e(k-2)).</li>
+</ul>
+<p>Итоговое управление ограничивается физическими пределами исполнительного устройства. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00033">33</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a1e9963d9b4dd6265e3fe9dad5669403f" name="a1e9963d9b4dd6265e3fe9dad5669403f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e9963d9b4dd6265e3fe9dad5669403f">&#9670;&#160;</a></span>PIDController()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">PIDController::PIDController </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_p_i_d_config.html">PIDConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Конструирует регулятор. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">config</td><td>Параметры ПИД-регулятора. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00039">39</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_p_i_d_controller_8h_source.html#l00128">config_</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00136">validateConfig()</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="af8180143eab260d3d77a4ed986fabba8" name="af8180143eab260d3d77a4ed986fabba8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8180143eab260d3d77a4ed986fabba8">&#9670;&#160;</a></span>calculate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PIDController::calculate </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>setpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>measurement</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Рассчитывает управляющее воздействие. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">setpoint</td><td>Заданное значение. </td></tr>
+    <tr><td class="paramname">measurement</td><td>Фактическое значение. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Ограниченное управляющее воздействие. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00050">50</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_p_i_d_controller_8h_source.html#l00128">config_</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00134">currentError_</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00015">PIDConfig::dt</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00013">PIDConfig::kd</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00012">PIDConfig::ki</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00011">PIDConfig::kp</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00018">PIDConfig::maxOutput</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00017">PIDConfig::minOutput</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00130">previousError_</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00133">previousOutput_</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00131">previousPreviousError_</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8h_source.html#l00254">Simulation::executeStep()</a>, <a class="el" href="test__pid_8cpp_source.html#l00070">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00045">TEST()</a>, <a class="el" href="test__pid_8cpp_source.html#l00025">TEST_F()</a>, <a class="el" href="test__pid_8cpp_source.html#l00095">TEST_F()</a>, <a class="el" href="test__pid_8cpp_source.html#l00142">TEST_F()</a>, <a class="el" href="test__pid_8cpp_source.html#l00130">TEST_F()</a>, <a class="el" href="test__pid_8cpp_source.html#l00107">TEST_F()</a> и <a class="el" href="test__pid_8cpp_source.html#l00034">TEST_F()</a>.</p>
+
+</div>
+</div>
+<a id="aa81dc0bd5294f75fe4bb8fe1b58ffa62" name="aa81dc0bd5294f75fe4bb8fe1b58ffa62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa81dc0bd5294f75fe4bb8fe1b58ffa62">&#9670;&#160;</a></span>getConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_p_i_d_config.html">PIDConfig</a> &amp; PIDController::getConfig </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00123">123</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_p_i_d_controller_8h_source.html#l00128">config_</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8h_source.html#l00150">Simulation::run()</a>.</p>
+
+</div>
+</div>
+<a id="abdf21f33c61dc8ca17c2a74cba21b508" name="abdf21f33c61dc8ca17c2a74cba21b508"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdf21f33c61dc8ca17c2a74cba21b508">&#9670;&#160;</a></span>getError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PIDController::getError </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00119">119</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_p_i_d_controller_8h_source.html#l00134">currentError_</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="test__pid_8cpp_source.html#l00107">TEST_F()</a>.</p>
+
+</div>
+</div>
+<a id="ad7bef406811fdbe97788ad6c8c7de832" name="ad7bef406811fdbe97788ad6c8c7de832"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7bef406811fdbe97788ad6c8c7de832">&#9670;&#160;</a></span>getOutput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PIDController::getOutput </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00115">115</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_p_i_d_controller_8h_source.html#l00133">previousOutput_</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="test__pid_8cpp_source.html#l00107">TEST_F()</a> и <a class="el" href="test__pid_8cpp_source.html#l00122">TEST_F()</a>.</p>
+
+</div>
+</div>
+<a id="a246a3a33197adbc8481540e7b9ad8b06" name="a246a3a33197adbc8481540e7b9ad8b06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a246a3a33197adbc8481540e7b9ad8b06">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PIDController::reset </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>initialOutput</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает состояние регулятора. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">initialOutput</td><td>Начальное управление. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00097">97</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_p_i_d_controller_8h_source.html#l00128">config_</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00134">currentError_</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00018">PIDConfig::maxOutput</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00017">PIDConfig::minOutput</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00130">previousError_</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00133">previousOutput_</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00131">previousPreviousError_</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_simulation_8h_source.html#l00150">Simulation::run()</a>, <a class="el" href="test__pid_8cpp_source.html#l00185">TEST_F()</a>, <a class="el" href="test__pid_8cpp_source.html#l00107">TEST_F()</a> и <a class="el" href="test__pid_8cpp_source.html#l00122">TEST_F()</a>.</p>
+
+</div>
+</div>
+<a id="ab1a1a5583cad315e512de94d77ce0300" name="ab1a1a5583cad315e512de94d77ce0300"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1a1a5583cad315e512de94d77ce0300">&#9670;&#160;</a></span>validateConfig()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void PIDController::validateConfig </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00136">136</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_p_i_d_controller_8h_source.html#l00128">config_</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00015">PIDConfig::dt</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00013">PIDConfig::kd</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00012">PIDConfig::ki</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00011">PIDConfig::kp</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00018">PIDConfig::maxOutput</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00017">PIDConfig::minOutput</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="_p_i_d_controller_8h_source.html#l00039">PIDController()</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="addab555e713306fb12801afca1e4553e" name="addab555e713306fb12801afca1e4553e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#addab555e713306fb12801afca1e4553e">&#9670;&#160;</a></span>config_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_p_i_d_config.html">PIDConfig</a> PIDController::config_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00128">128</a></p>
+
+<p class="reference">Используется в <a class="el" href="_p_i_d_controller_8h_source.html#l00050">calculate()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00123">getConfig()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00039">PIDController()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00097">reset()</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00136">validateConfig()</a>.</p>
+
+</div>
+</div>
+<a id="aaec9e87d3769f3b8e647cce8519b4731" name="aaec9e87d3769f3b8e647cce8519b4731"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaec9e87d3769f3b8e647cce8519b4731">&#9670;&#160;</a></span>currentError_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PIDController::currentError_ = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00134">134</a></p>
+
+<p class="reference">Используется в <a class="el" href="_p_i_d_controller_8h_source.html#l00050">calculate()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00119">getError()</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00097">reset()</a>.</p>
+
+</div>
+</div>
+<a id="a4e87fdf1542923c06c186e12cd63bfd0" name="a4e87fdf1542923c06c186e12cd63bfd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e87fdf1542923c06c186e12cd63bfd0">&#9670;&#160;</a></span>previousError_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PIDController::previousError_ = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00130">130</a></p>
+
+<p class="reference">Используется в <a class="el" href="_p_i_d_controller_8h_source.html#l00050">calculate()</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00097">reset()</a>.</p>
+
+</div>
+</div>
+<a id="af278ea1eaa70618ac1c7a9c119f80190" name="af278ea1eaa70618ac1c7a9c119f80190"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af278ea1eaa70618ac1c7a9c119f80190">&#9670;&#160;</a></span>previousOutput_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PIDController::previousOutput_ = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00133">133</a></p>
+
+<p class="reference">Используется в <a class="el" href="_p_i_d_controller_8h_source.html#l00050">calculate()</a>, <a class="el" href="_p_i_d_controller_8h_source.html#l00115">getOutput()</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00097">reset()</a>.</p>
+
+</div>
+</div>
+<a id="a27917d289f826e37eea126add25aa704" name="a27917d289f826e37eea126add25aa704"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27917d289f826e37eea126add25aa704">&#9670;&#160;</a></span>previousPreviousError_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double PIDController::previousPreviousError_ = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a> строка <a class="el" href="_p_i_d_controller_8h_source.html#l00131">131</a></p>
+
+<p class="reference">Используется в <a class="el" href="_p_i_d_controller_8h_source.html#l00050">calculate()</a> и <a class="el" href="_p_i_d_controller_8h_source.html#l00097">reset()</a>.</p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>Z:/src/<a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_p_i_d_controller.html">PIDController</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

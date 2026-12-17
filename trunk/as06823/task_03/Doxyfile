@@ -1,0 +1,131 @@
+
+# ============================================================
+# TMAU-2026 - PRACTICAL WORK 3
+# Doxygen configuration
+# ============================================================
+
+PROJECT_NAME           = "TMAU-2026 - Practical Work 3"
+PROJECT_BRIEF          = "Discrete PID controller for control objects"
+PROJECT_NUMBER         = 3
+
+OUTPUT_DIRECTORY       = doc
+CREATE_SUBDIRS         = NO
+OUTPUT_LANGUAGE        = Russian
+
+# ============================================================
+# INPUT
+# ============================================================
+
+# README is deliberately NOT included.
+# Main page is documented in src/main.cpp using @mainpage.
+
+INPUT                  = src test
+
+INPUT_ENCODING         = UTF-8
+RECURSIVE              = YES
+
+FILE_PATTERNS          = *.h \
+                         *.hpp \
+                         *.cpp \
+                         *.cxx \
+                         *.cc \
+                         *.py
+
+EXCLUDE                = build doc/html
+EXCLUDE_PATTERNS       = */build/* \
+                         */html/* \
+                         */__pycache__/* \
+                         */.git/*
+
+# ============================================================
+# C++ AND PYTHON
+# ============================================================
+
+EXTENSION_MAPPING      = py=Python
+PYTHON_DOCSTRING       = YES
+MARKDOWN_SUPPORT       = YES
+
+# ============================================================
+# DOCUMENTATION EXTRACTION
+# ============================================================
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_LOCAL_METHODS  = YES
+
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_AS_ERROR          = NO
+WARN_NO_PARAMDOC       = NO
+
+# ============================================================
+# IMAGES
+# ============================================================
+
+IMAGE_PATH             = doc/img
+
+# ============================================================
+# HTML OUTPUT
+# ============================================================
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+
+GENERATE_TREEVIEW      = YES
+FULL_SIDEBAR           = YES
+HTML_DYNAMIC_MENUS     = YES
+
+DISABLE_INDEX          = NO
+SHOW_FILES             = YES
+SHOW_NAMESPACES        = YES
+
+# Use standard Doxygen layout.
+# No custom HTML header, footer or layout file.
+
+# ============================================================
+# SOURCE CODE
+# ============================================================
+
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+REFERENCES_LINK_SOURCE = YES
+
+# ============================================================
+# MATHEMATICS
+# ============================================================
+
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+
+# ============================================================
+# OTHER FORMATS
+# ============================================================
+
+GENERATE_LATEX         = NO
+GENERATE_XML           = NO
+GENERATE_MAN           = NO
+GENERATE_RTF           = NO
+GENERATE_DOCBOOK       = NO
+
+# ============================================================
+# GRAPHVIZ
+# ============================================================
+
+HAVE_DOT               = NO
+
+# ============================================================
+# GENERAL
+# ============================================================
+
+TAB_SIZE               = 4
+QUIET                  = NO
+HTML_COLORSTYLE_HUE    = 210

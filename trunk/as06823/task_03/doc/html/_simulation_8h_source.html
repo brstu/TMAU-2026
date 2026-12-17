@@ -1,0 +1,501 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Исходный файл Z:/src/Simulation.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_simulation_8h_source.html','',''); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Simulation.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_simulation_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="_p_i_d_controller_8h.html">PIDController.h</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="_plant_8h.html">Plant.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bd">   17</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">   18</a></span>    <a class="code hl_enumvalue" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">FixedSteps</a>,</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0">   19</a></span>    <a class="code hl_enumvalue" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0">UntilTolerance</a></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>};</div>
+</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61">   25</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61">SimulationStopReason</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f">   26</a></span>    <a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f">FixedStepCountReached</a>,</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6">   27</a></span>    <a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6">ToleranceReached</a>,</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a81dcecf274b3054e8d9945b1683a7780">   28</a></span>    <a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a81dcecf274b3054e8d9945b1683a7780">MaximumStepsReached</a></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>};</div>
+</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="class_simulation_result_error.html">   34</a></span><span class="keyword">class </span><a class="code hl_class" href="class_simulation_result_error.html">SimulationResultError</a> final : <span class="keyword">public</span> std::logic_error {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keyword">using </span>std::logic_error::logic_error;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="class_simulation_error.html">   42</a></span><span class="keyword">class </span><a class="code hl_class" href="class_simulation_error.html">SimulationError</a> final : <span class="keyword">public</span> std::runtime_error {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keyword">using </span>std::runtime_error::runtime_error;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>};</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="struct_simulation_config.html">   50</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a> {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">   51</a></span>    <a class="code hl_enumeration" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a> <a class="code hl_variable" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">mode</a> = <a class="code hl_enumvalue" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">   53</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a> = 20.0;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">   54</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">initialTemperature</a> = 0.0;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">   55</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">disturbance</a> = 0.0;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="comment">// Постоянное управление для открытого объекта.</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#a02ef8f23a67c3adeeb1b9ec00255d543">   58</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_config.html#a02ef8f23a67c3adeeb1b9ec00255d543">openLoopControl</a> = 1.0;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#adf46a52d5300b553871225b4f236f1db">   60</a></span>    std::size_t <a class="code hl_variable" href="struct_simulation_config.html#adf46a52d5300b553871225b4f236f1db">steps</a> = 100;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">   62</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">tolerance</a> = 0.01;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#a947f92ee00f305e34b25ec02669d4bd3">   63</a></span>    std::size_t <a class="code hl_variable" href="struct_simulation_config.html#a947f92ee00f305e34b25ec02669d4bd3">maxSteps</a> = 10000;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="struct_simulation_config.html#a05133e38472976ea1d8c3e66b73a149a">   64</a></span>    std::size_t <a class="code hl_variable" href="struct_simulation_config.html#a05133e38472976ea1d8c3e66b73a149a">settlingSamples</a> = 5;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>};</div>
+</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span></div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="};">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="struct_simulation_point.html">   70</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_simulation_point.html">SimulationPoint</a> {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="struct_simulation_point.html#a30fbdcad7c40d816321bafa033c2c871">   71</a></span>    std::size_t <a class="code hl_variable" href="struct_simulation_point.html#a30fbdcad7c40d816321bafa033c2c871">step</a> = 0;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="struct_simulation_point.html#ae8eee2878b054ebf88d972d50845c9c9">   72</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_point.html#ae8eee2878b054ebf88d972d50845c9c9">time</a> = 0.0;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="struct_simulation_point.html#a4cb15c895c12f6e3eaf64a9efe6ba626">   73</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_point.html#a4cb15c895c12f6e3eaf64a9efe6ba626">setpoint</a> = 0.0;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="struct_simulation_point.html#abb83a7e849280d91b7c75e0094eb279e">   74</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_point.html#abb83a7e849280d91b7c75e0094eb279e">temperature</a> = 0.0;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="struct_simulation_point.html#a2fcc5b24899d5026a440e374e8572649">   75</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_point.html#a2fcc5b24899d5026a440e374e8572649">error</a> = 0.0;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="struct_simulation_point.html#a2cd7be8992c3043dc79289375ad7cccf">   76</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_point.html#a2cd7be8992c3043dc79289375ad7cccf">control</a> = 0.0;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="struct_simulation_point.html#a7064266c9e84cea8a6bc098b38f75345">   77</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_point.html#a7064266c9e84cea8a6bc098b38f75345">disturbance</a> = 0.0;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="struct_simulation_point.html#a8ef2f588f3009c14e6494cf9adbec488">   78</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_simulation_point.html#a8ef2f588f3009c14e6494cf9adbec488">openLoopTemperature</a> = 0.0;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>};</div>
+</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span></div>
+<div class="foldopen" id="foldopen00084" data-start="{" data-end="};">
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="struct_simulation_result.html">   84</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_simulation_result.html">SimulationResult</a> {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">   85</a></span>    std::vector&lt;SimulationPoint&gt; <a class="code hl_variable" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">points</a>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0">   87</a></span>    <a class="code hl_enumeration" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61">SimulationStopReason</a> <a class="code hl_variable" href="struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0">stopReason</a> =</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f">SimulationStopReason::FixedStepCountReached</a>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="struct_simulation_result.html#acd99aef90bcb8c490594a186a2511fe9">   93</a></span>    std::size_t <a class="code hl_function" href="struct_simulation_result.html#acd99aef90bcb8c490594a186a2511fe9">stepsExecuted</a>() const noexcept {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">points</a>.empty() ? 0 : <a class="code hl_variable" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">points</a>.size() - 1;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="struct_simulation_result.html#a95365de80376beddb54424af2f016abe">  100</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="struct_simulation_result.html#a95365de80376beddb54424af2f016abe">reachedTolerance</a>() const noexcept {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0">stopReason</a> == <a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6">SimulationStopReason::ToleranceReached</a>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
+</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span></div>
+<div class="foldopen" id="foldopen00108" data-start="{" data-end="}">
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="struct_simulation_result.html#abf7603122bf4c2cdd1d27a7036462310">  108</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_point.html">SimulationPoint</a>&amp; <a class="code hl_function" href="struct_simulation_result.html#abf7603122bf4c2cdd1d27a7036462310">lastPoint</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">points</a>.empty()) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="class_simulation_result_error.html">SimulationResultError</a>(</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>                <span class="stringliteral">&quot;Результаты моделирования отсутствуют.&quot;</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            );</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        }</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">points</a>.back();</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
+</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>};</div>
+</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
+<div class="foldopen" id="foldopen00122" data-start="{" data-end="};">
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="class_simulation.html">  122</a></span><span class="keyword">class </span><a class="code hl_function" href="class_simulation.html#a20d84aaf02df4b5f222f7bedb08d43d4">Simulation</a> {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00129" data-start="{" data-end="}">
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="class_simulation.html#a20d84aaf02df4b5f222f7bedb08d43d4">  129</a></span>    <a class="code hl_function" href="class_simulation.html#a20d84aaf02df4b5f222f7bedb08d43d4">Simulation</a>(</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        std::unique_ptr&lt;Plant&gt; plant,</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keyword">const</span> <a class="code hl_struct" href="struct_p_i_d_config.html">PIDConfig</a>&amp; pidConfig</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    )</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        : <a class="code hl_variable" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">plant_</a>(std::move(plant)),</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>          <a class="code hl_variable" href="class_simulation.html#a8b5fa3383bda0fe8552742b3f3dcf85c">controller_</a>(pidConfig) {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keywordflow">if</span> (!<a class="code hl_variable" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">plant_</a>) {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>            <span class="keywordflow">throw</span> std::invalid_argument(</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>                <span class="stringliteral">&quot;Объект управления не задан.&quot;</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            );</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        }</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <a class="code hl_variable" href="class_simulation.html#a6fb37f9ec49449c552841d2cfdb08b67">openLoopPlant_</a> = <a class="code hl_variable" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">plant_</a>-&gt;clone();</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
+</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="foldopen" id="foldopen00150" data-start="{" data-end="}">
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="class_simulation.html#a7d7c446250144c5589d1821cfc8c83fd">  150</a></span>    <a class="code hl_struct" href="struct_simulation_result.html">SimulationResult</a> <a class="code hl_function" href="class_simulation.html#a7d7c446250144c5589d1821cfc8c83fd">run</a>(<span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a>&amp; config) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <a class="code hl_function" href="class_simulation.html#ab3cc5af6c6c8928df0b2c5379cdee0d6">validateConfig</a>(config);</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        <a class="code hl_variable" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">plant_</a>-&gt;reset(config.<a class="code hl_variable" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">initialTemperature</a>);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <a class="code hl_variable" href="class_simulation.html#a6fb37f9ec49449c552841d2cfdb08b67">openLoopPlant_</a>-&gt;reset(config.<a class="code hl_variable" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">initialTemperature</a>);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <a class="code hl_variable" href="class_simulation.html#a8b5fa3383bda0fe8552742b3f3dcf85c">controller_</a>.<a class="code hl_function" href="class_p_i_d_controller.html#a246a3a33197adbc8481540e7b9ad8b06">reset</a>();</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <a class="code hl_struct" href="struct_simulation_result.html">SimulationResult</a> result;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> dt = <a class="code hl_variable" href="class_simulation.html#a8b5fa3383bda0fe8552742b3f3dcf85c">controller_</a>.<a class="code hl_function" href="class_p_i_d_controller.html#aa81dc0bd5294f75fe4bb8fe1b58ffa62">getConfig</a>().<a class="code hl_variable" href="struct_p_i_d_config.html#a8dcaae1d7a531c47043b8b462a7f6ac9">dt</a>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> initialError =</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a> - config.<a class="code hl_variable" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">initialTemperature</a>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>        result.<a class="code hl_variable" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">points</a>.push_back({</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            0,</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            0.0,</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>,</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">initialTemperature</a>,</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            initialError,</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            0.0,</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">disturbance</a>,</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">initialTemperature</a></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        });</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        <span class="keywordflow">if</span> (config.<a class="code hl_variable" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">mode</a> == <a class="code hl_enumvalue" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a>) {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            <a class="code hl_function" href="class_simulation.html#ae9df2e02d80f8a7ef1c96dce596629b3">runFixedSteps</a>(config, result, dt);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        }</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>            <a class="code hl_function" href="class_simulation.html#ab68966ffc346e6225bbbcfef344d877d">runUntilTolerance</a>(config, result, dt);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        }</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    }</div>
+</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span></div>
+<div class="foldopen" id="foldopen00188" data-start="{" data-end="}">
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="class_simulation.html#acd88aea80d2c0a57bff94da012f28a84">  188</a></span>    std::string <a class="code hl_function" href="class_simulation.html#acd88aea80d2c0a57bff94da012f28a84">plantName</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">plant_</a>-&gt;name();</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    }</div>
+</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="class_simulation.html#ae600ca7edf60fafde0b9e65f0db9d315">  193</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> std::size_t <a class="code hl_variable" href="class_simulation.html#ae600ca7edf60fafde0b9e65f0db9d315">MAX_FIXED_STEPS</a> = 1000000;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">  195</a></span>    std::unique_ptr&lt;Plant&gt; <a class="code hl_variable" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">plant_</a>;</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="class_simulation.html#a6fb37f9ec49449c552841d2cfdb08b67">  196</a></span>    std::unique_ptr&lt;Plant&gt; <a class="code hl_variable" href="class_simulation.html#a6fb37f9ec49449c552841d2cfdb08b67">openLoopPlant_</a>;</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="class_simulation.html#a8b5fa3383bda0fe8552742b3f3dcf85c">  197</a></span>    <a class="code hl_class" href="class_p_i_d_controller.html">PIDController</a> <a class="code hl_variable" href="class_simulation.html#a8b5fa3383bda0fe8552742b3f3dcf85c">controller_</a>;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span></div>
+<div class="foldopen" id="foldopen00203" data-start="{" data-end="}">
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="class_simulation.html#ab3cc5af6c6c8928df0b2c5379cdee0d6">  203</a></span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="class_simulation.html#ab3cc5af6c6c8928df0b2c5379cdee0d6">validateConfig</a>(<span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a>&amp; config) {</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        <span class="keywordflow">if</span> (!std::isfinite(config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>) ||</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>            !std::isfinite(config.<a class="code hl_variable" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">initialTemperature</a>) ||</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>            !std::isfinite(config.<a class="code hl_variable" href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">disturbance</a>) ||</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>            !std::isfinite(config.<a class="code hl_variable" href="struct_simulation_config.html#a02ef8f23a67c3adeeb1b9ec00255d543">openLoopControl</a>)) {</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>            <span class="keywordflow">throw</span> std::invalid_argument(</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>                <span class="stringliteral">&quot;Параметры симуляции должны быть конечными.&quot;</span></div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>            );</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        }</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="keywordflow">if</span> (config.<a class="code hl_variable" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">mode</a> == <a class="code hl_enumvalue" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a>) {</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>            <span class="keywordflow">if</span> (config.<a class="code hl_variable" href="struct_simulation_config.html#adf46a52d5300b553871225b4f236f1db">steps</a> &gt; <a class="code hl_variable" href="class_simulation.html#ae600ca7edf60fafde0b9e65f0db9d315">MAX_FIXED_STEPS</a>) {</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>                <span class="keywordflow">throw</span> std::invalid_argument(</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>                    <span class="stringliteral">&quot;Количество шагов превышает допустимый предел.&quot;</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>                );</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            }</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        }</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (config.<a class="code hl_variable" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">mode</a> == <a class="code hl_enumvalue" href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0">SimulationMode::UntilTolerance</a>) {</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>            <span class="keywordflow">if</span> (!std::isfinite(config.<a class="code hl_variable" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">tolerance</a>) ||</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>                config.<a class="code hl_variable" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">tolerance</a> &lt;= 0.0) {</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>                <span class="keywordflow">throw</span> std::invalid_argument(</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>                    <span class="stringliteral">&quot;Допуск должен быть положительным.&quot;</span></div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>                );</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>            }</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>            <span class="keywordflow">if</span> (config.<a class="code hl_variable" href="struct_simulation_config.html#a947f92ee00f305e34b25ec02669d4bd3">maxSteps</a> == 0 ||</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>                config.<a class="code hl_variable" href="struct_simulation_config.html#a05133e38472976ea1d8c3e66b73a149a">settlingSamples</a> == 0) {</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span> </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>                <span class="keywordflow">throw</span> std::invalid_argument(</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>                    <span class="stringliteral">&quot;Число шагов и контрольных отсчётов &quot;</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>                    <span class="stringliteral">&quot;должно быть больше нуля.&quot;</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>                );</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            }</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        }</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            <span class="keywordflow">throw</span> std::invalid_argument(</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                <span class="stringliteral">&quot;Неизвестный режим симуляции.&quot;</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            );</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        }</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    }</div>
+</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="foldopen" id="foldopen00254" data-start="{" data-end="}">
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno"><a class="line" href="class_simulation.html#a1d638d19538b9666e4ee98756936d75e">  254</a></span>    <a class="code hl_struct" href="struct_simulation_point.html">SimulationPoint</a> <a class="code hl_function" href="class_simulation.html#a1d638d19538b9666e4ee98756936d75e">executeStep</a>(</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        <span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a>&amp; config,</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        std::size_t step,</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="keywordtype">double</span> dt</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    ) {</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> control = <a class="code hl_variable" href="class_simulation.html#a8b5fa3383bda0fe8552742b3f3dcf85c">controller_</a>.<a class="code hl_function" href="class_p_i_d_controller.html#af8180143eab260d3d77a4ed986fabba8">calculate</a>(</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>,</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            <a class="code hl_variable" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">plant_</a>-&gt;value()</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        );</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> </div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> newTemperature = <a class="code hl_variable" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">plant_</a>-&gt;step(</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>            control,</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">disturbance</a></div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        );</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span> </div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> openLoopTemperature = <a class="code hl_variable" href="class_simulation.html#a6fb37f9ec49449c552841d2cfdb08b67">openLoopPlant_</a>-&gt;step(</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#a02ef8f23a67c3adeeb1b9ec00255d543">openLoopControl</a>,</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">disturbance</a></div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        );</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> error =</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a> - newTemperature;</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> time = <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(step) * dt;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        <span class="keywordflow">if</span> (!std::isfinite(error) ||</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>            !std::isfinite(time)) {</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span> </div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>            <span class="keywordflow">throw</span> <a class="code hl_class" href="class_simulation_error.html">SimulationError</a>(</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>                <span class="stringliteral">&quot;Получены некорректные результаты симуляции.&quot;</span></div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>            );</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        }</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span> </div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        <span class="keywordflow">return</span> {</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>            step,</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            time,</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">setpoint</a>,</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>            newTemperature,</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>            error,</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>            control,</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            config.<a class="code hl_variable" href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">disturbance</a>,</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            openLoopTemperature</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        };</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>    }</div>
+</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span></div>
+<div class="foldopen" id="foldopen00302" data-start="{" data-end="}">
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno"><a class="line" href="class_simulation.html#ae9df2e02d80f8a7ef1c96dce596629b3">  302</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_simulation.html#ae9df2e02d80f8a7ef1c96dce596629b3">runFixedSteps</a>(</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>        <span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a>&amp; config,</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <a class="code hl_struct" href="struct_simulation_result.html">SimulationResult</a>&amp; result,</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        <span class="keywordtype">double</span> dt</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    ) {</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>        <span class="keywordflow">for</span> (std::size_t step = 1; step &lt;= config.<a class="code hl_variable" href="struct_simulation_config.html#adf46a52d5300b553871225b4f236f1db">steps</a>; ++step) {</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>            result.<a class="code hl_variable" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">points</a>.push_back(</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>                <a class="code hl_function" href="class_simulation.html#a1d638d19538b9666e4ee98756936d75e">executeStep</a>(config, step, dt)</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>            );</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        }</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span> </div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>        result.<a class="code hl_variable" href="struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0">stopReason</a> =</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>            <a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f">SimulationStopReason::FixedStepCountReached</a>;</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    }</div>
+</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span></div>
+<div class="foldopen" id="foldopen00320" data-start="{" data-end="}">
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno"><a class="line" href="class_simulation.html#ab68966ffc346e6225bbbcfef344d877d">  320</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_simulation.html#ab68966ffc346e6225bbbcfef344d877d">runUntilTolerance</a>(</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>        <span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a>&amp; config,</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>        <a class="code hl_struct" href="struct_simulation_result.html">SimulationResult</a>&amp; result,</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        <span class="keywordtype">double</span> dt</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    ) {</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>        std::size_t consecutiveSamples = 0;</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        <span class="keywordflow">for</span> (std::size_t step = 1;</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>             step &lt;= config.<a class="code hl_variable" href="struct_simulation_config.html#a947f92ee00f305e34b25ec02669d4bd3">maxSteps</a>;</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>             ++step) {</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span> </div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>            <span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_point.html">SimulationPoint</a> point =</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>                <a class="code hl_function" href="class_simulation.html#a1d638d19538b9666e4ee98756936d75e">executeStep</a>(config, step, dt);</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>            result.<a class="code hl_variable" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">points</a>.push_back(point);</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span> </div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>            <span class="keywordflow">if</span> (std::abs(point.<a class="code hl_variable" href="struct_simulation_point.html#a2fcc5b24899d5026a440e374e8572649">error</a>) &lt;= config.<a class="code hl_variable" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">tolerance</a>) {</div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>                ++consecutiveSamples;</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>            }</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>            <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>                consecutiveSamples = 0;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>            }</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span> </div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>            <span class="keywordflow">if</span> (consecutiveSamples &gt;= config.<a class="code hl_variable" href="struct_simulation_config.html#a05133e38472976ea1d8c3e66b73a149a">settlingSamples</a>) {</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>                result.<a class="code hl_variable" href="struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0">stopReason</a> =</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>                    <a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6">SimulationStopReason::ToleranceReached</a>;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>                <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>            }</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>        }</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span> </div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        result.<a class="code hl_variable" href="struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0">stopReason</a> =</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>            <a class="code hl_enumvalue" href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a81dcecf274b3054e8d9945b1683a7780">SimulationStopReason::MaximumStepsReached</a>;</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    }</div>
+</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>};</div>
+</div>
+<div class="ttc" id="a_p_i_d_controller_8h_html"><div class="ttname"><a href="_p_i_d_controller_8h.html">PIDController.h</a></div></div>
+<div class="ttc" id="a_plant_8h_html"><div class="ttname"><a href="_plant_8h.html">Plant.h</a></div></div>
+<div class="ttc" id="a_simulation_8h_html_a2c385f642822975febcc3c48fb9605bd"><div class="ttname"><a href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a></div><div class="ttdeci">SimulationMode</div><div class="ttdoc">Режим симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00017">Simulation.h:17</a></div></div>
+<div class="ttc" id="a_simulation_8h_html_a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc"><div class="ttname"><a href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a></div><div class="ttdeci">@ FixedSteps</div><div class="ttdef"><b>Определения</b> <a href="#l00018">Simulation.h:18</a></div></div>
+<div class="ttc" id="a_simulation_8h_html_a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0"><div class="ttname"><a href="_simulation_8h.html#a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0">SimulationMode::UntilTolerance</a></div><div class="ttdeci">@ UntilTolerance</div><div class="ttdef"><b>Определения</b> <a href="#l00019">Simulation.h:19</a></div></div>
+<div class="ttc" id="a_simulation_8h_html_a65d0918b4d43ee94942f090d79b77e61"><div class="ttname"><a href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61">SimulationStopReason</a></div><div class="ttdeci">SimulationStopReason</div><div class="ttdoc">Причина остановки симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00025">Simulation.h:25</a></div></div>
+<div class="ttc" id="a_simulation_8h_html_a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6"><div class="ttname"><a href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a32cb3055d9409b8bbe19fce3ff9cedc6">SimulationStopReason::ToleranceReached</a></div><div class="ttdeci">@ ToleranceReached</div><div class="ttdef"><b>Определения</b> <a href="#l00027">Simulation.h:27</a></div></div>
+<div class="ttc" id="a_simulation_8h_html_a65d0918b4d43ee94942f090d79b77e61a81dcecf274b3054e8d9945b1683a7780"><div class="ttname"><a href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61a81dcecf274b3054e8d9945b1683a7780">SimulationStopReason::MaximumStepsReached</a></div><div class="ttdeci">@ MaximumStepsReached</div><div class="ttdef"><b>Определения</b> <a href="#l00028">Simulation.h:28</a></div></div>
+<div class="ttc" id="a_simulation_8h_html_a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f"><div class="ttname"><a href="_simulation_8h.html#a65d0918b4d43ee94942f090d79b77e61ac8186ee093385b763bcec2eacfe6704f">SimulationStopReason::FixedStepCountReached</a></div><div class="ttdeci">@ FixedStepCountReached</div><div class="ttdef"><b>Определения</b> <a href="#l00026">Simulation.h:26</a></div></div>
+<div class="ttc" id="aclass_p_i_d_controller_html"><div class="ttname"><a href="class_p_i_d_controller.html">PIDController</a></div><div class="ttdoc">Инкрементный дискретный ПИД-регулятор.</div><div class="ttdef"><b>Определения</b> <a href="_p_i_d_controller_8h_source.html#l00033">PIDController.h:33</a></div></div>
+<div class="ttc" id="aclass_p_i_d_controller_html_a246a3a33197adbc8481540e7b9ad8b06"><div class="ttname"><a href="class_p_i_d_controller.html#a246a3a33197adbc8481540e7b9ad8b06">PIDController::reset</a></div><div class="ttdeci">void reset(double initialOutput=0.0)</div><div class="ttdoc">Сбрасывает состояние регулятора.</div><div class="ttdef"><b>Определения</b> <a href="_p_i_d_controller_8h_source.html#l00097">PIDController.h:97</a></div></div>
+<div class="ttc" id="aclass_p_i_d_controller_html_aa81dc0bd5294f75fe4bb8fe1b58ffa62"><div class="ttname"><a href="class_p_i_d_controller.html#aa81dc0bd5294f75fe4bb8fe1b58ffa62">PIDController::getConfig</a></div><div class="ttdeci">const PIDConfig &amp; getConfig() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="_p_i_d_controller_8h_source.html#l00123">PIDController.h:123</a></div></div>
+<div class="ttc" id="aclass_p_i_d_controller_html_af8180143eab260d3d77a4ed986fabba8"><div class="ttname"><a href="class_p_i_d_controller.html#af8180143eab260d3d77a4ed986fabba8">PIDController::calculate</a></div><div class="ttdeci">double calculate(double setpoint, double measurement)</div><div class="ttdoc">Рассчитывает управляющее воздействие.</div><div class="ttdef"><b>Определения</b> <a href="_p_i_d_controller_8h_source.html#l00050">PIDController.h:50</a></div></div>
+<div class="ttc" id="aclass_simulation_error_html"><div class="ttname"><a href="class_simulation_error.html">SimulationError</a></div><div class="ttdoc">Специализированная ошибка выполнения симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00042">Simulation.h:42</a></div></div>
+<div class="ttc" id="aclass_simulation_html_a1d638d19538b9666e4ee98756936d75e"><div class="ttname"><a href="class_simulation.html#a1d638d19538b9666e4ee98756936d75e">Simulation::executeStep</a></div><div class="ttdeci">SimulationPoint executeStep(const SimulationConfig &amp;config, std::size_t step, double dt)</div><div class="ttdoc">Выполняет один шаг замкнутой и разомкнутой систем.</div><div class="ttdef"><b>Определения</b> <a href="#l00254">Simulation.h:254</a></div></div>
+<div class="ttc" id="aclass_simulation_html_a20d84aaf02df4b5f222f7bedb08d43d4"><div class="ttname"><a href="class_simulation.html#a20d84aaf02df4b5f222f7bedb08d43d4">Simulation::Simulation</a></div><div class="ttdeci">Simulation(std::unique_ptr&lt; Plant &gt; plant, const PIDConfig &amp;pidConfig)</div><div class="ttdoc">Создаёт симуляцию для выбранного объекта.</div><div class="ttdef"><b>Определения</b> <a href="#l00129">Simulation.h:129</a></div></div>
+<div class="ttc" id="aclass_simulation_html_a5b3c4d544f4ab86604a43da9e8c4c529"><div class="ttname"><a href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">Simulation::plant_</a></div><div class="ttdeci">std::unique_ptr&lt; Plant &gt; plant_</div><div class="ttdef"><b>Определения</b> <a href="#l00195">Simulation.h:195</a></div></div>
+<div class="ttc" id="aclass_simulation_html_a6fb37f9ec49449c552841d2cfdb08b67"><div class="ttname"><a href="class_simulation.html#a6fb37f9ec49449c552841d2cfdb08b67">Simulation::openLoopPlant_</a></div><div class="ttdeci">std::unique_ptr&lt; Plant &gt; openLoopPlant_</div><div class="ttdef"><b>Определения</b> <a href="#l00196">Simulation.h:196</a></div></div>
+<div class="ttc" id="aclass_simulation_html_a7d7c446250144c5589d1821cfc8c83fd"><div class="ttname"><a href="class_simulation.html#a7d7c446250144c5589d1821cfc8c83fd">Simulation::run</a></div><div class="ttdeci">SimulationResult run(const SimulationConfig &amp;config)</div><div class="ttdoc">Выполняет симуляцию.</div><div class="ttdef"><b>Определения</b> <a href="#l00150">Simulation.h:150</a></div></div>
+<div class="ttc" id="aclass_simulation_html_a8b5fa3383bda0fe8552742b3f3dcf85c"><div class="ttname"><a href="class_simulation.html#a8b5fa3383bda0fe8552742b3f3dcf85c">Simulation::controller_</a></div><div class="ttdeci">PIDController controller_</div><div class="ttdef"><b>Определения</b> <a href="#l00197">Simulation.h:197</a></div></div>
+<div class="ttc" id="aclass_simulation_html_ab3cc5af6c6c8928df0b2c5379cdee0d6"><div class="ttname"><a href="class_simulation.html#ab3cc5af6c6c8928df0b2c5379cdee0d6">Simulation::validateConfig</a></div><div class="ttdeci">static void validateConfig(const SimulationConfig &amp;config)</div><div class="ttdoc">Проверяет корректность конфигурации симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00203">Simulation.h:203</a></div></div>
+<div class="ttc" id="aclass_simulation_html_ab68966ffc346e6225bbbcfef344d877d"><div class="ttname"><a href="class_simulation.html#ab68966ffc346e6225bbbcfef344d877d">Simulation::runUntilTolerance</a></div><div class="ttdeci">void runUntilTolerance(const SimulationConfig &amp;config, SimulationResult &amp;result, double dt)</div><div class="ttdoc">Выполняет моделирование до достижения заданной точности.</div><div class="ttdef"><b>Определения</b> <a href="#l00320">Simulation.h:320</a></div></div>
+<div class="ttc" id="aclass_simulation_html_acd88aea80d2c0a57bff94da012f28a84"><div class="ttname"><a href="class_simulation.html#acd88aea80d2c0a57bff94da012f28a84">Simulation::plantName</a></div><div class="ttdeci">std::string plantName() const</div><div class="ttdoc">Возвращает название объекта управления.</div><div class="ttdef"><b>Определения</b> <a href="#l00188">Simulation.h:188</a></div></div>
+<div class="ttc" id="aclass_simulation_html_ae600ca7edf60fafde0b9e65f0db9d315"><div class="ttname"><a href="class_simulation.html#ae600ca7edf60fafde0b9e65f0db9d315">Simulation::MAX_FIXED_STEPS</a></div><div class="ttdeci">static constexpr std::size_t MAX_FIXED_STEPS</div><div class="ttdef"><b>Определения</b> <a href="#l00193">Simulation.h:193</a></div></div>
+<div class="ttc" id="aclass_simulation_html_ae9df2e02d80f8a7ef1c96dce596629b3"><div class="ttname"><a href="class_simulation.html#ae9df2e02d80f8a7ef1c96dce596629b3">Simulation::runFixedSteps</a></div><div class="ttdeci">void runFixedSteps(const SimulationConfig &amp;config, SimulationResult &amp;result, double dt)</div><div class="ttdoc">Выполняет моделирование с фиксированным числом шагов.</div><div class="ttdef"><b>Определения</b> <a href="#l00302">Simulation.h:302</a></div></div>
+<div class="ttc" id="aclass_simulation_result_error_html"><div class="ttname"><a href="class_simulation_result_error.html">SimulationResultError</a></div><div class="ttdoc">Специализированная ошибка доступа к результатам симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00034">Simulation.h:34</a></div></div>
+<div class="ttc" id="astruct_p_i_d_config_html"><div class="ttname"><a href="struct_p_i_d_config.html">PIDConfig</a></div><div class="ttdoc">Настройки дискретного ПИД-регулятора.</div><div class="ttdef"><b>Определения</b> <a href="_p_i_d_controller_8h_source.html#l00010">PIDController.h:10</a></div></div>
+<div class="ttc" id="astruct_p_i_d_config_html_a8dcaae1d7a531c47043b8b462a7f6ac9"><div class="ttname"><a href="struct_p_i_d_config.html#a8dcaae1d7a531c47043b8b462a7f6ac9">PIDConfig::dt</a></div><div class="ttdeci">double dt</div><div class="ttdef"><b>Определения</b> <a href="_p_i_d_controller_8h_source.html#l00015">PIDController.h:15</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html"><div class="ttname"><a href="struct_simulation_config.html">SimulationConfig</a></div><div class="ttdoc">Конфигурация симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00050">Simulation.h:50</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a02ef8f23a67c3adeeb1b9ec00255d543"><div class="ttname"><a href="struct_simulation_config.html#a02ef8f23a67c3adeeb1b9ec00255d543">SimulationConfig::openLoopControl</a></div><div class="ttdeci">double openLoopControl</div><div class="ttdef"><b>Определения</b> <a href="#l00058">Simulation.h:58</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a05133e38472976ea1d8c3e66b73a149a"><div class="ttname"><a href="struct_simulation_config.html#a05133e38472976ea1d8c3e66b73a149a">SimulationConfig::settlingSamples</a></div><div class="ttdeci">std::size_t settlingSamples</div><div class="ttdef"><b>Определения</b> <a href="#l00064">Simulation.h:64</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a054fc37f25600166e0faa955af4d76a0"><div class="ttname"><a href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">SimulationConfig::setpoint</a></div><div class="ttdeci">double setpoint</div><div class="ttdef"><b>Определения</b> <a href="#l00053">Simulation.h:53</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a4ba693348c900b7a8046c7e1f4c5b2da"><div class="ttname"><a href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">SimulationConfig::initialTemperature</a></div><div class="ttdeci">double initialTemperature</div><div class="ttdef"><b>Определения</b> <a href="#l00054">Simulation.h:54</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a54804626280be4b980fdb5d79ecb0fc5"><div class="ttname"><a href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">SimulationConfig::tolerance</a></div><div class="ttdeci">double tolerance</div><div class="ttdef"><b>Определения</b> <a href="#l00062">Simulation.h:62</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a947f92ee00f305e34b25ec02669d4bd3"><div class="ttname"><a href="struct_simulation_config.html#a947f92ee00f305e34b25ec02669d4bd3">SimulationConfig::maxSteps</a></div><div class="ttdeci">std::size_t maxSteps</div><div class="ttdef"><b>Определения</b> <a href="#l00063">Simulation.h:63</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_a99d8f6a843cfef0e574fca523509570a"><div class="ttname"><a href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">SimulationConfig::mode</a></div><div class="ttdeci">SimulationMode mode</div><div class="ttdef"><b>Определения</b> <a href="#l00051">Simulation.h:51</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_acc0a8533ec41870e4cbaa2ec91b6a5bc"><div class="ttname"><a href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">SimulationConfig::disturbance</a></div><div class="ttdeci">double disturbance</div><div class="ttdef"><b>Определения</b> <a href="#l00055">Simulation.h:55</a></div></div>
+<div class="ttc" id="astruct_simulation_config_html_adf46a52d5300b553871225b4f236f1db"><div class="ttname"><a href="struct_simulation_config.html#adf46a52d5300b553871225b4f236f1db">SimulationConfig::steps</a></div><div class="ttdeci">std::size_t steps</div><div class="ttdef"><b>Определения</b> <a href="#l00060">Simulation.h:60</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html"><div class="ttname"><a href="struct_simulation_point.html">SimulationPoint</a></div><div class="ttdoc">Результат одного временного шага.</div><div class="ttdef"><b>Определения</b> <a href="#l00070">Simulation.h:70</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html_a2cd7be8992c3043dc79289375ad7cccf"><div class="ttname"><a href="struct_simulation_point.html#a2cd7be8992c3043dc79289375ad7cccf">SimulationPoint::control</a></div><div class="ttdeci">double control</div><div class="ttdef"><b>Определения</b> <a href="#l00076">Simulation.h:76</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html_a2fcc5b24899d5026a440e374e8572649"><div class="ttname"><a href="struct_simulation_point.html#a2fcc5b24899d5026a440e374e8572649">SimulationPoint::error</a></div><div class="ttdeci">double error</div><div class="ttdef"><b>Определения</b> <a href="#l00075">Simulation.h:75</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html_a30fbdcad7c40d816321bafa033c2c871"><div class="ttname"><a href="struct_simulation_point.html#a30fbdcad7c40d816321bafa033c2c871">SimulationPoint::step</a></div><div class="ttdeci">std::size_t step</div><div class="ttdef"><b>Определения</b> <a href="#l00071">Simulation.h:71</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html_a4cb15c895c12f6e3eaf64a9efe6ba626"><div class="ttname"><a href="struct_simulation_point.html#a4cb15c895c12f6e3eaf64a9efe6ba626">SimulationPoint::setpoint</a></div><div class="ttdeci">double setpoint</div><div class="ttdef"><b>Определения</b> <a href="#l00073">Simulation.h:73</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html_a7064266c9e84cea8a6bc098b38f75345"><div class="ttname"><a href="struct_simulation_point.html#a7064266c9e84cea8a6bc098b38f75345">SimulationPoint::disturbance</a></div><div class="ttdeci">double disturbance</div><div class="ttdef"><b>Определения</b> <a href="#l00077">Simulation.h:77</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html_a8ef2f588f3009c14e6494cf9adbec488"><div class="ttname"><a href="struct_simulation_point.html#a8ef2f588f3009c14e6494cf9adbec488">SimulationPoint::openLoopTemperature</a></div><div class="ttdeci">double openLoopTemperature</div><div class="ttdef"><b>Определения</b> <a href="#l00078">Simulation.h:78</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html_abb83a7e849280d91b7c75e0094eb279e"><div class="ttname"><a href="struct_simulation_point.html#abb83a7e849280d91b7c75e0094eb279e">SimulationPoint::temperature</a></div><div class="ttdeci">double temperature</div><div class="ttdef"><b>Определения</b> <a href="#l00074">Simulation.h:74</a></div></div>
+<div class="ttc" id="astruct_simulation_point_html_ae8eee2878b054ebf88d972d50845c9c9"><div class="ttname"><a href="struct_simulation_point.html#ae8eee2878b054ebf88d972d50845c9c9">SimulationPoint::time</a></div><div class="ttdeci">double time</div><div class="ttdef"><b>Определения</b> <a href="#l00072">Simulation.h:72</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html"><div class="ttname"><a href="struct_simulation_result.html">SimulationResult</a></div><div class="ttdoc">Полный результат симуляции.</div><div class="ttdef"><b>Определения</b> <a href="#l00084">Simulation.h:84</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_a4447b86e8f1244ae11d43449ba263d0e"><div class="ttname"><a href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">SimulationResult::points</a></div><div class="ttdeci">std::vector&lt; SimulationPoint &gt; points</div><div class="ttdef"><b>Определения</b> <a href="#l00085">Simulation.h:85</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_a95365de80376beddb54424af2f016abe"><div class="ttname"><a href="struct_simulation_result.html#a95365de80376beddb54424af2f016abe">SimulationResult::reachedTolerance</a></div><div class="ttdeci">bool reachedTolerance() const noexcept</div><div class="ttdoc">Проверяет достижение заданной точности.</div><div class="ttdef"><b>Определения</b> <a href="#l00100">Simulation.h:100</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_aba54caba7bef116c7c08995c99d993f0"><div class="ttname"><a href="struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0">SimulationResult::stopReason</a></div><div class="ttdeci">SimulationStopReason stopReason</div><div class="ttdef"><b>Определения</b> <a href="#l00087">Simulation.h:87</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_abf7603122bf4c2cdd1d27a7036462310"><div class="ttname"><a href="struct_simulation_result.html#abf7603122bf4c2cdd1d27a7036462310">SimulationResult::lastPoint</a></div><div class="ttdeci">const SimulationPoint &amp; lastPoint() const</div><div class="ttdoc">Возвращает последний результат моделирования.</div><div class="ttdef"><b>Определения</b> <a href="#l00108">Simulation.h:108</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_acd99aef90bcb8c490594a186a2511fe9"><div class="ttname"><a href="struct_simulation_result.html#acd99aef90bcb8c490594a186a2511fe9">SimulationResult::stepsExecuted</a></div><div class="ttdeci">std::size_t stepsExecuted() const noexcept</div><div class="ttdoc">Возвращает количество выполненных шагов.</div><div class="ttdef"><b>Определения</b> <a href="#l00093">Simulation.h:93</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_simulation_8h.html">Simulation.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

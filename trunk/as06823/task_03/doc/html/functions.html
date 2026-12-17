@@ -1,0 +1,290 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Члены классов</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('functions.html','',''); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Список всех членов классов со ссылками на классы, к которым они принадлежат.</div><br/>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="#index_w">W</a><div class="alphasepar"></div><a class="qindex" href="#index__">_</a><div class="alphasepar"></div><a class="qindex" href="#index_~">~</a></div>
+
+
+<h3 class="doxsection"><a id="index__5F" name="index__5F"></a>- _ -</h3><ul>
+<li>__init__()&#160;:&#160;<a class="el" href="classgenerate__demo__plots_1_1_incremental_p_i_d.html#a22e44eef3673bbf813fe3d960a5fe632">generate_demo_plots.IncrementalPID</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>a&#160;:&#160;<a class="el" href="struct_model28_config.html#a2d7464cc931b20a15898e5c5499c7901">Model28Config</a>, <a class="el" href="struct_model310_config.html#aa947a3f2d5b0d3a526f72a79f27e7857">Model310Config</a></li>
+<li>a1&#160;:&#160;<a class="el" href="struct_model16_config.html#a75ae65e9a28d44dc6b8983766c82232c">Model16Config</a></li>
+<li>a2&#160;:&#160;<a class="el" href="struct_model16_config.html#a363a812d285705f34d3bf098e0daf242">Model16Config</a></li>
+<li>a3&#160;:&#160;<a class="el" href="struct_model16_config.html#aeee91b3f58af405f18e327786dc4cf30">Model16Config</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
+<li>b&#160;:&#160;<a class="el" href="struct_model16_config.html#abd238fe2b08ed2ec21dd0d6ed82b0be5">Model16Config</a>, <a class="el" href="struct_model28_config.html#a9c7054495cd063422963df2ffec96769">Model28Config</a>, <a class="el" href="struct_model310_config.html#a8bc29d75a091aa2133f079520df9db97">Model310Config</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>c&#160;:&#160;<a class="el" href="struct_model28_config.html#a50abbd486d137c94c4850283368289fa">Model28Config</a></li>
+<li>calculate()&#160;:&#160;<a class="el" href="classgenerate__demo__plots_1_1_incremental_p_i_d.html#ace18e887b1552a9e658f81fcc116fd9c">generate_demo_plots.IncrementalPID</a>, <a class="el" href="class_p_i_d_controller.html#af8180143eab260d3d77a4ed986fabba8">PIDController</a></li>
+<li>clone()&#160;:&#160;<a class="el" href="class_model16.html#aa6d22e97e3ef90cc8458663e5e5db3bd">Model16</a>, <a class="el" href="class_model28.html#a4533007ce0b9e48c8f0fc3075f4b7809">Model28</a>, <a class="el" href="class_model310.html#a67de609d52df8282a79f6833b5bbc54e">Model310</a>, <a class="el" href="class_plant.html#a4b4a9424722ca3c8ece425dc46c772e9">Plant</a></li>
+<li>config()&#160;:&#160;<a class="el" href="class_model16.html#a2297c5d9b56a2194341bc6ae1ff157d6">Model16</a>, <a class="el" href="class_model28.html#a18122fd092a30bcacd6c94beafec0321">Model28</a>, <a class="el" href="class_model310.html#a8038137c37205b462776a669d4c7d75c">Model310</a>, <a class="el" href="class_p_i_d_controller_test.html#aaf314dde67dac1d40a3be805bf798d2e">PIDControllerTest</a></li>
+<li>config_&#160;:&#160;<a class="el" href="class_model16.html#a7eb0d46d608e29a5f289847856ed060a">Model16</a>, <a class="el" href="class_model28.html#ae70133f27ea5ab664dfd3026167516a4">Model28</a>, <a class="el" href="class_model310.html#aff944bcbf3d73b577dde1d4f998d93c5">Model310</a>, <a class="el" href="class_p_i_d_controller.html#addab555e713306fb12801afca1e4553e">PIDController</a></li>
+<li>control&#160;:&#160;<a class="el" href="struct_simulation_point.html#a2cd7be8992c3043dc79289375ad7cccf">SimulationPoint</a></li>
+<li>controller_&#160;:&#160;<a class="el" href="class_simulation.html#a8b5fa3383bda0fe8552742b3f3dcf85c">Simulation</a></li>
+<li>current_&#160;:&#160;<a class="el" href="class_model16.html#a5554f8c35270701f05cb64ef4d8d23be">Model16</a>, <a class="el" href="class_model28.html#ab373f6d1211e4471bbed4cd7701ce6b0">Model28</a>, <a class="el" href="class_model310.html#a33496c8cc15ff626c7af7da2b72452e4">Model310</a></li>
+<li>currentError_&#160;:&#160;<a class="el" href="class_p_i_d_controller.html#aaec9e87d3769f3b8e647cce8519b4731">PIDController</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_d" name="index_d"></a>- d -</h3><ul>
+<li>disturbance&#160;:&#160;<a class="el" href="struct_simulation_config.html#acc0a8533ec41870e4cbaa2ec91b6a5bc">SimulationConfig</a>, <a class="el" href="struct_simulation_point.html#a7064266c9e84cea8a6bc098b38f75345">SimulationPoint</a></li>
+<li>dt&#160;:&#160;<a class="el" href="classgenerate__demo__plots_1_1_incremental_p_i_d.html#a6f7984bdf693232ca6c67d7ada913163">generate_demo_plots.IncrementalPID</a>, <a class="el" href="struct_model310_config.html#af1a18639d7804be3386a5690b67334e6">Model310Config</a>, <a class="el" href="struct_p_i_d_config.html#a8dcaae1d7a531c47043b8b462a7f6ac9">PIDConfig</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_e" name="index_e"></a>- e -</h3><ul>
+<li>error&#160;:&#160;<a class="el" href="struct_simulation_point.html#a2fcc5b24899d5026a440e374e8572649">SimulationPoint</a></li>
+<li>executeStep()&#160;:&#160;<a class="el" href="class_simulation.html#a1d638d19538b9666e4ee98756936d75e">Simulation</a></li>
+<li>exportCSV()&#160;:&#160;<a class="el" href="class_result_exporter.html#a77120897eda053b69e269af694ec589c">ResultExporter</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_g" name="index_g"></a>- g -</h3><ul>
+<li>getConfig()&#160;:&#160;<a class="el" href="class_p_i_d_controller.html#aa81dc0bd5294f75fe4bb8fe1b58ffa62">PIDController</a></li>
+<li>getError()&#160;:&#160;<a class="el" href="class_p_i_d_controller.html#abdf21f33c61dc8ca17c2a74cba21b508">PIDController</a></li>
+<li>getOutput()&#160;:&#160;<a class="el" href="class_p_i_d_controller.html#ad7bef406811fdbe97788ad6c8c7de832">PIDController</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
+<li>initialTemperature&#160;:&#160;<a class="el" href="struct_simulation_config.html#a4ba693348c900b7a8046c7e1f4c5b2da">SimulationConfig</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_k" name="index_k"></a>- k -</h3><ul>
+<li>kd&#160;:&#160;<a class="el" href="struct_p_i_d_config.html#a9225fb8f36a13897ccef689e16eb2813">PIDConfig</a></li>
+<li>ki&#160;:&#160;<a class="el" href="struct_p_i_d_config.html#a59d0387c7938d5bbf59c03228e3c24f2">PIDConfig</a></li>
+<li>kp&#160;:&#160;<a class="el" href="struct_p_i_d_config.html#aee06b9db44a1787cc4da74035d3c331b">PIDConfig</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>lastPoint()&#160;:&#160;<a class="el" href="struct_simulation_result.html#abf7603122bf4c2cdd1d27a7036462310">SimulationResult</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
+<li>MAX_FIXED_STEPS&#160;:&#160;<a class="el" href="class_simulation.html#ae600ca7edf60fafde0b9e65f0db9d315">Simulation</a></li>
+<li>maxOutput&#160;:&#160;<a class="el" href="struct_p_i_d_config.html#aa2933a1088fd2becbd44a4f4d080789f">PIDConfig</a></li>
+<li>maxSteps&#160;:&#160;<a class="el" href="struct_simulation_config.html#a947f92ee00f305e34b25ec02669d4bd3">SimulationConfig</a></li>
+<li>minOutput&#160;:&#160;<a class="el" href="struct_p_i_d_config.html#ab84940675cfd5d2339d088745a3f2c84">PIDConfig</a></li>
+<li>mode&#160;:&#160;<a class="el" href="struct_simulation_config.html#a99d8f6a843cfef0e574fca523509570a">SimulationConfig</a></li>
+<li>Model16()&#160;:&#160;<a class="el" href="class_model16.html#a88005bf812f3cf2331c925984f23f72c">Model16</a></li>
+<li>Model28()&#160;:&#160;<a class="el" href="class_model28.html#a314e5504e23d9e1b93b6e0159f9e95f7">Model28</a></li>
+<li>Model310()&#160;:&#160;<a class="el" href="class_model310.html#ac7cd873c6c20b8ae1dde6041f36ba02f">Model310</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_n" name="index_n"></a>- n -</h3><ul>
+<li>name()&#160;:&#160;<a class="el" href="class_model16.html#a937adbe43da4181f712ea690388045e7">Model16</a>, <a class="el" href="class_model28.html#a7be03af4cb235fd3a51b8e35dc573222">Model28</a>, <a class="el" href="class_model310.html#a643f1a4c38e86195368df35cc046d08c">Model310</a>, <a class="el" href="class_plant.html#ae7a211d71bfe0bae7db45f368a341ede">Plant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>openLoopControl&#160;:&#160;<a class="el" href="struct_simulation_config.html#a02ef8f23a67c3adeeb1b9ec00255d543">SimulationConfig</a></li>
+<li>openLoopPlant_&#160;:&#160;<a class="el" href="class_simulation.html#a6fb37f9ec49449c552841d2cfdb08b67">Simulation</a></li>
+<li>openLoopTemperature&#160;:&#160;<a class="el" href="struct_simulation_point.html#a8ef2f588f3009c14e6494cf9adbec488">SimulationPoint</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_p" name="index_p"></a>- p -</h3><ul>
+<li>parameters&#160;:&#160;<a class="el" href="classgenerate__demo__plots_1_1_incremental_p_i_d.html#a4270488e94c643ddd941b740b11244c5">generate_demo_plots.IncrementalPID</a></li>
+<li>PIDController()&#160;:&#160;<a class="el" href="class_p_i_d_controller.html#a1e9963d9b4dd6265e3fe9dad5669403f">PIDController</a></li>
+<li>plant_&#160;:&#160;<a class="el" href="class_simulation.html#a5b3c4d544f4ab86604a43da9e8c4c529">Simulation</a></li>
+<li>plant_step&#160;:&#160;<a class="el" href="classgenerate__demo__plots_1_1_experiment.html#a8064959342c307bcd292a39db9cec141">generate_demo_plots.Experiment</a></li>
+<li>plantName()&#160;:&#160;<a class="el" href="class_simulation.html#acd88aea80d2c0a57bff94da012f28a84">Simulation</a></li>
+<li>points&#160;:&#160;<a class="el" href="struct_simulation_result.html#a4447b86e8f1244ae11d43449ba263d0e">SimulationResult</a></li>
+<li>previous1_&#160;:&#160;<a class="el" href="class_model16.html#aebdc04c53af078d7b0a65cf6eaa40737">Model16</a></li>
+<li>previous2_&#160;:&#160;<a class="el" href="class_model16.html#a4939e9090125198838c545e326a62573">Model16</a></li>
+<li>previous_&#160;:&#160;<a class="el" href="class_model28.html#a8f21e34faebf973f731b27770df63ad2">Model28</a></li>
+<li>previous_error&#160;:&#160;<a class="el" href="classgenerate__demo__plots_1_1_incremental_p_i_d.html#acbced07a85580ef38a64ecb6c1df8221">generate_demo_plots.IncrementalPID</a></li>
+<li>previous_output&#160;:&#160;<a class="el" href="classgenerate__demo__plots_1_1_incremental_p_i_d.html#a9084f565e4c1874f3b00a931145b20da">generate_demo_plots.IncrementalPID</a></li>
+<li>previous_previous_error&#160;:&#160;<a class="el" href="classgenerate__demo__plots_1_1_incremental_p_i_d.html#a63611cdfc84b609e6a6dc3890bd3035a">generate_demo_plots.IncrementalPID</a></li>
+<li>previousError_&#160;:&#160;<a class="el" href="class_p_i_d_controller.html#a4e87fdf1542923c06c186e12cd63bfd0">PIDController</a></li>
+<li>previousOutput_&#160;:&#160;<a class="el" href="class_p_i_d_controller.html#af278ea1eaa70618ac1c7a9c119f80190">PIDController</a></li>
+<li>previousPreviousError_&#160;:&#160;<a class="el" href="class_p_i_d_controller.html#a27917d289f826e37eea126add25aa704">PIDController</a></li>
+<li>printTable()&#160;:&#160;<a class="el" href="class_result_exporter.html#a32f487d3803354bb4b1dab9774c2abbe">ResultExporter</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>reachedTolerance()&#160;:&#160;<a class="el" href="struct_simulation_result.html#a95365de80376beddb54424af2f016abe">SimulationResult</a></li>
+<li>reset()&#160;:&#160;<a class="el" href="class_model16.html#a078330d1582731f63bf91c17cc014784">Model16</a>, <a class="el" href="class_model28.html#af80b830d591f9df06ec6b1a423357350">Model28</a>, <a class="el" href="class_model310.html#aaff50158b7e407e11404461bfd667450">Model310</a>, <a class="el" href="class_p_i_d_controller.html#a246a3a33197adbc8481540e7b9ad8b06">PIDController</a>, <a class="el" href="class_plant.html#a9bc85ba98ddd5598cc946adde1e836ee">Plant</a></li>
+<li>result&#160;:&#160;<a class="el" href="class_result_exporter_test.html#ae49c074463c5d3d0e80ec00ffa858d75">ResultExporterTest</a></li>
+<li>run()&#160;:&#160;<a class="el" href="class_simulation.html#a7d7c446250144c5589d1821cfc8c83fd">Simulation</a></li>
+<li>runFixedSteps()&#160;:&#160;<a class="el" href="class_simulation.html#ae9df2e02d80f8a7ef1c96dce596629b3">Simulation</a></li>
+<li>runUntilTolerance()&#160;:&#160;<a class="el" href="class_simulation.html#ab68966ffc346e6225bbbcfef344d877d">Simulation</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>setpoint&#160;:&#160;<a class="el" href="struct_simulation_config.html#a054fc37f25600166e0faa955af4d76a0">SimulationConfig</a>, <a class="el" href="struct_simulation_point.html#a4cb15c895c12f6e3eaf64a9efe6ba626">SimulationPoint</a></li>
+<li>settlingSamples&#160;:&#160;<a class="el" href="struct_simulation_config.html#a05133e38472976ea1d8c3e66b73a149a">SimulationConfig</a></li>
+<li>SetUp()&#160;:&#160;<a class="el" href="class_p_i_d_controller_test.html#af8fa4b148b938b47055695be84251e50">PIDControllerTest</a>, <a class="el" href="class_result_exporter_test.html#ad83be3971610b346169e13c8f17a0f3b">ResultExporterTest</a></li>
+<li>Simulation()&#160;:&#160;<a class="el" href="class_simulation.html#a20d84aaf02df4b5f222f7bedb08d43d4">Simulation</a></li>
+<li>step()&#160;:&#160;<a class="el" href="class_model16.html#a944b0acde11b5f5473c2409457974638">Model16</a>, <a class="el" href="class_model28.html#ac54cc761c6ce4f26dd9fa9bcb745f0f8">Model28</a>, <a class="el" href="class_model310.html#a07f50506f8f5d558288f69a9f5b1def1">Model310</a>, <a class="el" href="class_plant.html#ae84972a65807148381aab17ef1e388f1">Plant</a>, <a class="el" href="struct_simulation_point.html#a30fbdcad7c40d816321bafa033c2c871">SimulationPoint</a></li>
+<li>steps&#160;:&#160;<a class="el" href="struct_simulation_config.html#adf46a52d5300b553871225b4f236f1db">SimulationConfig</a></li>
+<li>stepsExecuted()&#160;:&#160;<a class="el" href="struct_simulation_result.html#acd99aef90bcb8c490594a186a2511fe9">SimulationResult</a></li>
+<li>stopReason&#160;:&#160;<a class="el" href="struct_simulation_result.html#aba54caba7bef116c7c08995c99d993f0">SimulationResult</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_t" name="index_t"></a>- t -</h3><ul>
+<li>temperature&#160;:&#160;<a class="el" href="struct_simulation_point.html#abb83a7e849280d91b7c75e0094eb279e">SimulationPoint</a></li>
+<li>time&#160;:&#160;<a class="el" href="struct_simulation_point.html#ae8eee2878b054ebf88d972d50845c9c9">SimulationPoint</a></li>
+<li>tolerance&#160;:&#160;<a class="el" href="struct_simulation_config.html#a54804626280be4b980fdb5d79ecb0fc5">SimulationConfig</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_v" name="index_v"></a>- v -</h3><ul>
+<li>validate()&#160;:&#160;<a class="el" href="class_result_exporter.html#a729add951d29bf6666eef91de0ce2dc2">ResultExporter</a></li>
+<li>validateConfig()&#160;:&#160;<a class="el" href="class_model16.html#afb4a74f0f270a48a04cce4ebe787f582">Model16</a>, <a class="el" href="class_model28.html#a263611f90b01fdbf549ee3403bd453e4">Model28</a>, <a class="el" href="class_model310.html#a47c5c5f2bfe39c933aa874b63949eb77">Model310</a>, <a class="el" href="class_p_i_d_controller.html#ab1a1a5583cad315e512de94d77ce0300">PIDController</a>, <a class="el" href="class_simulation.html#ab3cc5af6c6c8928df0b2c5379cdee0d6">Simulation</a></li>
+<li>validateFinite()&#160;:&#160;<a class="el" href="class_plant.html#a981e4b3c8329b9262e3725d0d757f0bc">Plant</a></li>
+<li>validateResult()&#160;:&#160;<a class="el" href="class_plant.html#a5442ca39eadc1a78d4e1bb127bb8e701">Plant</a></li>
+<li>value()&#160;:&#160;<a class="el" href="class_model16.html#a6f7a6357ac5030351d7812b5dacaae34">Model16</a>, <a class="el" href="class_model28.html#aaf12b088bfb32b8876d0a4ea976b64c5">Model28</a>, <a class="el" href="class_model310.html#a3ebdb4b0d2d5caf782d49ffaef3cd3b6">Model310</a>, <a class="el" href="class_plant.html#a9d7f861cc74978b94147400b3507867b">Plant</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_w" name="index_w"></a>- w -</h3><ul>
+<li>writeCSV()&#160;:&#160;<a class="el" href="class_result_exporter.html#aed56fd6fafed5750dc46f71acd1b5c59">ResultExporter</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index__7E" name="index__7E"></a>- ~ -</h3><ul>
+<li>~Plant()&#160;:&#160;<a class="el" href="class_plant.html#a8304f02f8ac4db90e796a8903c311154">Plant</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
