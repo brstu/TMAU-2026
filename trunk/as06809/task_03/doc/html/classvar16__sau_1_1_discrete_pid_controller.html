@@ -1,0 +1,521 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 16): Класс var16_sau::DiscretePidController</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 16)<span id="projectnumber">&#160;as06809</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.6, 2.10, 3.4)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classvar16__sau_1_1_discrete_pid_controller.html','','classvar16__sau_1_1_discrete_pid_controller-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс var16_sau::DiscretePidController</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Дискретный рекуррентный ПИД-регулятор с ограничением выходного сигнала (clamping anti-windup).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="discrete__pid_8hpp_source.html">discrete_pid.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:acecadd490605729728d71368cc3a2a0f" id="r_acecadd490605729728d71368cc3a2a0f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acecadd490605729728d71368cc3a2a0f">DiscretePidController</a> (const <a class="el" href="structvar16__sau_1_1_regulator_coeffs.html">RegulatorCoeffs</a> &amp;coeffs)</td></tr>
+<tr class="memdesc:acecadd490605729728d71368cc3a2a0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Инициализирует регулятор с заданными коэффициентами.  <br /></td></tr>
+<tr class="memitem:a1d7c8e6b5924be242b63b312e2eabfd3" id="r_a1d7c8e6b5924be242b63b312e2eabfd3"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1d7c8e6b5924be242b63b312e2eabfd3">evaluate</a> (double setpoint, double measurement, double timeStep)</td></tr>
+<tr class="memdesc:a1d7c8e6b5924be242b63b312e2eabfd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вычисляет управляющий сигнал на текущем дискретном шаге.  <br /></td></tr>
+<tr class="memitem:a7dda3f54194ff1668a04c8e072a0fd6f" id="r_a7dda3f54194ff1668a04c8e072a0fd6f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7dda3f54194ff1668a04c8e072a0fd6f">resetMemory</a> () noexcept</td></tr>
+<tr class="memdesc:a7dda3f54194ff1668a04c8e072a0fd6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает накопленное управление u(tau-1) и историю ошибок рассогласования.  <br /></td></tr>
+<tr class="memitem:a26df6cafab0b23826fe2a931429fe328" id="r_a26df6cafab0b23826fe2a931429fe328"><td class="memItemLeft">const <a class="el" href="structvar16__sau_1_1_regulator_coeffs.html">RegulatorCoeffs</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a26df6cafab0b23826fe2a931429fe328">coeffs</a> () const noexcept</td></tr>
+<tr class="memdesc:a26df6cafab0b23826fe2a931429fe328"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущую структуру коэффициентов регулятора.  <br /></td></tr>
+<tr class="memitem:aaf0d91d90955659ae98a42bcb9ca87de" id="r_aaf0d91d90955659ae98a42bcb9ca87de"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aaf0d91d90955659ae98a42bcb9ca87de">lastSignal</a> () const noexcept</td></tr>
+<tr class="memdesc:aaf0d91d90955659ae98a42bcb9ca87de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает последнее сформированное управляющее воздействие.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:ad28f6705921af177a672daaec30911c1" id="r_ad28f6705921af177a672daaec30911c1"><td class="memItemLeft"><a class="el" href="structvar16__sau_1_1_regulator_coeffs.html">RegulatorCoeffs</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a></td></tr>
+<tr class="memitem:aaba08a69346422373961bfe4dada3fb1" id="r_aaba08a69346422373961bfe4dada3fb1"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aaba08a69346422373961bfe4dada3fb1">storedU_</a> {0.0}</td></tr>
+<tr class="memitem:ad0969a8e48c06b4d18e8c94980920afb" id="r_ad0969a8e48c06b4d18e8c94980920afb"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ad0969a8e48c06b4d18e8c94980920afb">prevErr1_</a> {0.0}</td></tr>
+<tr class="memitem:a9ab306d503cf41af94fa5e8b6b9de460" id="r_a9ab306d503cf41af94fa5e8b6b9de460"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a9ab306d503cf41af94fa5e8b6b9de460">prevErr2_</a> {0.0}</td></tr>
+<tr class="memitem:ab63528263677adc4a07481ff41525298" id="r_ab63528263677adc4a07481ff41525298"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab63528263677adc4a07481ff41525298">started_</a> {false}</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Дискретный рекуррентный ПИД-регулятор с ограничением выходного сигнала (clamping anti-windup). </p>
+<p>Реализует разностный закон управления: du(tau) = Kp * (e(tau) - e(tau-1)) + Ki * e(tau) * dt + (Kd / dt) * (e(tau) - 2*e(tau-1) + e(tau-2)), u(tau) = clamp(u(tau-1) + du(tau), minOut, maxOut). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8hpp_source.html">discrete_pid.hpp</a> строка <a class="el" href="discrete__pid_8hpp_source.html#l00040">40</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="acecadd490605729728d71368cc3a2a0f" name="acecadd490605729728d71368cc3a2a0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acecadd490605729728d71368cc3a2a0f">&#9670;&#160;</a></span>DiscretePidController()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">var16_sau::DiscretePidController::DiscretePidController </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structvar16__sau_1_1_regulator_coeffs.html">RegulatorCoeffs</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>coeffs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Инициализирует регулятор с заданными коэффициентами. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coeffs</td><td>Структура коэффициентов и границ насыщения. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvar16__sau_1_1_pid_parameter_exception.html" title="Исключение при некорректных коэффициентах настройки или пределах насыщения регулятора.">PidParameterException</a></td><td>Если коэффициенты не конечны или minOut &gt;= maxOut. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8cpp_source.html">discrete_pid.cpp</a> строка <a class="el" href="discrete__pid_8cpp_source.html#l00013">13</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   13</span>                                                                          : <a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>(<a class="code hl_function" href="#a26df6cafab0b23826fe2a931429fe328">coeffs</a>) {</div>
+<div class="line"><span class="lineno">   14</span>    <span class="keywordflow">if</span> (!std::isfinite(<a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a53b75b9000dfa8ad4338aec3febd34bf">kp</a>) || !std::isfinite(<a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#abec482b8ba68a0ecd71e1dfcfb702dc0">ki</a>) || !std::isfinite(<a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a523284d30b2fef170710456bb9281db5">kd</a>)) {</div>
+<div class="line"><span class="lineno">   15</span>        <span class="keywordflow">throw</span> PidParameterException(<span class="stringliteral">&quot;Коэффициенты Kp, Ki, Kd должны быть конечными числами.&quot;</span>);</div>
+<div class="line"><span class="lineno">   16</span>    }</div>
+<div class="line"><span class="lineno">   17</span>    <span class="keywordflow">if</span> (!std::isfinite(<a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a14f9817df42660962678a0d27fc487fc">minOut</a>) || !std::isfinite(<a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a3c13dad479b8fe33b2bb40b39769c2d3">maxOut</a>)</div>
+<div class="line"><span class="lineno">   18</span>        || <a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a14f9817df42660962678a0d27fc487fc">minOut</a> &gt;= <a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a3c13dad479b8fe33b2bb40b39769c2d3">maxOut</a>) {</div>
+<div class="line"><span class="lineno">   19</span>        <span class="keywordflow">throw</span> PidParameterException(<span class="stringliteral">&quot;Нижний предел сигнала управления должен быть меньше верхнего.&quot;</span>);</div>
+<div class="line"><span class="lineno">   20</span>    }</div>
+<div class="line"><span class="lineno">   21</span>}</div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_a26df6cafab0b23826fe2a931429fe328"><div class="ttname"><a href="#a26df6cafab0b23826fe2a931429fe328">var16_sau::DiscretePidController::coeffs</a></div><div class="ttdeci">const RegulatorCoeffs &amp; coeffs() const noexcept</div><div class="ttdoc">Возвращает текущую структуру коэффициентов регулятора.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8cpp_source.html#l00058">discrete_pid.cpp:58</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_ad28f6705921af177a672daaec30911c1"><div class="ttname"><a href="#ad28f6705921af177a672daaec30911c1">var16_sau::DiscretePidController::coeffs_</a></div><div class="ttdeci">RegulatorCoeffs coeffs_</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00076">discrete_pid.hpp:76</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_regulator_coeffs_html_a14f9817df42660962678a0d27fc487fc"><div class="ttname"><a href="structvar16__sau_1_1_regulator_coeffs.html#a14f9817df42660962678a0d27fc487fc">var16_sau::RegulatorCoeffs::minOut</a></div><div class="ttdeci">double minOut</div><div class="ttdoc">Нижняя граница насыщения управляющего сигнала u_min.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00029">discrete_pid.hpp:29</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_regulator_coeffs_html_a3c13dad479b8fe33b2bb40b39769c2d3"><div class="ttname"><a href="structvar16__sau_1_1_regulator_coeffs.html#a3c13dad479b8fe33b2bb40b39769c2d3">var16_sau::RegulatorCoeffs::maxOut</a></div><div class="ttdeci">double maxOut</div><div class="ttdoc">Верхняя граница насыщения управляющего сигнала u_max.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00030">discrete_pid.hpp:30</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_regulator_coeffs_html_a523284d30b2fef170710456bb9281db5"><div class="ttname"><a href="structvar16__sau_1_1_regulator_coeffs.html#a523284d30b2fef170710456bb9281db5">var16_sau::RegulatorCoeffs::kd</a></div><div class="ttdeci">double kd</div><div class="ttdoc">Коэффициент дифференциальной составляющей K_d.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00028">discrete_pid.hpp:28</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_regulator_coeffs_html_a53b75b9000dfa8ad4338aec3febd34bf"><div class="ttname"><a href="structvar16__sau_1_1_regulator_coeffs.html#a53b75b9000dfa8ad4338aec3febd34bf">var16_sau::RegulatorCoeffs::kp</a></div><div class="ttdeci">double kp</div><div class="ttdoc">Коэффициент пропорциональной составляющей K_p.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00026">discrete_pid.hpp:26</a></div></div>
+<div class="ttc" id="astructvar16__sau_1_1_regulator_coeffs_html_abec482b8ba68a0ecd71e1dfcfb702dc0"><div class="ttname"><a href="structvar16__sau_1_1_regulator_coeffs.html#abec482b8ba68a0ecd71e1dfcfb702dc0">var16_sau::RegulatorCoeffs::ki</a></div><div class="ttdeci">double ki</div><div class="ttdoc">Коэффициент интегральной составляющей K_i.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00027">discrete_pid.hpp:27</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a26df6cafab0b23826fe2a931429fe328" name="a26df6cafab0b23826fe2a931429fe328"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26df6cafab0b23826fe2a931429fe328">&#9670;&#160;</a></span>coeffs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structvar16__sau_1_1_regulator_coeffs.html">RegulatorCoeffs</a> &amp; var16_sau::DiscretePidController::coeffs </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущую структуру коэффициентов регулятора. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Константная ссылка на <a class="el" href="structvar16__sau_1_1_regulator_coeffs.html" title="Набор коэффициентов ПИД-закона и ограничений исполнительного механизма.">RegulatorCoeffs</a>. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8cpp_source.html">discrete_pid.cpp</a> строка <a class="el" href="discrete__pid_8cpp_source.html#l00058">58</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   58</span>                                                                    {</div>
+<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>;</div>
+<div class="line"><span class="lineno">   60</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a1d7c8e6b5924be242b63b312e2eabfd3" name="a1d7c8e6b5924be242b63b312e2eabfd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d7c8e6b5924be242b63b312e2eabfd3">&#9670;&#160;</a></span>evaluate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::DiscretePidController::evaluate </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>setpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>measurement</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Вычисляет управляющий сигнал на текущем дискретном шаге. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">setpoint</td><td>Требуемое значение уставки w(tau). </td></tr>
+    <tr><td class="paramname">measurement</td><td>Измеренный выход объекта y(tau). </td></tr>
+    <tr><td class="paramname">timeStep</td><td>Шаг дискретизации delta_t (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Ограниченное управляющее воздействие u(tau). </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8cpp_source.html">discrete_pid.cpp</a> строка <a class="el" href="discrete__pid_8cpp_source.html#l00023">23</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   23</span>                                                                                           {</div>
+<div class="line"><span class="lineno">   24</span>    <span class="keywordflow">if</span> (!std::isfinite(setpoint) || !std::isfinite(measurement)) {</div>
+<div class="line"><span class="lineno">   25</span>        <span class="keywordflow">throw</span> PidParameterException(<span class="stringliteral">&quot;Уставка и измеренное значение должны быть конечными числами.&quot;</span>);</div>
+<div class="line"><span class="lineno">   26</span>    }</div>
+<div class="line"><span class="lineno">   27</span>    <span class="keywordflow">if</span> (!std::isfinite(timeStep) || timeStep &lt;= 0.0) {</div>
+<div class="line"><span class="lineno">   28</span>        <span class="keywordflow">throw</span> PidParameterException(<span class="stringliteral">&quot;Шаг квантования delta_t должен быть строго положительным.&quot;</span>);</div>
+<div class="line"><span class="lineno">   29</span>    }</div>
+<div class="line"><span class="lineno">   30</span> </div>
+<div class="line"><span class="lineno">   31</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> errCurr = setpoint - measurement;</div>
+<div class="line"><span class="lineno">   32</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#ab63528263677adc4a07481ff41525298">started_</a>) {</div>
+<div class="line"><span class="lineno">   33</span>        <a class="code hl_variable" href="#ad0969a8e48c06b4d18e8c94980920afb">prevErr1_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   34</span>        <a class="code hl_variable" href="#a9ab306d503cf41af94fa5e8b6b9de460">prevErr2_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   35</span>        <a class="code hl_variable" href="#ab63528263677adc4a07481ff41525298">started_</a> = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   36</span>    }</div>
+<div class="line"><span class="lineno">   37</span> </div>
+<div class="line"><span class="lineno">   38</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> pTerm = <a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a53b75b9000dfa8ad4338aec3febd34bf">kp</a> * (errCurr - <a class="code hl_variable" href="#ad0969a8e48c06b4d18e8c94980920afb">prevErr1_</a>);</div>
+<div class="line"><span class="lineno">   39</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> iTerm = <a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#abec482b8ba68a0ecd71e1dfcfb702dc0">ki</a> * errCurr * timeStep;</div>
+<div class="line"><span class="lineno">   40</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> dTerm = (<a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a523284d30b2fef170710456bb9281db5">kd</a> / timeStep) * (errCurr - 2.0 * <a class="code hl_variable" href="#ad0969a8e48c06b4d18e8c94980920afb">prevErr1_</a> + <a class="code hl_variable" href="#a9ab306d503cf41af94fa5e8b6b9de460">prevErr2_</a>);</div>
+<div class="line"><span class="lineno">   41</span> </div>
+<div class="line"><span class="lineno">   42</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> rawU = <a class="code hl_variable" href="#aaba08a69346422373961bfe4dada3fb1">storedU_</a> + pTerm + iTerm + dTerm;</div>
+<div class="line"><span class="lineno">   43</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> limitedU = std::clamp(rawU, <a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a14f9817df42660962678a0d27fc487fc">minOut</a>, <a class="code hl_variable" href="#ad28f6705921af177a672daaec30911c1">coeffs_</a>.<a class="code hl_variable" href="structvar16__sau_1_1_regulator_coeffs.html#a3c13dad479b8fe33b2bb40b39769c2d3">maxOut</a>);</div>
+<div class="line"><span class="lineno">   44</span> </div>
+<div class="line"><span class="lineno">   45</span>    <a class="code hl_variable" href="#a9ab306d503cf41af94fa5e8b6b9de460">prevErr2_</a> = <a class="code hl_variable" href="#ad0969a8e48c06b4d18e8c94980920afb">prevErr1_</a>;</div>
+<div class="line"><span class="lineno">   46</span>    <a class="code hl_variable" href="#ad0969a8e48c06b4d18e8c94980920afb">prevErr1_</a> = errCurr;</div>
+<div class="line"><span class="lineno">   47</span>    <a class="code hl_variable" href="#aaba08a69346422373961bfe4dada3fb1">storedU_</a> = limitedU;</div>
+<div class="line"><span class="lineno">   48</span>    <span class="keywordflow">return</span> limitedU;</div>
+<div class="line"><span class="lineno">   49</span>}</div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_a9ab306d503cf41af94fa5e8b6b9de460"><div class="ttname"><a href="#a9ab306d503cf41af94fa5e8b6b9de460">var16_sau::DiscretePidController::prevErr2_</a></div><div class="ttdeci">double prevErr2_</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00079">discrete_pid.hpp:79</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_aaba08a69346422373961bfe4dada3fb1"><div class="ttname"><a href="#aaba08a69346422373961bfe4dada3fb1">var16_sau::DiscretePidController::storedU_</a></div><div class="ttdeci">double storedU_</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00077">discrete_pid.hpp:77</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_ab63528263677adc4a07481ff41525298"><div class="ttname"><a href="#ab63528263677adc4a07481ff41525298">var16_sau::DiscretePidController::started_</a></div><div class="ttdeci">bool started_</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00080">discrete_pid.hpp:80</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_ad0969a8e48c06b4d18e8c94980920afb"><div class="ttname"><a href="#ad0969a8e48c06b4d18e8c94980920afb">var16_sau::DiscretePidController::prevErr1_</a></div><div class="ttdeci">double prevErr1_</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8hpp_source.html#l00078">discrete_pid.hpp:78</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="aaf0d91d90955659ae98a42bcb9ca87de" name="aaf0d91d90955659ae98a42bcb9ca87de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf0d91d90955659ae98a42bcb9ca87de">&#9670;&#160;</a></span>lastSignal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::DiscretePidController::lastSignal </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает последнее сформированное управляющее воздействие. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущий выход регулятора u(tau). </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8cpp_source.html">discrete_pid.cpp</a> строка <a class="el" href="discrete__pid_8cpp_source.html#l00062">62</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   62</span>                                                        {</div>
+<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#aaba08a69346422373961bfe4dada3fb1">storedU_</a>;</div>
+<div class="line"><span class="lineno">   64</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a7dda3f54194ff1668a04c8e072a0fd6f" name="a7dda3f54194ff1668a04c8e072a0fd6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7dda3f54194ff1668a04c8e072a0fd6f">&#9670;&#160;</a></span>resetMemory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void var16_sau::DiscretePidController::resetMemory </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает накопленное управление u(tau-1) и историю ошибок рассогласования. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8cpp_source.html">discrete_pid.cpp</a> строка <a class="el" href="discrete__pid_8cpp_source.html#l00051">51</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   51</span>                                                 {</div>
+<div class="line"><span class="lineno">   52</span>    <a class="code hl_variable" href="#aaba08a69346422373961bfe4dada3fb1">storedU_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   53</span>    <a class="code hl_variable" href="#ad0969a8e48c06b4d18e8c94980920afb">prevErr1_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   54</span>    <a class="code hl_variable" href="#a9ab306d503cf41af94fa5e8b6b9de460">prevErr2_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   55</span>    <a class="code hl_variable" href="#ab63528263677adc4a07481ff41525298">started_</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   56</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="ad28f6705921af177a672daaec30911c1" name="ad28f6705921af177a672daaec30911c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad28f6705921af177a672daaec30911c1">&#9670;&#160;</a></span>coeffs_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvar16__sau_1_1_regulator_coeffs.html">RegulatorCoeffs</a> var16_sau::DiscretePidController::coeffs_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8hpp_source.html">discrete_pid.hpp</a> строка <a class="el" href="discrete__pid_8hpp_source.html#l00076">76</a></p>
+
+</div>
+</div>
+<a id="ad0969a8e48c06b4d18e8c94980920afb" name="ad0969a8e48c06b4d18e8c94980920afb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0969a8e48c06b4d18e8c94980920afb">&#9670;&#160;</a></span>prevErr1_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::DiscretePidController::prevErr1_ {0.0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8hpp_source.html">discrete_pid.hpp</a> строка <a class="el" href="discrete__pid_8hpp_source.html#l00078">78</a></p>
+
+</div>
+</div>
+<a id="a9ab306d503cf41af94fa5e8b6b9de460" name="a9ab306d503cf41af94fa5e8b6b9de460"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ab306d503cf41af94fa5e8b6b9de460">&#9670;&#160;</a></span>prevErr2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::DiscretePidController::prevErr2_ {0.0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8hpp_source.html">discrete_pid.hpp</a> строка <a class="el" href="discrete__pid_8hpp_source.html#l00079">79</a></p>
+
+</div>
+</div>
+<a id="ab63528263677adc4a07481ff41525298" name="ab63528263677adc4a07481ff41525298"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab63528263677adc4a07481ff41525298">&#9670;&#160;</a></span>started_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool var16_sau::DiscretePidController::started_ {false}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8hpp_source.html">discrete_pid.hpp</a> строка <a class="el" href="discrete__pid_8hpp_source.html#l00080">80</a></p>
+
+</div>
+</div>
+<a id="aaba08a69346422373961bfe4dada3fb1" name="aaba08a69346422373961bfe4dada3fb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaba08a69346422373961bfe4dada3fb1">&#9670;&#160;</a></span>storedU_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::DiscretePidController::storedU_ {0.0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="discrete__pid_8hpp_source.html">discrete_pid.hpp</a> строка <a class="el" href="discrete__pid_8hpp_source.html#l00077">77</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="discrete__pid_8hpp_source.html">discrete_pid.hpp</a></li>
+<li>src/<a class="el" href="discrete__pid_8cpp_source.html">discrete_pid.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacevar16__sau.html">var16_sau</a></li><li class="navelem"><a href="classvar16__sau_1_1_discrete_pid_controller.html">DiscretePidController</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

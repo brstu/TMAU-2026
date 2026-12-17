@@ -1,0 +1,394 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 16): Класс var16_sau::FeedbackLoopEngine</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 16)<span id="projectnumber">&#160;as06809</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.6, 2.10, 3.4)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classvar16__sau_1_1_feedback_loop_engine.html','','classvar16__sau_1_1_feedback_loop_engine-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс var16_sau::FeedbackLoopEngine</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Исполнительный движок моделирования замкнутой САУ «ПИД-регулятор + Объект управления».  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="feedback__loop_8hpp_source.html">feedback_loop.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:ae0f7b8e792fc4611a0277f58c60cafa1" id="r_ae0f7b8e792fc4611a0277f58c60cafa1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae0f7b8e792fc4611a0277f58c60cafa1">FeedbackLoopEngine</a> (<a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html">DynamicPlantBase</a> &amp;plant, <a class="el" href="classvar16__sau_1_1_discrete_pid_controller.html">DiscretePidController</a> &amp;pid) noexcept</td></tr>
+<tr class="memdesc:ae0f7b8e792fc4611a0277f58c60cafa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт координатор замкнутого контура управления.  <br /></td></tr>
+<tr class="memitem:ad260f9b4571a4d1e2789941d3e15be91" id="r_ad260f9b4571a4d1e2789941d3e15be91"><td class="memItemLeft">std::vector&lt; <a class="el" href="structvar16__sau_1_1_cycle_telemetry.html">CycleTelemetry</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad260f9b4571a4d1e2789941d3e15be91">runLoop</a> (const <a class="el" href="structvar16__sau_1_1_engine_options.html">EngineOptions</a> &amp;options)</td></tr>
+<tr class="memdesc:ad260f9b4571a4d1e2789941d3e15be91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет цикл моделирования в соответствии с настройками режима А или Б.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Открытые статические члены</h2></td></tr>
+<tr class="memitem:aff0c9dd67787f7958974900af7de7492" id="r_aff0c9dd67787f7958974900af7de7492"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aff0c9dd67787f7958974900af7de7492">saveCsv</a> (const std::string &amp;path, const std::vector&lt; <a class="el" href="structvar16__sau_1_1_cycle_telemetry.html">CycleTelemetry</a> &gt; &amp;data)</td></tr>
+<tr class="memdesc:aff0c9dd67787f7958974900af7de7492"><td class="mdescLeft">&#160;</td><td class="mdescRight">Экспортирует массив телеметрии в CSV-файл (tau,t,w,y,e,u).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:aaf75ac5b5a8d611e97acf87c31579a01" id="r_aaf75ac5b5a8d611e97acf87c31579a01"><td class="memItemLeft"><a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html">DynamicPlantBase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a></td></tr>
+<tr class="memitem:ad71cbcf8bfba90e63ab0cee6fa1b1bbf" id="r_ad71cbcf8bfba90e63ab0cee6fa1b1bbf"><td class="memItemLeft"><a class="el" href="classvar16__sau_1_1_discrete_pid_controller.html">DiscretePidController</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">pid_</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Исполнительный движок моделирования замкнутой САУ «ПИД-регулятор + Объект управления». </p>
+
+<p class="definition">См. определение в файле <a class="el" href="feedback__loop_8hpp_source.html">feedback_loop.hpp</a> строка <a class="el" href="feedback__loop_8hpp_source.html#l00056">56</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="ae0f7b8e792fc4611a0277f58c60cafa1" name="ae0f7b8e792fc4611a0277f58c60cafa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0f7b8e792fc4611a0277f58c60cafa1">&#9670;&#160;</a></span>FeedbackLoopEngine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">var16_sau::FeedbackLoopEngine::FeedbackLoopEngine </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html">DynamicPlantBase</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>plant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classvar16__sau_1_1_discrete_pid_controller.html">DiscretePidController</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>pid</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создаёт координатор замкнутого контура управления. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">plant</td><td>Ссылка на объект управления. </td></tr>
+    <tr><td class="paramname">pid</td><td>Ссылка на дискретный ПИД-регулятор. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="feedback__loop_8cpp_source.html">feedback_loop.cpp</a> строка <a class="el" href="feedback__loop_8cpp_source.html#l00052">52</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   53</span>    : <a class="code hl_variable" href="#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a>(plant), <a class="code hl_variable" href="#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">pid_</a>(pid) {}</div>
+<div class="ttc" id="aclassvar16__sau_1_1_feedback_loop_engine_html_aaf75ac5b5a8d611e97acf87c31579a01"><div class="ttname"><a href="#aaf75ac5b5a8d611e97acf87c31579a01">var16_sau::FeedbackLoopEngine::plant_</a></div><div class="ttdeci">DynamicPlantBase &amp; plant_</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00082">feedback_loop.hpp:82</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_feedback_loop_engine_html_ad71cbcf8bfba90e63ab0cee6fa1b1bbf"><div class="ttname"><a href="#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">var16_sau::FeedbackLoopEngine::pid_</a></div><div class="ttdeci">DiscretePidController &amp; pid_</div><div class="ttdef"><b>Определения</b> <a href="feedback__loop_8hpp_source.html#l00083">feedback_loop.hpp:83</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="ad260f9b4571a4d1e2789941d3e15be91" name="ad260f9b4571a4d1e2789941d3e15be91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad260f9b4571a4d1e2789941d3e15be91">&#9670;&#160;</a></span>runLoop()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structvar16__sau_1_1_cycle_telemetry.html">CycleTelemetry</a> &gt; var16_sau::FeedbackLoopEngine::runLoop </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structvar16__sau_1_1_engine_options.html">EngineOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>options</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Выполняет цикл моделирования в соответствии с настройками режима А или Б. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">options</td><td>Конфигурация параметров запуска. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Вектор точек переходного процесса по всем тактам. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvar16__sau_1_1_model_domain_exception.html" title="Исключение при некорректных коэффициентах, шаге времени или переполнении состояния объекта.">ModelDomainException</a></td><td>При некорректных параметрах конфигурации. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="feedback__loop_8cpp_source.html">feedback_loop.cpp</a> строка <a class="el" href="feedback__loop_8cpp_source.html#l00055">55</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   55</span>                                                                                  {</div>
+<div class="line"><span class="lineno">   56</span>    checkOptions(options);</div>
+<div class="line"><span class="lineno">   57</span> </div>
+<div class="line"><span class="lineno">   58</span>    <a class="code hl_variable" href="#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a>.<a class="code hl_function" href="classvar16__sau_1_1_dynamic_plant_base.html#af0a9454e3ab785481f4fc402c94f861e">resetState</a>(options.initialOutput);</div>
+<div class="line"><span class="lineno">   59</span>    <a class="code hl_variable" href="#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">pid_</a>.<a class="code hl_function" href="classvar16__sau_1_1_discrete_pid_controller.html#a7dda3f54194ff1668a04c8e072a0fd6f">resetMemory</a>();</div>
+<div class="line"><span class="lineno">   60</span> </div>
+<div class="line"><span class="lineno">   61</span>    std::vector&lt;CycleTelemetry&gt; series;</div>
+<div class="line"><span class="lineno">   62</span>    series.reserve(<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(options.maxIterations) + 1);</div>
+<div class="line"><span class="lineno">   63</span> </div>
+<div class="line"><span class="lineno">   64</span>    <span class="keywordtype">int</span> streakCount = 0;</div>
+<div class="line"><span class="lineno">   65</span> </div>
+<div class="line"><span class="lineno">   66</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> tau = 0; tau &lt;= options.maxIterations; ++tau) {</div>
+<div class="line"><span class="lineno">   67</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> yCurr = <a class="code hl_variable" href="#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a>.<a class="code hl_function" href="classvar16__sau_1_1_dynamic_plant_base.html#abb39b182aedc448dca6157c4466e91c7">output</a>();</div>
+<div class="line"><span class="lineno">   68</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> errCurr = options.setpoint - yCurr;</div>
+<div class="line"><span class="lineno">   69</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> uCurr = <a class="code hl_variable" href="#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">pid_</a>.<a class="code hl_function" href="classvar16__sau_1_1_discrete_pid_controller.html#a1d7c8e6b5924be242b63b312e2eabfd3">evaluate</a>(options.setpoint, yCurr, options.timeStep);</div>
+<div class="line"><span class="lineno">   70</span> </div>
+<div class="line"><span class="lineno">   71</span>        series.push_back(CycleTelemetry{</div>
+<div class="line"><span class="lineno">   72</span>            tau,</div>
+<div class="line"><span class="lineno">   73</span>            <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(tau) * options.timeStep,</div>
+<div class="line"><span class="lineno">   74</span>            options.setpoint,</div>
+<div class="line"><span class="lineno">   75</span>            yCurr,</div>
+<div class="line"><span class="lineno">   76</span>            errCurr,</div>
+<div class="line"><span class="lineno">   77</span>            uCurr</div>
+<div class="line"><span class="lineno">   78</span>        });</div>
+<div class="line"><span class="lineno">   79</span> </div>
+<div class="line"><span class="lineno">   80</span>        <span class="keywordflow">if</span> (tau == options.maxIterations || reachedSteadyZone(options, errCurr, streakCount)) {</div>
+<div class="line"><span class="lineno">   81</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">   82</span>        }</div>
+<div class="line"><span class="lineno">   83</span> </div>
+<div class="line"><span class="lineno">   84</span>        <a class="code hl_variable" href="#aaf75ac5b5a8d611e97acf87c31579a01">plant_</a>.<a class="code hl_function" href="classvar16__sau_1_1_dynamic_plant_base.html#abce4c74850f0a9538678833d2f146243">stepForward</a>(uCurr, options.timeStep);</div>
+<div class="line"><span class="lineno">   85</span>    }</div>
+<div class="line"><span class="lineno">   86</span> </div>
+<div class="line"><span class="lineno">   87</span>    <span class="keywordflow">return</span> series;</div>
+<div class="line"><span class="lineno">   88</span>}</div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_a1d7c8e6b5924be242b63b312e2eabfd3"><div class="ttname"><a href="classvar16__sau_1_1_discrete_pid_controller.html#a1d7c8e6b5924be242b63b312e2eabfd3">var16_sau::DiscretePidController::evaluate</a></div><div class="ttdeci">double evaluate(double setpoint, double measurement, double timeStep)</div><div class="ttdoc">Вычисляет управляющий сигнал на текущем дискретном шаге.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8cpp_source.html#l00023">discrete_pid.cpp:23</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_discrete_pid_controller_html_a7dda3f54194ff1668a04c8e072a0fd6f"><div class="ttname"><a href="classvar16__sau_1_1_discrete_pid_controller.html#a7dda3f54194ff1668a04c8e072a0fd6f">var16_sau::DiscretePidController::resetMemory</a></div><div class="ttdeci">void resetMemory() noexcept</div><div class="ttdoc">Сбрасывает накопленное управление u(tau-1) и историю ошибок рассогласования.</div><div class="ttdef"><b>Определения</b> <a href="discrete__pid_8cpp_source.html#l00051">discrete_pid.cpp:51</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_dynamic_plant_base_html_abb39b182aedc448dca6157c4466e91c7"><div class="ttname"><a href="classvar16__sau_1_1_dynamic_plant_base.html#abb39b182aedc448dca6157c4466e91c7">var16_sau::DynamicPlantBase::output</a></div><div class="ttdeci">virtual double output() const noexcept=0</div><div class="ttdoc">Возвращает текущее состояние объекта y(tau).</div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_dynamic_plant_base_html_abce4c74850f0a9538678833d2f146243"><div class="ttname"><a href="classvar16__sau_1_1_dynamic_plant_base.html#abce4c74850f0a9538678833d2f146243">var16_sau::DynamicPlantBase::stepForward</a></div><div class="ttdeci">virtual double stepForward(double inputSignal, double timeStep)=0</div><div class="ttdoc">Выполняет расчёт одного дискретного шага объекта управления.</div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_dynamic_plant_base_html_af0a9454e3ab785481f4fc402c94f861e"><div class="ttname"><a href="classvar16__sau_1_1_dynamic_plant_base.html#af0a9454e3ab785481f4fc402c94f861e">var16_sau::DynamicPlantBase::resetState</a></div><div class="ttdeci">virtual void resetState(double startOutput)=0</div><div class="ttdoc">Сбрасывает состояние и внутреннюю историю объекта к начальному значению.</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="aff0c9dd67787f7958974900af7de7492" name="aff0c9dd67787f7958974900af7de7492"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff0c9dd67787f7958974900af7de7492">&#9670;&#160;</a></span>saveCsv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void var16_sau::FeedbackLoopEngine::saveCsv </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structvar16__sau_1_1_cycle_telemetry.html">CycleTelemetry</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Экспортирует массив телеметрии в CSV-файл (tau,t,w,y,e,u). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">path</td><td>Путь к создаваемому файлу. </td></tr>
+    <tr><td class="paramname">data</td><td>Вектор записей переходного процесса. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classvar16__sau_1_1_model_domain_exception.html" title="Исключение при некорректных коэффициентах, шаге времени или переполнении состояния объекта.">ModelDomainException</a></td><td>При ошибке открытия или записи файла. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="feedback__loop_8cpp_source.html">feedback_loop.cpp</a> строка <a class="el" href="feedback__loop_8cpp_source.html#l00090">90</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   90</span>                                                                                             {</div>
+<div class="line"><span class="lineno">   91</span>    std::ofstream stream(path);</div>
+<div class="line"><span class="lineno">   92</span>    <span class="keywordflow">if</span> (!stream.is_open()) {</div>
+<div class="line"><span class="lineno">   93</span>        <span class="keywordflow">throw</span> ModelDomainException(<span class="stringliteral">&quot;Не удалось открыть файл для экспорта CSV: &quot;</span> + path);</div>
+<div class="line"><span class="lineno">   94</span>    }</div>
+<div class="line"><span class="lineno">   95</span> </div>
+<div class="line"><span class="lineno">   96</span>    stream &lt;&lt; <span class="stringliteral">&quot;tau,t,w,y,e,u\n&quot;</span> &lt;&lt; std::fixed &lt;&lt; std::setprecision(8);</div>
+<div class="line"><span class="lineno">   97</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; entry : data) {</div>
+<div class="line"><span class="lineno">   98</span>        stream &lt;&lt; entry.stepIndex &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><span class="lineno">   99</span>               &lt;&lt; entry.timePoint &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><span class="lineno">  100</span>               &lt;&lt; entry.setpoint &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><span class="lineno">  101</span>               &lt;&lt; entry.output &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><span class="lineno">  102</span>               &lt;&lt; entry.error &lt;&lt; <span class="charliteral">&#39;,&#39;</span></div>
+<div class="line"><span class="lineno">  103</span>               &lt;&lt; entry.control &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  104</span>    }</div>
+<div class="line"><span class="lineno">  105</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="ad71cbcf8bfba90e63ab0cee6fa1b1bbf" name="ad71cbcf8bfba90e63ab0cee6fa1b1bbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad71cbcf8bfba90e63ab0cee6fa1b1bbf">&#9670;&#160;</a></span>pid_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvar16__sau_1_1_discrete_pid_controller.html">DiscretePidController</a>&amp; var16_sau::FeedbackLoopEngine::pid_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="feedback__loop_8hpp_source.html">feedback_loop.hpp</a> строка <a class="el" href="feedback__loop_8hpp_source.html#l00083">83</a></p>
+
+</div>
+</div>
+<a id="aaf75ac5b5a8d611e97acf87c31579a01" name="aaf75ac5b5a8d611e97acf87c31579a01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf75ac5b5a8d611e97acf87c31579a01">&#9670;&#160;</a></span>plant_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html">DynamicPlantBase</a>&amp; var16_sau::FeedbackLoopEngine::plant_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="feedback__loop_8hpp_source.html">feedback_loop.hpp</a> строка <a class="el" href="feedback__loop_8hpp_source.html#l00082">82</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="feedback__loop_8hpp_source.html">feedback_loop.hpp</a></li>
+<li>src/<a class="el" href="feedback__loop_8cpp_source.html">feedback_loop.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacevar16__sau.html">var16_sau</a></li><li class="navelem"><a href="classvar16__sau_1_1_feedback_loop_engine.html">FeedbackLoopEngine</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

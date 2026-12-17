@@ -1,0 +1,586 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 16): Класс var16_sau::ThirdOrderDelayPlant16</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 16)<span id="projectnumber">&#160;as06809</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.6, 2.10, 3.4)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classvar16__sau_1_1_third_order_delay_plant16.html','','classvar16__sau_1_1_third_order_delay_plant16-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс var16_sau::ThirdOrderDelayPlant16<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Линейная динамическая система 3-го порядка (Вариант 16, Модель 1.6).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:var16_sau::ThirdOrderDelayPlant16:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classvar16__sau_1_1_third_order_delay_plant16.png" usemap="#var16_5Fsau_3A_3AThirdOrderDelayPlant16_map" alt=""/>
+  <map id="var16_5Fsau_3A_3AThirdOrderDelayPlant16_map" name="var16_5Fsau_3A_3AThirdOrderDelayPlant16_map">
+<area href="classvar16__sau_1_1_dynamic_plant_base.html" title="Абстрактный полиморфный интерфейс объекта управления для замкнутой САУ." alt="var16_sau::DynamicPlantBase" shape="rect" coords="0,0,216,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:ae2eecedd4191829d1c8c9f1f782bbcdc" id="r_ae2eecedd4191829d1c8c9f1f782bbcdc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae2eecedd4191829d1c8c9f1f782bbcdc">ThirdOrderDelayPlant16</a> (double a1, double a2, double a3, double b, double startOutput=0.0)</td></tr>
+<tr class="memdesc:ae2eecedd4191829d1c8c9f1f782bbcdc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт объект модели 1.6 с заданными коэффициентами.  <br /></td></tr>
+<tr class="memitem:a6d71f3f22a484f7a9d713d7fd1d55605" id="r_a6d71f3f22a484f7a9d713d7fd1d55605"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a6d71f3f22a484f7a9d713d7fd1d55605">stepForward</a> (double inputSignal, double timeStep) override</td></tr>
+<tr class="memdesc:a6d71f3f22a484f7a9d713d7fd1d55605"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет расчёт одного дискретного шага объекта управления.  <br /></td></tr>
+<tr class="memitem:af95f0217de39810c5632981bf9d4f96b" id="r_af95f0217de39810c5632981bf9d4f96b"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af95f0217de39810c5632981bf9d4f96b">output</a> () const noexcept override</td></tr>
+<tr class="memdesc:af95f0217de39810c5632981bf9d4f96b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее состояние объекта y(tau).  <br /></td></tr>
+<tr class="memitem:a938819a7bc090dcada87d5dc6a8665f8" id="r_a938819a7bc090dcada87d5dc6a8665f8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a938819a7bc090dcada87d5dc6a8665f8">resetState</a> (double startOutput) override</td></tr>
+<tr class="memdesc:a938819a7bc090dcada87d5dc6a8665f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает состояние и внутреннюю историю объекта к начальному значению.  <br /></td></tr>
+<tr class="memitem:ae1b3660515b77e75729f42c0ba0b7e6b" id="r_ae1b3660515b77e75729f42c0ba0b7e6b"><td class="memItemLeft">std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#ae1b3660515b77e75729f42c0ba0b7e6b">title</a> () const noexcept override</td></tr>
+<tr class="memdesc:ae1b3660515b77e75729f42c0ba0b7e6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текстовое описание математической модели объекта.  <br /></td></tr>
+<tr class="inherit_header pub_methods_classvar16__sau_1_1_dynamic_plant_base"><td colspan="2">Открытые члены унаследованные от <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html">var16_sau::DynamicPlantBase</a></td></tr>
+<tr class="memitem:aff75bf59071789143da3ed82cdfbee88 pub_methods_classvar16__sau_1_1_dynamic_plant_base" id="r_aff75bf59071789143da3ed82cdfbee88"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#aff75bf59071789143da3ed82cdfbee88">~DynamicPlantBase</a> ()=default</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:ab7c32397168ac241ff7bab58cd10b587" id="r_ab7c32397168ac241ff7bab58cd10b587"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ab7c32397168ac241ff7bab58cd10b587">a1_</a></td></tr>
+<tr class="memitem:a8ebb52dd07c0cab06504ee8c4d4cc783" id="r_a8ebb52dd07c0cab06504ee8c4d4cc783"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8ebb52dd07c0cab06504ee8c4d4cc783">a2_</a></td></tr>
+<tr class="memitem:abbbd7ab7b923593a25e95e84b5e7c2be" id="r_abbbd7ab7b923593a25e95e84b5e7c2be"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#abbbd7ab7b923593a25e95e84b5e7c2be">a3_</a></td></tr>
+<tr class="memitem:aa15073db5b37ac7b676b3d75a3acd659" id="r_aa15073db5b37ac7b676b3d75a3acd659"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aa15073db5b37ac7b676b3d75a3acd659">b_</a></td></tr>
+<tr class="memitem:afc96fa0987a069189a189a41c50ceba1" id="r_afc96fa0987a069189a189a41c50ceba1"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#afc96fa0987a069189a189a41c50ceba1">y0_</a></td></tr>
+<tr class="memitem:a9767ada3f465527d16b8b608c2cfac77" id="r_a9767ada3f465527d16b8b608c2cfac77"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a9767ada3f465527d16b8b608c2cfac77">y1_</a> {0.0}</td></tr>
+<tr class="memitem:a06f885b9e2a6ed8c4b1d5b3d46c0dcbe" id="r_a06f885b9e2a6ed8c4b1d5b3d46c0dcbe"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a06f885b9e2a6ed8c4b1d5b3d46c0dcbe">y2_</a> {0.0}</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Линейная динамическая система 3-го порядка (Вариант 16, Модель 1.6). </p>
+<p>Реализует разностное уравнение: y(tau+1) = a1*y(tau) + a2*y(tau-1) + a3*y(tau-2) + b*u(tau). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00062">62</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="ae2eecedd4191829d1c8c9f1f782bbcdc" name="ae2eecedd4191829d1c8c9f1f782bbcdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2eecedd4191829d1c8c9f1f782bbcdc">&#9670;&#160;</a></span>ThirdOrderDelayPlant16()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">var16_sau::ThirdOrderDelayPlant16::ThirdOrderDelayPlant16 </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a3</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>startOutput</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Создаёт объект модели 1.6 с заданными коэффициентами. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a1</td><td>Коэффициент при y(tau). </td></tr>
+    <tr><td class="paramname">a2</td><td>Коэффициент при y(tau-1). </td></tr>
+    <tr><td class="paramname">a3</td><td>Коэффициент при y(tau-2). </td></tr>
+    <tr><td class="paramname">b</td><td>Коэффициент усиления по управлению u(tau). </td></tr>
+    <tr><td class="paramname">startOutput</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00029">29</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   30</span>    : <a class="code hl_variable" href="#ab7c32397168ac241ff7bab58cd10b587">a1_</a>(a1), <a class="code hl_variable" href="#a8ebb52dd07c0cab06504ee8c4d4cc783">a2_</a>(a2), <a class="code hl_variable" href="#abbbd7ab7b923593a25e95e84b5e7c2be">a3_</a>(a3), <a class="code hl_variable" href="#aa15073db5b37ac7b676b3d75a3acd659">b_</a>(b), <a class="code hl_variable" href="#afc96fa0987a069189a189a41c50ceba1">y0_</a>(startOutput) {</div>
+<div class="line"><span class="lineno">   31</span>    ensureFinite(a1, <span class="stringliteral">&quot;a1&quot;</span>);</div>
+<div class="line"><span class="lineno">   32</span>    ensureFinite(a2, <span class="stringliteral">&quot;a2&quot;</span>);</div>
+<div class="line"><span class="lineno">   33</span>    ensureFinite(a3, <span class="stringliteral">&quot;a3&quot;</span>);</div>
+<div class="line"><span class="lineno">   34</span>    ensureFinite(b, <span class="stringliteral">&quot;b&quot;</span>);</div>
+<div class="line"><span class="lineno">   35</span>    ensureFinite(startOutput, <span class="stringliteral">&quot;startOutput&quot;</span>);</div>
+<div class="line"><span class="lineno">   36</span>}</div>
+<div class="ttc" id="aclassvar16__sau_1_1_third_order_delay_plant16_html_a8ebb52dd07c0cab06504ee8c4d4cc783"><div class="ttname"><a href="#a8ebb52dd07c0cab06504ee8c4d4cc783">var16_sau::ThirdOrderDelayPlant16::a2_</a></div><div class="ttdeci">double a2_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00081">dynamic_plants.hpp:81</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_third_order_delay_plant16_html_aa15073db5b37ac7b676b3d75a3acd659"><div class="ttname"><a href="#aa15073db5b37ac7b676b3d75a3acd659">var16_sau::ThirdOrderDelayPlant16::b_</a></div><div class="ttdeci">double b_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00083">dynamic_plants.hpp:83</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_third_order_delay_plant16_html_ab7c32397168ac241ff7bab58cd10b587"><div class="ttname"><a href="#ab7c32397168ac241ff7bab58cd10b587">var16_sau::ThirdOrderDelayPlant16::a1_</a></div><div class="ttdeci">double a1_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00080">dynamic_plants.hpp:80</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_third_order_delay_plant16_html_abbbd7ab7b923593a25e95e84b5e7c2be"><div class="ttname"><a href="#abbbd7ab7b923593a25e95e84b5e7c2be">var16_sau::ThirdOrderDelayPlant16::a3_</a></div><div class="ttdeci">double a3_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00082">dynamic_plants.hpp:82</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_third_order_delay_plant16_html_afc96fa0987a069189a189a41c50ceba1"><div class="ttname"><a href="#afc96fa0987a069189a189a41c50ceba1">var16_sau::ThirdOrderDelayPlant16::y0_</a></div><div class="ttdeci">double y0_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00084">dynamic_plants.hpp:84</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="af95f0217de39810c5632981bf9d4f96b" name="af95f0217de39810c5632981bf9d4f96b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af95f0217de39810c5632981bf9d4f96b">&#9670;&#160;</a></span>output()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::output </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее состояние объекта y(tau). </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущая регулируемая величина. </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#abb39b182aedc448dca6157c4466e91c7">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00051">51</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   51</span>                                                     {</div>
+<div class="line"><span class="lineno">   52</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#afc96fa0987a069189a189a41c50ceba1">y0_</a>;</div>
+<div class="line"><span class="lineno">   53</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a938819a7bc090dcada87d5dc6a8665f8" name="a938819a7bc090dcada87d5dc6a8665f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a938819a7bc090dcada87d5dc6a8665f8">&#9670;&#160;</a></span>resetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void var16_sau::ThirdOrderDelayPlant16::resetState </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>startOutput</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает состояние и внутреннюю историю объекта к начальному значению. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">startOutput</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#af0a9454e3ab785481f4fc402c94f861e">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00055">55</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   55</span>                                                          {</div>
+<div class="line"><span class="lineno">   56</span>    ensureFinite(startOutput, <span class="stringliteral">&quot;startOutput&quot;</span>);</div>
+<div class="line"><span class="lineno">   57</span>    <a class="code hl_variable" href="#afc96fa0987a069189a189a41c50ceba1">y0_</a> = startOutput;</div>
+<div class="line"><span class="lineno">   58</span>    <a class="code hl_variable" href="#a9767ada3f465527d16b8b608c2cfac77">y1_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   59</span>    <a class="code hl_variable" href="#a06f885b9e2a6ed8c4b1d5b3d46c0dcbe">y2_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   60</span>}</div>
+<div class="ttc" id="aclassvar16__sau_1_1_third_order_delay_plant16_html_a06f885b9e2a6ed8c4b1d5b3d46c0dcbe"><div class="ttname"><a href="#a06f885b9e2a6ed8c4b1d5b3d46c0dcbe">var16_sau::ThirdOrderDelayPlant16::y2_</a></div><div class="ttdeci">double y2_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00086">dynamic_plants.hpp:86</a></div></div>
+<div class="ttc" id="aclassvar16__sau_1_1_third_order_delay_plant16_html_a9767ada3f465527d16b8b608c2cfac77"><div class="ttname"><a href="#a9767ada3f465527d16b8b608c2cfac77">var16_sau::ThirdOrderDelayPlant16::y1_</a></div><div class="ttdeci">double y1_</div><div class="ttdef"><b>Определения</b> <a href="dynamic__plants_8hpp_source.html#l00085">dynamic_plants.hpp:85</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a6d71f3f22a484f7a9d713d7fd1d55605" name="a6d71f3f22a484f7a9d713d7fd1d55605"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d71f3f22a484f7a9d713d7fd1d55605">&#9670;&#160;</a></span>stepForward()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::stepForward </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>inputSignal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет расчёт одного дискретного шага объекта управления. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">inputSignal</td><td>Управляющее воздействие u(tau). </td></tr>
+    <tr><td class="paramname">timeStep</td><td>Шаг дискретизации времени delta_t (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое выходное значение y(tau + 1). </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#abce4c74850f0a9538678833d2f146243">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00038">38</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   38</span>                                                                              {</div>
+<div class="line"><span class="lineno">   39</span>    ensureFinite(inputSignal, <span class="stringliteral">&quot;inputSignal&quot;</span>);</div>
+<div class="line"><span class="lineno">   40</span>    ensureValidDt(timeStep);</div>
+<div class="line"><span class="lineno">   41</span> </div>
+<div class="line"><span class="lineno">   42</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> nextY = <a class="code hl_variable" href="#ab7c32397168ac241ff7bab58cd10b587">a1_</a> * <a class="code hl_variable" href="#afc96fa0987a069189a189a41c50ceba1">y0_</a> + <a class="code hl_variable" href="#a8ebb52dd07c0cab06504ee8c4d4cc783">a2_</a> * <a class="code hl_variable" href="#a9767ada3f465527d16b8b608c2cfac77">y1_</a> + <a class="code hl_variable" href="#abbbd7ab7b923593a25e95e84b5e7c2be">a3_</a> * <a class="code hl_variable" href="#a06f885b9e2a6ed8c4b1d5b3d46c0dcbe">y2_</a> + <a class="code hl_variable" href="#aa15073db5b37ac7b676b3d75a3acd659">b_</a> * inputSignal;</div>
+<div class="line"><span class="lineno">   43</span>    ensureFinite(nextY, <span class="stringliteral">&quot;nextY&quot;</span>);</div>
+<div class="line"><span class="lineno">   44</span> </div>
+<div class="line"><span class="lineno">   45</span>    <a class="code hl_variable" href="#a06f885b9e2a6ed8c4b1d5b3d46c0dcbe">y2_</a> = <a class="code hl_variable" href="#a9767ada3f465527d16b8b608c2cfac77">y1_</a>;</div>
+<div class="line"><span class="lineno">   46</span>    <a class="code hl_variable" href="#a9767ada3f465527d16b8b608c2cfac77">y1_</a> = <a class="code hl_variable" href="#afc96fa0987a069189a189a41c50ceba1">y0_</a>;</div>
+<div class="line"><span class="lineno">   47</span>    <a class="code hl_variable" href="#afc96fa0987a069189a189a41c50ceba1">y0_</a> = nextY;</div>
+<div class="line"><span class="lineno">   48</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#afc96fa0987a069189a189a41c50ceba1">y0_</a>;</div>
+<div class="line"><span class="lineno">   49</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ae1b3660515b77e75729f42c0ba0b7e6b" name="ae1b3660515b77e75729f42c0ba0b7e6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1b3660515b77e75729f42c0ba0b7e6b">&#9670;&#160;</a></span>title()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view var16_sau::ThirdOrderDelayPlant16::title </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текстовое описание математической модели объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строковое представление названия модели. </dd></dl>
+
+<p>Замещает <a class="el" href="classvar16__sau_1_1_dynamic_plant_base.html#ae443f9e8c7dbac663c0907e10c959cb6">var16_sau::DynamicPlantBase</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a> строка <a class="el" href="dynamic__plants_8cpp_source.html#l00062">62</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   62</span>                                                            {</div>
+<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;Model 1.6: Third-Order Linear Dynamic Plant&quot;</span>;</div>
+<div class="line"><span class="lineno">   64</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="ab7c32397168ac241ff7bab58cd10b587" name="ab7c32397168ac241ff7bab58cd10b587"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7c32397168ac241ff7bab58cd10b587">&#9670;&#160;</a></span>a1_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::a1_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00080">80</a></p>
+
+</div>
+</div>
+<a id="a8ebb52dd07c0cab06504ee8c4d4cc783" name="a8ebb52dd07c0cab06504ee8c4d4cc783"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ebb52dd07c0cab06504ee8c4d4cc783">&#9670;&#160;</a></span>a2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::a2_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00081">81</a></p>
+
+</div>
+</div>
+<a id="abbbd7ab7b923593a25e95e84b5e7c2be" name="abbbd7ab7b923593a25e95e84b5e7c2be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbbd7ab7b923593a25e95e84b5e7c2be">&#9670;&#160;</a></span>a3_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::a3_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00082">82</a></p>
+
+</div>
+</div>
+<a id="aa15073db5b37ac7b676b3d75a3acd659" name="aa15073db5b37ac7b676b3d75a3acd659"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa15073db5b37ac7b676b3d75a3acd659">&#9670;&#160;</a></span>b_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::b_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00083">83</a></p>
+
+</div>
+</div>
+<a id="afc96fa0987a069189a189a41c50ceba1" name="afc96fa0987a069189a189a41c50ceba1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc96fa0987a069189a189a41c50ceba1">&#9670;&#160;</a></span>y0_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::y0_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00084">84</a></p>
+
+</div>
+</div>
+<a id="a9767ada3f465527d16b8b608c2cfac77" name="a9767ada3f465527d16b8b608c2cfac77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9767ada3f465527d16b8b608c2cfac77">&#9670;&#160;</a></span>y1_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::y1_ {0.0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00085">85</a></p>
+
+</div>
+</div>
+<a id="a06f885b9e2a6ed8c4b1d5b3d46c0dcbe" name="a06f885b9e2a6ed8c4b1d5b3d46c0dcbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06f885b9e2a6ed8c4b1d5b3d46c0dcbe">&#9670;&#160;</a></span>y2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double var16_sau::ThirdOrderDelayPlant16::y2_ {0.0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a> строка <a class="el" href="dynamic__plants_8hpp_source.html#l00086">86</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="dynamic__plants_8hpp_source.html">dynamic_plants.hpp</a></li>
+<li>src/<a class="el" href="dynamic__plants_8cpp_source.html">dynamic_plants.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacevar16__sau.html">var16_sau</a></li><li class="navelem"><a href="classvar16__sau_1_1_third_order_delay_plant16.html">ThirdOrderDelayPlant16</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
