@@ -43,6 +43,27 @@ struct ExperimentSpec {
     bool printTable = false;
 };
 
+struct CliOptions {
+    bool examples = false;
+    bool noPlot = false;
+    bool quiet = false;
+    bool help = false;
+    int plant = 1;
+    StopMode mode = StopMode::FixedSteps;
+    double setpoint = 1.0;
+    optional<int> steps;
+    optional<double> dt;
+    optional<double> epsilon;
+    optional<double> kp;
+    optional<double> ki;
+    optional<double> kd;
+    optional<double> uMin;
+    optional<double> uMax;
+    optional<double> a;
+    optional<double> b;
+    optional<double> c;
+};
+
 int readInt(const string& prompt, int minValue, int maxValue, int defaultValue) {
     string line;
     while (true) {
@@ -74,13 +95,6 @@ double readDouble(const string& prompt, double defaultValue) {
         }
         cout << "Ошибка: введите конечное число.\n";
     }
-}
-
-string readLine(const string& prompt, const string& defaultValue) {
-    cout << prompt << " (по умолчанию " << defaultValue << "): ";
-    string line;
-    if (!getline(cin, line) || line.empty()) return defaultValue;
-    return line;
 }
 
 unique_ptr<Model> makePlant(const ExperimentSpec& spec) {
@@ -145,10 +159,8 @@ SimulationSummary runExperiment(const ExperimentSpec& spec, bool printResults) {
         printSummary(spec, summary);
     }
 
-    if (!spec.csvPath.empty()) {
-        if (!CsvLogger::write(spec.csvPath, rows)) {
-            cerr << "Не удалось записать CSV: " << spec.csvPath << '\n';
-        }
+    if (!CsvLogger::write(spec.csvPath, rows)) {
+        cerr << "Не удалось записать CSV-файл.\n";
     }
     return summary;
 }
@@ -279,7 +291,7 @@ void printUsage() {
          << "  as06722_task03 --examples [--no-plot]\n"
          << "  as06722_task03 --plant 1 --setpoint 1 --mode A --steps 200 --dt 0.5\n"
          << "          --kp 0.8 --ki 0.4 --kd 0.05 --umin -10 --umax 10\n"
-         << "          [--csv results.csv] [--no-plot]\n"
+         << "          [--no-plot]\n"
          << "  as06722_task03     (интерактивный режим)\n";
 }
 
@@ -310,15 +322,107 @@ int runInteractive() {
     spec.kd = readDouble("Kd", spec.kd);
     spec.uMin = readDouble("Нижняя граница управления", spec.uMin);
     spec.uMax = readDouble("Верхняя граница управления", spec.uMax);
-    spec.csvPath = readLine("Файл CSV", "results.csv");
+    spec.csvPath = "results.csv";
     spec.printTable = true;
 
-    const SimulationSummary summary = runExperiment(spec, true);
-    (void)summary;
+    runExperiment(spec, true);
 
     cout << "\nПостроение графика...\n";
     runPlotScript("results.csv");
     return 0;
+}
+
+bool parseValueOption(const string& key, const string& value, CliOptions& options) {
+    if (key == "--plant") {
+        options.plant = stoi(value);
+    } else if (key == "--mode") {
+        options.mode = (value == "B" || value == "b")
+                           ? StopMode::Tolerance
+                           : StopMode::FixedSteps;
+    } else if (key == "--steps") {
+        options.steps = stoi(value);
+    } else if (key == "--dt") {
+        options.dt = stod(value);
+    } else if (key == "--setpoint") {
+        options.setpoint = stod(value);
+    } else if (key == "--epsilon") {
+        options.epsilon = stod(value);
+    } else if (key == "--kp") {
+        options.kp = stod(value);
+    } else if (key == "--ki") {
+        options.ki = stod(value);
+    } else if (key == "--kd") {
+        options.kd = stod(value);
+    } else if (key == "--umin") {
+        options.uMin = stod(value);
+    } else if (key == "--umax") {
+        options.uMax = stod(value);
+    } else if (key == "--a") {
+        options.a = stod(value);
+    } else if (key == "--b") {
+        options.b = stod(value);
+    } else if (key == "--c") {
+        options.c = stod(value);
+    } else {
+        return false;
+    }
+    return true;
+}
+
+bool parseArgs(int argc, char* argv[], CliOptions& options) {
+    int index = 1;
+    while (index < argc) {
+        const string key = argv[index];
+        if (key == "--examples" || key == "--demo") {
+            options.examples = true;
+            ++index;
+            continue;
+        }
+        if (key == "--no-plot") {
+            options.noPlot = true;
+            ++index;
+            continue;
+        }
+        if (key == "--quiet") {
+            options.quiet = true;
+            ++index;
+            continue;
+        }
+        if (key == "--help") {
+            options.help = true;
+            ++index;
+            continue;
+        }
+        if (index + 1 >= argc) {
+            cerr << "Нет значения для " << key << '\n';
+            return false;
+        }
+        if (!parseValueOption(key, argv[index + 1], options)) {
+            cerr << "Неизвестный аргумент: " << key << '\n';
+            return false;
+        }
+        index += 2;
+    }
+    return true;
+}
+
+ExperimentSpec buildSpec(const CliOptions& options) {
+    ExperimentSpec spec = defaultExperiment(options.plant, options.setpoint, options.mode);
+    spec.name = "cli";
+    spec.printTable = !options.quiet;
+    spec.csvPath = "results.csv";
+    if (options.steps.has_value()) spec.config.maxSteps = *options.steps;
+    if (options.dt.has_value()) spec.config.dt = *options.dt;
+    if (options.epsilon.has_value()) spec.config.epsilon = *options.epsilon;
+    if (options.kp.has_value()) spec.kp = *options.kp;
+    if (options.ki.has_value()) spec.ki = *options.ki;
+    if (options.kd.has_value()) spec.kd = *options.kd;
+    if (options.uMin.has_value()) spec.uMin = *options.uMin;
+    if (options.uMax.has_value()) spec.uMax = *options.uMax;
+    if (options.a.has_value()) spec.a = *options.a;
+    if (options.b.has_value()) spec.b = *options.b;
+    if (options.c.has_value()) spec.c = *options.c;
+    return spec;
 }
 
 }  // namespace
@@ -332,123 +436,33 @@ int main(int argc, char* argv[]) {
 #endif
     setupWorkingDirectory(argc, argv);
 
-    bool examples = false;
-    bool noPlot = false;
-    bool quiet = false;
-
-    int plantArg = 1;
-    StopMode modeArg = StopMode::FixedSteps;
-    double setpointArg = 1.0;
-    optional<int> stepsArg;
-    optional<double> dtArg;
-    optional<double> epsilonArg;
-    optional<double> kpArg;
-    optional<double> kiArg;
-    optional<double> kdArg;
-    optional<double> uMinArg;
-    optional<double> uMaxArg;
-    optional<double> aArg;
-    optional<double> bArg;
-    optional<double> cArg;
-    string csvArg;
-
-    for (int index = 1; index < argc; ++index) {
-        const string key = argv[index];
-        auto value = [&](const string& option) -> string {
-            if (index + 1 >= argc) {
-                cerr << "Нет значения для " << option << '\n';
-                std::exit(2);
-            }
-            return argv[++index];
-        };
-
-        if (key == "--examples" || key == "--demo") {
-            examples = true;
-        } else if (key == "--no-plot") {
-            noPlot = true;
-        } else if (key == "--quiet") {
-            quiet = true;
-        } else if (key == "--help") {
-            printUsage();
-            return 0;
-        } else if (key == "--plant") {
-            plantArg = stoi(value(key));
-        } else if (key == "--mode") {
-            const string mode = value(key);
-            modeArg = (mode == "B" || mode == "b")
-                          ? StopMode::Tolerance
-                          : StopMode::FixedSteps;
-        } else if (key == "--steps") {
-            stepsArg = stoi(value(key));
-        } else if (key == "--dt") {
-            dtArg = stod(value(key));
-        } else if (key == "--setpoint") {
-            setpointArg = stod(value(key));
-        } else if (key == "--epsilon") {
-            epsilonArg = stod(value(key));
-        } else if (key == "--kp") {
-            kpArg = stod(value(key));
-        } else if (key == "--ki") {
-            kiArg = stod(value(key));
-        } else if (key == "--kd") {
-            kdArg = stod(value(key));
-        } else if (key == "--umin") {
-            uMinArg = stod(value(key));
-        } else if (key == "--umax") {
-            uMaxArg = stod(value(key));
-        } else if (key == "--csv") {
-            csvArg = value(key);
-        } else if (key == "--a") {
-            aArg = stod(value(key));
-        } else if (key == "--b") {
-            bArg = stod(value(key));
-        } else if (key == "--c") {
-            cArg = stod(value(key));
-        } else {
-            cerr << "Неизвестный аргумент: " << key << '\n';
-            printUsage();
-            return 2;
-        }
+    CliOptions options;
+    if (!parseArgs(argc, argv, options)) {
+        printUsage();
+        return 2;
     }
-
-    if (examples) {
-        return runExamples(!noPlot);
+    if (options.help) {
+        printUsage();
+        return 0;
     }
-
+    if (options.examples) {
+        return runExamples(!options.noPlot);
+    }
     if (argc == 1) {
         return runInteractive();
     }
 
-    // Сначала берём предустановки выбранного объекта, затем применяем явные флаги CLI.
-    ExperimentSpec spec = defaultExperiment(plantArg, setpointArg, modeArg);
-    spec.name = "cli";
-    spec.printTable = !quiet;
-    if (stepsArg) spec.config.maxSteps = *stepsArg;
-    if (dtArg) spec.config.dt = *dtArg;
-    if (epsilonArg) spec.config.epsilon = *epsilonArg;
-    if (kpArg) spec.kp = *kpArg;
-    if (kiArg) spec.ki = *kiArg;
-    if (kdArg) spec.kd = *kdArg;
-    if (uMinArg) spec.uMin = *uMinArg;
-    if (uMaxArg) spec.uMax = *uMaxArg;
-    if (aArg) spec.a = *aArg;
-    if (bArg) spec.b = *bArg;
-    if (cArg) spec.c = *cArg;
-    spec.csvPath = csvArg.empty() ? "results.csv" : csvArg;
-
+    const ExperimentSpec spec = buildSpec(options);
     cout << "  СИСТЕМА АВТОМАТИЧЕСКОГО УПРАВЛЕНИЯ — ВАРИАНТ 14\n";
     cout << "  " << plantName(spec) << ", режим "
          << (spec.config.mode == StopMode::Tolerance ? "Б" : "А") << '\n';
 
-    const SimulationSummary summary = runExperiment(spec, true);
-    (void)summary;
+    runExperiment(spec, true);
 
-    if (!spec.csvPath.empty()) {
-        cout << "\nCSV сохранён: " << spec.csvPath << '\n';
-    }
-    if (!noPlot) {
+    cout << "\nCSV сохранён: results.csv\n";
+    if (!options.noPlot) {
         cout << "Построение графика...\n";
-        runPlotScript(spec.csvPath.empty() ? "results.csv" : spec.csvPath);
+        runPlotScript("results.csv");
     }
     return 0;
 }

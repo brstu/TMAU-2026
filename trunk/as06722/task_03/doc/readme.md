@@ -205,7 +205,7 @@ doxygen Doxyfile
 build\src\Debug\as06722_task03.exe
 ```
 
-Параметры CLI: `--plant 1..3`, `--mode A|B`, `--steps`, `--dt`, `--setpoint`, `--epsilon`, `--kp`, `--ki`, `--kd`, `--umin`, `--umax`, `--csv`, `--examples`, `--no-plot`, `--quiet`.
+Параметры CLI: `--plant 1..3`, `--mode A|B`, `--steps`, `--dt`, `--setpoint`, `--epsilon`, `--kp`, `--ki`, `--kd`, `--umin`, `--umax`, `--examples`, `--no-plot`, `--quiet`. Результаты одиночного запуска и интерактивного режима сохраняются в `results.csv`, демонстрационные прогоны `--examples` — в `doc/data/*.csv`.
 
 ## 11. Выводы
 
