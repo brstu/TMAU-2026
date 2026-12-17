@@ -16,10 +16,7 @@ PIDController::PIDController(
       Kd(kd),
       dt(timeStep),
       uMin(minControl),
-      uMax(maxControl),
-      previousError(0.0),
-      previousPreviousError(0.0),
-      controlSignal(0.0)
+      uMax(maxControl)
 {
     if (dt <= 0.0) {
         throw std::invalid_argument(
@@ -43,14 +40,14 @@ double PIDController::calculate(
     double measuredValue
 )
 {
-    double error = setpoint - measuredValue;
+    const double error = setpoint - measuredValue;
 
     // Пропорциональная составляющая
-    double proportional =
+    const double proportional =
         Kp * (error - previousError);
 
     // Дифференциальная составляющая
-    double derivative =
+    const double derivative =
         (Kd / dt) *
         (error - 2.0 * previousError
          + previousPreviousError);
@@ -59,29 +56,24 @@ double PIDController::calculate(
     double integral = Ki * error * dt;
 
     // Сигнал без учёта интегральной составляющей
-    double baseControl =
+    const double baseControl =
         controlSignal + proportional + derivative;
 
     // ======================================
     // ANTI-WINDUP: условное интегрирование
     // ======================================
 
-    // Запрещаем интегрирование, если оно
-    // усиливает выход за допустимые пределы.
-
-    bool pushingUpperLimit =
+    const bool pushingUpperLimit =
         (baseControl >= uMax && integral > 0.0);
 
-    bool pushingLowerLimit =
-        (baseControl <= uMin && integral < 0.0);
-
-    if (pushingUpperLimit || pushingLowerLimit) {
+    if (const bool pushingLowerLimit =
+            (baseControl <= uMin && integral < 0.0);
+        pushingUpperLimit || pushingLowerLimit) {
         integral = 0.0;
     }
 
     // Итоговый управляющий сигнал
-    double newControl =
-        baseControl + integral;
+    double newControl = baseControl + integral;
 
     // Ограничение управления
     if (newControl > uMax) {

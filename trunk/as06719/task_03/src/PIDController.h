@@ -9,28 +9,22 @@
  */
 class PIDController {
 private:
-    double Kp;                    ///< Пропорциональный коэффициент.
-    double Ki;                    ///< Интегральный коэффициент.
-    double Kd;                    ///< Дифференциальный коэффициент.
+    double Kp; ///< Пропорциональный коэффициент.
+    double Ki; ///< Интегральный коэффициент.
+    double Kd; ///< Дифференциальный коэффициент.
 
-    double dt;                    ///< Шаг дискретизации.
-    double uMin;                  ///< Минимальное управляющее воздействие.
-    double uMax;                  ///< Максимальное управляющее воздействие.
+    double dt; ///< Шаг дискретизации.
+    double uMin; ///< Минимальное управляющее воздействие.
+    double uMax; ///< Максимальное управляющее воздействие.
 
-    double previousError;         ///< Ошибка на предыдущем шаге.
-    double previousPreviousError; ///< Ошибка на шаге перед предыдущим.
+    double previousError = 0.0; ///< Ошибка на предыдущем шаге.
+    double previousPreviousError = 0.0; ///< Ошибка на шаге перед предыдущим.
 
-    double controlSignal;         ///< Текущее управляющее воздействие.
+    double controlSignal = 0.0; ///< Текущее управляющее воздействие.
 
 public:
     /**
      * @brief Создаёт PID-регулятор с заданными параметрами.
-     * @param kp Пропорциональный коэффициент.
-     * @param ki Интегральный коэффициент.
-     * @param kd Дифференциальный коэффициент.
-     * @param timeStep Шаг дискретизации.
-     * @param minControl Минимальное управляющее воздействие.
-     * @param maxControl Максимальное управляющее воздействие.
      */
     PIDController(double kp, double ki, double kd,
                   double timeStep,
@@ -38,9 +32,6 @@ public:
 
     /**
      * @brief Рассчитывает управляющий сигнал.
-     * @param setpoint Заданное значение.
-     * @param measuredValue Измеренное значение.
-     * @return Ограниченный управляющий сигнал.
      */
     double calculate(double setpoint, double measuredValue);
 
