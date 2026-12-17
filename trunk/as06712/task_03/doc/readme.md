@@ -10,7 +10,7 @@
 <p align="right">Выполнил:</p>
 <p align="right">Студент 3 курса</p>
 <p align="right">Группы АС-67</p>
-<p align="right">Лискович И. …</p>
+<p align="right">Лискович И. Г.</p>
 <p align="right">Проверил:</p>
 <p align="right">Дворанинович Д. А.</p>
 <br><br><br><br><br>
