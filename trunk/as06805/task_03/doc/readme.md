@@ -50,7 +50,7 @@ HTML-документации.
 | Обозначение | Класс | Уравнение | Параметры | Шаг $T_0$, с |
 | :--- | :--- | :--- | :--- | ---: |
 | Model 1.3 | `LinearPlant` | $y_{k+1} = a_1 y_k + a_2 y_{k-1} + b u_k$ | $a_1 = 0.5$, $a_2 = 0.1$, $b = 1.0$ | 1.0 |
-| Model 2.5 | `FrictionPlant` | $y_{k+1} = a y_k + b\,\mathrm{sign}(u_k)\left(1 - e^{-\lvert u_k\rvert}\right)$ | $a = 0.8$, $b = 0.5$ | 1.0 |
+| Model 2.5 | `FrictionPlant` | $y_{k+1} = a y_k + b\\,\mathrm{sign}(u_k)\left(1 - e^{-\lvert u_k\rvert}\right)$ | $a = 0.8$, $b = 0.5$ | 1.0 |
 | Model 3.7 | `OdePlant` | $\dfrac{dy}{dt} = -e^{a} y + b u$, метод Эйлера | $a = 0.1$, $b = 1.0$ | 0.1 |
 
 Для модели 3.7 дискретизация выполняется методом Эйлера:
@@ -96,9 +96,7 @@ $$e_k = w_k - y_k.$$
 
 Используется инкрементная (скоростная) форма ПИД-закона:
 
-$$\Delta u_k = K_p\left(e_k - e_{k-1}\right)
-+ K_i T_0 e_k
-+ \frac{K_d}{T_0}\left(e_k - 2e_{k-1} + e_{k-2}\right),$$
+$$\Delta u_k = K_p\left(e_k - e_{k-1}\right) + K_i T_0 e_k + \frac{K_d}{T_0}\left(e_k - 2e_{k-1} + e_{k-2}\right),$$
 
 $$u_k = \operatorname{clamp}\left(u_{k-1} + \Delta u_k,\ u_{\min},\ u_{\max}\right).$$
 
@@ -152,8 +150,8 @@ $|e| \le \varepsilon$ в течение `hold` шагов подряд (по у�
 
 | Показатель | Обозначение | Определение |
 | :--- | :--- | :--- |
-| Перерегулирование | `overshoot_pct` | $\max\left(0, \dfrac{\max y_k - w}{w}\cdot 100\%\right)$ при $w > 0$ |
-| Время установления | `settling_time_s` | время после последнего выхода ошибки из 2 %-й зоны $0.02\,\lvert w\rvert$ |
+| Перерегулирование | `overshoot_pct` | $\max\left(0, \dfrac{\max y_k - w}{w}\cdot 100\\%\right)$ при $w \gt 0$ |
+| Время установления | `settling_time_s` | время после последнего выхода ошибки из 2 %-й зоны $0.02\\,\lvert w\rvert$ |
 | Установившаяся ошибка | `steady_state_error` | среднее $y_k$ на последних 10 % шагов минус $w$ |
 | Интеграл абсолютной ошибки | `iae` | $\sum \lvert e_k\rvert T_0$ |
 | Интеграл квадрата ошибки | `ise` | $\sum e_k^2 T_0$ |
