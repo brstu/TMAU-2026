@@ -1,0 +1,7 @@
+<map id="src/pid.hpp" name="src/pid.hpp">
+<area shape="rect" id="Node000001" title="Дискретный ПИД&#45;регулятор с ограничением управляющего сигнала." alt="" coords="41,5,127,32"/>
+<area shape="rect" id="Node000002" href="$control__system_8hpp.html" title="Замкнутая система регулирования и режимы симуляции." alt="" coords="5,80,163,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,45,87,80,81,79,83,50"/>
+<area shape="rect" id="Node000003" href="$csv__writer_8hpp.html" title="Экспорт результатов симуляции в CSV." alt="" coords="20,155,148,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,121,86,155,82,153,82,124"/>
+</map>
