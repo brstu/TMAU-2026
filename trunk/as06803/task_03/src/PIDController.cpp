@@ -1,10 +1,11 @@
+
 #include "PIDController.h"
 
 #include <algorithm>
 #include <stdexcept>
 
 PIDController::PIDController(double kp, double ki, double kd,
-                             double minOutput, double maxOutput)
+    double minOutput, double maxOutput)
     : kp_(kp), ki_(ki), kd_(kd), minOutput_(minOutput), maxOutput_(maxOutput) {
     if (minOutput_ >= maxOutput_) {
         throw std::invalid_argument("Некорректные пределы управляющего сигнала.");
@@ -17,14 +18,17 @@ double PIDController::calculate(double setpoint, double measurement, double delt
     }
 
     currentError_ = setpoint - measurement;
+
     const double derivative = firstStep_ ? 0.0
         : (currentError_ - previousError_) / deltaT;
+
     const double candidateIntegral = integral_ + currentError_ * deltaT;
+
     const double candidateOutput = kp_ * currentError_
         + ki_ * candidateIntegral + kd_ * derivative;
-    const double limitedOutput = std::clamp(candidateOutput, minOutput_, maxOutput_);
 
-    if (candidateOutput == limitedOutput ||
+    if (const double limitedOutput = std::clamp(candidateOutput, minOutput_, maxOutput_);
+        candidateOutput == limitedOutput ||
         (candidateOutput > maxOutput_ && currentError_ < 0.0) ||
         (candidateOutput < minOutput_ && currentError_ > 0.0)) {
         integral_ = candidateIntegral;
@@ -36,6 +40,7 @@ double PIDController::calculate(double setpoint, double measurement, double delt
 
     previousError_ = currentError_;
     firstStep_ = false;
+
     return output;
 }
 
