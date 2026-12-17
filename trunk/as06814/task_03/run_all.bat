@@ -307,6 +307,7 @@ if "%PLOT_STATUS%"=="0" if not defined NO_OPEN (
     start "" "doc\img\tuning_stages.png"
     start "" "doc\img\setpoints_comparison.png"
     start "" "doc\img\models_comparison.png"
+    start "" "doc\img\models_overlay.png"
     if exist "doc\img\custom_result.png" start "" "doc\img\custom_result.png"
 )
 
