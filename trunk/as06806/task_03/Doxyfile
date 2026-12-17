@@ -1,0 +1,23 @@
+# Doxyfile for practical work
+PROJECT_NAME           = "ПИД-регулятор"
+PROJECT_NUMBER         = "1.0"
+PROJECT_BRIEF          = "Дискретный ПИД-регулятор и объекты управления"
+OUTPUT_DIRECTORY       = doc
+HTML_OUTPUT            = html
+DOXYFILE_ENCODING      = UTF-8
+OUTPUT_LANGUAGE        = Russian
+INPUT                  = src
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = NO
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+HAVE_DOT               = NO
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
