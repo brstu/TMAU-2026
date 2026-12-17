@@ -1,9 +1,13 @@
 // Тесты режимов управления (ступенчатый, импульсный, гармонический) с подменой модели (Google Mock).
 #include <gtest/gtest.h>
+
 #include <cmath>
 #include <limits>
+#include <stdexcept>
 #include <vector>
-#include "simulator.hpp"
+
+#include "InputSignal.h"
+#include "Simulation.h"
 #include "test_utils.hpp"
 
 using ::testing::_;
@@ -14,93 +18,115 @@ using ::testing::Return;
 namespace {
 
 constexpr int kSteps = 6;
-constexpr double kAmp = 2.5;
+constexpr double kAmplitude = 2.5;
 
-double expectedStep(int) { return kAmp; }
+double expectedStep(int) { return kAmplitude; }
 double expectedImpulse(int tau) { return tau == 0 ? 1.0 : 0.0; }
-double expectedSine(int tau) { return std::sin(static_cast<double>(tau)); }
+double expectedHarmonic(int tau) { return std::sin(static_cast<double>(tau)); }
 
 struct ControlCase {
-    Input type;
-    const char* name;
-    double (*expected)(int);
+    InputKind kind;
+    const char* tag;
+    double (*expected)(int tau);
+};
+
+const ControlCase kControlCases[] = {
+    {InputKind::Step, "step", expectedStep},
+    {InputKind::Impulse, "impulse", expectedImpulse},
+    {InputKind::Harmonic, "harmonic", expectedHarmonic},
 };
 
 class ControlMode : public ::testing::TestWithParam<ControlCase> {};
 
-// Заглушка модели записывает контекст каждого шага: симулятор должен передавать ей
-// последовательные моменты tau = 0..n-1 и значение входа, соответствующее режиму управления.
+// Заглушка модели записывает аргументы каждого шага: симулятор должен вызывать её kSteps раз
+// и подавать на вход значение, соответствующее режиму управления.
 TEST_P(ControlMode, ModelReceivesExpectedControl) {
-    const auto [type, name, expected] = GetParam();
+    const auto [kind, tag, expected] = GetParam();
     MockModel model;
-    std::vector<int> moments;
     std::vector<double> controls;
-    EXPECT_CALL(model, nextStep(_)).Times(kSteps).WillRepeatedly(Invoke([&](const Ctx& c) {
-        moments.push_back(c.t);
-        controls.push_back(c.U());
+    EXPECT_CALL(model, nextStep(_, _)).Times(kSteps).WillRepeatedly(Invoke([&](double, double u) {
+        controls.push_back(u);
         return 0.0;
     }));
 
-    simulate(model, makeInput(type, kSteps, kAmp), 0.0, kSteps);
+    simulate(model, kind, kSteps, 0.0, kAmplitude);
 
-    ASSERT_EQ(moments.size(), static_cast<size_t>(kSteps)) << name;
+    ASSERT_EQ(controls.size(), static_cast<std::size_t>(kSteps)) << tag;
     for (int tau = 0; tau < kSteps; ++tau) {
-        EXPECT_EQ(moments[tau], tau) << name;
-        EXPECT_NEAR(controls[tau], expected(tau), 1e-12) << name << ", tau = " << tau;
+        EXPECT_NEAR(controls[static_cast<std::size_t>(tau)], expected(tau), 1e-12) << tag << ", tau = " << tau;
     }
 }
 
-INSTANTIATE_TEST_SUITE_P(Modes, ControlMode, ::testing::Values(
-    ControlCase{Input::Step, "step", expectedStep},
-    ControlCase{Input::Impulse, "impulse", expectedImpulse},
-    ControlCase{Input::Sine, "sine", expectedSine}));
+INSTANTIATE_TEST_SUITE_P(Modes, ControlMode, ::testing::ValuesIn(kControlCases));
 
 class InputGeneration : public ::testing::TestWithParam<ControlCase> {};
 
-TEST_P(InputGeneration, MakeInputProducesNPlusOneSamples) {
-    const auto [type, name, expected] = GetParam();
-    const auto u = makeInput(type, kSteps, kAmp);
-    ASSERT_EQ(u.size(), static_cast<size_t>(kSteps) + 1) << name;
+TEST_P(InputGeneration, BuildInputProducesStepsPlusOneSamples) {
+    const auto [kind, tag, expected] = GetParam();
+    const std::vector<double> input = buildInput(kind, kSteps, kAmplitude);
+    ASSERT_EQ(input.size(), static_cast<std::size_t>(kSteps) + 1) << tag;
     for (int tau = 0; tau <= kSteps; ++tau) {
-        EXPECT_NEAR(u[tau], expected(tau), 1e-12) << name << ", tau = " << tau;
-        EXPECT_DOUBLE_EQ(u[tau], inputValue(type, tau, kAmp)) << name;
+        EXPECT_NEAR(input[static_cast<std::size_t>(tau)], expected(tau), 1e-12) << tag << ", tau = " << tau;
+        EXPECT_DOUBLE_EQ(input[static_cast<std::size_t>(tau)], inputValue(kind, tau, kAmplitude)) << tag;
     }
-    EXPECT_STREQ(inputName(type), name);
+    EXPECT_EQ(inputTag(kind), tag);
+    EXPECT_FALSE(inputLabel(kind).empty());
 }
 
-INSTANTIATE_TEST_SUITE_P(Modes, InputGeneration, ::testing::Values(
-    ControlCase{Input::Step, "step", expectedStep},
-    ControlCase{Input::Impulse, "impulse", expectedImpulse},
-    ControlCase{Input::Sine, "sine", expectedSine}));
+INSTANTIATE_TEST_SUITE_P(Modes, InputGeneration, ::testing::ValuesIn(kControlCases));
+
+TEST(InputSignal, UnknownKindIsRejected) {
+    const auto unknown = static_cast<InputKind>(99);
+    EXPECT_THROW(inputValue(unknown, 0, 1.0), std::invalid_argument);
+    EXPECT_THROW(inputLabel(unknown), std::invalid_argument);
+    EXPECT_THROW(inputTag(unknown), std::invalid_argument);
+}
+
+TEST(InputSignal, NegativeStepCountIsRejected) {
+    EXPECT_THROW(buildInput(InputKind::Step, -1, 1.0), std::invalid_argument);
+}
 
 // ------------------------------------------------ поведение simulate() на заглушке
 
 TEST(Simulate, StoresModelOutputsAndPassesHistory) {
     MockModel model;
     std::vector<double> seenY;
-    EXPECT_CALL(model, nextStep(_)).Times(3).WillRepeatedly(Invoke([&](const Ctx& c) {
-        seenY.push_back(c.Y());
-        return c.Y() + 1.0;
+    EXPECT_CALL(model, nextStep(_, _)).Times(3).WillRepeatedly(Invoke([&](double y, double) {
+        seenY.push_back(y);
+        return y + 1.0;
     }));
 
-    const auto y = simulate(model, makeInput(Input::Step, 3, 1.0), 10.0, 3);
+    const std::vector<Sample> samples = simulate(model, InputKind::Step, 3, 10.0, 1.0);
 
-    EXPECT_EQ(y, (std::vector<double>{10.0, 11.0, 12.0, 13.0}));
+    expectOutputs(samples, {10.0, 11.0, 12.0, 13.0});
     EXPECT_EQ(seenY, (std::vector<double>{10.0, 11.0, 12.0}));
+    EXPECT_EQ(samples.back().tau, 3);
+}
+
+TEST(Simulate, ZeroStepsReturnsOnlyInitialSample) {
+    MockModel model;
+    EXPECT_CALL(model, nextStep(_, _)).Times(0);
+    const std::vector<Sample> samples = simulate(model, InputKind::Step, 0, 2.0, 1.0);
+    ASSERT_EQ(samples.size(), 1u);
+    EXPECT_EQ(samples[0].tau, 0);
+    EXPECT_DOUBLE_EQ(samples[0].output, 2.0);
+}
+
+TEST(Simulate, NegativeStepCountIsRejected) {
+    MockModel model;
+    EXPECT_THROW(simulate(model, InputKind::Step, -3, 0.0, 1.0), std::invalid_argument);
 }
 
 TEST(Simulate, StopsWhenModelDiverges) {
     MockModel model;
-    EXPECT_CALL(model, nextStep(_))
+    EXPECT_CALL(model, nextStep(_, _))
         .WillOnce(Return(1.0))
         .WillOnce(Return(2.0))
         .WillOnce(Return(std::numeric_limits<double>::infinity()));
 
-    CoutCapture capture;
-    const auto y = simulate(model, makeInput(Input::Step, 10, 1.0), 0.0, 10);
+    const std::vector<Sample> samples = simulate(model, InputKind::Step, 10, 0.0, 1.0);
 
-    EXPECT_EQ(y, (std::vector<double>{0.0, 1.0, 2.0}));
-    EXPECT_THAT(capture.str(), HasSubstr("Расходимость"));
+    expectOutputs(samples, {0.0, 1.0, 2.0});
 }
 
 }  // namespace

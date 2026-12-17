@@ -20,13 +20,12 @@ echo.
 echo ==================================================
 echo  Run program (interactive)
 echo ==================================================
-if exist build\bin\sim.exe (set EXE=build\bin\sim.exe) else (set EXE=build\bin\Release\sim.exe)
+if exist build\bin\sim_task_02.exe (set EXE=build\bin\sim_task_02.exe) else (set EXE=build\bin\Release\sim_task_02.exe)
 "%EXE%"
 if errorlevel 1 goto error
 
 echo.
 echo Done. Plots are shown right after the simulation.
-echo Non-interactive example: %EXE% --model 1.3 --input all --n 30
 pause
 exit /b 0
 

@@ -1,40 +1,29 @@
 #pragma once
-// Вспомогательные средства тестов: заглушка модели (Google Mock) и перехват std::cout.
+// Вспомогательные средства тестов: заглушка модели (Google Mock) и сравнение результатов.
 #include <gmock/gmock.h>
-#include <iostream>
-#include <sstream>
+#include <gtest/gtest.h>
+
 #include <string>
 #include <vector>
-#include "model.hpp"
 
-// Подменяет модель: тест сам задаёт реакцию nextStep() и isStable(), а затем проверяет,
-// как симулятор и модуль предупреждений обращаются к модели.
+#include "Model.h"
+#include "Simulation.h"
+
+// Подменяет модель: тест сам задаёт реакцию методов и проверяет, как к ним обращается симулятор.
 class MockModel : public Model {
 public:
-    MockModel() : Model("mock", "Заглушка модели") {}
-    MOCK_METHOD(double, nextStep, (const Ctx&), (const, override));
-    MOCK_METHOD(bool, isStable, (std::string&), (const, override));
+    MOCK_METHOD(double, nextStep, (double, double), (const, override));
+    MOCK_METHOD(std::string, id, (), (const, override));
+    MOCK_METHOD(std::string, title, (), (const, override));
+    MOCK_METHOD(bool, isStable, (), (const, override));
+    MOCK_METHOD(std::string, stabilityInfo, (), (const, override));
 };
 
-// Перехватывает вывод в std::cout на время жизни объекта.
-class CoutCapture {
-public:
-    CoutCapture() : old_(std::cout.rdbuf(buffer_.rdbuf())) {}
-    ~CoutCapture() { std::cout.rdbuf(old_); }
-    CoutCapture(const CoutCapture&) = delete;
-    CoutCapture& operator=(const CoutCapture&) = delete;
-
-    std::string str() const { return buffer_.str(); }
-
-private:
-    std::ostringstream buffer_;
-    std::streambuf* old_;
-};
-
-// Контекст одного шага: история y и u, текущий момент t.
-struct StepData {
-    std::vector<double> y;
-    std::vector<double> u;
-    int t;
-    Ctx ctx() const { return Ctx{y, u, t}; }
-};
+// Сравнивает выходы y_0 ... y_n с ожидаемыми значениями.
+inline void expectOutputs(const std::vector<Sample>& samples, const std::vector<double>& expected,
+                          double tolerance = 1e-9) {
+    ASSERT_EQ(samples.size(), expected.size());
+    for (std::size_t i = 0; i < expected.size(); ++i) {
+        EXPECT_NEAR(samples[i].output, expected[i], tolerance) << "tau = " << i;
+    }
+}

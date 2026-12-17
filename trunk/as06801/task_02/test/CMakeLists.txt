@@ -11,10 +11,18 @@ add_executable(unit_tests
   test_stability.cpp
   test_linear_model.cpp
   test_nonlinear_model.cpp
-  test_ode_model.cpp
+  test_diff_equation.cpp
   test_input_signals.cpp
-  test_simulator.cpp)
-target_link_libraries(unit_tests PRIVATE models GTest::gmock_main)
+  test_simulation.cpp)
+target_link_libraries(unit_tests PRIVATE model_core_task_02 GTest::gmock_main)
+
+# Тесты, как и программа, собираются в <build>/bin.
+set_target_properties(unit_tests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+foreach(CONFIG Debug Release RelWithDebInfo MinSizeRel)
+  string(TOUPPER "${CONFIG}" CONFIG_UPPER)
+  set_target_properties(unit_tests PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY_${CONFIG_UPPER} "${CMAKE_BINARY_DIR}/bin")
+endforeach()
 
 if(MSVC)
   target_compile_options(unit_tests PRIVATE /W3 /utf-8)

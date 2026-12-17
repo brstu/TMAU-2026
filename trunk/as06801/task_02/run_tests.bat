@@ -64,7 +64,7 @@ if defined OPENCPP_EXE (
 where gcovr >nul 2>nul
 if not errorlevel 1 (
     if not exist "%HTML_DIR%" mkdir "%HTML_DIR%"
-    gcovr --root "%PROJECT_DIR%" --object-directory "%BUILD_DIR%" --filter "src/" --exclude "src/main.cpp" --print-summary --txt - --html-details "%HTML_DIR%\index.html" --cobertura "%XML_FILE%"
+    gcovr --root "%PROJECT_DIR%" --object-directory "%BUILD_DIR%" --filter "src/" --exclude "src/main.cpp" --exclude "src/PlotLauncher.cpp" --print-summary --txt - --html-details "%HTML_DIR%\index.html" --cobertura "%XML_FILE%"
     if errorlevel 1 goto :coverage_unavailable
     goto :coverage_done
 )

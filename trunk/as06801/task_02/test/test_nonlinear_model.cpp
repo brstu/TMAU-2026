@@ -1,14 +1,19 @@
-// Тесты модели 2.3: y_{t+1} = a*y_t + b*deadzone(u_t) (по умолчанию a = 0.8, b = 0.5, delta = 0.3).
+// Тесты модели 2.3: y_{τ+1} = a*y_τ + b*deadzone(u_τ) (в тестах a = 0.8, b = 0.5, delta = 0.3).
 #include <gtest/gtest.h>
-#include <string>
-#include <vector>
-#include "simulator.hpp"
+
+#include <limits>
+#include <stdexcept>
+
+#include "NonLinearModels.h"
+#include "Simulation.h"
 #include "test_utils.hpp"
 
 namespace {
 
-constexpr double kEps = 1e-9;
+constexpr double kA = 0.8;
+constexpr double kB = 0.5;
 constexpr double kDelta = 0.3;
+constexpr double kEps = 1e-9;
 
 // ------------------------------------------------ граничные значения зоны нечувствительности
 
@@ -21,31 +26,30 @@ class DeadZoneBoundary : public ::testing::TestWithParam<DeadZoneCase> {};
 
 TEST_P(DeadZoneBoundary, FunctionMatchesDefinition) {
     const auto [u, expected] = GetParam();
-    EXPECT_NEAR(deadZone(u, kDelta), expected, 1e-12) << "u = " << u;
+    EXPECT_NEAR(DeadZoneModel::deadZone(u, kDelta), expected, 1e-12) << "u = " << u;
 }
 
 INSTANTIATE_TEST_SUITE_P(Points, DeadZoneBoundary, ::testing::Values(
-    DeadZoneCase{kDelta, 0.0},            // u = delta
-    DeadZoneCase{-kDelta, 0.0},           // u = -delta
+    DeadZoneCase{kDelta, 0.0},             // u = delta
+    DeadZoneCase{-kDelta, 0.0},            // u = -delta
     DeadZoneCase{0.0, 0.0},
     DeadZoneCase{0.2, 0.0},
     DeadZoneCase{-0.2, 0.0},
-    DeadZoneCase{kDelta + 0.001, 0.001},  // сразу за границей
+    DeadZoneCase{kDelta + 0.001, 0.001},   // сразу за границей
     DeadZoneCase{-kDelta - 0.001, -0.001},
     DeadZoneCase{1.3, 1.0},
     DeadZoneCase{-1.3, -1.0}));
 
-class Model23Boundary : public ::testing::TestWithParam<DeadZoneCase> {};
+class ModelBoundary : public ::testing::TestWithParam<DeadZoneCase> {};
 
-// Модель с y = 0: y_{t+1} = b * deadzone(u) = 0.5 * deadzone(u).
-TEST_P(Model23Boundary, NextStepUsesDeadZone) {
+// При y = 0: y_{τ+1} = b*deadzone(u) = 0.5*deadzone(u).
+TEST_P(ModelBoundary, NextStepUsesDeadZone) {
     const auto [u, expected] = GetParam();
-    const Model23 model{Params{}};
-    const StepData data{{0.0}, {u}, 0};
-    EXPECT_NEAR(model.nextStep(data.ctx()), 0.5 * expected, 1e-12) << "u = " << u;
+    const DeadZoneModel model(kA, kB, kDelta);
+    EXPECT_NEAR(model.nextStep(0.0, u), kB * expected, 1e-12) << "u = " << u;
 }
 
-INSTANTIATE_TEST_SUITE_P(Points, Model23Boundary, ::testing::Values(
+INSTANTIATE_TEST_SUITE_P(Points, ModelBoundary, ::testing::Values(
     DeadZoneCase{kDelta, 0.0},
     DeadZoneCase{-kDelta, 0.0},
     DeadZoneCase{0.1, 0.0},
@@ -54,74 +58,67 @@ INSTANTIATE_TEST_SUITE_P(Points, Model23Boundary, ::testing::Values(
 
 // ------------------------------------------------ значения, посчитанные вручную
 
-TEST(Model23, MetadataAndParameters) {
-    const Model23 model{Params{}};
+TEST(DeadZoneModel, Metadata) {
+    const DeadZoneModel model(kA, kB, kDelta);
     EXPECT_EQ(model.id(), "2.3");
-    const std::vector<std::pair<std::string, double>> expected = {{"a", 0.8}, {"b", 0.5}, {"delta", 0.3}};
-    EXPECT_EQ(model.params(), expected);
+    EXPECT_FALSE(model.title().empty());
 }
 
-TEST(Model23, StepResponseMatchesHandCalculation) {
-    const Model23 model{Params{}};
-    const auto y = simulate(model, makeInput(Input::Step, 3, 1.0), 0.0, 3);
+TEST(DeadZoneModel, StepResponseMatchesHandCalculation) {
+    const DeadZoneModel model(kA, kB, kDelta);
     // deadzone(1) = 0.7: y1 = 0.35; y2 = 0.8*0.35 + 0.35 = 0.63; y3 = 0.8*0.63 + 0.35 = 0.854
-    const std::vector<double> expected = {0.0, 0.35, 0.63, 0.854};
-    ASSERT_EQ(y.size(), expected.size());
-    for (size_t t = 0; t < expected.size(); ++t) EXPECT_NEAR(y[t], expected[t], kEps) << "tau = " << t;
+    expectOutputs(simulate(model, InputKind::Step, 3, 0.0, 1.0), {0.0, 0.35, 0.63, 0.854});
 }
 
-TEST(Model23, ImpulseResponseMatchesHandCalculation) {
-    const Model23 model{Params{}};
-    const auto y = simulate(model, makeInput(Input::Impulse, 3, 1.0), 0.0, 3);
-    const std::vector<double> expected = {0.0, 0.35, 0.28, 0.224};
-    ASSERT_EQ(y.size(), expected.size());
-    for (size_t t = 0; t < expected.size(); ++t) EXPECT_NEAR(y[t], expected[t], kEps) << "tau = " << t;
+TEST(DeadZoneModel, ImpulseResponseMatchesHandCalculation) {
+    const DeadZoneModel model(kA, kB, kDelta);
+    expectOutputs(simulate(model, InputKind::Impulse, 3, 0.0, 1.0), {0.0, 0.35, 0.28, 0.224});
 }
 
-TEST(Model23, SineResponseMatchesHandCalculation) {
-    const Model23 model{Params{}};
-    const auto y = simulate(model, makeInput(Input::Sine, 3, 1.0), 0.0, 3);
-    // sin(0) и sin(1) - 0.3 = 0.5415 дают y2 = 0.27073...; y3 = 0.8*y2 + 0.5*(sin(2) - 0.3)
-    const std::vector<double> expected = {0.0, 0.0, 0.27073549240394823, 0.5212371073359994};
-    ASSERT_EQ(y.size(), expected.size());
-    for (size_t t = 0; t < expected.size(); ++t) EXPECT_NEAR(y[t], expected[t], kEps) << "tau = " << t;
+TEST(DeadZoneModel, HarmonicResponseMatchesHandCalculation) {
+    const DeadZoneModel model(kA, kB, kDelta);
+    // sin(0) в зоне: y1 = 0; y2 = 0.5*(sin(1) - 0.3); y3 = 0.8*y2 + 0.5*(sin(2) - 0.3)
+    expectOutputs(simulate(model, InputKind::Harmonic, 3, 0.0, 1.0),
+                  {0.0, 0.0, 0.27073549240394823, 0.5212371073359994});
 }
 
-TEST(Model23, InputInsideDeadZoneOnlyDecaysState) {
-    const Model23 model{Params{}};
-    const StepData data{{1.0}, {0.2}, 0};
-    EXPECT_NEAR(model.nextStep(data.ctx()), 0.8, kEps);
+TEST(DeadZoneModel, InputInsideDeadZoneOnlyDecaysState) {
+    const DeadZoneModel model(kA, kB, kDelta);
+    EXPECT_NEAR(model.nextStep(1.0, 0.2), 0.8, kEps);
 }
 
-TEST(Model23, DeltaIsTakenFromParams) {
-    Params p;
-    p.v["delta"] = 0.5;
-    const Model23 model{p};
-    const StepData inside{{0.0}, {0.4}, 0};
-    const StepData outside{{0.0}, {1.0}, 0};
-    EXPECT_NEAR(model.nextStep(inside.ctx()), 0.0, kEps);
-    EXPECT_NEAR(model.nextStep(outside.ctx()), 0.5 * 0.5, kEps);
+TEST(DeadZoneModel, WiderZoneSwallowsLargerInput) {
+    const DeadZoneModel narrow(kA, kB, 0.3);
+    const DeadZoneModel wide(kA, kB, 0.5);
+    EXPECT_NEAR(narrow.nextStep(0.0, 0.4), kB * 0.1, kEps);
+    EXPECT_NEAR(wide.nextStep(0.0, 0.4), 0.0, kEps);
+}
+
+TEST(DeadZoneModel, InvalidParametersAreRejected) {
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    EXPECT_THROW(DeadZoneModel(kA, kB, -0.1), std::invalid_argument);
+    EXPECT_THROW(DeadZoneModel(nan, kB, kDelta), std::invalid_argument);
+    EXPECT_THROW(DeadZoneModel(kA, kB, std::numeric_limits<double>::infinity()), std::invalid_argument);
 }
 
 // ------------------------------------------------ инварианты
 
-TEST(Model23, ZeroInputAndZeroStateStayAtRest) {
-    const Model23 model{Params{}};
-    const auto y = simulate(model, std::vector<double>(11, 0.0), 0.0, 10);
-    for (double value : y) EXPECT_DOUBLE_EQ(value, 0.0);
+TEST(DeadZoneModel, ZeroInputAndZeroStateStayAtRest) {
+    const DeadZoneModel model(kA, kB, kDelta);
+    for (const Sample& sample : simulate(model, InputKind::Step, 10, 0.0, 0.0)) {
+        EXPECT_DOUBLE_EQ(sample.output, 0.0);
+    }
 }
+
+class OddSymmetry : public ::testing::TestWithParam<double> {};
 
 // Нечётная симметрия: f(-y, -u) = -f(y, u).
-class Model23Symmetry : public ::testing::TestWithParam<double> {};
-
-TEST_P(Model23Symmetry, ResponseIsOddFunction) {
+TEST_P(OddSymmetry, ResponseIsOddFunction) {
     const double u = GetParam();
-    const Model23 model{Params{}};
-    const StepData positive{{0.7}, {u}, 0};
-    const StepData negative{{-0.7}, {-u}, 0};
-    EXPECT_NEAR(model.nextStep(positive.ctx()), -model.nextStep(negative.ctx()), kEps);
+    const DeadZoneModel model(kA, kB, kDelta);
+    EXPECT_NEAR(model.nextStep(0.7, u), -model.nextStep(-0.7, -u), kEps);
 }
 
-INSTANTIATE_TEST_SUITE_P(Inputs, Model23Symmetry, ::testing::Values(0.0, 0.1, 0.3, 0.31, 1.0, 5.0));
+INSTANTIATE_TEST_SUITE_P(Inputs, OddSymmetry, ::testing::Values(0.0, 0.1, 0.3, 0.31, 1.0, 5.0));
 
 }  // namespace
