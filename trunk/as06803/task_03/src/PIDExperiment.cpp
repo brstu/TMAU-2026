@@ -1,8 +1,3 @@
-/**
- * @file PIDExperiment.cpp
- * @brief Воспроизводимые эксперименты с П-, ПИ-, ПИД-регуляторами и подбором параметров.
- */
-
 #include "Model.h"
 #include "PIDController.h"
 #include "Simulation.h"
@@ -30,9 +25,7 @@ void printTuningResults() {
     const NonlinearModel210 nonlinear(0.8, 0.2);
     const DifferentialModel32 differential(0.5);
 
-    // Сравниваются все три объекта варианта 8 на одинаковом горизонте наблюдения.
     const std::array<const Model*, 3> plants{{&linear, &nonlinear, &differential}};
-    // Декартово произведение трёх значений Kp, трёх Ki и двух Kd образует 18 комбинаций.
     std::vector<PIDGains> candidates;
     for (double kp : {0.5, 1.0, 2.0}) {
         for (double ki : {0.0, 0.1, 0.5}) {
@@ -64,7 +57,6 @@ void printTuningResults() {
 /** @brief Runs a series of experiments for sequential PID tuning and setpoint changes. */
 int main() {
     const LinearModel18 model(0.5, 0.2, 0.3, 0.1);
-    // Первые три сценария сравнивают структуру регулятора; последние два изменяют уставку.
     constexpr std::array<ExperimentCase, 5> cases{{
         {"P", "experiment_p.csv", 1.0, 1.0, 0.0, 0.0},
         {"PI", "experiment_pi.csv", 1.0, 1.0, 0.1, 0.0},
@@ -86,7 +78,6 @@ int main() {
         PIDController controller(experiment.kp, experiment.ki, experiment.kd, -5.0, 5.0);
         const auto points = runPIDSimulation(model, controller, config);
 
-        // Допуск выбран абсолютным: 0.05 в единицах выходной переменной модели.
         const auto metrics = evaluateResponse(points, config.deltaT, 0.05);
 
         std::cout << std::left << std::setw(12) << experiment.label
@@ -103,7 +94,6 @@ int main() {
         }
         std::cout << '\n';
 
-        // Каждый сценарий записывается отдельно, чтобы Python мог наложить кривые на один график.
         if (!savePIDCsv(points, model.name(), experiment.csvFile)) {
             std::cerr << "Cannot save experiment data.\n";
             return 1;

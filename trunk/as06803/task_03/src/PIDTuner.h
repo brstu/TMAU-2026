@@ -42,7 +42,6 @@ struct TuningResult {
  * @return Candidate with the lowest mean absolute tracking error.
  * @throws std::invalid_argument If the search is invalid or has no valid response.
  */
-// Значение допуска влияет на оценку установления, а выбор кандидата основан на MAE.
 TuningResult tunePID(const Model& model, const SimulationConfig& config,
                      const std::vector<PIDGains>& candidates,
                      const TuningOptions& options = {});

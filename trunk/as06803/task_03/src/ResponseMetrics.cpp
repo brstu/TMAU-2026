@@ -1,8 +1,3 @@
-/**
- * @file ResponseMetrics.cpp
- * @brief Численная обработка отсчётов ошибок регулирования.
- */
-
 #include "ResponseMetrics.h"
 
 #include <algorithm>
@@ -16,7 +11,6 @@ ResponseMetrics evaluateResponse(const std::vector<SimulationPoint>& points,
         throw std::invalid_argument("Invalid response analysis parameters.");
     }
 
-    // Все метрики вычисляются по одной последовательности измерений, включая начальное состояние.
     ResponseMetrics metrics{};
     double squaredErrorSum = 0.0;
     double previousAbsoluteError = 0.0;
@@ -27,7 +21,6 @@ ResponseMetrics evaluateResponse(const std::vector<SimulationPoint>& points,
             throw std::invalid_argument("Response contains a non-finite error.");
         }
 
-    // Модуль исключает взаимное уничтожение положительных и отрицательных ошибок.
         const double magnitude = std::abs(point.error);
         metrics.meanAbsoluteError += magnitude;
         squaredErrorSum += magnitude * magnitude;
@@ -35,14 +28,12 @@ ResponseMetrics evaluateResponse(const std::vector<SimulationPoint>& points,
             std::max(metrics.maximumAbsoluteError, magnitude);
 
         if (!firstPoint) {
-            // Trapezoidal integration of the absolute error.
             metrics.integralAbsoluteError +=
                 0.5 * (previousAbsoluteError + magnitude) * deltaT;
         }
         firstPoint = false;
         previousAbsoluteError = magnitude;
 
-        // A later departure invalidates an earlier candidate settling step.
         if (magnitude > tolerance) {
             metrics.settlingStep.reset();
         } else if (!metrics.settlingStep.has_value()) {
@@ -50,7 +41,6 @@ ResponseMetrics evaluateResponse(const std::vector<SimulationPoint>& points,
         }
     }
 
-    // Нормирование MAE и RMSE выполняется по числу сохранённых отсчётов, а не числу переходов.
     const double sampleCount = static_cast<double>(points.size());
     metrics.meanAbsoluteError /= sampleCount;
     metrics.rootMeanSquareError = std::sqrt(squaredErrorSum / sampleCount);

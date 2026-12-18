@@ -1,8 +1,3 @@
-/**
- * @file PIDTuner.cpp
- * @brief Перебор коэффициентов и отбрасывание некорректных переходных процессов.
- */
-
 #include "PIDTuner.h"
 
 #include <algorithm>
@@ -11,19 +6,16 @@
 #include <stdexcept>
 
 namespace {
-// Поиск ограничен конечными неотрицательными коэффициентами заданной сетки.
 bool isValidGain(double gain) {
     return std::isfinite(gain) && gain >= 0.0;
 }
 
-// Нечисловые и бесконечные результаты нельзя использовать для сравнения качества.
 bool isFiniteSample(const SimulationPoint& point) {
     return std::isfinite(point.error) &&
            std::isfinite(point.output) &&
            std::isfinite(point.control);
 }
 
-// Сравнение по MAE корректно при одинаковых уставке, начальном состоянии и горизонте.
 void validateSearch(const SimulationConfig& config, const TuningOptions& options) {
     const bool validSimulation =
         config.mode == SimulationMode::FixedSteps &&
@@ -48,7 +40,6 @@ TuningResult tunePID(const Model& model, const SimulationConfig& config,
                      const std::vector<PIDGains>& candidates,
                      const TuningOptions& options) {
     validateSearch(config, options);
-    // До расчёта первого допустимого кандидата результата поиска ещё не существует.
     std::optional<TuningResult> best;
     std::size_t evaluated = 0;
     std::size_t rejected = 0;
@@ -60,7 +51,6 @@ TuningResult tunePID(const Model& model, const SimulationConfig& config,
             continue;
         }
 
-        // Every candidate starts with a fresh controller and the same plant state.
         PIDController controller(gains.kp, gains.ki, gains.kd,
                                  options.minControl, options.maxControl);
         const auto points = runPIDSimulation(model, controller, config);
@@ -70,7 +60,6 @@ TuningResult tunePID(const Model& model, const SimulationConfig& config,
         }
 
         const auto metrics = evaluateResponse(points, config.deltaT, options.tolerance);
-        // Конечные отсчёты сами по себе не исключают переполнения при накоплении квадратов ошибок.
         if (!std::isfinite(metrics.meanAbsoluteError) ||
             !std::isfinite(metrics.rootMeanSquareError) ||
             !std::isfinite(metrics.integralAbsoluteError)) {
@@ -79,14 +68,12 @@ TuningResult tunePID(const Model& model, const SimulationConfig& config,
         }
 
         ++evaluated;
-        // On an equal score retain the first candidate for deterministic results.
         if (!best.has_value() ||
             metrics.meanAbsoluteError < best->metrics.meanAbsoluteError) {
             best = TuningResult{gains, metrics, 0, 0};
         }
     }
 
-    // Не следует возвращать коэффициенты по умолчанию, если ни одна комбинация не прошла проверку.
     if (!best.has_value()) {
         throw std::invalid_argument("No valid PID tuning candidate.");
     }

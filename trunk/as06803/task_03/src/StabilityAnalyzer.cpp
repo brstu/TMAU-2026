@@ -1,9 +1,3 @@
-/**
- * @file StabilityAnalyzer.cpp
- * @brief Аналитическое вычисление корней и подготовка текстового результата.
- */
-
-
 #include "StabilityAnalyzer.h"
 
 #include <cmath>
@@ -12,7 +6,6 @@
 #include <string>
 
 namespace {
-    // Допуск исключает ошибочную классификацию корня из-за округления double.
     constexpr double boundaryTolerance = 1e-10;
 }
 
@@ -24,11 +17,9 @@ StabilityReport StabilityAnalyzer::analyzeModel18(double a1, double a2) {
         return report;
     }
 
-    // Комплексная арифметика сохраняет сопряжённые корни при отрицательном дискриминанте.
     const std::complex<double> discriminant(a1 * a1 + 4.0 * a2, 0.0);
     const std::complex<double> rootPart = std::sqrt(discriminant);
 
-    // Решение характеристического уравнения через квадратный корень дискриминанта.
     report.firstRoot = (a1 + rootPart) / 2.0;
     report.secondRoot = (a1 - rootPart) / 2.0;
 
@@ -38,7 +29,6 @@ StabilityReport StabilityAnalyzer::analyzeModel18(double a1, double a2) {
         return report;
     }
 
-    // Для дискретной системы анализируются модули, а не только действительные части корней.
     const double firstMagnitude = std::abs(report.firstRoot);
 
     if (const double secondMagnitude = std::abs(report.secondRoot);
@@ -62,7 +52,6 @@ bool StabilityReport::isStable() const {
 }
 
 std::string StabilityReport::message() const {
-    // Управляющие символы не должны нарушать читаемость строки диагностического сообщения.
     const auto sanitize = [](std::string value) {
         for (char& symbol : value) {
             const auto character = static_cast<unsigned char>(symbol);

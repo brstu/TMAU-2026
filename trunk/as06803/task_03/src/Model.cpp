@@ -1,9 +1,3 @@
-/**
- * @file Model.cpp
- * @brief Реализация переходных уравнений объектов управления.
- */
-
-
 #include "Model.h"
 #include "StabilityAnalyzer.h"
 
@@ -27,7 +21,6 @@ LinearModel18::LinearModel18(double a1Value, double a2Value,
 
 double LinearModel18::nextStep(double yCurrent, double yPrevious,
     double uCurrent, double uPrevious, double) const {
-    // Разностная модель использует оба предыдущих отсчёта; deltaT в уравнение не входит.
     const double output = a1 * yCurrent + a2 * yPrevious
         + b1 * uCurrent + b2 * uPrevious;
 
@@ -54,7 +47,6 @@ NonlinearModel210::NonlinearModel210(double aValue, double bValue)
 
 double NonlinearModel210::nextStep(double yCurrent, double,
     double uCurrent, double, double) const {
-    // tanh ограничивает вклад состояния, а куб входа сохраняет знак управления.
     const double statePart = a * std::tanh(yCurrent);
     const double inputPart = b * uCurrent * uCurrent * uCurrent;
 
@@ -71,7 +63,6 @@ DifferentialModel32::DifferentialModel32(double bValue)
 
 double DifferentialModel32::nextStep(double yCurrent, double,
     double uCurrent, double, double deltaT) const {
-    // На каждом интервале управляющее воздействие считается постоянным.
     const double increment = deltaT * b * uCurrent;
     return yCurrent + increment;
 }
@@ -81,7 +72,6 @@ std::string DifferentialModel32::name() const {
 }
 
 double getInputValue(InputSignal signal, int tau, double stepAmplitude) {
-    // Ступень сохраняет амплитуду; импульс ненулевой только в начальной точке.
     if (signal == InputSignal::Step) {
         return stepAmplitude;
     }
