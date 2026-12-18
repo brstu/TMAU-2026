@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-# Лабораторная работа №2: модульные тесты и анализ устойчивости.
+# Практическая работа №2: модульные тесты и анализ устойчивости.
 project(TMAU_Task02_Variant14 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
