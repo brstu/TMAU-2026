@@ -46,3 +46,37 @@ TEST(PIDSimulationTest, RejectsInvalidConfiguration) {
     config.deltaT = 0.0;
     EXPECT_THROW(runPIDSimulation(model, pid, config), std::invalid_argument);
 }
+
+TEST(PIDSimulationTest, StopsAtMaximumStepCount) {
+    DifferentialModel32 model(0.0);
+    PIDController pid(1.0, 0.0, 0.0);
+
+    SimulationConfig config;
+    config.mode = SimulationMode::UntilTolerance;
+    config.maxSteps = 5;
+
+    const auto points = runPIDSimulation(model, pid, config);
+
+    EXPECT_EQ(points.size(), 6u);
+    EXPECT_DOUBLE_EQ(points.back().error, 1.0);
+}
+
+TEST(PIDSimulationTest, LinearModelCalculation) {
+    LinearModel18 model(0.5, 0.2, 0.3, 0.1);
+
+    EXPECT_NEAR(
+        model.nextStep(2.0, 1.0, 3.0, 4.0, 0.1),
+        2.5,
+        1e-9
+    );
+}
+
+TEST(PIDSimulationTest, NonlinearModelCalculation) {
+    NonlinearModel210 model(0.8, 0.2);
+
+    EXPECT_NEAR(
+        model.nextStep(0.0, 0.0, 2.0, 0.0, 0.1),
+        1.6,
+        1e-9
+    );
+}

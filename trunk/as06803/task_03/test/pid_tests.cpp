@@ -27,3 +27,23 @@ TEST(PIDControllerTest, RejectsInvalidTimeStep) {
 TEST(PIDControllerTest, RejectsInvalidLimits) {
     EXPECT_THROW(PIDController(1.0, 0.0, 0.0, 2.0, 1.0), std::invalid_argument);
 }
+
+TEST(PIDControllerTest, IntegralDoesNotAccumulateDuringSaturation) {
+    PIDController pid(2.0, 1.0, 0.0, -3.0, 3.0);
+
+    EXPECT_DOUBLE_EQ(pid.calculate(3.0, 0.0, 1.0), 3.0);
+    EXPECT_DOUBLE_EQ(pid.calculate(0.5, 0.0, 1.0), 1.5);
+}
+
+TEST(PIDControllerTest, DerivativeRespondsToErrorChange) {
+    PIDController pid(0.0, 0.0, 1.0);
+
+    EXPECT_DOUBLE_EQ(pid.calculate(1.0, 0.0, 0.25), 0.0);
+    EXPECT_DOUBLE_EQ(pid.calculate(1.0, 0.5, 0.25), -2.0);
+}
+
+TEST(PIDControllerTest, NegativeOutputIsLimited) {
+    PIDController pid(10.0, 0.0, 0.0, -3.0, 3.0);
+
+    EXPECT_DOUBLE_EQ(pid.calculate(0.0, 1.0, 0.1), -3.0);
+}
