@@ -1,13 +1,18 @@
 PROJECT_NAME           = "Task 3 - PID Controller"
 OUTPUT_DIRECTORY       = doc
 CREATE_SUBDIRS         = NO
-OPTIMIZE_OUTPUT_FOR_C  = YES
+OPTIMIZE_OUTPUT_FOR_C  = NO
 EXTRACT_ALL            = YES
-INPUT                  = src
-FILE_PATTERNS           = *.h *.cpp
+INPUT                  = src doc/architecture.md
+FILE_PATTERNS           = *.h *.cpp *.md
 RECURSIVE              = YES
 GENERATE_HTML          = YES
 HTML_OUTPUT            = html
 GENERATE_LATEX         = NO
 QUIET                  = YES
 WARN_IF_UNDOCUMENTED   = NO
+
+INPUT_ENCODING          = UTF-8
+OUTPUT_LANGUAGE         = Russian
+GENERATE_TREEVIEW        = YES
+USE_MDFILE_AS_MAINPAGE   = doc/architecture.md

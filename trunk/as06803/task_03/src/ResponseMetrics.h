@@ -1,3 +1,8 @@
+/**
+ * @file ResponseMetrics.h
+ * @brief Показатели качества и оценка момента установления переходного процесса.
+ */
+
 #ifndef RESPONSE_METRICS_H
 #define RESPONSE_METRICS_H
 
@@ -7,12 +12,12 @@
 
 /** @brief Numerical quality measures of a simulated closed-loop response. */
 struct ResponseMetrics {
-    double meanAbsoluteError;
-    double rootMeanSquareError;
-    double integralAbsoluteError;
-    double maximumAbsoluteError;
-    double finalAbsoluteError;
-    std::optional<int> settlingStep;
+    double meanAbsoluteError; ///< Среднее абсолютное рассогласование по всем точкам.
+    double rootMeanSquareError; ///< Корень из среднего квадрата ошибки.
+    double integralAbsoluteError; ///< Интеграл абсолютной ошибки методом трапеций.
+    double maximumAbsoluteError; ///< Наибольший модуль рассогласования.
+    double finalAbsoluteError; ///< Абсолютная ошибка последнего измерения.
+    std::optional<int> settlingStep; ///< Начало последнего непрерывного пребывания в допуске.
 };
 
 /**

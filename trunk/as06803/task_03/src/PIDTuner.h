@@ -1,3 +1,8 @@
+/**
+ * @file PIDTuner.h
+ * @brief Интерфейс сравнительного подбора коэффициентов по численному критерию.
+ */
+
 #ifndef PID_TUNER_H
 #define PID_TUNER_H
 
@@ -8,9 +13,9 @@
 
 /** @brief Gains of the proportional, integral and derivative terms. */
 struct PIDGains {
-    double kp;
-    double ki;
-    double kd;
+    double kp; ///< Пропорциональная составляющая.
+    double ki; ///< Интегральная составляющая.
+    double kd; ///< Дифференциальная составляющая.
 };
 
 /** @brief Limits and the admissible tracking error during comparative tuning. */
@@ -24,8 +29,8 @@ struct TuningOptions {
 struct TuningResult {
     PIDGains gains;
     ResponseMetrics metrics;
-    std::size_t evaluatedCandidates;
-    std::size_t rejectedCandidates;
+    std::size_t evaluatedCandidates; ///< Число пригодных рассчитанных вариантов.
+    std::size_t rejectedCandidates; ///< Число отброшенных вариантов.
 };
 
 /**
@@ -37,6 +42,7 @@ struct TuningResult {
  * @return Candidate with the lowest mean absolute tracking error.
  * @throws std::invalid_argument If the search is invalid or has no valid response.
  */
+// Значение допуска влияет на оценку установления, а выбор кандидата основан на MAE.
 TuningResult tunePID(const Model& model, const SimulationConfig& config,
                      const std::vector<PIDGains>& candidates,
                      const TuningOptions& options = {});

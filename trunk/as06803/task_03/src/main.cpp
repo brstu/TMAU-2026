@@ -1,3 +1,8 @@
+/**
+ * @file main.cpp
+ * @brief Консольная настройка модели, параметров регулятора и отображение результата.
+ */
+
 #include "Model.h"
 #include "PIDController.h"
 #include "Simulation.h"
@@ -22,12 +27,14 @@ int readInt(const std::string& prompt, int defaultValue, int minValue, int maxVa
         std::cout << prompt << " [" << defaultValue << "]: ";
 
         std::string line;
+        // Чтение всей строки позволяет отличить корректное число от ввода с посторонними символами.
         std::getline(std::cin, line);
 
         if (line.empty()) {
             return defaultValue;
         }
 
+        // После преобразования в число проверяется отсутствие лишних символов и допустимость диапазона.
         std::stringstream input(line);
         int value = 0;
 
@@ -53,6 +60,7 @@ double readDouble(const std::string& prompt, double defaultValue) {
             return defaultValue;
         }
 
+        // Пользователь может вводить десятичную дробь с точкой или с запятой.
         for (auto& symbol : line) {
             if (symbol == ',') {
                 symbol = '.';
@@ -75,6 +83,7 @@ double readDouble(const std::string& prompt, double defaultValue) {
 
 /** @brief Создаёт выбранную математическую модель варианта 8. */
 std::unique_ptr<Model> createModel(int choice, double& deltaT) {
+    // Полиморфный интерфейс Model позволяет не менять алгоритм замкнутой симуляции при выборе объекта.
     switch (choice) {
     case 1: {
         std::cout << "Model 1.8: y(t+1)=a1*y(t)+a2*y(t-1)+b1*u(t)+b2*u(t-1)\n";
@@ -137,6 +146,7 @@ void printTable(const std::vector<SimulationPoint>& points) {
 int createPlot(const std::filesystem::path& csvPath,
     const std::filesystem::path& imagePath,
     const std::filesystem::path& scriptPath) {
+    // Визуализация вынесена в Python: численные расчёты остаются независимыми от библиотеки графиков.
     std::ostringstream command;
 
 #ifdef _WIN32
@@ -180,6 +190,7 @@ int main() {
         << "1. Фиксированное число шагов\n"
         << "2. До достижения заданной точности\n";
 
+    // Конфигурация отделяет пользовательский ввод от реализации разностного цикла.
     SimulationConfig config;
     config.mode = static_cast<SimulationMode>(readInt("Режим", 1, 1, 2));
     config.deltaT = deltaT;
@@ -203,6 +214,7 @@ int main() {
     const double minControl = readDouble("Минимальное управляющее воздействие", -5.0);
     const double maxControl = readDouble("Максимальное управляющее воздействие", 5.0);
 
+    // Ошибки численного расчёта и недопустимой конфигурации выводятся как диагностическое сообщение.
     try {
         PIDController controller(kp, ki, kd, minControl, maxControl);
         const auto points = runPIDSimulation(*model, controller, config);
