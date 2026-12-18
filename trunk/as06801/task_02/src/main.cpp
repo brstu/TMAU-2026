@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <filesystem>
+#include <functional>
 #include <iostream>
 #include <memory>
 #include <string>
@@ -54,15 +55,15 @@ int askInt(const std::string& name, int defaultValue, int minValue, int maxValue
 }
 
 // isValid (необязательная) проверяет допустимость значения; requirement — пояснение для пользователя.
-double askDouble(const std::string& name, double defaultValue, bool (*isValid)(double) = nullptr,
-                 const char* requirement = "") {
+double askDouble(const std::string& name, double defaultValue,
+                 const std::function<bool(double)>& isValid = nullptr, const char* requirement = "") {
     for (;;) {
         const std::string line = readLine("  " + name + " [" + std::to_string(defaultValue) + "]: ");
         if (line.empty()) return defaultValue;
         double value = 0;
         if (!parseDouble(line, value)) {
             std::cout << "  Введите корректное число.\n";
-        } else if (isValid == nullptr || isValid(value)) {
+        } else if (!isValid || isValid(value)) {
             return value;
         } else {
             std::cout << "  Значение должно быть " << requirement << ".\n";
