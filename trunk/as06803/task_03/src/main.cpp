@@ -1,0 +1,223 @@
+
+#include "Model.h"
+#include "PIDController.h"
+#include "Simulation.h"
+
+#include <cstdlib>
+#include <filesystem>
+#include <iomanip>
+#include <iostream>
+#include <locale>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <vector>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
+/** @brief Считывает целое число с проверкой допустимого диапазона. */
+int readInt(const std::string& prompt, int defaultValue, int minValue, int maxValue) {
+    while (true) {
+        std::cout << prompt << " [" << defaultValue << "]: ";
+
+        std::string line;
+        std::getline(std::cin, line);
+
+        if (line.empty()) return defaultValue;
+
+        std::stringstream stream(line);
+        int value{};
+
+        if (char extra{}; (stream >> value) && !(stream >> extra) &&
+            value >= minValue && value <= maxValue) return value;
+
+        std::cout << "Введите целое число от " << minValue << " до " << maxValue << ".\n";
+    }
+}
+
+/** @brief Считывает вещественное число, поддерживая десятичную запятую. */
+double readDouble(const std::string& prompt, double defaultValue) {
+    while (true) {
+        std::cout << prompt << " [" << defaultValue << "]: ";
+
+        std::string line;
+        std::getline(std::cin, line);
+
+        if (line.empty()) return defaultValue;
+
+        for (char& ch : line) {
+            if (ch == ',') ch = '.';
+        }
+
+        std::stringstream stream(line);
+        stream.imbue(std::locale::classic());
+
+        double value{};
+
+        if (char extra{}; (stream >> value) && !(stream >> extra)) return value;
+
+        std::cout << "Введите корректное число.\n";
+    }
+}
+
+/** @brief Создаёт выбранную математическую модель варианта 8. */
+std::unique_ptr<Model> createModel(int choice, double& deltaT) {
+    if (choice == 1) {
+        std::cout << "Model 1.8: y(t+1)=a1*y(t)+a2*y(t-1)+b1*u(t)+b2*u(t-1)\n";
+
+        const double a1 = readDouble("a1", 0.5);
+        const double a2 = readDouble("a2", 0.2);
+        const double b1 = readDouble("b1", 0.3);
+        const double b2 = readDouble("b2", 0.1);
+
+        return std::make_unique<LinearModel18>(a1, a2, b1, b2);
+    }
+
+    if (choice == 2) {
+        std::cout << "Model 2.10: y(t+1)=a*tanh(y(t))+b*u(t)^3\n";
+
+        const double a = readDouble("a", 0.8);
+        const double b = readDouble("b", 0.2);
+
+        return std::make_unique<NonlinearModel210>(a, b);
+    }
+
+    std::cout << "Model 3.2: dy/dt=b*u(t), метод Эйлера\n";
+
+    const double b = readDouble("b", 0.5);
+
+    do {
+        deltaT = readDouble("Шаг интегрирования delta_t", 0.1);
+
+        if (deltaT <= 0.0) {
+            std::cout << "Шаг должен быть больше нуля.\n";
+        }
+    } while (deltaT <= 0.0);
+
+    return std::make_unique<DifferentialModel32>(b);
+}
+
+/** @brief Выводит табличные результаты моделирования. */
+void printTable(const std::vector<SimulationPoint>& points) {
+    std::cout << "\n+------+------------+------------+------------+------------+\n";
+    std::cout << "| tau  | setpoint   | y(tau)     | error      | u(tau)     |\n";
+    std::cout << "+------+------------+------------+------------+------------+\n";
+
+    std::cout << std::fixed << std::setprecision(5);
+
+    for (const auto& p : points) {
+        std::cout << "| " << std::setw(4) << p.tau << " | "
+            << std::setw(10) << p.setpoint << " | "
+            << std::setw(10) << p.output << " | "
+            << std::setw(10) << p.error << " | "
+            << std::setw(10) << p.control << " |\n";
+    }
+
+    std::cout << "+------+------------+------------+------------+------------+\n";
+}
+
+/** @brief Запускает Python-скрипт построения графика после сохранения CSV. */
+int createPlot(const std::filesystem::path& csvPath,
+    const std::filesystem::path& imagePath,
+    const std::filesystem::path& scriptPath) {
+#ifdef _WIN32
+    const std::string command = "py -3 \"" + scriptPath.string() + "\" \"" +
+        csvPath.string() + "\" --output \"" + imagePath.string() + "\"";
+#else
+    const std::string command = "python3 \"" + scriptPath.string() + "\" \"" +
+        csvPath.string() + "\" --output \"" + imagePath.string() + "\"";
+#endif
+
+    return std::system(command.c_str());
+}
+
+/** @brief Точка входа: настройка ПИД-регулятора, моделирование и визуализация. */
+int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+
+    std::cout.imbue(std::locale::classic());
+
+    std::cout << "==============================================\n";
+    std::cout << "ЛАБОРАТОРНАЯ РАБОТА 3 — ПИД-РЕГУЛЯТОР\n";
+    std::cout << "Вариант 8\n==============================================\n\n";
+
+    std::cout << "Выберите объект управления:\n"
+        "1. Model 1.8 — линейная\n"
+        "2. Model 2.10 — нелинейная\n"
+        "3. Model 3.2 — дифференциальная\n";
+
+    const int modelChoice = readInt("Модель", 1, 1, 3);
+
+    double deltaT = 0.1;
+    std::unique_ptr<Model> model = createModel(modelChoice, deltaT);
+
+    std::cout << "\nРежим симуляции:\n"
+        "1. Фиксированное число шагов\n"
+        "2. До достижения заданной точности\n";
+
+    SimulationConfig config;
+    config.mode = static_cast<SimulationMode>(readInt("Режим", 1, 1, 2));
+    config.deltaT = deltaT;
+    config.initialValue = readDouble("Начальное значение y(0)", 0.0);
+    config.setpoint = readDouble("Заданное значение (уставка)", 1.0);
+
+    if (config.mode == SimulationMode::FixedSteps) {
+        config.steps = readInt("Количество шагов", 100, 1, 10000);
+    }
+    else {
+        config.tolerance = readDouble("Допустимая ошибка epsilon", 0.01);
+        config.maxSteps = readInt("Максимальное число шагов", 10000, 1, 1000000);
+        config.stableSteps = readInt("Число последовательных шагов в допуске", 5, 1, 1000);
+    }
+
+    std::cout << "\nНастройка ПИД-регулятора:\n";
+
+    const double kp = readDouble("Kp", 1.0);
+    const double ki = readDouble("Ki", 0.1);
+    const double kd = readDouble("Kd", 0.01);
+    const double minControl = readDouble("Минимальное управляющее воздействие", -5.0);
+    const double maxControl = readDouble("Максимальное управляющее воздействие", 5.0);
+
+    try {
+        PIDController controller(kp, ki, kd, minControl, maxControl);
+
+        const std::vector<SimulationPoint> points =
+            runPIDSimulation(*model, controller, config);
+
+        printTable(points);
+
+        const std::filesystem::path outputDirectory = std::filesystem::current_path();
+        const auto csvPath = outputDirectory / "results_pid.csv";
+        const auto imagePath = outputDirectory / "results_pid.png";
+        const auto scriptPath = std::filesystem::path("src") / "plot.py";
+
+        if (!savePIDCsv(points, model->name(), csvPath.string())) {
+            std::cerr << "Не удалось сохранить CSV-файл.\n";
+            return 1;
+        }
+
+        std::cout << "\nТаблица сохранена: " << csvPath.string() << '\n';
+        std::cout << "Построение графика переходного процесса...\n";
+
+        if (createPlot(csvPath, imagePath, scriptPath) == 0) {
+            std::cout << "График построен и сохранён: " << imagePath.string() << '\n';
+        }
+        else {
+            std::cout << "Не удалось построить график. Установите Matplotlib: "
+                "python -m pip install matplotlib\n";
+        }
+
+        std::cout << "\nМоделирование завершено.\n";
+    }
+    catch (const std::exception& error) {
+        std::cerr << "Ошибка: " << error.what() << '\n';
+        return 1;
+    }
+
+    return 0;
+}
