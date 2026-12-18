@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ — ПР №3 (Вариант 10): Исходный файл src/ControlLoopEngine.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ — ПР №3 (Вариант 10)<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">ПИД-регулятор для моделей 3.4, 1.10 и 2.2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_control_loop_engine_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ControlLoopEngine.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_control_loop_engine_8hpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;ostream&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &quot;<a class="code" href="_discrete_pid_8hpp.html">DiscretePid.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &quot;<a class="code" href="_i_plant_8hpp.html">IPlant.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetmau_1_1as06811.html">tmau::as06811</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90">   23</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90">StopCriterion</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90a82912d65f75288a9c91e359949925517">   25</a></span>    <a class="code hl_enumvalue" href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90a82912d65f75288a9c91e359949925517">ByCount</a> = 1,</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90a08eb66df0882ec4509f82bc99d149ea6">   27</a></span>    <a class="code hl_enumvalue" href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90a08eb66df0882ec4509f82bc99d149ea6">ByAccuracy</a> = 2</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>};</div>
+</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_settings.html">   34</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_settings.html">LoopSettings</a> {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_settings.html#a59dbfa27867ed66741129f49f228e0c2">   35</a></span>    <a class="code hl_enumeration" href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90">StopCriterion</a> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_settings.html#a59dbfa27867ed66741129f49f228e0c2">criterion</a> = <a class="code hl_enumvalue" href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90a82912d65f75288a9c91e359949925517">StopCriterion::ByCount</a>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_settings.html#ae47948b38ea50ff20de6fa2ba62b82fa">   36</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_settings.html#ae47948b38ea50ff20de6fa2ba62b82fa">totalSteps</a> = 45;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_settings.html#ac32ddb827d0a7bdb79065e669ea1f738">   37</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_settings.html#ac32ddb827d0a7bdb79065e669ea1f738">epsilon</a> = 0.05;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_settings.html#a6573ce0b9d8dcd21971148ccec31976c">   38</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_settings.html#a6573ce0b9d8dcd21971148ccec31976c">holdWindow</a> = 3;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_settings.html#a36eae28cfd807a58273ad8e184b2c4be">   39</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_settings.html#a36eae28cfd807a58273ad8e184b2c4be">safetyLimit</a> = 1000;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_settings.html#afc9062f7e40cb5fd79e1366398e93c31">   40</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_settings.html#afc9062f7e40cb5fd79e1366398e93c31">targetLevel</a> = 50.0;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>};</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_trace_sample.html">   47</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1as06811_1_1_trace_sample.html">TraceSample</a> {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_trace_sample.html#af1b16f1732dc81c4ad9f3e2b7d8af20e">   48</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_trace_sample.html#af1b16f1732dc81c4ad9f3e2b7d8af20e">tickIndex</a> = 0;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_trace_sample.html#af3466761f2ed21d5bab9cef5f82d0d6a">   49</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_trace_sample.html#af3466761f2ed21d5bab9cef5f82d0d6a">elapsed</a> = 0.0;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_trace_sample.html#a54b71f0ab8d739f9e0ceb0f63583dd7c">   50</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_trace_sample.html#a54b71f0ab8d739f9e0ceb0f63583dd7c">target</a> = 0.0;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_trace_sample.html#af30c2315914ac5fadafff18d1c4dcd05">   51</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_trace_sample.html#af30c2315914ac5fadafff18d1c4dcd05">plantOutput</a> = 0.0;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_trace_sample.html#a50d3d55c0e01bb2a57b1352f66d30be5">   52</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_trace_sample.html#a50d3d55c0e01bb2a57b1352f66d30be5">errorValue</a> = 0.0;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_trace_sample.html#af65d4781233dd2a57d48905976167765">   53</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_trace_sample.html#af65d4781233dd2a57d48905976167765">controlSignal</a> = 0.0;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_trace_sample.html#af0b405facd7913b077190c2339cd12f4">   54</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_trace_sample.html#af0b405facd7913b077190c2339cd12f4">saturated</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>};</div>
+</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="};">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_summary.html">   61</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_summary.html">LoopSummary</a> {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_summary.html#ac595a78dcb98da392216d94deae4729a">   62</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_summary.html#ac595a78dcb98da392216d94deae4729a">settled</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_summary.html#ac1fa8e771e8c344f256e455df4cdf3c7">   63</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_summary.html#ac1fa8e771e8c344f256e455df4cdf3c7">overshootPct</a> = 0.0;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_summary.html#a8034024d9d7b0146c2441d51522cedfc">   64</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_summary.html#a8034024d9d7b0146c2441d51522cedfc">residualError</a> = 0.0;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_summary.html#a9cfd83f495aea6172fb9a35a172f281c">   65</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_summary.html#a9cfd83f495aea6172fb9a35a172f281c">integralAbsError</a> = 0.0;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_summary.html#ab525ff90ac5e10f74f63dcf3de00f612">   66</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_summary.html#ab525ff90ac5e10f74f63dcf3de00f612">peakControl</a> = 0.0;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_summary.html#adc646428247bd908905bd35e8b6803aa">   67</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_summary.html#adc646428247bd908905bd35e8b6803aa">clampCount</a> = 0;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>};</div>
+</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="};">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_trace.html">   74</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_trace.html#a7d5e3e305c6fcc14367309e230685bcf">   75</a></span>    std::vector&lt;TraceSample&gt; <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_trace.html#a7d5e3e305c6fcc14367309e230685bcf">samples</a>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="structtmau_1_1as06811_1_1_loop_trace.html#a20ffd0174987856556559757edd83b91">   76</a></span>    <a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_summary.html">LoopSummary</a> <a class="code hl_variable" href="structtmau_1_1as06811_1_1_loop_trace.html#a20ffd0174987856556559757edd83b91">summary</a>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>};</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="foldopen" id="foldopen00083" data-start="{" data-end="};">
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classtmau_1_1as06811_1_1_loop_divergence_error.html">   83</a></span><span class="keyword">class </span><a class="code hl_class" href="classtmau_1_1as06811_1_1_loop_divergence_error.html">LoopDivergenceError</a> : <span class="keyword">public</span> std::runtime_error {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">using </span>std::runtime_error::runtime_error;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>};</div>
+</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="foldopen" id="foldopen00092" data-start="{" data-end="};">
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classtmau_1_1as06811_1_1_control_loop_engine.html">   92</a></span><span class="keyword">class </span><a class="code hl_class" href="classtmau_1_1as06811_1_1_control_loop_engine.html">ControlLoopEngine</a> {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classtmau_1_1as06811_1_1_control_loop_engine.html#abcb5bbe0a68e66cf8c0111b4c11dea17">   94</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keywordtype">double</span> <a class="code hl_variable" href="classtmau_1_1as06811_1_1_control_loop_engine.html#abcb5bbe0a68e66cf8c0111b4c11dea17">kStabilityCap</a> = 1.0e9;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keyword">static</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> <a class="code hl_function" href="classtmau_1_1as06811_1_1_control_loop_engine.html#a40955ab7bcd6b7b1f1f10779093138dc">execute</a>(<a class="code hl_class" href="classtmau_1_1as06811_1_1_i_plant.html">IPlant</a>&amp; plant, <a class="code hl_class" href="classtmau_1_1as06811_1_1_discrete_pid.html">DiscretePid</a>&amp; pid, <span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_settings.html">LoopSettings</a>&amp; settings);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keyword">static</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a> <a class="code hl_function" href="classtmau_1_1as06811_1_1_control_loop_engine.html#a472bcb293ca3816287165ef90c91e6db">executeSchedule</a>(</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <a class="code hl_class" href="classtmau_1_1as06811_1_1_i_plant.html">IPlant</a>&amp; plant,</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <a class="code hl_class" href="classtmau_1_1as06811_1_1_discrete_pid.html">DiscretePid</a>&amp; pid,</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_settings.html">LoopSettings</a>&amp; settings,</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keyword">const</span> std::vector&lt;double&gt;&amp; schedule</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    );</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classtmau_1_1as06811_1_1_control_loop_engine.html#a89af2ee76dbe62a469863c809a99e396">exportCsvFile</a>(std::ostream&amp; stream, <span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a>&amp; trace, std::string_view plantSlug);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classtmau_1_1as06811_1_1_control_loop_engine.html#a8103067a059190ea695c566eb5fc89d7">renderConsoleReport</a>(std::ostream&amp; stream, <span class="keyword">const</span> <a class="code hl_struct" href="structtmau_1_1as06811_1_1_loop_trace.html">LoopTrace</a>&amp; trace);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>};</div>
+</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>} <span class="comment">// namespace tmau::as06811</span></div>
+<div class="ttc" id="a_discrete_pid_8hpp_html"><div class="ttname"><a href="_discrete_pid_8hpp.html">DiscretePid.hpp</a></div><div class="ttdoc">Дискретный ПИД-регулятор.</div></div>
+<div class="ttc" id="a_i_plant_8hpp_html"><div class="ttname"><a href="_i_plant_8hpp.html">IPlant.hpp</a></div><div class="ttdoc">Базовый интерфейс динамического объекта управления.</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_control_loop_engine_html"><div class="ttname"><a href="classtmau_1_1as06811_1_1_control_loop_engine.html">tmau::as06811::ControlLoopEngine</a></div><div class="ttdoc">Статический исполнитель моделирования САУ с поддержкой постоянной и ступенчатой уставки.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:92</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_control_loop_engine_html_a40955ab7bcd6b7b1f1f10779093138dc"><div class="ttname"><a href="classtmau_1_1as06811_1_1_control_loop_engine.html#a40955ab7bcd6b7b1f1f10779093138dc">tmau::as06811::ControlLoopEngine::execute</a></div><div class="ttdeci">static LoopTrace execute(IPlant &amp;plant, DiscretePid &amp;pid, const LoopSettings &amp;settings)</div><div class="ttdoc">Выполняет симуляцию при постоянном задающем воздействии.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.cpp:92</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_control_loop_engine_html_a472bcb293ca3816287165ef90c91e6db"><div class="ttname"><a href="classtmau_1_1as06811_1_1_control_loop_engine.html#a472bcb293ca3816287165ef90c91e6db">tmau::as06811::ControlLoopEngine::executeSchedule</a></div><div class="ttdeci">static LoopTrace executeSchedule(IPlant &amp;plant, DiscretePid &amp;pid, const LoopSettings &amp;settings, const std::vector&lt; double &gt; &amp;schedule)</div><div class="ttdoc">Выполняет симуляцию по заданному вектору уставок по тактам.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.cpp:101</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_control_loop_engine_html_a8103067a059190ea695c566eb5fc89d7"><div class="ttname"><a href="classtmau_1_1as06811_1_1_control_loop_engine.html#a8103067a059190ea695c566eb5fc89d7">tmau::as06811::ControlLoopEngine::renderConsoleReport</a></div><div class="ttdeci">static void renderConsoleReport(std::ostream &amp;stream, const LoopTrace &amp;trace)</div><div class="ttdoc">Печатает форматированную таблицу переходного процесса.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.cpp:182</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_control_loop_engine_html_a89af2ee76dbe62a469863c809a99e396"><div class="ttname"><a href="classtmau_1_1as06811_1_1_control_loop_engine.html#a89af2ee76dbe62a469863c809a99e396">tmau::as06811::ControlLoopEngine::exportCsvFile</a></div><div class="ttdeci">static void exportCsvFile(std::ostream &amp;stream, const LoopTrace &amp;trace, std::string_view plantSlug)</div><div class="ttdoc">Сохраняет траекторию в CSV-поток для последующей визуализации.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.cpp:162</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_control_loop_engine_html_abcb5bbe0a68e66cf8c0111b4c11dea17"><div class="ttname"><a href="classtmau_1_1as06811_1_1_control_loop_engine.html#abcb5bbe0a68e66cf8c0111b4c11dea17">tmau::as06811::ControlLoopEngine::kStabilityCap</a></div><div class="ttdeci">static constexpr double kStabilityCap</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:94</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_discrete_pid_html"><div class="ttname"><a href="classtmau_1_1as06811_1_1_discrete_pid.html">tmau::as06811::DiscretePid</a></div><div class="ttdoc">Рекуррентный дискретный ПИД-регулятор на базе кольцевого буфера ошибок.</div><div class="ttdef"><b>Определения</b> DiscretePid.hpp:56</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_i_plant_html"><div class="ttname"><a href="classtmau_1_1as06811_1_1_i_plant.html">tmau::as06811::IPlant</a></div><div class="ttdoc">Единый программный интерфейс объекта управления замкнутой САУ.</div><div class="ttdef"><b>Определения</b> IPlant.hpp:16</div></div>
+<div class="ttc" id="aclasstmau_1_1as06811_1_1_loop_divergence_error_html"><div class="ttname"><a href="classtmau_1_1as06811_1_1_loop_divergence_error.html">tmau::as06811::LoopDivergenceError</a></div><div class="ttdoc">Исключение при численном расхождении объекта в замкнутом контуре.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:83</div></div>
+<div class="ttc" id="anamespacetmau_1_1as06811_html"><div class="ttname"><a href="namespacetmau_1_1as06811.html">tmau::as06811</a></div><div class="ttdef"><b>Определения</b> ControlLoopEngine.cpp:13</div></div>
+<div class="ttc" id="anamespacetmau_1_1as06811_html_a8f1519a982b29a2cb9252d642cc75f90"><div class="ttname"><a href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90">tmau::as06811::StopCriterion</a></div><div class="ttdeci">StopCriterion</div><div class="ttdoc">Критерий завершения моделирования замкнутой САУ.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:23</div></div>
+<div class="ttc" id="anamespacetmau_1_1as06811_html_a8f1519a982b29a2cb9252d642cc75f90a08eb66df0882ec4509f82bc99d149ea6"><div class="ttname"><a href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90a08eb66df0882ec4509f82bc99d149ea6">tmau::as06811::StopCriterion::ByAccuracy</a></div><div class="ttdeci">@ ByAccuracy</div><div class="ttdoc">Режим Б: остановка при удержании |e| &lt;= epsilon.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:27</div></div>
+<div class="ttc" id="anamespacetmau_1_1as06811_html_a8f1519a982b29a2cb9252d642cc75f90a82912d65f75288a9c91e359949925517"><div class="ttname"><a href="namespacetmau_1_1as06811.html#a8f1519a982b29a2cb9252d642cc75f90a82912d65f75288a9c91e359949925517">tmau::as06811::StopCriterion::ByCount</a></div><div class="ttdeci">@ ByCount</div><div class="ttdoc">Режим А: выполнение ровно N дискретных тактов.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:25</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_settings_html"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_settings.html">tmau::as06811::LoopSettings</a></div><div class="ttdoc">Конфигурация расчёта замкнутого контура управления.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:34</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_settings_html_a36eae28cfd807a58273ad8e184b2c4be"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_settings.html#a36eae28cfd807a58273ad8e184b2c4be">tmau::as06811::LoopSettings::safetyLimit</a></div><div class="ttdeci">int safetyLimit</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:39</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_settings_html_a59dbfa27867ed66741129f49f228e0c2"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_settings.html#a59dbfa27867ed66741129f49f228e0c2">tmau::as06811::LoopSettings::criterion</a></div><div class="ttdeci">StopCriterion criterion</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:35</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_settings_html_a6573ce0b9d8dcd21971148ccec31976c"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_settings.html#a6573ce0b9d8dcd21971148ccec31976c">tmau::as06811::LoopSettings::holdWindow</a></div><div class="ttdeci">int holdWindow</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:38</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_settings_html_ac32ddb827d0a7bdb79065e669ea1f738"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_settings.html#ac32ddb827d0a7bdb79065e669ea1f738">tmau::as06811::LoopSettings::epsilon</a></div><div class="ttdeci">double epsilon</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:37</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_settings_html_ae47948b38ea50ff20de6fa2ba62b82fa"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_settings.html#ae47948b38ea50ff20de6fa2ba62b82fa">tmau::as06811::LoopSettings::totalSteps</a></div><div class="ttdeci">int totalSteps</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:36</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_settings_html_afc9062f7e40cb5fd79e1366398e93c31"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_settings.html#afc9062f7e40cb5fd79e1366398e93c31">tmau::as06811::LoopSettings::targetLevel</a></div><div class="ttdeci">double targetLevel</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:40</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_summary_html"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_summary.html">tmau::as06811::LoopSummary</a></div><div class="ttdoc">Интегральные и динамические показатели качества регулирования.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:61</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_summary_html_a8034024d9d7b0146c2441d51522cedfc"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_summary.html#a8034024d9d7b0146c2441d51522cedfc">tmau::as06811::LoopSummary::residualError</a></div><div class="ttdeci">double residualError</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:64</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_summary_html_a9cfd83f495aea6172fb9a35a172f281c"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_summary.html#a9cfd83f495aea6172fb9a35a172f281c">tmau::as06811::LoopSummary::integralAbsError</a></div><div class="ttdeci">double integralAbsError</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:65</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_summary_html_ab525ff90ac5e10f74f63dcf3de00f612"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_summary.html#ab525ff90ac5e10f74f63dcf3de00f612">tmau::as06811::LoopSummary::peakControl</a></div><div class="ttdeci">double peakControl</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:66</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_summary_html_ac1fa8e771e8c344f256e455df4cdf3c7"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_summary.html#ac1fa8e771e8c344f256e455df4cdf3c7">tmau::as06811::LoopSummary::overshootPct</a></div><div class="ttdeci">double overshootPct</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:63</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_summary_html_ac595a78dcb98da392216d94deae4729a"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_summary.html#ac595a78dcb98da392216d94deae4729a">tmau::as06811::LoopSummary::settled</a></div><div class="ttdeci">bool settled</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:62</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_summary_html_adc646428247bd908905bd35e8b6803aa"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_summary.html#adc646428247bd908905bd35e8b6803aa">tmau::as06811::LoopSummary::clampCount</a></div><div class="ttdeci">int clampCount</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:67</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_trace_html"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_trace.html">tmau::as06811::LoopTrace</a></div><div class="ttdoc">Результат полного прогона замкнутой САУ: ряд отсчётов и сводные метрики.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:74</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_trace_html_a20ffd0174987856556559757edd83b91"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_trace.html#a20ffd0174987856556559757edd83b91">tmau::as06811::LoopTrace::summary</a></div><div class="ttdeci">LoopSummary summary</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:76</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_loop_trace_html_a7d5e3e305c6fcc14367309e230685bcf"><div class="ttname"><a href="structtmau_1_1as06811_1_1_loop_trace.html#a7d5e3e305c6fcc14367309e230685bcf">tmau::as06811::LoopTrace::samples</a></div><div class="ttdeci">std::vector&lt; TraceSample &gt; samples</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:75</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_trace_sample_html"><div class="ttname"><a href="structtmau_1_1as06811_1_1_trace_sample.html">tmau::as06811::TraceSample</a></div><div class="ttdoc">Запись состояния системы на одном такте симуляции.</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:47</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_trace_sample_html_a50d3d55c0e01bb2a57b1352f66d30be5"><div class="ttname"><a href="structtmau_1_1as06811_1_1_trace_sample.html#a50d3d55c0e01bb2a57b1352f66d30be5">tmau::as06811::TraceSample::errorValue</a></div><div class="ttdeci">double errorValue</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:52</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_trace_sample_html_a54b71f0ab8d739f9e0ceb0f63583dd7c"><div class="ttname"><a href="structtmau_1_1as06811_1_1_trace_sample.html#a54b71f0ab8d739f9e0ceb0f63583dd7c">tmau::as06811::TraceSample::target</a></div><div class="ttdeci">double target</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:50</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_trace_sample_html_af0b405facd7913b077190c2339cd12f4"><div class="ttname"><a href="structtmau_1_1as06811_1_1_trace_sample.html#af0b405facd7913b077190c2339cd12f4">tmau::as06811::TraceSample::saturated</a></div><div class="ttdeci">bool saturated</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:54</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_trace_sample_html_af1b16f1732dc81c4ad9f3e2b7d8af20e"><div class="ttname"><a href="structtmau_1_1as06811_1_1_trace_sample.html#af1b16f1732dc81c4ad9f3e2b7d8af20e">tmau::as06811::TraceSample::tickIndex</a></div><div class="ttdeci">int tickIndex</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:48</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_trace_sample_html_af30c2315914ac5fadafff18d1c4dcd05"><div class="ttname"><a href="structtmau_1_1as06811_1_1_trace_sample.html#af30c2315914ac5fadafff18d1c4dcd05">tmau::as06811::TraceSample::plantOutput</a></div><div class="ttdeci">double plantOutput</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:51</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_trace_sample_html_af3466761f2ed21d5bab9cef5f82d0d6a"><div class="ttname"><a href="structtmau_1_1as06811_1_1_trace_sample.html#af3466761f2ed21d5bab9cef5f82d0d6a">tmau::as06811::TraceSample::elapsed</a></div><div class="ttdeci">double elapsed</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:49</div></div>
+<div class="ttc" id="astructtmau_1_1as06811_1_1_trace_sample_html_af65d4781233dd2a57d48905976167765"><div class="ttname"><a href="structtmau_1_1as06811_1_1_trace_sample.html#af65d4781233dd2a57d48905976167765">tmau::as06811::TraceSample::controlSignal</a></div><div class="ttdeci">double controlSignal</div><div class="ttdef"><b>Определения</b> ControlLoopEngine.hpp:53</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_control_loop_engine_8hpp.html">ControlLoopEngine.hpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
