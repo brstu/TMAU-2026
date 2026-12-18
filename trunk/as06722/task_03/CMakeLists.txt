@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-# Лабораторная работа №3: ПИД-регулятор, режимы симуляции, Doxygen.
+# Практическая работа №3: ПИД-регулятор, режимы симуляции, Doxygen.
 project(TMAU_Task03_Variant14 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)

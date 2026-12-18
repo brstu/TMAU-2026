@@ -134,7 +134,7 @@ def single(path):
         candidate = ROOT / path
     if not candidate.exists():
         print("Файл не найден:", candidate)
-        print("Для ЛР3 сначала запустите C++ программу: run_lab3.py или task03.exe --examples")
+        print("Для ПР3 сначала запустите C++ программу: run_lab3.py или task03.exe --examples")
         return 1
     data = read_csv(candidate)
     title = "Переходный процесс, уставка " + str(data["target"][0] if data["target"] else 0)

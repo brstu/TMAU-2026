@@ -1,4 +1,4 @@
-PROJECT_NAME           = "TMAU LR3 Variant 14"
+PROJECT_NAME           = "TMAU ПР3 Вариант 14"
 PROJECT_BRIEF          = "PID controller, simulation modes, Doxygen documentation"
 OUTPUT_DIRECTORY       = doc
 INPUT                  = src

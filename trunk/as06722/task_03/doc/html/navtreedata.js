@@ -24,7 +24,7 @@
 */
 var NAVTREE =
 [
-  [ "TMAU LR3 Variant 14", "index.html", [
+  [ "TMAU ПР3 Вариант 14", "index.html", [
     [ "Классы", "annotated.html", [
       [ "Классы", "annotated.html", "annotated_dup" ],
       [ "Алфавитный указатель классов", "classes.html", null ],
