@@ -1,0 +1,9 @@
+build/
+build-coverage/
+out/
+results.csv
+results_plot.png
+*.gcda
+*.gcno
+*.gcov
+doc/coverage_report.html
