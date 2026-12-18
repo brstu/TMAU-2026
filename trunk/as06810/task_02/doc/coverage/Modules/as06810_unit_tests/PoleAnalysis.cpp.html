@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+        <meta charset="utf-8"/>
+	    <title>PoleAnalysis.cpp</title>
+	    <link href="../../third-party/google-code-prettify/prettify-CppCoverage.css" type="text/css" rel="stylesheet" />
+	    <script type="text/javascript" src="../../third-party/google-code-prettify/prettify.js"></script>
+	</head>
+    <body onload="prettyPrint()">
+        <h4></h4>
+        <pre class="prettyprint lang-cpp linenums">
+#include "PoleAnalysis.h"
+
+#include &lt;cmath&gt;
+#include &lt;limits&gt;
+#include &lt;ostream&gt;
+#include &lt;sstream&gt;
+
+namespace stability {
+
+    namespace {
+
+<span style = "background-color:#dfd">        std::string fmt(double value) {
+            std::ostringstream text;
+            text.precision(6);
+            text &lt;&lt; value;
+            return text.str();
+        }</span>
+
+<span style = "background-color:#dfd">        PoleReport assemble(Plant plant, std::string polynomial, std::vector&lt;double&gt; poles) {
+            PoleReport report;
+            report.plant = plant;
+            report.modelTag = plantTag(plant);
+            report.polynomial = std::move(polynomial);
+            report.poles = std::move(poles);
+            report.spectralRadius = spectralRadius(report.poles);
+            report.verdict = judge(report.spectralRadius);
+            return report;
+        }</span>
+
+    } // namespace
+
+<span style = "background-color:#dfd">    double spectralRadius(const std::vector&lt;double&gt;&amp; poles) {
+        double radius = 0.0;
+        for (double pole : poles) {
+            if (!std::isfinite(pole)) {
+                return std::numeric_limits&lt;double&gt;::infinity();</span>
+            }
+<span style = "background-color:#dfd">            radius = std::fmax(radius, std::fabs(pole));
+        }
+        return radius;
+    }</span>
+
+<span style = "background-color:#dfd">    Verdict judge(double radius) {
+        if (std::isnan(radius)) {
+            return Verdict::Diverging;</span>
+        }
+<span style = "background-color:#dfd">        const double gap = radius - 1.0;
+        if (gap &lt; -kUnitCircleEps) {
+            return Verdict::Converging;</span>
+        }
+<span style = "background-color:#dfd">        return (gap &gt; kUnitCircleEps) ? Verdict::Diverging : Verdict::Marginal;
+    }</span>
+
+<span style = "background-color:#dfd">    PoleReport inspectModel1_7(double a) {</span>
+        // ÐÐ²ÑÐºÑÐ°ÑÐ½ÑÐ¹ Ð½ÑÐ»ÐµÐ²Ð¾Ð¹ Ð¿Ð¾Ð»ÑÑ Ð¿Ð¾ÑÐ²Ð»ÑÐµÑÑÑ Ð¸Ð·-Ð·Ð° Ð·Ð°Ð´ÐµÑÐ¶ÐµÐº Ð²ÑÐ¾Ð´Ð° Ð½Ð° Ð¾Ð´Ð¸Ð½ Ð¸ Ð´Ð²Ð° ÑÐ°ÐºÑÐ°;
+        // Ð¾Ð½ Ð»ÐµÐ¶Ð¸Ñ Ð²Ð½ÑÑÑÐ¸ ÐºÑÑÐ³Ð°, Ð¿Ð¾ÑÑÐ¾Ð¼Ñ ÑÑÐ¾Ð´Ð¸Ð¼Ð¾ÑÑÑ Ð¾Ð¿ÑÐµÐ´ÐµÐ»ÑÐµÑ ÑÐ¾Ð»ÑÐºÐ¾ Ð¿Ð¾Ð»ÑÑ a
+<span style = "background-color:#dfd">        return assemble(Plant::Linear1_7, "z^2 * (z - " + fmt(a) + ")", { 0.0, 0.0, a });
+    }</span>
+
+<span style = "background-color:#dfd">    PoleReport inspectModel2_9(double a) {
+        return assemble(Plant::Sqrt2_9, "z - " + fmt(a), { a });
+    }</span>
+
+<span style = "background-color:#dfd">    PoleReport inspectModel3_1(double a, double dt) {
+        const double pole = 1.0 - a * dt;
+        return assemble(Plant::Euler3_1, "z - " + fmt(pole) + "  (1 - a*dt)", { pole });
+    }</span>
+
+<span style = "background-color:#dfd">    bool converges(const PoleReport&amp; report) {
+        return report.verdict == Verdict::Converging;
+    }</span>
+
+<span style = "background-color:#dfd">    std::string verdictText(Verdict verdict) {
+        switch (verdict) {</span>
+        case Verdict::Converging:
+<span style = "background-color:#dfd">            return "converging";</span>
+        case Verdict::Marginal:
+<span style = "background-color:#dfd">            return "marginal (pole on the unit circle)";</span>
+        default:
+<span style = "background-color:#dfd">            return "DIVERGING";</span>
+        }
+<span style = "background-color:#dfd">    }</span>
+
+<span style = "background-color:#dfd">    bool printAlarm(const PoleReport&amp; report, std::ostream&amp; sink) {
+        if (converges(report)) {
+            return false;</span>
+        }
+<span style = "background-color:#dfd">        const std::streamsize oldPrecision = sink.precision(6);
+        sink &lt;&lt; "!!! Stability alarm for " &lt;&lt; plantTag(report.plant) &lt;&lt; ": denominator ";
+        writeDenominator(report, sink);
+        sink &lt;&lt; ", spectral radius " &lt;&lt; report.spectralRadius</span>
+             &lt;&lt; " -&gt; " &lt;&lt; verdictText(report.verdict) &lt;&lt; '\n';
+<span style = "background-color:#dfd">        sink.precision(oldPrecision);
+        return true;
+    }</span>
+
+<span style = "background-color:#dfd">    const char* plantTag(Plant plant) {
+        switch (plant) {</span>
+        case Plant::Linear1_7:
+<span style = "background-color:#dfd">            return "Linear_1_7";</span>
+        case Plant::Sqrt2_9:
+<span style = "background-color:#dfd">            return "Nonlinear_2_9";</span>
+        default:
+<span style = "background-color:#dfd">            return "Euler_3_1";</span>
+        }
+<span style = "background-color:#dfd">    }</span>
+
+<span style = "background-color:#dfd">    void writeDenominator(const PoleReport&amp; report, std::ostream&amp; sink) {
+        const double pole = report.poles.empty() ? 0.0 : report.poles.back();
+        const std::streamsize oldPrecision = sink.precision(6);
+        if (report.plant == Plant::Linear1_7) {
+            sink &lt;&lt; "z^2 * (z - " &lt;&lt; pole &lt;&lt; ")";
+        } else {
+            sink &lt;&lt; "z - " &lt;&lt; pole;
+            if (report.plant == Plant::Euler3_1) {
+                sink &lt;&lt; "  (1 - a*dt)";</span>
+            }
+        }
+<span style = "background-color:#dfd">        sink.precision(oldPrecision);
+    }</span>
+
+<span style = "background-color:#dfd">    void enforceConvergence(const PoleReport&amp; report) {
+        if (!converges(report)) {
+            throw DivergenceError(report.modelTag + " does not converge, spectral radius " +</span>
+                                  fmt(report.spectralRadius));
+        }
+<span style = "background-color:#dfd">    }</span>
+
+} // namespace stability</pre>
+        <hr />
+        <table width="100%">
+            <thead>
+                <tr>
+                    <th align="center">
+                        <small>Generated by</small>
+                        <a href="https://github.com/OpenCppCoverage/OpenCppCoverage/releases">
+                            <strong>OpenCppCoverage (Version: 0.9.9.0)</strong>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+        </table>
+    </body>
+</html>
