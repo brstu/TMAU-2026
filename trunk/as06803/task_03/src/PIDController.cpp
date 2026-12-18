@@ -1,4 +1,3 @@
-
 #include "PIDController.h"
 
 #include <algorithm>
@@ -37,12 +36,12 @@ double PIDController::calculate(double setpoint, double measurement, double delt
     const double limitedOutput =
         std::clamp(candidateOutput, minOutput_, maxOutput_);
 
-    const bool canIntegrate =
+    if (const bool canIntegrate =
         candidateOutput == limitedOutput ||
         (candidateOutput > maxOutput_ && currentError_ < 0.0) ||
         (candidateOutput < minOutput_ && currentError_ > 0.0);
+        canIntegrate) {
 
-    if (canIntegrate) {
         integral_ = candidateIntegral;
     }
 

@@ -1,4 +1,3 @@
-
 #include "Model.h"
 #include "PIDController.h"
 #include "Simulation.h"
@@ -31,9 +30,9 @@ int readInt(const std::string& prompt, int defaultValue, int minValue, int maxVa
 
         std::stringstream input(line);
         int value = 0;
-        char extra = '\0';
 
-        if ((input >> value) && !(input >> extra) &&
+        if (char extra = '\0';
+            (input >> value) && !(input >> extra) &&
             value >= minValue && value <= maxValue) {
             return value;
         }
@@ -64,9 +63,9 @@ double readDouble(const std::string& prompt, double defaultValue) {
         input.imbue(std::locale::classic());
 
         double value = 0.0;
-        char extra = '\0';
 
-        if ((input >> value) && !(input >> extra)) {
+        if (char extra = '\0';
+            (input >> value) && !(input >> extra)) {
             return value;
         }
 
@@ -165,7 +164,7 @@ int main() {
     std::cout << "==============================================\n"
         << "ЛАБОРАТОРНАЯ РАБОТА 3 — ПИД-РЕГУЛЯТОР\n"
         << "Вариант 8\n"
-        << "==============================================\n\n";
+        << "==============================================\n";
 
     std::cout << "Выберите объект управления:\n"
         << "1. Model 1.8 — линейная\n"
