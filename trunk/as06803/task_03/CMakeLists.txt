@@ -22,7 +22,10 @@ target_compile_options(task03_core PRIVATE
 
 add_executable(pid_simulator src/main.cpp)
 target_link_libraries(pid_simulator PRIVATE task03_core)
-set_target_properties(pid_simulator PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+add_executable(pid_experiment src/PIDExperiment.cpp)
+target_link_libraries(pid_experiment PRIVATE task03_core)
+
+set_target_properties(pid_simulator pid_experiment PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 foreach(CONFIG Debug Release RelWithDebInfo MinSizeRel)
     string(TOUPPER "${CONFIG}" CONFIG_UPPER)
     set_target_properties(pid_simulator PROPERTIES
@@ -39,7 +42,10 @@ if(BUILD_TESTING)
             DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
         FetchContent_MakeAvailable(googletest)
     endif()
-    add_executable(task03_tests test/pid_tests.cpp test/simulation_tests.cpp)
+    add_executable(task03_tests
+        test/pid_tests.cpp
+        test/simulation_tests.cpp
+        test/stability_tests.cpp)
     target_link_libraries(task03_tests PRIVATE task03_core GTest::gtest_main)
     include(GoogleTest)
     gtest_discover_tests(task03_tests)
