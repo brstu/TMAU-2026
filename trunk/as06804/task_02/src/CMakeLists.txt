@@ -20,20 +20,24 @@ set(TASK02_CORE_SOURCES
     "${TASK02_SRC_DIR}/StabilityAnalyzer.cpp"
 )
 
-add_library(task02_core STATIC ${TASK02_CORE_SOURCES})
-target_include_directories(task02_core PUBLIC "${TASK02_SRC_DIR}")
+# Уникальные имена целей: корневой CMakeLists подключает все каталоги
+# trunk/as0*/task_0*/src в один проект, поэтому общие имена (task02_core,
+# task_02, task02_tests) конфликтуют с другими студентами.
+add_library(as06804_task02_core STATIC ${TASK02_CORE_SOURCES})
+target_include_directories(as06804_task02_core PUBLIC "${TASK02_SRC_DIR}")
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND TASK02_ENABLE_COVERAGE)
-    target_compile_options(task02_core PUBLIC -O0 -g --coverage)
-    target_link_options(task02_core PUBLIC --coverage)
+    target_compile_options(as06804_task02_core PUBLIC -O0 -g --coverage)
+    target_link_options(as06804_task02_core PUBLIC --coverage)
 elseif(MSVC)
-    target_compile_options(task02_core PRIVATE /utf-8 /W4 /Zi)
+    target_compile_options(as06804_task02_core PRIVATE /utf-8 /W4 /Zi)
 endif()
 
-add_executable(task_02 "${TASK02_SRC_DIR}/main.cpp")
-target_link_libraries(task_02 PRIVATE task02_core)
+add_executable(as06804_task02 "${TASK02_SRC_DIR}/main.cpp")
+set_target_properties(as06804_task02 PROPERTIES OUTPUT_NAME task_02)
+target_link_libraries(as06804_task02 PRIVATE as06804_task02_core)
 if(MSVC)
-    target_compile_options(task_02 PRIVATE /utf-8 /W4)
+    target_compile_options(as06804_task02 PRIVATE /utf-8 /W4)
 endif()
 
 if(TASK02_BUILD_TESTS)
@@ -55,24 +59,25 @@ if(TASK02_BUILD_TESTS)
 
     enable_testing()
 
-    add_executable(task02_tests
+    add_executable(as06804_task02_tests
         "${TASK02_TEST_DIR}/test_models.cpp"
         "${TASK02_TEST_DIR}/test_stability.cpp"
         "${TASK02_TEST_DIR}/test_signals.cpp"
         "${TASK02_TEST_DIR}/test_runner.cpp"
         "${TASK02_TEST_DIR}/test_parametric.cpp"
     )
-    target_link_libraries(task02_tests PRIVATE
-        task02_core
+    set_target_properties(as06804_task02_tests PROPERTIES OUTPUT_NAME task02_tests)
+    target_link_libraries(as06804_task02_tests PRIVATE
+        as06804_task02_core
         GTest::gtest_main
         GTest::gmock
     )
     if(MSVC)
-        target_compile_options(task02_tests PRIVATE /utf-8 /W4 /Zi)
+        target_compile_options(as06804_task02_tests PRIVATE /utf-8 /W4 /Zi)
     endif()
 
     include(GoogleTest)
-    gtest_discover_tests(task02_tests
+    gtest_discover_tests(as06804_task02_tests
         DISCOVERY_MODE PRE_TEST
         WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
     )
