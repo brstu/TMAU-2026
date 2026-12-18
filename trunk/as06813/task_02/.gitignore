@@ -1,0 +1,5 @@
+build/
+*.gcda
+*.gcno
+*.gcov
+result_*.csv
