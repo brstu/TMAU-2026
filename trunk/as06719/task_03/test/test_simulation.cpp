@@ -5,6 +5,7 @@
 #include <gtest/gtest.h>
 
 #include <cmath>
+#include <algorithm>
 #include <cstdio>
 #include <fstream>
 #include <sstream>
@@ -261,4 +262,22 @@ TEST(Output, SummaryMentionsKeyFigures) {
     printSummary(out, r);
     EXPECT_NE(out.str().find("Overshoot"), std::string::npos);
     EXPECT_NE(out.str().find("Settling"), std::string::npos);
+}
+
+TEST(Output, RejectsUnsafeCsvDestinations) {
+    EXPECT_FALSE(writeCsv("../escaped.csv", SimResult{}));
+    EXPECT_FALSE(writeCsv("not_csv.txt", SimResult{}));
+    EXPECT_FALSE(writeCsv("bad\nname.csv", SimResult{}));
+    EXPECT_FALSE(writeCsv("CON.csv", SimResult{}));
+}
+
+TEST(Output, SerializesCsvWithoutTemporaryFile) {
+    SimConfig config;
+    config.steps = 3;
+    const auto result = runDefault(PlantType::Linear, config);
+    std::ostringstream stream;
+    printCsv(stream, result);
+    const auto data = stream.str();
+    EXPECT_EQ(data.find("step,t,w,y,e,u\n"), 0u);
+    EXPECT_EQ(std::count(data.begin(), data.end(), '\n'), 4);
 }

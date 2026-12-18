@@ -7,12 +7,12 @@
 std::unique_ptr<Model> makePlant(PlantType type) {
     switch (type) {
     case PlantType::Linear:
-        return std::unique_ptr<Model>(new Model1_9(0.6, 0.2, 0.05, 0.3));
+        return std::make_unique<Model1_9>(0.6, 0.2, 0.05, 0.3);
     case PlantType::Nonlinear:
-        return std::unique_ptr<Model>(new Model2_3(0.8, 0.005, 0.5));
+        return std::make_unique<Model2_3>(0.8, 0.005, 0.5);
     case PlantType::DiffEquation:
     default:
-        return std::unique_ptr<Model>(new Model3_7(-1.0, 0.5, 0.1));
+        return std::make_unique<Model3_7>(-1.0, 0.5, 0.1);
     }
 }
 

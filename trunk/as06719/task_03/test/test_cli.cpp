@@ -111,3 +111,21 @@ TEST(Cli, HelpFlagAndUsageText) {
     EXPECT_TRUE(o.help);
     EXPECT_NE(usageText().find("--plant"), std::string::npos);
 }
+
+TEST(Cli, RejectsNonFiniteAndOutOfRangeNumbers) {
+    CliOptions options;
+    std::string error;
+    EXPECT_FALSE(parse({"--kp", "nan"}, options, error));
+    EXPECT_FALSE(parse({"--setpoint", "inf"}, options, error));
+    EXPECT_FALSE(parse({"--steps", "999999999999999999999999"}, options, error));
+}
+
+TEST(Cli, LastOverrideWinsAndDefaultsFollowFinalPlant) {
+    CliOptions options;
+    std::string error;
+    ASSERT_TRUE(parse({"--kp", "2", "--plant", "1", "--kp", "3", "--plant", "3"},
+                      options, error));
+    EXPECT_DOUBLE_EQ(options.pid.kp, 3.0);
+    EXPECT_DOUBLE_EQ(options.pid.dt, defaultPid(PlantType::DiffEquation).dt);
+    EXPECT_DOUBLE_EQ(options.pid.ki, defaultPid(PlantType::DiffEquation).ki);
+}

@@ -3,6 +3,7 @@
  * @brief Точка входа: диалоговый режим и режим командной строки.
  */
 #include <iostream>
+#include <cmath>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
@@ -17,6 +18,11 @@
 
 namespace {
 
+class InputClosed final : public std::runtime_error {
+public:
+    InputClosed() : std::runtime_error("input closed") {}
+};
+
 int readBoundedInt(const std::string& question, int low, int high) {
     int number;
     for (;;) {
@@ -25,7 +31,7 @@ int readBoundedInt(const std::string& question, int low, int high) {
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             return number;
         }
-        if (std::cin.eof()) throw std::runtime_error("input closed");
+        if (std::cin.eof()) throw InputClosed();
         std::cout << "[Error] Enter an integer between " << low << " and " << high << ".\n";
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -36,11 +42,11 @@ double readReal(const std::string& question) {
     double number;
     for (;;) {
         std::cout << question;
-        if (std::cin >> number) {
+        if (std::cin >> number && std::isfinite(number)) {
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             return number;
         }
-        if (std::cin.eof()) throw std::runtime_error("input closed");
+        if (std::cin.eof()) throw InputClosed();
         std::cout << "[Error] Enter a valid number.\n";
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -52,14 +58,16 @@ double readRealOrDefault(const std::string& name, double fallback) {
     for (;;) {
         std::cout << "Enter " << name << " [Enter = " << fallback << "]: ";
         std::string line;
-        if (!std::getline(std::cin, line)) throw std::runtime_error("input closed");
-        const std::size_t first = line.find_first_not_of(" \t\r");
-        if (first == std::string::npos) return fallback;
+        if (!std::getline(std::cin, line)) throw InputClosed();
+        if (const auto first = line.find_first_not_of(" \t\r"); first == std::string::npos) return fallback;
         try {
             std::size_t used = 0;
             const double value = std::stod(line, &used);
-            if (line.find_first_not_of(" \t\r", used) == std::string::npos) return value;
-        } catch (const std::exception&) {
+            if (std::isfinite(value) && line.find_first_not_of(" \t\r", used) == std::string::npos) return value;
+        } catch (const std::invalid_argument&) {
+            // Prompt again when the text does not represent a number.
+        } catch (const std::out_of_range&) {
+            // Prompt again when the value cannot be represented.
         }
         std::cout << "[Error] Enter a valid number or press Enter.\n";
     }
@@ -111,8 +119,8 @@ int main(int argc, char* argv[]) {
             opts = interactiveDialog();
         } else {
             std::string error;
-            std::vector<std::string> args(argv + 1, argv + argc);
-            if (!parseArguments(args, opts, error)) {
+            if (const std::vector<std::string> args(argv + 1, argv + argc);
+                !parseArguments(args, opts, error)) {
                 std::cerr << "[Error] " << error << "\n\n" << usageText();
                 return 2;
             }
@@ -148,9 +156,9 @@ int main(int argc, char* argv[]) {
 
         if (!opts.csvPath.empty()) {
             if (writeCsv(opts.csvPath, result)) {
-                std::cout << "CSV saved: " << opts.csvPath << '\n';
+                std::cout << "CSV saved successfully.\n";
             } else {
-                std::cerr << "[Error] Cannot write file: " << opts.csvPath << '\n';
+                std::cerr << "[Error] Cannot write CSV. Use a relative .csv path inside the working directory.\n";
                 return 1;
             }
         }
@@ -159,11 +167,17 @@ int main(int argc, char* argv[]) {
             std::ostringstream title;
             title << plant->name() << ", w=" << opts.sim.setpoint
                   << ", Kp=" << opts.pid.kp << " Ki=" << opts.pid.ki << " Kd=" << opts.pid.kd;
-            showPlot(result, title.str(), opts.plant == PlantType::DiffEquation, opts.csvPath);
+            showPlot(result, title.str(), opts.plant == PlantType::DiffEquation);
         }
         return 0;
-    } catch (const std::exception& ex) {
-        std::cerr << "[Error] " << ex.what() << '\n';
+    } catch (const InputClosed&) {
+        std::cerr << "[Error] Input closed.\n";
+        return 1;
+    } catch (const std::invalid_argument&) {
+        std::cerr << "[Error] Invalid simulation settings.\n";
+        return 1;
+    } catch (const std::exception&) {
+        std::cerr << "[Error] Simulation could not be completed.\n";
         return 1;
     }
 }

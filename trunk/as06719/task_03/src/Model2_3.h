@@ -26,7 +26,9 @@ public:
     std::string name() const override { return "Nonlinear 2.3"; }
 
 private:
-    double a1, b1, c1;
+    double a1;
+    double b1;
+    double c1;
     double y_prev1 = 0.0; ///< @f$Y_{\tau-1}@f$
 };
 

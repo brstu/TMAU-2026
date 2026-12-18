@@ -1,22 +1,165 @@
 #include "CliOptions.h"
 
+#include <cerrno>
+#include <cmath>
 #include <cstdlib>
+#include <limits>
+#include <map>
+#include <optional>
+#include <regex>
 #include <sstream>
 
 namespace {
 
 bool toDouble(const std::string& text, double& out) {
     char* end = nullptr;
-    out = std::strtod(text.c_str(), &end);
-    return end != text.c_str() && *end == '\0';
+    errno = 0;
+    const double value = std::strtod(text.c_str(), &end);
+    if (end == text.c_str() || *end != '\0' || errno == ERANGE || !std::isfinite(value)) {
+        return false;
+    }
+    out = value;
+    return true;
 }
 
 bool toInt(const std::string& text, int& out) {
     char* end = nullptr;
-    const long v = std::strtol(text.c_str(), &end, 10);
-    if (end == text.c_str() || *end != '\0') return false;
-    out = static_cast<int>(v);
+    errno = 0;
+    const long value = std::strtol(text.c_str(), &end, 10);
+    if (end == text.c_str() || *end != '\0' || errno == ERANGE ||
+        value < std::numeric_limits<int>::min() || value > std::numeric_limits<int>::max()) {
+        return false;
+    }
+    out = static_cast<int>(value);
     return true;
+}
+
+bool readPlant(const std::string& value, CliOptions& options) {
+    int index = 0;
+    if (!toInt(value, index) || index < 1 || index > 3) {
+        return false;
+    }
+    options.plant = static_cast<PlantType>(index);
+    return true;
+}
+
+bool readMode(const std::string& value, SimConfig& config) {
+    if (value == "A" || value == "a") {
+        config.mode = SimMode::FixedSteps;
+        return true;
+    }
+    if (value == "B" || value == "b") {
+        config.mode = SimMode::UntilSettled;
+        return true;
+    }
+    return false;
+}
+
+bool setFlag(const std::string& key, CliOptions& options) {
+    static const std::map<std::string, bool CliOptions::*> flags{
+        {"--help", &CliOptions::help},
+        {"--quiet", &CliOptions::quiet},
+        {"--plot", &CliOptions::plot},
+        {"--no-plot", &CliOptions::plot}
+    };
+    const auto flag = flags.find(key);
+    if (flag == flags.end()) {
+        return false;
+    }
+    options.*(flag->second) = key != "--no-plot";
+    return true;
+}
+
+// Keep the option name in diagnostics only if it cannot contain control characters.
+std::string diagnosticKey(const std::string& key) {
+    static const std::regex safeName(R"(--[a-zA-Z0-9-]+)");
+    return std::regex_match(key, safeName) ? key : "argument";
+}
+
+using PidField = double PidParams::*;
+const std::map<std::string, PidField> pidFields{
+    {"--kp", &PidParams::kp}, {"--ki", &PidParams::ki},
+    {"--kd", &PidParams::kd}, {"--umin", &PidParams::uMin},
+    {"--umax", &PidParams::uMax}
+};
+
+using Overrides = std::map<std::string, double>;
+
+bool readSimulationValue(const std::string& key, const std::string& value,
+                         SimConfig& config, std::string& error) {
+    static const std::map<std::string, int SimConfig::*> integerFields{
+        {"--steps", &SimConfig::steps},
+        {"--hold", &SimConfig::holdSteps},
+        {"--max-steps", &SimConfig::maxSteps}
+    };
+    if (const auto field = integerFields.find(key); field != integerFields.end()) {
+        int number = 0;
+        if (!toInt(value, number) || number < 1) {
+            error = diagnosticKey(key) + " must be an integer >= 1";
+            return false;
+        }
+        config.*(field->second) = number;
+        return true;
+    }
+    if (key == "--setpoint") {
+        if (toDouble(value, config.setpoint)) {
+            return true;
+        }
+        error = "--setpoint must be a number";
+        return false;
+    }
+    if (key == "--eps") {
+        double epsilon = 0.0;
+        if (toDouble(value, epsilon) && epsilon >= 0.0) {
+            config.epsilon = epsilon;
+            return true;
+        }
+        error = "--eps must be a number >= 0";
+        return false;
+    }
+    error = "Unknown option " + diagnosticKey(key);
+    return false;
+}
+
+bool readOption(const std::string& key, const std::string& value,
+                CliOptions& options, Overrides& overrides, std::string& error) {
+    if (key == "--plant") {
+        if (readPlant(value, options)) {
+            return true;
+        }
+        error = "--plant must be 1, 2 or 3";
+        return false;
+    }
+    if (key == "--mode") {
+        if (readMode(value, options.sim)) {
+            return true;
+        }
+        error = "--mode must be A or B";
+        return false;
+    }
+    if (key == "--csv") {
+        options.csvPath = value;
+        return true;
+    }
+    if (pidFields.count(key) != 0) {
+        double number = 0.0;
+        if (!toDouble(value, number)) {
+            error = diagnosticKey(key) + " must be a number";
+            return false;
+        }
+        overrides[key] = number;
+        return true;
+    }
+    return readSimulationValue(key, value, options.sim, error);
+}
+
+void applyPidOverrides(CliOptions& options, const Overrides& overrides) {
+    options.pid = defaultPid(options.plant);
+    for (const auto& entry : overrides) {
+        options.pid.*(pidFields.at(entry.first)) = entry.second;
+    }
+    options.pidGiven = overrides.count("--kp") || overrides.count("--ki") ||
+                       overrides.count("--kd");
 }
 
 } // namespace
@@ -33,7 +176,7 @@ std::string usageText() {
       << "  --max-steps M     mode B: safety limit (default 10000)\n"
       << "  --kp --ki --kd    PID coefficients (default: tuned for the plant)\n"
       << "  --umin --umax     actuator limits (default 0 and 100)\n"
-      << "  --csv FILE        save the table to CSV\n"
+      << "  --csv FILE        save CSV to a relative path inside the working directory\n"
       << "  --quiet           do not print the table to the console\n"
       << "  --no-plot         do not open the plot window (shown by default after the run)\n"
       << "  --help            this text\n";
@@ -41,76 +184,29 @@ std::string usageText() {
 }
 
 bool parseArguments(const std::vector<std::string>& args, CliOptions& opts, std::string& error) {
-    bool kpSet = false, kiSet = false, kdSet = false, uminSet = false, umaxSet = false;
-    double kp = 0, ki = 0, kd = 0, umin = 0, umax = 0;
+    Overrides overrides;
+    std::optional<std::string> pending;
+    error.clear();
 
-    for (std::size_t i = 0; i < args.size(); ++i) {
-        const std::string& key = args[i];
-
-        if (key == "--help") { opts.help = true; continue; }
-        if (key == "--quiet") { opts.quiet = true; continue; }
-        if (key == "--plot") { opts.plot = true; continue; }
-        if (key == "--no-plot") { opts.plot = false; continue; }
-
-        if (i + 1 >= args.size()) { error = "Missing value for " + key; return false; }
-        const std::string& val = args[++i];
-        int iv = 0;
-        double dv = 0.0;
-
-        if (key == "--plant") {
-            if (!toInt(val, iv) || iv < 1 || iv > 3) { error = "--plant must be 1, 2 or 3"; return false; }
-            opts.plant = static_cast<PlantType>(iv);
-        } else if (key == "--mode") {
-            if (val == "A" || val == "a") opts.sim.mode = SimMode::FixedSteps;
-            else if (val == "B" || val == "b") opts.sim.mode = SimMode::UntilSettled;
-            else { error = "--mode must be A or B"; return false; }
-        } else if (key == "--setpoint") {
-            if (!toDouble(val, dv)) { error = "--setpoint must be a number"; return false; }
-            opts.sim.setpoint = dv;
-        } else if (key == "--steps") {
-            if (!toInt(val, iv) || iv < 1) { error = "--steps must be an integer >= 1"; return false; }
-            opts.sim.steps = iv;
-        } else if (key == "--eps") {
-            if (!toDouble(val, dv) || dv < 0.0) { error = "--eps must be a number >= 0"; return false; }
-            opts.sim.epsilon = dv;
-        } else if (key == "--hold") {
-            if (!toInt(val, iv) || iv < 1) { error = "--hold must be an integer >= 1"; return false; }
-            opts.sim.holdSteps = iv;
-        } else if (key == "--max-steps") {
-            if (!toInt(val, iv) || iv < 1) { error = "--max-steps must be an integer >= 1"; return false; }
-            opts.sim.maxSteps = iv;
-        } else if (key == "--kp") {
-            if (!toDouble(val, kp)) { error = "--kp must be a number"; return false; }
-            kpSet = true;
-        } else if (key == "--ki") {
-            if (!toDouble(val, ki)) { error = "--ki must be a number"; return false; }
-            kiSet = true;
-        } else if (key == "--kd") {
-            if (!toDouble(val, kd)) { error = "--kd must be a number"; return false; }
-            kdSet = true;
-        } else if (key == "--umin") {
-            if (!toDouble(val, umin)) { error = "--umin must be a number"; return false; }
-            uminSet = true;
-        } else if (key == "--umax") {
-            if (!toDouble(val, umax)) { error = "--umax must be a number"; return false; }
-            umaxSet = true;
-        } else if (key == "--csv") {
-            opts.csvPath = val;
-        } else {
-            error = "Unknown option " + key;
-            return false;
+    for (const auto& token : args) {
+        if (pending.has_value()) {
+            if (!readOption(*pending, token, opts, overrides, error)) {
+                return false;
+            }
+            pending.reset();
+        } else if (!setFlag(token, opts)) {
+            pending = token;
         }
     }
+    if (pending.has_value()) {
+        error = "Missing value for " + diagnosticKey(*pending);
+        return false;
+    }
 
-    // Значения по умолчанию берём у выбранного объекта, затем накладываем заданные вручную
-    opts.pid = defaultPid(opts.plant);
-    if (kpSet) opts.pid.kp = kp;
-    if (kiSet) opts.pid.ki = ki;
-    if (kdSet) opts.pid.kd = kd;
-    if (uminSet) opts.pid.uMin = umin;
-    if (umaxSet) opts.pid.uMax = umax;
-    opts.pidGiven = kpSet || kiSet || kdSet;
-
-    if (opts.pid.uMin > opts.pid.uMax) { error = "--umin must not exceed --umax"; return false; }
+    applyPidOverrides(opts, overrides);
+    if (opts.pid.uMin > opts.pid.uMax) {
+        error = "--umin must not exceed --umax";
+        return false;
+    }
     return true;
 }

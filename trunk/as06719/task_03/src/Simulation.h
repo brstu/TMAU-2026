@@ -75,9 +75,12 @@ void printTable(std::ostream& out, const SimResult& result);
 /// @brief Вывести краткую сводку по показателям качества.
 void printSummary(std::ostream& out, const SimResult& result);
 
+/// @brief Записать таблицу CSV в уже открытый поток.
+void printCsv(std::ostream& out, const SimResult& result);
+
 /**
  * @brief Сохранить таблицу в CSV: `step,t,w,y,e,u`.
- * @return @c false, если файл не удалось открыть.
+ * @return @c false, если путь небезопасен или файл не удалось записать. Допускаются только относительные пути внутри рабочего каталога.
  */
 bool writeCsv(const std::string& path, const SimResult& result);
 

@@ -1,65 +1,170 @@
 #include "Plot.h"
 
-#include <cstdio>
-#include <cstdlib>
+#include <algorithm>
+#include <cerrno>
 #include <filesystem>
 #include <iostream>
+#include <sstream>
 #include <system_error>
 
-// Путь к plot.py подставляет CMake; запасной вариант — запуск из каталога task_03
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#else
+#include <csignal>
+#include <spawn.h>
+#include <sys/wait.h>
+#include <unistd.h>
+extern char** environ;
+#endif
+
 #ifndef PLOT_SCRIPT
 #define PLOT_SCRIPT "src/plot.py"
 #endif
 
 namespace {
 
-std::string quoteArg(const std::string& text) {
-    return "\"" + text + "\"";
-}
-
-} // namespace
-
-bool showPlot(const SimResult& result, const std::string& title, bool timeAxis,
-              const std::string& csvPath) {
-    namespace fs = std::filesystem;
-    std::error_code ec;
-
-    if (!fs::exists(PLOT_SCRIPT, ec)) {
-        std::cerr << "[Warning] Plot script not found: " << PLOT_SCRIPT << '\n';
+#ifdef _WIN32
+// Only the trusted build-time script location goes on the command line.
+// The title, axis setting and CSV are sent through the pipe.
+bool runPlotProcess(const std::string& payload) {
+    SECURITY_ATTRIBUTES security{sizeof(SECURITY_ATTRIBUTES), nullptr, TRUE};
+    HANDLE readEnd = nullptr;
+    HANDLE writeEnd = nullptr;
+    if (!CreatePipe(&readEnd, &writeEnd, &security, 0)) {
+        return false;
+    }
+    if (!SetHandleInformation(writeEnd, HANDLE_FLAG_INHERIT, 0)) {
+        CloseHandle(readEnd);
+        CloseHandle(writeEnd);
         return false;
     }
 
-    std::string csv = csvPath;
-    bool isTemporary = false;
-    if (csv.empty()) {
-        csv = (fs::temp_directory_path(ec) / "pid_last_run.csv").string();
-        isTemporary = true;
-        if (!writeCsv(csv, result)) {
-            std::cerr << "[Warning] Cannot write temporary file for the plot: " << csv << '\n';
-            return false;
-        }
+    const auto script = std::filesystem::path(PLOT_SCRIPT).wstring();
+    std::wstring command = L"py.exe \"" + script + L"\" --stdin --show";
+    STARTUPINFOW startup{};
+    startup.cb = sizeof(startup);
+    startup.dwFlags = STARTF_USESTDHANDLES;
+    startup.hStdInput = readEnd;
+    startup.hStdOutput = GetStdHandle(STD_OUTPUT_HANDLE);
+    startup.hStdError = GetStdHandle(STD_ERROR_HANDLE);
+    PROCESS_INFORMATION process{};
+    const BOOL started = CreateProcessW(nullptr, command.data(), nullptr, nullptr,
+                                        TRUE, 0, nullptr, nullptr, &startup, &process);
+    CloseHandle(readEnd);
+    if (!started) {
+        CloseHandle(writeEnd);
+        return false;
     }
-
-#ifdef _WIN32
-    const char* python = "py";
+    std::size_t offset = 0;
+    while (offset < payload.size()) {
+        const auto chunk = static_cast<DWORD>(
+            std::min<std::size_t>(payload.size() - offset, 4096));
+        DWORD written = 0;
+        if (!WriteFile(writeEnd, payload.data() + offset, chunk, &written, nullptr) ||
+            written == 0) {
+            break;
+        }
+        offset += written;
+    }
+    CloseHandle(writeEnd);
+    const auto waitResult = WaitForSingleObject(process.hProcess, INFINITE);
+    DWORD code = 1;
+    const bool success = waitResult == WAIT_OBJECT_0 &&
+                         GetExitCodeProcess(process.hProcess, &code) && code == 0;
+    CloseHandle(process.hThread);
+    CloseHandle(process.hProcess);
+    return success && offset == payload.size();
+}
 #else
-    const char* python = "python3";
+bool sendPayload(int descriptor, const std::string& payload) {
+    // When Python exits early (e.g. unavailable matplotlib), write returns EPIPE
+    // instead of terminating the simulation. This program is single-threaded.
+    struct sigaction ignore{};
+    struct sigaction previous{};
+    ignore.sa_handler = SIG_IGN;
+    sigemptyset(&ignore.sa_mask);
+    if (sigaction(SIGPIPE, &ignore, &previous) != 0) {
+        return false;
+    }
+    std::size_t offset = 0;
+    while (offset < payload.size()) {
+        const auto size = std::min<std::size_t>(payload.size() - offset, 4096);
+        const auto written = write(descriptor, payload.data() + offset, size);
+        if (written < 0 && errno == EINTR) {
+            continue;
+        }
+        if (written <= 0) {
+            break;
+        }
+        offset += static_cast<std::size_t>(written);
+    }
+    sigaction(SIGPIPE, &previous, nullptr);
+    return offset == payload.size();
+}
+
+bool configureIo(posix_spawn_file_actions_t& actions, const int (&ends)[2]) {
+    return posix_spawn_file_actions_adddup2(&actions, ends[0], STDIN_FILENO) == 0 &&
+           posix_spawn_file_actions_addclose(&actions, ends[1]) == 0 &&
+           (ends[0] == STDIN_FILENO ||
+            posix_spawn_file_actions_addclose(&actions, ends[0]) == 0);
+}
+
+bool runPlotProcess(const std::string& payload) {
+    int ends[2]{};
+    if (pipe(ends) != 0) {
+        return false;
+    }
+    posix_spawn_file_actions_t actions;
+    if (posix_spawn_file_actions_init(&actions) != 0) {
+        close(ends[0]);
+        close(ends[1]);
+        return false;
+    }
+    char executable[] = "python3";
+    char script[] = PLOT_SCRIPT;
+    char inputMode[] = "--stdin";
+    char display[] = "--show";
+    char* arguments[] = {executable, script, inputMode, display, nullptr};
+    pid_t pid{};
+    const bool started = configureIo(actions, ends) &&
+        posix_spawnp(&pid, executable, &actions, nullptr, arguments, environ) == 0;
+    posix_spawn_file_actions_destroy(&actions);
+    close(ends[0]);
+    if (!started) {
+        close(ends[1]);
+        return false;
+    }
+    const bool transferred = sendPayload(ends[1], payload);
+    close(ends[1]);
+    int status = 0;
+    pid_t finished;
+    do {
+        finished = waitpid(pid, &status, 0);
+    } while (finished == -1 && errno == EINTR);
+    return transferred && finished == pid && WIFEXITED(status) && WEXITSTATUS(status) == 0;
+}
 #endif
 
-    std::string command = std::string(python) + " " + quoteArg(PLOT_SCRIPT) +
-                          " --csv " + quoteArg(csv) + " --show --title " + quoteArg(title) +
-                          (timeAxis ? " --time" : "");
-#ifdef _WIN32
-    command = "\"" + command + "\""; // cmd /c снимает внешние кавычки
-#endif
+} // namespace
 
-    std::cout << "Opening plot window (close it to finish)...\n";
-    const int rc = std::system(command.c_str());
-    if (isTemporary) std::remove(csv.c_str());
-
-    if (rc != 0) {
-        std::cerr << "[Warning] Plot was not shown. Python with matplotlib is required "
-                     "(pip install matplotlib).\n";
+bool showPlot(const SimResult& result, const std::string& title, bool timeAxis) {
+    std::error_code ec;
+    if (!std::filesystem::is_regular_file(PLOT_SCRIPT, ec)) {
+        std::cerr << "[Warning] Plot script not found.\n";
+        return false;
+    }
+    std::ostringstream data;
+    auto singleLineTitle = title;
+    std::replace(singleLineTitle.begin(), singleLineTitle.end(), '\n', ' ');
+    std::replace(singleLineTitle.begin(), singleLineTitle.end(), '\r', ' ');
+    data << singleLineTitle << '\n' << (timeAxis ? "time" : "step") << '\n';
+    printCsv(data, result);
+    std::cout << "Opening plot window (close it to finish)...\n" << std::flush;
+    if (!runPlotProcess(data.str())) {
+        std::cerr << "[Warning] Plot was not shown. Python with matplotlib is required.\n";
         return false;
     }
     return true;

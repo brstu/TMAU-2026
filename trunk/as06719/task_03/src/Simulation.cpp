@@ -3,6 +3,17 @@
 #include <algorithm>
 #include <cmath>
 #include <fstream>
+#include <sstream>
+#include <cstdio>
+#ifndef _WIN32
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+#endif
+#include <filesystem>
+#include <optional>
+#include <regex>
+#include <locale>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
@@ -57,19 +68,18 @@ SimResult runSimulation(Model& plant, PidController& pid, const SimConfig& confi
     double y = plant.getY();
     int inBand = 0;
 
-    for (int k = 0;; ++k) {
+    const bool fixed = config.mode == SimMode::FixedSteps;
+    const int limit = fixed ? config.steps : config.maxSteps;
+    for (int k = 0; k < limit; ++k) {
         const double e = config.setpoint - y;
         const double u = pid.compute(e);
         result.rows.push_back({k, k * dt, config.setpoint, y, e, u});
 
-        if (config.mode == SimMode::FixedSteps) {
-            if (k + 1 >= config.steps) { result.finished = true; break; }
-        } else {
-            inBand = (std::fabs(e) <= config.epsilon) ? inBand + 1 : 0;
-            if (inBand >= config.holdSteps) { result.finished = true; break; }
-            if (k + 1 >= config.maxSteps) break;
+        inBand = (std::fabs(e) <= config.epsilon) ? inBand + 1 : 0;
+        result.finished = fixed ? k + 1 == limit : inBand >= config.holdSteps;
+        if (result.finished || k + 1 == limit) {
+            break;
         }
-
         y = plant.calculateNext(u);
     }
 
@@ -103,13 +113,152 @@ void printSummary(std::ostream& out, const SimResult& result) {
     out << "Final |error|     : " << std::setprecision(4) << m.finalError << '\n';
 }
 
-bool writeCsv(const std::string& path, const SimResult& result) {
-    std::ofstream file(path);
-    if (!file.is_open()) return false;
-    file << "step,t,w,y,e,u\n" << std::fixed << std::setprecision(6);
+void printCsv(std::ostream& out, const SimResult& result) {
+    out.imbue(std::locale::classic());
+    out << "step,t,w,y,e,u\n" << std::fixed << std::setprecision(6);
     for (const SimRow& r : result.rows) {
-        file << r.step << ',' << r.t << ',' << r.w << ','
-             << r.y << ',' << r.e << ',' << r.u << '\n';
+        out << r.step << ',' << r.t << ',' << r.w << ',' << r.y << ','
+            << r.e << ',' << r.u << '\n';
     }
-    return true;
+}
+
+namespace {
+
+namespace fs = std::filesystem;
+
+// Only ordinary portable path components are allowed; no device names,
+// alternate streams, control characters, traversal or trailing dots/spaces.
+bool safeComponent(const fs::path& component) {
+    static const std::regex allowed(R"([a-zA-Z0-9_-][a-zA-Z0-9_. -]*)");
+    static const std::regex reserved(
+        R"((CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\..*)?)", std::regex::icase);
+    const auto name = component.string();
+    return std::regex_match(name, allowed) && name.back() != '.' &&
+           name.back() != ' ' && !std::regex_match(name, reserved);
+}
+
+std::optional<fs::path> safeCsvDestination(const std::string& path) {
+    const fs::path relative(path);
+    if (relative.empty() || relative.has_root_path() || relative.extension() != ".csv") {
+        return std::nullopt;
+    }
+    std::error_code ec;
+    const auto workingDirectory = fs::current_path(ec);
+    if (ec) {
+        return std::nullopt;
+    }
+    auto destination = fs::canonical(workingDirectory, ec);
+    if (ec) {
+        return std::nullopt;
+    }
+    for (const auto& component : relative) {
+        if (!safeComponent(component)) {
+            return std::nullopt;
+        }
+        destination /= component;
+        const auto status = fs::symlink_status(destination, ec);
+        if (ec && ec != std::errc::no_such_file_or_directory) {
+            return std::nullopt;
+        }
+        if (fs::is_symlink(status)) {
+            return std::nullopt;
+        }
+        ec.clear();
+    }
+    const auto parent = destination.parent_path();
+    if (!fs::is_directory(parent, ec) || ec || fs::canonical(parent, ec) != parent || ec) {
+        return std::nullopt;
+    }
+    const auto status = fs::symlink_status(destination, ec);
+    if (status.type() == fs::file_type::not_found) {
+        return destination;
+    }
+    if (ec || !fs::is_regular_file(status) || fs::hard_link_count(destination, ec) != 1 || ec) {
+        return std::nullopt;
+    }
+    return destination;
+}
+
+#ifndef _WIN32
+// Resolve each component relative to an open directory, refusing symlinks
+// even if a directory entry changes after validation.
+int openCsvFile(const fs::path& relative) {
+    int directory = open(".", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (directory < 0) {
+        return -1;
+    }
+    for (const auto& component : relative.parent_path()) {
+        const int next = openat(directory, component.c_str(),
+                                O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+        close(directory);
+        if (next < 0) {
+            return -1;
+        }
+        directory = next;
+    }
+    const int file = openat(directory, relative.filename().c_str(),
+                            O_WRONLY | O_CREAT | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC, 0600);
+    close(directory);
+    if (file < 0) {
+        return -1;
+    }
+    struct stat status{};
+    if (fstat(file, &status) != 0 || !S_ISREG(status.st_mode) ||
+        status.st_nlink != 1 || ftruncate(file, 0) != 0) {
+        close(file);
+        return -1;
+    }
+    return file;
+}
+
+bool writeValidatedCsv(const fs::path& relative, const SimResult& result) {
+    std::ostringstream data;
+    printCsv(data, result);
+    const auto bytes = data.str();
+    const int descriptor = openCsvFile(relative);
+    if (descriptor < 0) {
+        return false;
+    }
+    std::FILE* output = fdopen(descriptor, "wb");
+    if (output == nullptr) {
+        close(descriptor);
+        return false;
+    }
+    const bool written = std::fwrite(bytes.data(), 1, bytes.size(), output) == bytes.size();
+    return std::fclose(output) == 0 && written;
+}
+#endif
+
+} // namespace
+
+bool writeCsv(const std::string& path, const SimResult& result) {
+    const auto destination = safeCsvDestination(path);
+    if (!destination) {
+        return false;
+    }
+#ifdef _WIN32
+    std::ofstream file(*destination);
+    if (!file) {
+        return false;
+    }
+    printCsv(file, result);
+    file.close();
+    return static_cast<bool>(file);
+#else
+    std::error_code ec;
+    const auto root = fs::canonical(fs::current_path(), ec);
+    if (ec) {
+        return false;
+    }
+    const auto relative = destination->lexically_relative(root);
+    if (relative.empty() || relative.has_root_path()) {
+        return false;
+    }
+    for (const auto& component : relative) {
+        if (!safeComponent(component)) {
+            return false;
+        }
+    }
+    return writeValidatedCsv(relative, result);
+#endif
 }
