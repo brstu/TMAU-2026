@@ -13,6 +13,7 @@ add_library(task03_core
     src/StabilityAnalyzer.cpp
     src/PIDController.cpp
     src/Simulation.cpp
+    src/ResponseMetrics.cpp
 )
 target_include_directories(task03_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_options(task03_core PRIVATE
@@ -28,7 +29,7 @@ target_link_libraries(pid_experiment PRIVATE task03_core)
 set_target_properties(pid_simulator pid_experiment PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 foreach(CONFIG Debug Release RelWithDebInfo MinSizeRel)
     string(TOUPPER "${CONFIG}" CONFIG_UPPER)
-    set_target_properties(pid_simulator PROPERTIES
+    set_target_properties(pid_simulator pid_experiment PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY_${CONFIG_UPPER} "${CMAKE_BINARY_DIR}")
 endforeach()
 
@@ -45,7 +46,8 @@ if(BUILD_TESTING)
     add_executable(task03_tests
         test/pid_tests.cpp
         test/simulation_tests.cpp
-        test/stability_tests.cpp)
+        test/stability_tests.cpp
+        test/response_metrics_tests.cpp)
     target_link_libraries(task03_tests PRIVATE task03_core GTest::gtest_main)
     include(GoogleTest)
     gtest_discover_tests(task03_tests)
