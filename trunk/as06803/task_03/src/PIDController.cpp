@@ -6,7 +6,12 @@
 
 PIDController::PIDController(double kp, double ki, double kd,
     double minOutput, double maxOutput)
-    : kp_(kp), ki_(ki), kd_(kd), minOutput_(minOutput), maxOutput_(maxOutput) {
+    : kp_(kp),
+    ki_(ki),
+    kd_(kd),
+    minOutput_(minOutput),
+    maxOutput_(maxOutput) {
+
     if (minOutput_ >= maxOutput_) {
         throw std::invalid_argument("Некорректные пределы управляющего сигнала.");
     }
@@ -19,24 +24,33 @@ double PIDController::calculate(double setpoint, double measurement, double delt
 
     currentError_ = setpoint - measurement;
 
-    const double derivative = firstStep_ ? 0.0
-        : (currentError_ - previousError_) / deltaT;
+    double derivative = 0.0;
+    if (!firstStep_) {
+        derivative = (currentError_ - previousError_) / deltaT;
+    }
 
     const double candidateIntegral = integral_ + currentError_ * deltaT;
 
-    const double candidateOutput = kp_ * currentError_
-        + ki_ * candidateIntegral + kd_ * derivative;
+    const double candidateOutput =
+        kp_ * currentError_ + ki_ * candidateIntegral + kd_ * derivative;
 
-    if (const double limitedOutput = std::clamp(candidateOutput, minOutput_, maxOutput_);
+    const double limitedOutput =
+        std::clamp(candidateOutput, minOutput_, maxOutput_);
+
+    const bool canIntegrate =
         candidateOutput == limitedOutput ||
         (candidateOutput > maxOutput_ && currentError_ < 0.0) ||
-        (candidateOutput < minOutput_ && currentError_ > 0.0)) {
+        (candidateOutput < minOutput_ && currentError_ > 0.0);
+
+    if (canIntegrate) {
         integral_ = candidateIntegral;
     }
 
-    const double output = std::clamp(
-        kp_ * currentError_ + ki_ * integral_ + kd_ * derivative,
-        minOutput_, maxOutput_);
+    const double calculatedOutput =
+        kp_ * currentError_ + ki_ * integral_ + kd_ * derivative;
+
+    const double output =
+        std::clamp(calculatedOutput, minOutput_, maxOutput_);
 
     previousError_ = currentError_;
     firstStep_ = false;

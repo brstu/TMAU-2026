@@ -14,16 +14,18 @@ std::string Model::stabilityInfo() const {
 
 LinearModel18::LinearModel18(double a1Value, double a2Value,
     double b1Value, double b2Value)
-    : a1(a1Value), a2(a2Value), b1(b1Value), b2(b2Value) {
+    : a1(a1Value),
+    a2(a2Value),
+    b1(b1Value),
+    b2(b2Value) {
 }
 
-double LinearModel18::nextStep(double yCurrent,
-    double yPrevious,
-    double uCurrent,
-    double uPrevious,
-    double) const {
-    return a1 * yCurrent + a2 * yPrevious
+double LinearModel18::nextStep(double yCurrent, double yPrevious,
+    double uCurrent, double uPrevious, double) const {
+    const double output = a1 * yCurrent + a2 * yPrevious
         + b1 * uCurrent + b2 * uPrevious;
+
+    return output;
 }
 
 std::string LinearModel18::name() const {
@@ -31,38 +33,39 @@ std::string LinearModel18::name() const {
 }
 
 bool LinearModel18::isStable() const {
-    return StabilityAnalyzer::analyzeModel18(a1, a2).isStable();
+    const auto result = StabilityAnalyzer::analyzeModel18(a1, a2);
+    return result.isStable();
 }
 
 std::string LinearModel18::stabilityInfo() const {
-    return StabilityAnalyzer::analyzeModel18(a1, a2).message();
+    const auto result = StabilityAnalyzer::analyzeModel18(a1, a2);
+    return result.message();
 }
 
 NonlinearModel210::NonlinearModel210(double aValue, double bValue)
     : a(aValue), b(bValue) {
 }
 
-double NonlinearModel210::nextStep(double yCurrent,
-    double,
-    double uCurrent,
-    double,
-    double) const {
-    return a * std::tanh(yCurrent) + b * uCurrent * uCurrent * uCurrent;
+double NonlinearModel210::nextStep(double yCurrent, double,
+    double uCurrent, double, double) const {
+    const double statePart = a * std::tanh(yCurrent);
+    const double inputPart = b * uCurrent * uCurrent * uCurrent;
+
+    return statePart + inputPart;
 }
 
 std::string NonlinearModel210::name() const {
     return "Model 2.10 — нелинейная модель с tanh";
 }
 
-DifferentialModel32::DifferentialModel32(double bValue) : b(bValue) {
+DifferentialModel32::DifferentialModel32(double bValue)
+    : b(bValue) {
 }
 
-double DifferentialModel32::nextStep(double yCurrent,
-    double,
-    double uCurrent,
-    double,
-    double deltaT) const {
-    return yCurrent + deltaT * b * uCurrent;
+double DifferentialModel32::nextStep(double yCurrent, double,
+    double uCurrent, double, double deltaT) const {
+    const double increment = deltaT * b * uCurrent;
+    return yCurrent + increment;
 }
 
 std::string DifferentialModel32::name() const {
@@ -70,14 +73,15 @@ std::string DifferentialModel32::name() const {
 }
 
 double getInputValue(InputSignal signal, int tau, double stepAmplitude) {
-    switch (signal) {
-    case InputSignal::Step:
+    if (signal == InputSignal::Step) {
         return stepAmplitude;
+    }
 
-    case InputSignal::Impulse:
+    if (signal == InputSignal::Impulse) {
         return tau == 0 ? 1.0 : 0.0;
+    }
 
-    case InputSignal::Harmonic:
+    if (signal == InputSignal::Harmonic) {
         return std::sin(static_cast<double>(tau));
     }
 
@@ -88,13 +92,11 @@ std::string getInputSignalName(InputSignal signal) {
     switch (signal) {
     case InputSignal::Step:
         return "Ступенчатое воздействие";
-
     case InputSignal::Impulse:
         return "Импульсное воздействие";
-
     case InputSignal::Harmonic:
         return "Гармоническое воздействие";
+    default:
+        return "Неизвестное воздействие";
     }
-
-    return "Неизвестное воздействие";
 }

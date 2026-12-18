@@ -25,13 +25,18 @@ int readInt(const std::string& prompt, int defaultValue, int minValue, int maxVa
         std::string line;
         std::getline(std::cin, line);
 
-        if (line.empty()) return defaultValue;
+        if (line.empty()) {
+            return defaultValue;
+        }
 
-        std::stringstream stream(line);
-        int value{};
+        std::stringstream input(line);
+        int value = 0;
+        char extra = '\0';
 
-        if (char extra{}; (stream >> value) && !(stream >> extra) &&
-            value >= minValue && value <= maxValue) return value;
+        if ((input >> value) && !(input >> extra) &&
+            value >= minValue && value <= maxValue) {
+            return value;
+        }
 
         std::cout << "Введите целое число от " << minValue << " до " << maxValue << ".\n";
     }
@@ -45,18 +50,25 @@ double readDouble(const std::string& prompt, double defaultValue) {
         std::string line;
         std::getline(std::cin, line);
 
-        if (line.empty()) return defaultValue;
-
-        for (char& ch : line) {
-            if (ch == ',') ch = '.';
+        if (line.empty()) {
+            return defaultValue;
         }
 
-        std::stringstream stream(line);
-        stream.imbue(std::locale::classic());
+        for (auto& symbol : line) {
+            if (symbol == ',') {
+                symbol = '.';
+            }
+        }
 
-        double value{};
+        std::stringstream input(line);
+        input.imbue(std::locale::classic());
 
-        if (char extra{}; (stream >> value) && !(stream >> extra)) return value;
+        double value = 0.0;
+        char extra = '\0';
+
+        if ((input >> value) && !(input >> extra)) {
+            return value;
+        }
 
         std::cout << "Введите корректное число.\n";
     }
@@ -64,7 +76,8 @@ double readDouble(const std::string& prompt, double defaultValue) {
 
 /** @brief Создаёт выбранную математическую модель варианта 8. */
 std::unique_ptr<Model> createModel(int choice, double& deltaT) {
-    if (choice == 1) {
+    switch (choice) {
+    case 1: {
         std::cout << "Model 1.8: y(t+1)=a1*y(t)+a2*y(t-1)+b1*u(t)+b2*u(t-1)\n";
 
         const double a1 = readDouble("a1", 0.5);
@@ -74,8 +87,7 @@ std::unique_ptr<Model> createModel(int choice, double& deltaT) {
 
         return std::make_unique<LinearModel18>(a1, a2, b1, b2);
     }
-
-    if (choice == 2) {
+    case 2: {
         std::cout << "Model 2.10: y(t+1)=a*tanh(y(t))+b*u(t)^3\n";
 
         const double a = readDouble("a", 0.8);
@@ -83,36 +95,40 @@ std::unique_ptr<Model> createModel(int choice, double& deltaT) {
 
         return std::make_unique<NonlinearModel210>(a, b);
     }
+    default: {
+        std::cout << "Model 3.2: dy/dt=b*u(t), метод Эйлера\n";
 
-    std::cout << "Model 3.2: dy/dt=b*u(t), метод Эйлера\n";
+        const double b = readDouble("b", 0.5);
 
-    const double b = readDouble("b", 0.5);
+        while (true) {
+            deltaT = readDouble("Шаг интегрирования delta_t", 0.1);
 
-    do {
-        deltaT = readDouble("Шаг интегрирования delta_t", 0.1);
+            if (deltaT > 0.0) {
+                break;
+            }
 
-        if (deltaT <= 0.0) {
             std::cout << "Шаг должен быть больше нуля.\n";
         }
-    } while (deltaT <= 0.0);
 
-    return std::make_unique<DifferentialModel32>(b);
+        return std::make_unique<DifferentialModel32>(b);
+    }
+    }
 }
 
 /** @brief Выводит табличные результаты моделирования. */
 void printTable(const std::vector<SimulationPoint>& points) {
-    std::cout << "\n+------+------------+------------+------------+------------+\n";
-    std::cout << "| tau  | setpoint   | y(tau)     | error      | u(tau)     |\n";
-    std::cout << "+------+------------+------------+------------+------------+\n";
+    std::cout << "\n+------+------------+------------+------------+------------+\n"
+        << "| tau  | setpoint   | y(tau)     | error      | u(tau)     |\n"
+        << "+------+------------+------------+------------+------------+\n";
 
     std::cout << std::fixed << std::setprecision(5);
 
-    for (const auto& p : points) {
-        std::cout << "| " << std::setw(4) << p.tau << " | "
-            << std::setw(10) << p.setpoint << " | "
-            << std::setw(10) << p.output << " | "
-            << std::setw(10) << p.error << " | "
-            << std::setw(10) << p.control << " |\n";
+    for (const SimulationPoint& point : points) {
+        std::cout << "| " << std::setw(4) << point.tau
+            << " | " << std::setw(10) << point.setpoint
+            << " | " << std::setw(10) << point.output
+            << " | " << std::setw(10) << point.error
+            << " | " << std::setw(10) << point.control << " |\n";
     }
 
     std::cout << "+------+------------+------------+------------+------------+\n";
@@ -122,15 +138,19 @@ void printTable(const std::vector<SimulationPoint>& points) {
 int createPlot(const std::filesystem::path& csvPath,
     const std::filesystem::path& imagePath,
     const std::filesystem::path& scriptPath) {
+    std::ostringstream command;
+
 #ifdef _WIN32
-    const std::string command = "py -3 \"" + scriptPath.string() + "\" \"" +
-        csvPath.string() + "\" --output \"" + imagePath.string() + "\"";
+    command << "py -3 ";
 #else
-    const std::string command = "python3 \"" + scriptPath.string() + "\" \"" +
-        csvPath.string() + "\" --output \"" + imagePath.string() + "\"";
+    command << "python3 ";
 #endif
 
-    return std::system(command.c_str());
+    command << '"' << scriptPath.string() << "\" \""
+        << csvPath.string() << "\" --output \""
+        << imagePath.string() << '"';
+
+    return std::system(command.str().c_str());
 }
 
 /** @brief Точка входа: настройка ПИД-регулятора, моделирование и визуализация. */
@@ -142,23 +162,24 @@ int main() {
 
     std::cout.imbue(std::locale::classic());
 
-    std::cout << "==============================================\n";
-    std::cout << "ЛАБОРАТОРНАЯ РАБОТА 3 — ПИД-РЕГУЛЯТОР\n";
-    std::cout << "Вариант 8\n==============================================\n\n";
+    std::cout << "==============================================\n"
+        << "ЛАБОРАТОРНАЯ РАБОТА 3 — ПИД-РЕГУЛЯТОР\n"
+        << "Вариант 8\n"
+        << "==============================================\n\n";
 
     std::cout << "Выберите объект управления:\n"
-        "1. Model 1.8 — линейная\n"
-        "2. Model 2.10 — нелинейная\n"
-        "3. Model 3.2 — дифференциальная\n";
+        << "1. Model 1.8 — линейная\n"
+        << "2. Model 2.10 — нелинейная\n"
+        << "3. Model 3.2 — дифференциальная\n";
 
     const int modelChoice = readInt("Модель", 1, 1, 3);
 
     double deltaT = 0.1;
-    std::unique_ptr<Model> model = createModel(modelChoice, deltaT);
+    auto model = createModel(modelChoice, deltaT);
 
     std::cout << "\nРежим симуляции:\n"
-        "1. Фиксированное число шагов\n"
-        "2. До достижения заданной точности\n";
+        << "1. Фиксированное число шагов\n"
+        << "2. До достижения заданной точности\n";
 
     SimulationConfig config;
     config.mode = static_cast<SimulationMode>(readInt("Режим", 1, 1, 2));
@@ -185,13 +206,11 @@ int main() {
 
     try {
         PIDController controller(kp, ki, kd, minControl, maxControl);
-
-        const std::vector<SimulationPoint> points =
-            runPIDSimulation(*model, controller, config);
+        const auto points = runPIDSimulation(*model, controller, config);
 
         printTable(points);
 
-        const std::filesystem::path outputDirectory = std::filesystem::current_path();
+        const auto outputDirectory = std::filesystem::current_path();
         const auto csvPath = outputDirectory / "results_pid.csv";
         const auto imagePath = outputDirectory / "results_pid.png";
         const auto scriptPath = std::filesystem::path("src") / "plot.py";
@@ -201,15 +220,15 @@ int main() {
             return 1;
         }
 
-        std::cout << "\nТаблица сохранена: " << csvPath.string() << '\n';
-        std::cout << "Построение графика переходного процесса...\n";
+        std::cout << "\nТаблица сохранена: " << csvPath.string() << '\n'
+            << "Построение графика переходного процесса...\n";
 
         if (createPlot(csvPath, imagePath, scriptPath) == 0) {
             std::cout << "График построен и сохранён: " << imagePath.string() << '\n';
         }
         else {
             std::cout << "Не удалось построить график. Установите Matplotlib: "
-                "python -m pip install matplotlib\n";
+                << "python -m pip install matplotlib\n";
         }
 
         std::cout << "\nМоделирование завершено.\n";
