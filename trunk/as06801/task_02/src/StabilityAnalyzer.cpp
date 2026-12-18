@@ -102,9 +102,11 @@ std::string StabilityReport::message() const {
 }
 
 StabilityReport StabilityAnalyzer::analyze(const std::vector<double>& feedback) {
-    const bool allFinite = std::all_of(feedback.begin(), feedback.end(),
-                                       [](double c) { return std::isfinite(c); });
-    if (!allFinite) throw std::invalid_argument("Коэффициенты модели должны быть конечными числами");
+    if (const bool allFinite = std::all_of(feedback.begin(), feedback.end(),
+                                           [](double c) { return std::isfinite(c); });
+        !allFinite) {
+        throw std::invalid_argument("Коэффициенты модели должны быть конечными числами");
+    }
 
     StabilityReport report;
     report.roots = findRoots(characteristicPolynomial(feedback));
@@ -116,8 +118,7 @@ StabilityReport StabilityAnalyzer::analyze(const std::vector<double>& feedback) 
             : std::numeric_limits<double>::infinity();
     }
 
-    const double radius = report.spectralRadius;
-    if (radius > 1.0 + kTolerance) {
+    if (const double radius = report.spectralRadius; radius > 1.0 + kTolerance) {
         report.status = StabilityStatus::Unstable;
     } else if (radius >= 1.0 - kTolerance) {
         report.status = StabilityStatus::Boundary;
