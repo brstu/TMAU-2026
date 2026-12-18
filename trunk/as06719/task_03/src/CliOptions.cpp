@@ -5,6 +5,8 @@
 #include <cstdlib>
 #include <limits>
 #include <map>
+#include <functional>
+#include <string_view>
 #include <optional>
 #include <regex>
 #include <sstream>
@@ -43,7 +45,7 @@ bool readPlant(const std::string& value, CliOptions& options) {
     return true;
 }
 
-bool readMode(const std::string& value, SimConfig& config) {
+bool readMode(std::string_view value, SimConfig& config) {
     if (value == "A" || value == "a") {
         config.mode = SimMode::FixedSteps;
         return true;
@@ -55,8 +57,8 @@ bool readMode(const std::string& value, SimConfig& config) {
     return false;
 }
 
-bool setFlag(const std::string& key, CliOptions& options) {
-    static const std::map<std::string, bool CliOptions::*> flags{
+bool setFlag(std::string_view key, CliOptions& options) {
+    static const std::map<std::string, bool CliOptions::*, std::less<>> flags{
         {"--help", &CliOptions::help},
         {"--quiet", &CliOptions::quiet},
         {"--plot", &CliOptions::plot},
@@ -77,17 +79,17 @@ std::string diagnosticKey(const std::string& key) {
 }
 
 using PidField = double PidParams::*;
-const std::map<std::string, PidField> pidFields{
+const std::map<std::string, PidField, std::less<>> pidFields{
     {"--kp", &PidParams::kp}, {"--ki", &PidParams::ki},
     {"--kd", &PidParams::kd}, {"--umin", &PidParams::uMin},
     {"--umax", &PidParams::uMax}
 };
 
-using Overrides = std::map<std::string, double>;
+using Overrides = std::map<std::string, double, std::less<>>;
 
 bool readSimulationValue(const std::string& key, const std::string& value,
                          SimConfig& config, std::string& error) {
-    static const std::map<std::string, int SimConfig::*> integerFields{
+    static const std::map<std::string, int SimConfig::*, std::less<>> integerFields{
         {"--steps", &SimConfig::steps},
         {"--hold", &SimConfig::holdSteps},
         {"--max-steps", &SimConfig::maxSteps}
@@ -109,8 +111,7 @@ bool readSimulationValue(const std::string& key, const std::string& value,
         return false;
     }
     if (key == "--eps") {
-        double epsilon = 0.0;
-        if (toDouble(value, epsilon) && epsilon >= 0.0) {
+        if (double epsilon = 0.0; toDouble(value, epsilon) && epsilon >= 0.0) {
             config.epsilon = epsilon;
             return true;
         }
@@ -155,8 +156,8 @@ bool readOption(const std::string& key, const std::string& value,
 
 void applyPidOverrides(CliOptions& options, const Overrides& overrides) {
     options.pid = defaultPid(options.plant);
-    for (const auto& entry : overrides) {
-        options.pid.*(pidFields.at(entry.first)) = entry.second;
+    for (const auto& [key, value] : overrides) {
+        options.pid.*(pidFields.at(key)) = value;
     }
     options.pidGiven = overrides.count("--kp") || overrides.count("--ki") ||
                        overrides.count("--kd");

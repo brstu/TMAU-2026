@@ -137,6 +137,24 @@ bool safeComponent(const fs::path& component) {
            name.back() != ' ' && !std::regex_match(name, reserved);
 }
 
+// Keep each filesystem operation and its error check together, since
+// filesystem calls update error_code independently.
+bool isCanonicalDirectory(const fs::path& directory) {
+    std::error_code directoryError;
+    if (!fs::is_directory(directory, directoryError) || directoryError) {
+        return false;
+    }
+    std::error_code canonicalError;
+    const auto resolved = fs::canonical(directory, canonicalError);
+    return !canonicalError && resolved == directory;
+}
+
+bool isSingleLink(const fs::path& file) {
+    std::error_code linkError;
+    const auto count = fs::hard_link_count(file, linkError);
+    return !linkError && count == 1;
+}
+
 std::optional<fs::path> safeCsvDestination(const std::string& path) {
     const fs::path relative(path);
     if (relative.empty() || relative.has_root_path() || relative.extension() != ".csv") {
@@ -165,15 +183,14 @@ std::optional<fs::path> safeCsvDestination(const std::string& path) {
         }
         ec.clear();
     }
-    const auto parent = destination.parent_path();
-    if (!fs::is_directory(parent, ec) || ec || fs::canonical(parent, ec) != parent || ec) {
+    if (!isCanonicalDirectory(destination.parent_path())) {
         return std::nullopt;
     }
     const auto status = fs::symlink_status(destination, ec);
     if (status.type() == fs::file_type::not_found) {
         return destination;
     }
-    if (ec || !fs::is_regular_file(status) || fs::hard_link_count(destination, ec) != 1 || ec) {
+    if (ec || !fs::is_regular_file(status) || !isSingleLink(destination)) {
         return std::nullopt;
     }
     return destination;
@@ -202,8 +219,7 @@ int openCsvFile(const fs::path& relative) {
     if (file < 0) {
         return -1;
     }
-    struct stat status{};
-    if (fstat(file, &status) != 0 || !S_ISREG(status.st_mode) ||
+    if (struct stat status{}; fstat(file, &status) != 0 || !S_ISREG(status.st_mode) ||
         status.st_nlink != 1 || ftruncate(file, 0) != 0) {
         close(file);
         return -1;
