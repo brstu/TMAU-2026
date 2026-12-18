@@ -9,8 +9,8 @@
 <br><br><br><br><br>
 <p align="right">Выполнил:</p>
 <p align="right">Студент 3 курса</p>
-<p align="right">Группы &lt;группа&gt;</p>
-<p align="right">&lt;Фамилия И. О.&gt;</p>
+<p align="right">Группы АС-68</p>
+<p align="right">Богданов В.С.</p>
 <p align="right">Проверил:</p>
 <p align="right">Дворанинович Д. А.</p>
 <br><br><br><br><br>
