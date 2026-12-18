@@ -1,0 +1,19 @@
+OpenCppCoverage 0.9.9.0
+Project: TMAU LR2 Variant 2 (as06706_task02)
+Test executable: task02_tests.exe
+Excluded: src/main.cpp
+
+Line coverage: 118 / 118 lines (100.00%)
+
+Per file:
+  InputSignal.h          7 / 7     100.00%
+  Model.h                1 / 1     100.00%
+  Models.h              33 / 33    100.00%
+  ResultWriter.cpp      20 / 20    100.00%
+  Simulator.cpp         18 / 18    100.00%
+  StabilityAnalyzer.cpp 39 / 39    100.00%
+  TOTAL                118 / 118   100.00%
+
+Tests: 44 passed / 44 total
+HTML report: doc/coverage/index.html
+Cobertura:   doc/coverage.xml
