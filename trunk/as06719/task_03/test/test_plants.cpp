@@ -35,6 +35,29 @@ TEST(Model1_9, ResetRestoresZeroState) {
     EXPECT_NEAR(m.calculateNext(1.0), 1.0, 1e-12);
 }
 
+TEST(Model1_9, ImpulseResponseUsesAllThreeDelays) {
+    Model1_9 model(0.0, 0.0, 0.25, 2.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(1.0), 2.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.5);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.125);
+}
+
+TEST(Model1_9, ResetClearsDelayedImpulseAndExternalOutputIsRespected) {
+    Model1_9 model(0.5, 0.0, 0.25, 2.0);
+    model.calculateNext(1.0);
+    model.calculateNext(0.0);
+    model.reset();
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 0.0);
+    model.setY(4.0);
+    EXPECT_DOUBLE_EQ(model.calculateNext(0.0), 2.0);
+}
+
 TEST(Model2_3, StepResponseMatchesRecurrence) {
     Model2_3 m(0.8, 0.1, 0.5);
     EXPECT_NEAR(m.calculateNext(2.0), 1.0, 1e-12);

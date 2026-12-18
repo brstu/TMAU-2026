@@ -7,6 +7,8 @@
 
 #include "Model.h"
 
+#include <array>
+
 /**
  * @brief Линейная модель третьего порядка.
  *
@@ -27,9 +29,9 @@ public:
     std::string name() const override { return "Linear 1.9"; }
 
 private:
-    double a1, a2, a3, b1;
-    double y_prev1 = 0.0; ///< @f$Y_{\tau-1}@f$
-    double y_prev2 = 0.0; ///< @f$Y_{\tau-2}@f$
+    std::array<double, 3> feedback; ///< Коэффициенты обратной связи в порядке задержек.
+    double inputGain;
+    std::array<double, 3> history{}; ///< Выходы от текущего к самому старому.
 };
 
 #endif // MODEL_1_9_H
