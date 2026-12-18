@@ -70,9 +70,9 @@ inline int runApplication(std::istream& input, std::ostream& output,
             const std::string filename = "result_" + model.code() + "_" +
                                           signalNames[static_cast<std::size_t>(signalNumber - 1)] + ".csv";
             if (!writer || !writer(filename, points)) {
-                output << "Не удалось записать файл " << filename << '\n';
+                output << "Не удалось записать файл CSV\n";
             } else {
-                output << "Расчёт закончен, данные записаны в " << filename << '\n';
+               output << "Расчёт закончен, данные записаны в файл CSV\n";
             }
             if (plotLauncher && plotLauncher(filename) != 0)
                 output << "plot.py не запустился (нужны Python и matplotlib)\n";
