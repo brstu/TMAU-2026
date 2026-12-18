@@ -2,10 +2,12 @@
 #include "PIDController.h"
 #include "Simulation.h"
 #include "ResponseMetrics.h"
+#include "PIDTuner.h"
 
 #include <array>
 #include <iomanip>
 #include <iostream>
+#include <vector>
 
 /** @brief Parameters of a fixed reproducible PID tuning experiment. */
 struct ExperimentCase {
@@ -16,6 +18,41 @@ struct ExperimentCase {
     double ki;
     double kd;
 };
+
+/** @brief Searches the same gain grid for all three controlled plants. */
+void printTuningResults() {
+    const LinearModel18 linear(0.5, 0.2, 0.3, 0.1);
+    const NonlinearModel210 nonlinear(0.8, 0.2);
+    const DifferentialModel32 differential(0.5);
+
+    const std::array<const Model*, 3> plants{{&linear, &nonlinear, &differential}};
+    std::vector<PIDGains> candidates;
+    for (double kp : {0.5, 1.0, 2.0}) {
+        for (double ki : {0.0, 0.1, 0.5}) {
+            for (double kd : {0.0, 0.01}) {
+                candidates.push_back({kp, ki, kd});
+            }
+        }
+    }
+
+    SimulationConfig config;
+    config.steps = 400;
+    const TuningOptions options;
+
+    std::cout << "\nAutomatic gain search: " << candidates.size()
+              << " combinations per plant\n";
+    for (const Model* plant : plants) {
+        const auto result = tunePID(*plant, config, candidates, options);
+        std::cout << plant->name() << '\n'
+                  << "Kp = " << result.gains.kp
+                  << "; Ki = " << result.gains.ki
+                  << "; Kd = " << result.gains.kd
+                  << "; MAE = " << result.metrics.meanAbsoluteError
+                  << "; final error = " << result.metrics.finalAbsoluteError
+                  << "; evaluated = " << result.evaluatedCandidates
+                  << "; rejected = " << result.rejectedCandidates << '\n';
+    }
+}
 
 /** @brief Runs a series of experiments for sequential PID tuning and setpoint changes. */
 int main() {
@@ -63,5 +100,6 @@ int main() {
         }
     }
 
+    printTuningResults();
     return 0;
 }
