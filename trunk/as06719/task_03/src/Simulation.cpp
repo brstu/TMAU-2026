@@ -140,8 +140,8 @@ bool safeComponent(const fs::path& component) {
 // Keep each filesystem operation and its error check together, since
 // filesystem calls update error_code independently.
 bool isCanonicalDirectory(const fs::path& directory) {
-    std::error_code directoryError;
-    if (!fs::is_directory(directory, directoryError) || directoryError) {
+    if (std::error_code directoryError;
+        !fs::is_directory(directory, directoryError) || directoryError) {
         return false;
     }
     std::error_code canonicalError;

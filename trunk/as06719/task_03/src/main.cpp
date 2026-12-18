@@ -61,8 +61,7 @@ double readRealOrDefault(const std::string& name, double fallback) {
         if (!std::getline(std::cin, line)) throw InputClosed();
         if (const auto first = line.find_first_not_of(" \t\r"); first == std::string::npos) return fallback;
         std::istringstream input(line);
-        double value = 0.0;
-        if (input >> value && std::isfinite(value)) {
+        if (double value = 0.0; input >> value && std::isfinite(value)) {
             input >> std::ws;
             if (input.eof()) {
                 return value;
