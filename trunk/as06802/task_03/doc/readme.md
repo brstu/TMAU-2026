@@ -39,7 +39,7 @@ $$e_\tau = w_\tau - y_\tau$$
 $$\Delta u_\tau = K_p (e_\tau - e_{\tau-1}) + K_i e_\tau \Delta t + \frac{K_d}{\Delta t} (e_\tau - 2e_{\tau-1} + e_{\tau-2})$$
 
 Для исключения интегрального насыщения (Anti-windup / clamping) и защиты актуатора выход ограничивается диапазоном $[u_{\min}, u_{\max}]$:
-$$u_\tau = \operatorname{clamp}(u_{\tau-1} + \Delta u_\tau,\; u_{\min},\; u_{\max})$$
+$$u_\tau = \mathrm{clamp}(u_{\tau-1} + \Delta u_\tau,\; u_{\min},\; u_{\max})$$
 
 ### 2. Объекты управления (Plant) Варианта 17
 
