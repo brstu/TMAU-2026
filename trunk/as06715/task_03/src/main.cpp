@@ -30,7 +30,12 @@ namespace {
                 double v = stod(line, &used);
                 if (used == line.size() && isfinite(v)) return v;
             }
-            catch (...) {}
+            catch (const std::invalid_argument&) {
+                // не число — повторим ввод
+            }
+            catch (const std::out_of_range&) {
+                // вне диапазона double — повторим ввод
+            }
             cout << "Введите корректное число.\n";
         }
     }
@@ -47,7 +52,12 @@ namespace {
                 if (used == line.size() && v >= minimum && v <= 1000000)
                     return static_cast<int>(v);
             }
-            catch (...) {}
+            catch (const std::invalid_argument&) {
+                // не число — повторим ввод
+            }
+            catch (const std::out_of_range&) {
+                // вне диапазона long long — повторим ввод
+            }
             cout << "Введите целое число от " << minimum << " до 1000000.\n";
         }
     }
@@ -62,7 +72,12 @@ namespace {
                 int v = stoi(line, &used);
                 if (used == line.size() && v >= 1 && v <= maximum) return v;
             }
-            catch (...) {}
+            catch (const std::invalid_argument&) {
+                // не число — повторим ввод
+            }
+            catch (const std::out_of_range&) {
+                // вне диапазона int — повторим ввод
+            }
             cout << "Выберите пункт от 1 до " << maximum << ".\n";
         }
     }
@@ -72,7 +87,9 @@ namespace {
         cout << "1. Model 1.2 — линейная с задержкой управления\n";
         cout << "2. Model 2.7 — релейная с гистерезисом\n";
         cout << "3. Model 3.5 — гармоническая движущая сила\n";
+
         const int c = readChoice("Номер модели: ", 3);
+
         if (c == 1) {
             cout << "\nПараметры Model 1.2\n";
             const double a = readNumber("a", 0.8);
@@ -91,6 +108,7 @@ namespace {
             }
             return make_unique<RelayModel>(a, b, eps);
         }
+
         cout << "\nПараметры Model 3.5\n";
         const double b = readNumber("b", 1.0);
         double dt = readNumber("Δt (шаг метода Эйлера)", 0.1);
@@ -104,9 +122,7 @@ namespace {
     PidParameters choosePid(const DynamicModel& model) {
         PidParameters p;
 
-        // Умные значения по умолчанию в зависимости от модели
         if (dynamic_cast<const DifferentialModel*>(&model)) {
-            // Model 3.5 — интегратор с sin(u): П-регулятор, u в пределах [-π, π]
             p.kp = 0.3;
             p.ki = 0.0;
             p.kd = 0.0;
@@ -114,7 +130,6 @@ namespace {
             p.maximum = 3.14;
         }
         else if (dynamic_cast<const RelayModel*>(&model)) {
-            // Model 2.7 — релейная модель
             p.kp = 0.5;
             p.ki = 0.05;
             p.kd = 0.0;
@@ -122,7 +137,6 @@ namespace {
             p.maximum = 100.0;
         }
         else {
-            // Model 1.2 — линейная с задержкой
             p.kp = 0.3;
             p.ki = 0.05;
             p.kd = 0.0;
@@ -136,6 +150,7 @@ namespace {
         p.kd = readNumber("Kd", p.kd);
         p.minimum = readNumber("Нижний предел u", p.minimum);
         p.maximum = readNumber("Верхний предел u", p.maximum);
+
         while (p.minimum >= p.maximum) {
             cout << "Нижний предел должен быть меньше верхнего.\n";
             p.minimum = readNumber("Нижний предел u", -100.0);
@@ -157,8 +172,8 @@ namespace {
         cout << "\nРежим симуляции:\n";
         cout << "1. A — фиксированное число шагов n\n";
         cout << "2. B — до |e| ≤ ε на заданном числе шагов подряд\n";
-        const int mode = readChoice("Режим: ", 2);
-        if (mode == 1) {
+
+        if (const int mode = readChoice("Режим: ", 2); mode == 1) {
             cfg.stopOnError = false;
             cfg.maxSteps = readInteger("Количество шагов n", 80, 1);
         }
@@ -178,10 +193,10 @@ namespace {
     filesystem::path getExecutablePath() {
 #ifdef _WIN32
         wstring buffer(32768, L'\0');
-        const DWORD length = GetModuleFileNameW(nullptr, buffer.data(),
-            static_cast<DWORD>(buffer.size()));
+        const DWORD length = GetModuleFileNameW(
+            nullptr, buffer.data(), static_cast<DWORD>(buffer.size()));
         if (length == 0 || length >= buffer.size())
-            throw runtime_error("Не удалось определить путь к exe.");
+            throw SimulationException("Не удалось определить путь к exe.");
         buffer.resize(length);
         return filesystem::path(buffer);
 #else
@@ -194,7 +209,8 @@ namespace {
 
     filesystem::path findProjectRoot(const filesystem::path& exePath) {
         filesystem::path dir = exePath.parent_path();
-        for (int i = 0; i < 8 && !dir.empty(); ++i) {
+        for (int i = 0; i < 8; ++i) {
+            if (dir.empty()) break;
             if (filesystem::exists(dir / "CMakeLists.txt") &&
                 filesystem::exists(dir / "src" / "plot.py"))
                 return dir;

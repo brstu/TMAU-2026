@@ -5,7 +5,14 @@
 #include "pid_controller.h"
 
 #include <filesystem>
+#include <stdexcept>
+#include <string>
 #include <vector>
+
+class SimulationException : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
 
 struct SimulationPoint {
     int    tau;
