@@ -1,11 +1,53 @@
 #include "Simulation.h"
-#include "ToleranceMonitor.h"
-
 #include <cmath>
+#include <iterator>
+#include <stdexcept>
 #include <fstream>
 #include <iomanip>
 #include <locale>
-#include <stdexcept>
+
+SetpointSchedule::SetpointSchedule(double initial) {
+    if (!std::isfinite(initial)) {
+        throw std::invalid_argument("Invalid initial target");
+    }
+    targets.emplace(0, initial);
+}
+
+void SetpointSchedule::addChange(int step, double target) {
+    if (step <= 0 || !std::isfinite(target)) {
+        throw std::invalid_argument("Invalid target or step");
+    }
+    if (!targets.emplace(step, target).second) {
+        throw std::invalid_argument("Duplicate step");
+    }
+}
+
+double SetpointSchedule::at(int step) const {
+    if (step < 0 || targets.empty()) {
+        throw std::invalid_argument("No target for this step");
+    }
+    return std::prev(targets.upper_bound(step))->second;
+}
+
+int SetpointSchedule::lastChange() const {
+    return targets.empty() ? 0 : targets.rbegin()->first;
+}
+
+ToleranceMonitor::ToleranceMonitor(double tolerance, int requiredSteps)
+    : limit(tolerance), required(requiredSteps) {
+    if (!std::isfinite(limit) || limit <= 0.0 || required <= 0) {
+        throw std::invalid_argument("Invalid tolerance monitor settings");
+    }
+}
+
+bool ToleranceMonitor::observe(double error) {
+    if (!std::isfinite(error) || std::abs(error) > limit) {
+        count = 0;
+    } else if (count < required) {
+        ++count;
+    }
+    return count == required;
+}
 
 std::vector<SimulationPoint> runPIDSimulation(
     const Model& model, PIDController& controller, const SimulationConfig& config) {

@@ -1,15 +1,33 @@
-/**
- * @file PIDTuner.h
- * @brief Интерфейс сравнительного подбора коэффициентов по численному критерию.
+/** @file Analysis.h
+ *  @brief Оценка переходного процесса и подбор коэффициентов по MAE.
  */
+#pragma once
 
-#ifndef PID_TUNER_H
-#define PID_TUNER_H
-
-#include "ResponseMetrics.h"
-
+#include "Simulation.h"
 #include <cstddef>
+#include <optional>
 #include <vector>
+
+/** @brief Numerical quality measures of a simulated closed-loop response. */
+struct ResponseMetrics {
+    double meanAbsoluteError; ///< Среднее абсолютное рассогласование по всем точкам.
+    double rootMeanSquareError; ///< Корень из среднего квадрата ошибки.
+    double integralAbsoluteError; ///< Интеграл абсолютной ошибки методом трапеций.
+    double maximumAbsoluteError; ///< Наибольший модуль рассогласования.
+    double finalAbsoluteError; ///< Абсолютная ошибка последнего измерения.
+    std::optional<int> settlingStep; ///< Начало последнего непрерывного пребывания в допуске.
+};
+
+/**
+ * @brief Computes quality measures from equally spaced simulation points.
+ * @param points Response samples, including the initial point.
+ * @param deltaT Time between consecutive samples.
+ * @param tolerance Permitted absolute tracking error.
+ * @return Metrics; settlingStep is empty if the final sample is outside the tolerance.
+ * @throws std::invalid_argument If the samples or calculation parameters are invalid.
+ */
+ResponseMetrics evaluateResponse(const std::vector<SimulationPoint>& points,
+                                 double deltaT, double tolerance);
 
 /** @brief Gains of the proportional, integral and derivative terms. */
 struct PIDGains {
@@ -45,5 +63,3 @@ struct TuningResult {
 TuningResult tunePID(const Model& model, const SimulationConfig& config,
                      const std::vector<PIDGains>& candidates,
                      const TuningOptions& options = {});
-
-#endif

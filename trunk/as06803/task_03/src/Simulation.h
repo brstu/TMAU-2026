@@ -7,11 +7,40 @@
 #define SIMULATION_H
 
 #include "Model.h"
-#include "SetpointSchedule.h"
+#include <map>
 #include "PIDController.h"
 
 #include <string>
 #include <vector>
+
+/** @brief Ступенчатая уставка. Изменение на шаге k действует при вычислении выхода k. */
+class SetpointSchedule {
+public:
+    /** @brief Начальное значение действует с нулевой точки. */
+    explicit SetpointSchedule(double initial);
+    /** @brief Добавляет изменение на положительном шаге. Повтор шага запрещён. */
+    void addChange(int step, double target);
+    /** @return Последнее заданное значение на указанном шаге. */
+    double at(int step) const;
+    /** @return Шаг последней запланированной смены уставки. */
+    int lastChange() const;
+private:
+    std::map<int, double> targets;
+};
+
+/** @brief Проверяет последовательное попадание ошибки в абсолютный допуск. */
+class ToleranceMonitor {
+public:
+    /** @param tolerance Положительный допуск.
+     *  @param requiredSteps Число последовательных отсчётов в допуске. */
+    ToleranceMonitor(double tolerance, int requiredSteps);
+    /** @return true после требуемого числа попаданий подряд. Промах сбрасывает серию. */
+    bool observe(double error);
+private:
+    double limit;
+    int required;
+    int count = 0;
+};
 
 /** @brief Режим выполнения моделирования. */
 enum class SimulationMode {
