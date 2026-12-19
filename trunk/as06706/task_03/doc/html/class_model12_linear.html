@@ -1,0 +1,425 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU LR3 Variant 2: Класс Model12Linear</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU LR3 Variant 2
+   </div>
+   <div id="projectbrief">PID controller, simulation modes, Doxygen documentation</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_model12_linear.html','','class_model12_linear-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс Model12Linear<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="class_model.html" title="Базовый класс математической модели объекта управления.">Model</a> 1.2 — система с чистым запаздыванием управления.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_models_8h_source.html">Models.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:Model12Linear:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_model12_linear.png" usemap="#Model12Linear_map" alt=""/>
+  <map id="Model12Linear_map" name="Model12Linear_map">
+<area href="class_model.html" title="Базовый класс математической модели объекта управления." alt="Model" shape="rect" coords="0,0,97,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a8a2f380c4d1e49c9ea9524b5e341645e" id="r_a8a2f380c4d1e49c9ea9524b5e341645e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8a2f380c4d1e49c9ea9524b5e341645e">Model12Linear</a> (double a, double b, int delay)</td></tr>
+<tr class="memitem:ae02cbfbdfa1b6f6f3797d7f2d7c62f56" id="r_ae02cbfbdfa1b6f6f3797d7f2d7c62f56"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ae02cbfbdfa1b6f6f3797d7f2d7c62f56">name</a> () const override</td></tr>
+<tr class="memdesc:ae02cbfbdfa1b6f6f3797d7f2d7c62f56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Человекочитаемое название модели.  <br /></td></tr>
+<tr class="memitem:a409982c8130957807f85a45f8dc92236" id="r_a409982c8130957807f85a45f8dc92236"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a409982c8130957807f85a45f8dc92236">formula</a> () const override</td></tr>
+<tr class="memdesc:a409982c8130957807f85a45f8dc92236"><td class="mdescLeft">&#160;</td><td class="mdescRight">Формула модели для вывода в консоль и отчёт.  <br /></td></tr>
+<tr class="memitem:a16c99ca69871ee673c97d6ad107db39f" id="r_a16c99ca69871ee673c97d6ad107db39f"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a16c99ca69871ee673c97d6ad107db39f">nextStep</a> (int tau, const std::vector&lt; double &gt; &amp;y, const std::vector&lt; double &gt; &amp;u, double) const override</td></tr>
+<tr class="memdesc:a16c99ca69871ee673c97d6ad107db39f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вычисляет y(tau + 1).  <br /></td></tr>
+<tr class="memitem:a2551030aca3c9d90cc3fe4b1c64c9cd3" id="r_a2551030aca3c9d90cc3fe4b1c64c9cd3"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a2551030aca3c9d90cc3fe4b1c64c9cd3">coefficientA</a> () const</td></tr>
+<tr class="memitem:af1cbc7cfeab521e12ad98a04d5987e2c" id="r_af1cbc7cfeab521e12ad98a04d5987e2c"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#af1cbc7cfeab521e12ad98a04d5987e2c">coefficientB</a> () const</td></tr>
+<tr class="memitem:abc0e25427c9148a9e2e746f7c693370f" id="r_abc0e25427c9148a9e2e746f7c693370f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#abc0e25427c9148a9e2e746f7c693370f">delay</a> () const</td></tr>
+<tr class="inherit_header pub_methods_class_model"><td colspan="2">Открытые члены унаследованные от <a class="el" href="class_model.html">Model</a></td></tr>
+<tr class="memitem:a2efbe4ec768191fa70ad86f260ec2fd6 pub_methods_class_model" id="r_a2efbe4ec768191fa70ad86f260ec2fd6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_model.html#a2efbe4ec768191fa70ad86f260ec2fd6">~Model</a> ()=default</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p><a class="el" href="class_model.html" title="Базовый класс математической модели объекта управления.">Model</a> 1.2 — система с чистым запаздыванием управления. </p>
+<p class="formulaDsp">
+\[ y_{\tau+1} = a y_{\tau} + b u_{\tau-k}, \qquad k \ge 1 \]
+</p>
+ 
+<p class="definition">См. определение в файле <a class="el" href="_models_8h_source.html">Models.h</a> строка <a class="el" href="_models_8h_source.html#l00015">15</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a8a2f380c4d1e49c9ea9524b5e341645e" name="a8a2f380c4d1e49c9ea9524b5e341645e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a2f380c4d1e49c9ea9524b5e341645e">&#9670;&#160;</a></span>Model12Linear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Model12Linear::Model12Linear </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>delay</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>коэффициент при текущем выходе </td></tr>
+    <tr><td class="paramname">b</td><td>коэффициент при запаздывающем управлении </td></tr>
+    <tr><td class="paramname">delay</td><td>задержка управления k (не меньше 1) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_models_8h_source.html">Models.h</a> строка <a class="el" href="_models_8h_source.html#l00027">27</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a2551030aca3c9d90cc3fe4b1c64c9cd3" name="a2551030aca3c9d90cc3fe4b1c64c9cd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2551030aca3c9d90cc3fe4b1c64c9cd3">&#9670;&#160;</a></span>coefficientA()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model12Linear::coefficientA </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_models_8h_source.html">Models.h</a> строка <a class="el" href="_models_8h_source.html#l00047">47</a></p>
+
+</div>
+</div>
+<a id="af1cbc7cfeab521e12ad98a04d5987e2c" name="af1cbc7cfeab521e12ad98a04d5987e2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1cbc7cfeab521e12ad98a04d5987e2c">&#9670;&#160;</a></span>coefficientB()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model12Linear::coefficientB </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_models_8h_source.html">Models.h</a> строка <a class="el" href="_models_8h_source.html#l00048">48</a></p>
+
+</div>
+</div>
+<a id="abc0e25427c9148a9e2e746f7c693370f" name="abc0e25427c9148a9e2e746f7c693370f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc0e25427c9148a9e2e746f7c693370f">&#9670;&#160;</a></span>delay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Model12Linear::delay </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_models_8h_source.html">Models.h</a> строка <a class="el" href="_models_8h_source.html#l00049">49</a></p>
+
+</div>
+</div>
+<a id="a409982c8130957807f85a45f8dc92236" name="a409982c8130957807f85a45f8dc92236"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a409982c8130957807f85a45f8dc92236">&#9670;&#160;</a></span>formula()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string Model12Linear::formula </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Формула модели для вывода в консоль и отчёт. </p>
+
+<p>Замещает <a class="el" href="class_model.html#ab009271b544d01be0dfa16dc88a3d5f9">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_models_8h_source.html">Models.h</a> строка <a class="el" href="_models_8h_source.html#l00034">34</a></p>
+
+</div>
+</div>
+<a id="ae02cbfbdfa1b6f6f3797d7f2d7c62f56" name="ae02cbfbdfa1b6f6f3797d7f2d7c62f56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae02cbfbdfa1b6f6f3797d7f2d7c62f56">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string Model12Linear::name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Человекочитаемое название модели. </p>
+
+<p>Замещает <a class="el" href="class_model.html#a4a798ae484d2e9045e499c0e42837272">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_models_8h_source.html">Models.h</a> строка <a class="el" href="_models_8h_source.html#l00033">33</a></p>
+
+</div>
+</div>
+<a id="a16c99ca69871ee673c97d6ad107db39f" name="a16c99ca69871ee673c97d6ad107db39f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16c99ca69871ee673c97d6ad107db39f">&#9670;&#160;</a></span>nextStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model12Linear::nextStep </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>tau</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>u</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вычисляет y(tau + 1). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">tau</td><td>номер текущего шага (начиная с нуля) </td></tr>
+    <tr><td class="paramname">y</td><td>известные значения выхода, y[tau] — текущее состояние </td></tr>
+    <tr><td class="paramname">u</td><td>известные управляющие воздействия, u[tau] — текущее воздействие </td></tr>
+    <tr><td class="paramname">dt</td><td>шаг интегрирования для дифференциальных моделей </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>значение выхода на следующем шаге </dd></dl>
+
+<p>Замещает <a class="el" href="class_model.html#ab23a8b4c190e9366ef9f3fbaaee07267">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_models_8h_source.html">Models.h</a> строка <a class="el" href="_models_8h_source.html#l00036">36</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>src/<a class="el" href="_models_8h_source.html">Models.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_model12_linear.html">Model12Linear</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
