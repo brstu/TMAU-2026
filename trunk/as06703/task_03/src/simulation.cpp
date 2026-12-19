@@ -1,15 +1,16 @@
 #include "simulation.h"
 
-#include <algorithm>
 #include <cmath>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <locale>
 
-std::vector<SimulationRecord> runClosedLoop(Model& model,
+std::vector<SimulationRecord> runClosedLoop(
+    const Model& model,
     PIDController& pid,
-    const SimulationRequest& request) {
+    const SimulationRequest& request
+) {
     pid.reset();
 
     std::vector<SimulationRecord> rows;
@@ -22,8 +23,11 @@ std::vector<SimulationRecord> runClosedLoop(Model& model,
         ? request.fixedSteps
         : request.maxSteps;
 
-    for (int k = 0; k <= limit; ++k) {
+    bool finished = false;
+
+    for (int k = 0; k <= limit && !finished; ++k) {
         const double error = request.setpoint - yCurrent;
+
         rows.push_back({
             k,
             k * request.dt,
@@ -31,33 +35,41 @@ std::vector<SimulationRecord> runClosedLoop(Model& model,
             error,
             0.0,
             yCurrent
-            });
+        });
 
         if (request.mode == SimulationMode::UntilError &&
             std::fabs(error) <= request.epsilon && k > 0) {
             rows.back().control = uPrevious;
-            break;
+            finished = true;
         }
-
-        if (k == limit) {
+        else if (k == limit) {
             rows.back().control = uPrevious;
-            break;
         }
+        else {
+            const double uCurrent = pid.compute(
+                request.setpoint,
+                yCurrent
+            );
 
-        const double uCurrent = pid.compute(request.setpoint, yCurrent);
-        rows.back().control = uCurrent;
+            rows.back().control = uCurrent;
 
-        const double yNext = model.nextStep(
-            yCurrent, yPrevious, uCurrent, uPrevious, request.dt
-        );
+            const double yNext = model.nextStep(
+                yCurrent,
+                yPrevious,
+                uCurrent,
+                uPrevious,
+                request.dt
+            );
 
-        if (!std::isfinite(yNext)) {
-            break;
+            if (!std::isfinite(yNext)) {
+                finished = true;
+            }
+            else {
+                yPrevious = yCurrent;
+                yCurrent = yNext;
+                uPrevious = uCurrent;
+            }
         }
-
-        yPrevious = yCurrent;
-        yCurrent = yNext;
-        uPrevious = uCurrent;
     }
 
     return rows;
@@ -82,9 +94,12 @@ void printTable(const std::vector<SimulationRecord>& rows) {
     std::cout << "Всего строк: " << rows.size() << '\n';
 }
 
-bool saveCsv(const std::vector<SimulationRecord>& rows,
-    const std::string& fileName) {
+bool saveCsv(
+    const std::vector<SimulationRecord>& rows,
+    const std::string& fileName
+) {
     std::ofstream file(fileName, std::ios::binary);
+
     if (!file) {
         return false;
     }
@@ -102,5 +117,6 @@ bool saveCsv(const std::vector<SimulationRecord>& rows,
             << r.control << ','
             << r.output << '\n';
     }
+
     return static_cast<bool>(file);
 }
