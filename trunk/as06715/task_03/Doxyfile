@@ -1,0 +1,17 @@
+PROJECT_NAME           = "Variant 21 — PID Control (Task 03)"
+PROJECT_BRIEF          = "Лабораторная работа №3"
+OUTPUT_DIRECTORY       = doc
+INPUT                  = src
+FILE_PATTERNS          = *.h *.hpp *.cpp
+RECURSIVE              = YES
+QUIET                  = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+SOURCE_BROWSER         = YES
+BUILTIN_STL_SUPPORT    = YES
+WARN_IF_UNDOCUMENTED   = NO
+INPUT_ENCODING         = UTF-8
