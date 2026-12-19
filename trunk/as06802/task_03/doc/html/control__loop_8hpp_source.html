@@ -1,0 +1,213 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 17): Исходный файл src/control_loop.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 17)<span id="projectnumber">&#160;as06802</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.7, 2.1, 3.5)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('control__loop_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">control_loop.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="control__loop_8hpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="recurrent__pid_8hpp.html">recurrent_pid.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="thermal__objects_8hpp.html">thermal_objects.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacevar17__pid.html">var17_pid</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0">   20</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0">RunStopMode</a> {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0a5dc7a90edbcc3be358ab833511159f4e">   21</a></span>    <a class="code hl_enumvalue" href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0a5dc7a90edbcc3be358ab833511159f4e">FixedStepCount</a> = 1,   </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0a5bef249047cd5590a7ca6870b5f85b32">   22</a></span>    <a class="code hl_enumvalue" href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0a5bef249047cd5590a7ca6870b5f85b32">ErrorBandSettled</a> = 2  </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>};</div>
+</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_step_snapshot.html">   29</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structvar17__pid_1_1_step_snapshot.html">StepSnapshot</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_step_snapshot.html#a1049fb870b2490fd1fd14fe4518b6847">   30</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structvar17__pid_1_1_step_snapshot.html#a1049fb870b2490fd1fd14fe4518b6847">tau</a>{0};          </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_step_snapshot.html#adee4d22c2888c6908ba4a911cfdb6c35">   31</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_step_snapshot.html#adee4d22c2888c6908ba4a911cfdb6c35">timeSec</a>{0.0}; </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_step_snapshot.html#a9acd09d7c51ee42d3c9424cc8f5c1ac9">   32</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_step_snapshot.html#a9acd09d7c51ee42d3c9424cc8f5c1ac9">target</a>{0.0};  </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_step_snapshot.html#a3de39b59fb2ca7794ae1e5c684b90002">   33</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_step_snapshot.html#a3de39b59fb2ca7794ae1e5c684b90002">output</a>{0.0};  </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_step_snapshot.html#aa8756897a514b4ee09c6439b776e98e2">   34</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_step_snapshot.html#aa8756897a514b4ee09c6439b776e98e2">error</a>{0.0};   </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_step_snapshot.html#a588eebd87ecadb730dd6255646afcac6">   35</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_step_snapshot.html#a588eebd87ecadb730dd6255646afcac6">control</a>{0.0}; </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>};</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00042" data-start="{" data-end="};">
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_loop_settings.html">   42</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structvar17__pid_1_1_loop_settings.html">LoopSettings</a> {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_loop_settings.html#ab3899b3576fbdb9ac2b93d9f0dcb658a">   43</a></span>    <a class="code hl_enumeration" href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0">RunStopMode</a> <a class="code hl_variable" href="structvar17__pid_1_1_loop_settings.html#ab3899b3576fbdb9ac2b93d9f0dcb658a">mode</a>{<a class="code hl_enumvalue" href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0a5dc7a90edbcc3be358ab833511159f4e">RunStopMode::FixedStepCount</a>}; </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_loop_settings.html#a1f404da49dab5c71072278021d57fbe0">   44</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_loop_settings.html#a1f404da49dab5c71072278021d57fbe0">targetValue</a>{50.0};                      </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_loop_settings.html#a8e2e71a6f2b44902cc4f2136fc3ee91f">   45</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_loop_settings.html#a8e2e71a6f2b44902cc4f2136fc3ee91f">initialOutput</a>{20.0};                    </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_loop_settings.html#a40e6035b50589ae5d50b8c3fce238778">   46</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_loop_settings.html#a40e6035b50589ae5d50b8c3fce238778">deltaT</a>{0.5};                            </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_loop_settings.html#a5f7eae7c74167cd536ad0009bdb01282">   47</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structvar17__pid_1_1_loop_settings.html#a5f7eae7c74167cd536ad0009bdb01282">stepLimit</a>{100};                            </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_loop_settings.html#aec6f1b2ff2e19dce01f1449b346a0b58">   48</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_loop_settings.html#aec6f1b2ff2e19dce01f1449b346a0b58">epsilon</a>{0.05};                          </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_loop_settings.html#a442df115383d870c5dfb1eb5f55bd7b3">   49</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="structvar17__pid_1_1_loop_settings.html#a442df115383d870c5dfb1eb5f55bd7b3">holdTicks</a>{3};                              </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span></div>
+<div class="foldopen" id="foldopen00056" data-start="{" data-end="};">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_control_loop_runner.html">   56</a></span><span class="keyword">class </span><a class="code hl_function" href="classvar17__pid_1_1_control_loop_runner.html#a84d1b47a26e563048e98f4b7f851900e">ControlLoopRunner</a> {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <a class="code hl_function" href="classvar17__pid_1_1_control_loop_runner.html#a84d1b47a26e563048e98f4b7f851900e">ControlLoopRunner</a>(<a class="code hl_class" href="classvar17__pid_1_1_thermal_object_base.html">ThermalObjectBase</a>&amp; <span class="keywordtype">object</span>, <a class="code hl_class" href="classvar17__pid_1_1_recurrent_pid_controller.html">RecurrentPidController</a>&amp; controller) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    std::vector&lt;StepSnapshot&gt; <a class="code hl_function" href="classvar17__pid_1_1_control_loop_runner.html#ae7acc85e28e152e535fb064a4b3f70f6">simulate</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structvar17__pid_1_1_loop_settings.html">LoopSettings</a>&amp; settings);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classvar17__pid_1_1_control_loop_runner.html#a14c4d4165dcfb398e13c1b3ed567aaff">writeCsv</a>(<span class="keyword">const</span> std::string&amp; fileName, <span class="keyword">const</span> std::vector&lt;StepSnapshot&gt;&amp; snapshots);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_control_loop_runner.html#a3c58288b3e4b95b104a8c97488399ef0">   82</a></span>    <a class="code hl_class" href="classvar17__pid_1_1_thermal_object_base.html">ThermalObjectBase</a>&amp; <a class="code hl_variable" href="classvar17__pid_1_1_control_loop_runner.html#a3c58288b3e4b95b104a8c97488399ef0">object_</a>;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_control_loop_runner.html#a526d4662aec338d5875f36ab65f72fe4">   83</a></span>    <a class="code hl_class" href="classvar17__pid_1_1_recurrent_pid_controller.html">RecurrentPidController</a>&amp; <a class="code hl_variable" href="classvar17__pid_1_1_control_loop_runner.html#a526d4662aec338d5875f36ab65f72fe4">controller_</a>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>};</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>} <span class="comment">// namespace var17_pid</span></div>
+<div class="ttc" id="aclassvar17__pid_1_1_control_loop_runner_html_a14c4d4165dcfb398e13c1b3ed567aaff"><div class="ttname"><a href="classvar17__pid_1_1_control_loop_runner.html#a14c4d4165dcfb398e13c1b3ed567aaff">var17_pid::ControlLoopRunner::writeCsv</a></div><div class="ttdeci">static void writeCsv(const std::string &amp;fileName, const std::vector&lt; StepSnapshot &gt; &amp;snapshots)</div><div class="ttdoc">Сохраняет таблицу переходного процесса в CSV-файл (tau,t,w,y,e,u).</div><div class="ttdef"><b>Определения</b> <a href="control__loop_8cpp_source.html#l00090">control_loop.cpp:90</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_control_loop_runner_html_a3c58288b3e4b95b104a8c97488399ef0"><div class="ttname"><a href="classvar17__pid_1_1_control_loop_runner.html#a3c58288b3e4b95b104a8c97488399ef0">var17_pid::ControlLoopRunner::object_</a></div><div class="ttdeci">ThermalObjectBase &amp; object_</div><div class="ttdef"><b>Определения</b> <a href="#l00082">control_loop.hpp:82</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_control_loop_runner_html_a526d4662aec338d5875f36ab65f72fe4"><div class="ttname"><a href="classvar17__pid_1_1_control_loop_runner.html#a526d4662aec338d5875f36ab65f72fe4">var17_pid::ControlLoopRunner::controller_</a></div><div class="ttdeci">RecurrentPidController &amp; controller_</div><div class="ttdef"><b>Определения</b> <a href="#l00083">control_loop.hpp:83</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_control_loop_runner_html_a84d1b47a26e563048e98f4b7f851900e"><div class="ttname"><a href="classvar17__pid_1_1_control_loop_runner.html#a84d1b47a26e563048e98f4b7f851900e">var17_pid::ControlLoopRunner::ControlLoopRunner</a></div><div class="ttdeci">ControlLoopRunner(ThermalObjectBase &amp;object, RecurrentPidController &amp;controller) noexcept</div><div class="ttdoc">Конструирует координатор замкнутого контура.</div><div class="ttdef"><b>Определения</b> <a href="control__loop_8cpp_source.html#l00052">control_loop.cpp:52</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_control_loop_runner_html_ae7acc85e28e152e535fb064a4b3f70f6"><div class="ttname"><a href="classvar17__pid_1_1_control_loop_runner.html#ae7acc85e28e152e535fb064a4b3f70f6">var17_pid::ControlLoopRunner::simulate</a></div><div class="ttdeci">std::vector&lt; StepSnapshot &gt; simulate(const LoopSettings &amp;settings)</div><div class="ttdoc">Запускает процесс моделирования по заданным параметрам.</div><div class="ttdef"><b>Определения</b> <a href="control__loop_8cpp_source.html#l00055">control_loop.cpp:55</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html">var17_pid::RecurrentPidController</a></div><div class="ttdoc">Дискретный рекуррентный ПИД-регулятор с ограничением выходного сигнала (clamping anti-windup).</div><div class="ttdef"><b>Определения</b> <a href="recurrent__pid_8hpp_source.html#l00040">recurrent_pid.hpp:40</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_thermal_object_base_html"><div class="ttname"><a href="classvar17__pid_1_1_thermal_object_base.html">var17_pid::ThermalObjectBase</a></div><div class="ttdoc">Базовый полиморфный интерфейс объекта управления для замкнутой САУ.</div><div class="ttdef"><b>Определения</b> <a href="thermal__objects_8hpp_source.html#l00026">thermal_objects.hpp:26</a></div></div>
+<div class="ttc" id="anamespacevar17__pid_html"><div class="ttname"><a href="namespacevar17__pid.html">var17_pid</a></div><div class="ttdef"><b>Определения</b> <a href="control__loop_8cpp_source.html#l00012">control_loop.cpp:12</a></div></div>
+<div class="ttc" id="anamespacevar17__pid_html_a7254db88ca2a8d9b661ada7bdf69f5c0"><div class="ttname"><a href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0">var17_pid::RunStopMode</a></div><div class="ttdeci">RunStopMode</div><div class="ttdoc">Критерий остановки процесса моделирования замкнутой САУ.</div><div class="ttdef"><b>Определения</b> <a href="#l00020">control_loop.hpp:20</a></div></div>
+<div class="ttc" id="anamespacevar17__pid_html_a7254db88ca2a8d9b661ada7bdf69f5c0a5bef249047cd5590a7ca6870b5f85b32"><div class="ttname"><a href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0a5bef249047cd5590a7ca6870b5f85b32">var17_pid::RunStopMode::ErrorBandSettled</a></div><div class="ttdeci">@ ErrorBandSettled</div><div class="ttdoc">Режим Б: остановка при входе и удержании ошибки в зоне |e(tau)| &lt;= epsilon.</div><div class="ttdef"><b>Определения</b> <a href="#l00022">control_loop.hpp:22</a></div></div>
+<div class="ttc" id="anamespacevar17__pid_html_a7254db88ca2a8d9b661ada7bdf69f5c0a5dc7a90edbcc3be358ab833511159f4e"><div class="ttname"><a href="namespacevar17__pid.html#a7254db88ca2a8d9b661ada7bdf69f5c0a5dc7a90edbcc3be358ab833511159f4e">var17_pid::RunStopMode::FixedStepCount</a></div><div class="ttdeci">@ FixedStepCount</div><div class="ttdoc">Режим А: расчёт строго в течение заданного количества шагов n.</div><div class="ttdef"><b>Определения</b> <a href="#l00021">control_loop.hpp:21</a></div></div>
+<div class="ttc" id="arecurrent__pid_8hpp_html"><div class="ttname"><a href="recurrent__pid_8hpp.html">recurrent_pid.hpp</a></div><div class="ttdoc">Объявление дискретного рекуррентного ПИД-регулятора с защитой от насыщения актуатора.</div></div>
+<div class="ttc" id="astructvar17__pid_1_1_loop_settings_html"><div class="ttname"><a href="structvar17__pid_1_1_loop_settings.html">var17_pid::LoopSettings</a></div><div class="ttdoc">Настройки запуска моделирования контура управления.</div><div class="ttdef"><b>Определения</b> <a href="#l00042">control_loop.hpp:42</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_loop_settings_html_a1f404da49dab5c71072278021d57fbe0"><div class="ttname"><a href="structvar17__pid_1_1_loop_settings.html#a1f404da49dab5c71072278021d57fbe0">var17_pid::LoopSettings::targetValue</a></div><div class="ttdeci">double targetValue</div><div class="ttdoc">Заданная температура / уставка w.</div><div class="ttdef"><b>Определения</b> <a href="#l00044">control_loop.hpp:44</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_loop_settings_html_a40e6035b50589ae5d50b8c3fce238778"><div class="ttname"><a href="structvar17__pid_1_1_loop_settings.html#a40e6035b50589ae5d50b8c3fce238778">var17_pid::LoopSettings::deltaT</a></div><div class="ttdeci">double deltaT</div><div class="ttdoc">Шаг дискретизации времени (&gt; 0).</div><div class="ttdef"><b>Определения</b> <a href="#l00046">control_loop.hpp:46</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_loop_settings_html_a442df115383d870c5dfb1eb5f55bd7b3"><div class="ttname"><a href="structvar17__pid_1_1_loop_settings.html#a442df115383d870c5dfb1eb5f55bd7b3">var17_pid::LoopSettings::holdTicks</a></div><div class="ttdeci">int holdTicks</div><div class="ttdoc">Число подряд идущих тактов удержания в допуске epsilon.</div><div class="ttdef"><b>Определения</b> <a href="#l00049">control_loop.hpp:49</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_loop_settings_html_a5f7eae7c74167cd536ad0009bdb01282"><div class="ttname"><a href="structvar17__pid_1_1_loop_settings.html#a5f7eae7c74167cd536ad0009bdb01282">var17_pid::LoopSettings::stepLimit</a></div><div class="ttdeci">int stepLimit</div><div class="ttdoc">Число шагов n (Режим А) или защитный лимит (Режим Б).</div><div class="ttdef"><b>Определения</b> <a href="#l00047">control_loop.hpp:47</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_loop_settings_html_a8e2e71a6f2b44902cc4f2136fc3ee91f"><div class="ttname"><a href="structvar17__pid_1_1_loop_settings.html#a8e2e71a6f2b44902cc4f2136fc3ee91f">var17_pid::LoopSettings::initialOutput</a></div><div class="ttdeci">double initialOutput</div><div class="ttdoc">Начальное состояние объекта y0.</div><div class="ttdef"><b>Определения</b> <a href="#l00045">control_loop.hpp:45</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_loop_settings_html_ab3899b3576fbdb9ac2b93d9f0dcb658a"><div class="ttname"><a href="structvar17__pid_1_1_loop_settings.html#ab3899b3576fbdb9ac2b93d9f0dcb658a">var17_pid::LoopSettings::mode</a></div><div class="ttdeci">RunStopMode mode</div><div class="ttdoc">Выбранный режим остановки (А или Б).</div><div class="ttdef"><b>Определения</b> <a href="#l00043">control_loop.hpp:43</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_loop_settings_html_aec6f1b2ff2e19dce01f1449b346a0b58"><div class="ttname"><a href="structvar17__pid_1_1_loop_settings.html#aec6f1b2ff2e19dce01f1449b346a0b58">var17_pid::LoopSettings::epsilon</a></div><div class="ttdeci">double epsilon</div><div class="ttdoc">Допустимая абсолютная ошибка установившегося режима.</div><div class="ttdef"><b>Определения</b> <a href="#l00048">control_loop.hpp:48</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_step_snapshot_html"><div class="ttname"><a href="structvar17__pid_1_1_step_snapshot.html">var17_pid::StepSnapshot</a></div><div class="ttdoc">Состояние замкнутой системы на одном дискретном такте tau.</div><div class="ttdef"><b>Определения</b> <a href="#l00029">control_loop.hpp:29</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_step_snapshot_html_a1049fb870b2490fd1fd14fe4518b6847"><div class="ttname"><a href="structvar17__pid_1_1_step_snapshot.html#a1049fb870b2490fd1fd14fe4518b6847">var17_pid::StepSnapshot::tau</a></div><div class="ttdeci">int tau</div><div class="ttdoc">Номер дискретного такта.</div><div class="ttdef"><b>Определения</b> <a href="#l00030">control_loop.hpp:30</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_step_snapshot_html_a3de39b59fb2ca7794ae1e5c684b90002"><div class="ttname"><a href="structvar17__pid_1_1_step_snapshot.html#a3de39b59fb2ca7794ae1e5c684b90002">var17_pid::StepSnapshot::output</a></div><div class="ttdeci">double output</div><div class="ttdoc">Выходная величина объекта y(tau).</div><div class="ttdef"><b>Определения</b> <a href="#l00033">control_loop.hpp:33</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_step_snapshot_html_a588eebd87ecadb730dd6255646afcac6"><div class="ttname"><a href="structvar17__pid_1_1_step_snapshot.html#a588eebd87ecadb730dd6255646afcac6">var17_pid::StepSnapshot::control</a></div><div class="ttdeci">double control</div><div class="ttdoc">Управляющий сигнал регулятора u(tau).</div><div class="ttdef"><b>Определения</b> <a href="#l00035">control_loop.hpp:35</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_step_snapshot_html_a9acd09d7c51ee42d3c9424cc8f5c1ac9"><div class="ttname"><a href="structvar17__pid_1_1_step_snapshot.html#a9acd09d7c51ee42d3c9424cc8f5c1ac9">var17_pid::StepSnapshot::target</a></div><div class="ttdeci">double target</div><div class="ttdoc">Заданное значение (уставка) w(tau).</div><div class="ttdef"><b>Определения</b> <a href="#l00032">control_loop.hpp:32</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_step_snapshot_html_aa8756897a514b4ee09c6439b776e98e2"><div class="ttname"><a href="structvar17__pid_1_1_step_snapshot.html#aa8756897a514b4ee09c6439b776e98e2">var17_pid::StepSnapshot::error</a></div><div class="ttdeci">double error</div><div class="ttdoc">Ошибка рассогласования e(tau) = w(tau) - y(tau).</div><div class="ttdef"><b>Определения</b> <a href="#l00034">control_loop.hpp:34</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_step_snapshot_html_adee4d22c2888c6908ba4a911cfdb6c35"><div class="ttname"><a href="structvar17__pid_1_1_step_snapshot.html#adee4d22c2888c6908ba4a911cfdb6c35">var17_pid::StepSnapshot::timeSec</a></div><div class="ttdeci">double timeSec</div><div class="ttdoc">Момент модельного времени t = tau * delta_t.</div><div class="ttdef"><b>Определения</b> <a href="#l00031">control_loop.hpp:31</a></div></div>
+<div class="ttc" id="athermal__objects_8hpp_html"><div class="ttname"><a href="thermal__objects_8hpp.html">thermal_objects.hpp</a></div><div class="ttdoc">Объявление интерфейса и математических моделей объектов управления (Вариант 17).</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="control__loop_8hpp.html">control_loop.hpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

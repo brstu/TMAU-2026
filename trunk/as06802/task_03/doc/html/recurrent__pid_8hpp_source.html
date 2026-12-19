@@ -1,0 +1,193 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 17): Исходный файл src/recurrent_pid.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 17)<span id="projectnumber">&#160;as06802</span>
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором и объектами управления (1.7, 2.1, 3.5)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('recurrent__pid_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">recurrent_pid.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="recurrent__pid_8hpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacevar17__pid.html">var17_pid</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_controller_param_error.html">   16</a></span><span class="keyword">class </span><a class="code hl_class" href="classvar17__pid_1_1_controller_param_error.html">ControllerParamError</a> final : <span class="keyword">public</span> std::runtime_error {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keyword">using </span>std::runtime_error::runtime_error;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>};</div>
+</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_controller_tuning.html">   25</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structvar17__pid_1_1_controller_tuning.html">ControllerTuning</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_controller_tuning.html#a8fad44ccf5d81f61a9e39277414b5f55">   26</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_controller_tuning.html#a8fad44ccf5d81f61a9e39277414b5f55">kp</a>{1.0};        </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_controller_tuning.html#af8ee0b5c8cb3106eccb3e081869a87ca">   27</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_controller_tuning.html#af8ee0b5c8cb3106eccb3e081869a87ca">ki</a>{0.0};        </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_controller_tuning.html#ad64cd09d1fa546fb649d2826d904873b">   28</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_controller_tuning.html#ad64cd09d1fa546fb649d2826d904873b">kd</a>{0.0};        </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_controller_tuning.html#ad5dd76baaa08675d2b53260bdde73e31">   29</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_controller_tuning.html#ad5dd76baaa08675d2b53260bdde73e31">lowerLimit</a>{-100.0}; </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="structvar17__pid_1_1_controller_tuning.html#aaade99da3712d6dd32588411c15ee938">   30</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structvar17__pid_1_1_controller_tuning.html#aaade99da3712d6dd32588411c15ee938">upperLimit</a>{100.0};  </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>};</div>
+</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_recurrent_pid_controller.html">   40</a></span><span class="keyword">class </span><a class="code hl_function" href="classvar17__pid_1_1_recurrent_pid_controller.html#a7cf85bdf54b2576041083ba2145a609b">RecurrentPidController</a> {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classvar17__pid_1_1_recurrent_pid_controller.html#a7cf85bdf54b2576041083ba2145a609b">RecurrentPidController</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structvar17__pid_1_1_controller_tuning.html">ControllerTuning</a>&amp; <a class="code hl_function" href="classvar17__pid_1_1_recurrent_pid_controller.html#af9b57f80df7fcd05f6c0d266c389aa4c">tuning</a>);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classvar17__pid_1_1_recurrent_pid_controller.html#a833eb2ab4375ab12c724ccd6ed593fbe">update</a>(<span class="keywordtype">double</span> targetValue, <span class="keywordtype">double</span> actualValue, <span class="keywordtype">double</span> deltaT);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classvar17__pid_1_1_recurrent_pid_controller.html#a9cf77eb870820bd0bce0e1258b796f83">clearHistory</a>() <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structvar17__pid_1_1_controller_tuning.html">ControllerTuning</a>&amp; <a class="code hl_function" href="classvar17__pid_1_1_recurrent_pid_controller.html#af9b57f80df7fcd05f6c0d266c389aa4c">tuning</a>() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classvar17__pid_1_1_recurrent_pid_controller.html#aba9cf63d911a779b423dfd480c44cdf0">currentSignal</a>() <span class="keyword">const</span> <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_recurrent_pid_controller.html#aeb83e62ad0a6a4db036608c4f604c032">   76</a></span>    <a class="code hl_struct" href="structvar17__pid_1_1_controller_tuning.html">ControllerTuning</a> <a class="code hl_variable" href="classvar17__pid_1_1_recurrent_pid_controller.html#aeb83e62ad0a6a4db036608c4f604c032">tuning_</a>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_recurrent_pid_controller.html#a9e4ca5af8ea1a288a84290d7c5d1b638">   77</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="classvar17__pid_1_1_recurrent_pid_controller.html#a9e4ca5af8ea1a288a84290d7c5d1b638">lastOutput_</a>{0.0};</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_recurrent_pid_controller.html#aadb986a02eac2986ec34da49ec7b64f6">   78</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="classvar17__pid_1_1_recurrent_pid_controller.html#aadb986a02eac2986ec34da49ec7b64f6">prevError1_</a>{0.0};</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_recurrent_pid_controller.html#ac2dd41568d6eca6044da8e17f961c0b7">   79</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="classvar17__pid_1_1_recurrent_pid_controller.html#ac2dd41568d6eca6044da8e17f961c0b7">prevError2_</a>{0.0};</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classvar17__pid_1_1_recurrent_pid_controller.html#a720ec17a3fe3f0a4be2a28a3dc7a5062">   80</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="classvar17__pid_1_1_recurrent_pid_controller.html#a720ec17a3fe3f0a4be2a28a3dc7a5062">initialized_</a>{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>};</div>
+</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>} <span class="comment">// namespace var17_pid</span></div>
+<div class="ttc" id="aclassvar17__pid_1_1_controller_param_error_html"><div class="ttname"><a href="classvar17__pid_1_1_controller_param_error.html">var17_pid::ControllerParamError</a></div><div class="ttdoc">Исключение при некорректных коэффициентах настройки или пределах насыщения регулятора.</div><div class="ttdef"><b>Определения</b> <a href="#l00016">recurrent_pid.hpp:16</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_a720ec17a3fe3f0a4be2a28a3dc7a5062"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#a720ec17a3fe3f0a4be2a28a3dc7a5062">var17_pid::RecurrentPidController::initialized_</a></div><div class="ttdeci">bool initialized_</div><div class="ttdef"><b>Определения</b> <a href="#l00080">recurrent_pid.hpp:80</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_a7cf85bdf54b2576041083ba2145a609b"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#a7cf85bdf54b2576041083ba2145a609b">var17_pid::RecurrentPidController::RecurrentPidController</a></div><div class="ttdeci">RecurrentPidController(const ControllerTuning &amp;tuning)</div><div class="ttdoc">Инициализирует регулятор заданными коэффициентами и границами.</div><div class="ttdef"><b>Определения</b> <a href="recurrent__pid_8cpp_source.html#l00013">recurrent_pid.cpp:13</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_a833eb2ab4375ab12c724ccd6ed593fbe"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#a833eb2ab4375ab12c724ccd6ed593fbe">var17_pid::RecurrentPidController::update</a></div><div class="ttdeci">double update(double targetValue, double actualValue, double deltaT)</div><div class="ttdoc">Рассчитывает управляющее воздействие на текущем такте.</div><div class="ttdef"><b>Определения</b> <a href="recurrent__pid_8cpp_source.html#l00023">recurrent_pid.cpp:23</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_a9cf77eb870820bd0bce0e1258b796f83"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#a9cf77eb870820bd0bce0e1258b796f83">var17_pid::RecurrentPidController::clearHistory</a></div><div class="ttdeci">void clearHistory() noexcept</div><div class="ttdoc">Обнуляет накопленный выходной сигнал и предысторию ошибок рассогласования.</div><div class="ttdef"><b>Определения</b> <a href="recurrent__pid_8cpp_source.html#l00051">recurrent_pid.cpp:51</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_a9e4ca5af8ea1a288a84290d7c5d1b638"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#a9e4ca5af8ea1a288a84290d7c5d1b638">var17_pid::RecurrentPidController::lastOutput_</a></div><div class="ttdeci">double lastOutput_</div><div class="ttdef"><b>Определения</b> <a href="#l00077">recurrent_pid.hpp:77</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_aadb986a02eac2986ec34da49ec7b64f6"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#aadb986a02eac2986ec34da49ec7b64f6">var17_pid::RecurrentPidController::prevError1_</a></div><div class="ttdeci">double prevError1_</div><div class="ttdef"><b>Определения</b> <a href="#l00078">recurrent_pid.hpp:78</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_aba9cf63d911a779b423dfd480c44cdf0"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#aba9cf63d911a779b423dfd480c44cdf0">var17_pid::RecurrentPidController::currentSignal</a></div><div class="ttdeci">double currentSignal() const noexcept</div><div class="ttdoc">Возвращает значение последнего сформированного управляющего сигнала.</div><div class="ttdef"><b>Определения</b> <a href="recurrent__pid_8cpp_source.html#l00062">recurrent_pid.cpp:62</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_ac2dd41568d6eca6044da8e17f961c0b7"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#ac2dd41568d6eca6044da8e17f961c0b7">var17_pid::RecurrentPidController::prevError2_</a></div><div class="ttdeci">double prevError2_</div><div class="ttdef"><b>Определения</b> <a href="#l00079">recurrent_pid.hpp:79</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_aeb83e62ad0a6a4db036608c4f604c032"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#aeb83e62ad0a6a4db036608c4f604c032">var17_pid::RecurrentPidController::tuning_</a></div><div class="ttdeci">ControllerTuning tuning_</div><div class="ttdef"><b>Определения</b> <a href="#l00076">recurrent_pid.hpp:76</a></div></div>
+<div class="ttc" id="aclassvar17__pid_1_1_recurrent_pid_controller_html_af9b57f80df7fcd05f6c0d266c389aa4c"><div class="ttname"><a href="classvar17__pid_1_1_recurrent_pid_controller.html#af9b57f80df7fcd05f6c0d266c389aa4c">var17_pid::RecurrentPidController::tuning</a></div><div class="ttdeci">const ControllerTuning &amp; tuning() const noexcept</div><div class="ttdoc">Возвращает текущие настроечные коэффициенты регулятора.</div><div class="ttdef"><b>Определения</b> <a href="recurrent__pid_8cpp_source.html#l00058">recurrent_pid.cpp:58</a></div></div>
+<div class="ttc" id="anamespacevar17__pid_html"><div class="ttname"><a href="namespacevar17__pid.html">var17_pid</a></div><div class="ttdef"><b>Определения</b> <a href="control__loop_8cpp_source.html#l00012">control_loop.cpp:12</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_controller_tuning_html"><div class="ttname"><a href="structvar17__pid_1_1_controller_tuning.html">var17_pid::ControllerTuning</a></div><div class="ttdoc">Структура настроечных параметров ПИД-регулятора и границ насыщения.</div><div class="ttdef"><b>Определения</b> <a href="#l00025">recurrent_pid.hpp:25</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_controller_tuning_html_a8fad44ccf5d81f61a9e39277414b5f55"><div class="ttname"><a href="structvar17__pid_1_1_controller_tuning.html#a8fad44ccf5d81f61a9e39277414b5f55">var17_pid::ControllerTuning::kp</a></div><div class="ttdeci">double kp</div><div class="ttdoc">Коэффициент пропорционального звена K_p.</div><div class="ttdef"><b>Определения</b> <a href="#l00026">recurrent_pid.hpp:26</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_controller_tuning_html_aaade99da3712d6dd32588411c15ee938"><div class="ttname"><a href="structvar17__pid_1_1_controller_tuning.html#aaade99da3712d6dd32588411c15ee938">var17_pid::ControllerTuning::upperLimit</a></div><div class="ttdeci">double upperLimit</div><div class="ttdoc">Верхнее ограничение управляющего воздействия u_max.</div><div class="ttdef"><b>Определения</b> <a href="#l00030">recurrent_pid.hpp:30</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_controller_tuning_html_ad5dd76baaa08675d2b53260bdde73e31"><div class="ttname"><a href="structvar17__pid_1_1_controller_tuning.html#ad5dd76baaa08675d2b53260bdde73e31">var17_pid::ControllerTuning::lowerLimit</a></div><div class="ttdeci">double lowerLimit</div><div class="ttdoc">Нижнее ограничение управляющего воздействия u_min.</div><div class="ttdef"><b>Определения</b> <a href="#l00029">recurrent_pid.hpp:29</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_controller_tuning_html_ad64cd09d1fa546fb649d2826d904873b"><div class="ttname"><a href="structvar17__pid_1_1_controller_tuning.html#ad64cd09d1fa546fb649d2826d904873b">var17_pid::ControllerTuning::kd</a></div><div class="ttdeci">double kd</div><div class="ttdoc">Коэффициент дифференциального звена K_d.</div><div class="ttdef"><b>Определения</b> <a href="#l00028">recurrent_pid.hpp:28</a></div></div>
+<div class="ttc" id="astructvar17__pid_1_1_controller_tuning_html_af8ee0b5c8cb3106eccb3e081869a87ca"><div class="ttname"><a href="structvar17__pid_1_1_controller_tuning.html#af8ee0b5c8cb3106eccb3e081869a87ca">var17_pid::ControllerTuning::ki</a></div><div class="ttdeci">double ki</div><div class="ttdoc">Коэффициент интегрального звена K_i.</div><div class="ttdef"><b>Определения</b> <a href="#l00027">recurrent_pid.hpp:27</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="recurrent__pid_8hpp.html">recurrent_pid.hpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
