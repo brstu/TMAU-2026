@@ -16,19 +16,28 @@
 #include <process.h>
 #endif
 
+/// Поток ввода закрылся до завершения настройки опыта.
+class InputInterrupted final : public std::runtime_error {
+public:
+    /// Создаёт исключение с сообщением для консоли.
+    InputInterrupted() : std::runtime_error("Ввод прерван") {}
+};
+
 /// Пустая строка сохраняет предложенное значение.
 template<class T> T ask(const char* label, T fallback, double low = -1e100, double high = 1e100) {
     for (;;) {
         std::cout << label << " [" << fallback << "]: ";
         std::string line;
-        if (!std::getline(std::cin, line)) throw std::runtime_error("Ввод прерван");
+        if (!std::getline(std::cin, line)) {
+            throw InputInterrupted{};
+        }
         if (line.empty()) return fallback;
         std::replace(line.begin(), line.end(), ',', '.');
         std::istringstream input(line);
         T value{};
-        char extra;
-        if ((input >> value) && !(input >> extra) && value >= low && value <= high)
+        if (char extra{}; (input >> value) && !(input >> extra) && value >= low && value <= high) {
             return value;
+        }
         std::cout << "Проверьте значение и повторите ввод. Enter оставит значение по умолчанию.\n";
     }
 }
@@ -129,8 +138,10 @@ int main(int argc, char** argv) {
 #else
         const auto executable = fs::absolute(argv[0]);
 #endif
-        const auto root = executable.parent_path().parent_path().parent_path();
-        if (fs::exists(root / "src/plot.py")) fs::current_path(root);
+        if (const auto root = executable.parent_path().parent_path().parent_path();
+            fs::exists(root / "src/plot.py")) {
+            fs::current_path(root);
+        }
         if (argc == 2 && std::string(argv[1]) == "--demo") {
             experiments();
             return 0;

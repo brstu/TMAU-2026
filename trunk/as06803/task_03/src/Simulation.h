@@ -20,7 +20,8 @@ public:
     double update(double error);
 private:
     Gains gains_;
-    double dt_, limit_;
+    double dt_;
+    double limit_;
     double integral_ = 0;
     double previous_ = 0;
     bool first_ = true;

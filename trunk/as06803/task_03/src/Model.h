@@ -14,7 +14,10 @@ public:
 
 /// Модель 1.8 с задержкой входного и выходного сигналов.
 class LinearModel18 final : public Model {
-    double a1_, a2_, b1_, b2_;
+    double a1_;
+    double a2_;
+    double b1_;
+    double b2_;
 public:
     /// Задаёт коэффициенты объекта для одного опыта.
     explicit LinearModel18(double a1 = 0.5, double a2 = 0.2, double b1 = 0.3, double b2 = 0.1)
@@ -28,7 +31,8 @@ public:
 
 /// Модель 2.10 с кубической зависимостью от управления.
 class NonlinearModel210 final : public Model {
-    double a_, b_;
+    double a_;
+    double b_;
 public:
     /// Задаёт коэффициенты объекта для одного опыта.
     explicit NonlinearModel210(double a = 0.8, double b = 0.2)

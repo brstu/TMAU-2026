@@ -46,7 +46,9 @@ std::vector<Sample> simulate(const Model& model, const Settings& s) {
         throw std::invalid_argument("Проверьте температуру, число шагов и допуск");
     PID pid(s.gains, s.dt, s.limit);
     std::vector<Sample> rows;
-    double y = s.initial, previousY = y, previousU = 0;
+    double y = s.initial;
+    double previousY = y;
+    double previousU = 0;
     for (int k = 0; k < s.steps; ++k) {
         const double error = s.target-y;
         if (s.mode == Mode::Tolerance && std::abs(error) <= s.epsilon) break;
