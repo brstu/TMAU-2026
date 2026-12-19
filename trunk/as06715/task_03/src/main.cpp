@@ -8,6 +8,7 @@
 #include <iostream>
 #include <locale>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
 
@@ -19,6 +20,39 @@ using namespace std;
 
 namespace {
 
+    // Возвращает значение, если строка — корректное double, иначе nullopt.
+    // Внутри используются конкретные catch-блоки: stod бросает ровно эти два типа.
+    optional<double> parseDouble(const string& line) {
+        if (line.empty()) return nullopt;
+        try {
+            size_t used = 0;
+            if (double v = stod(line, &used);
+                used == line.size() && isfinite(v)) {
+                return v;
+            }
+        }
+        catch (const invalid_argument&) { return nullopt; }
+        catch (const out_of_range&) { return nullopt; }
+        return nullopt;
+    }
+
+    // Возвращает целое в [minimum, maximum], иначе nullopt.
+    optional<long long> parseLongLong(const string& line,
+        long long minimum,
+        long long maximum) {
+        if (line.empty()) return nullopt;
+        try {
+            size_t used = 0;
+            if (long long v = stoll(line, &used);
+                used == line.size() && v >= minimum && v <= maximum) {
+                return v;
+            }
+        }
+        catch (const invalid_argument&) { return nullopt; }
+        catch (const out_of_range&) { return nullopt; }
+        return nullopt;
+    }
+
     double readNumber(const string& prompt, double defaultValue) {
         while (true) {
             cout << prompt << " [" << defaultValue << "]: ";
@@ -26,15 +60,8 @@ namespace {
             getline(cin, line);
             if (line.empty()) return defaultValue;
 
-            try {
-                size_t used = 0;
-                double v = stod(line, &used);
-                if (used == line.size() && isfinite(v)) return v;
-                cout << "Введите корректное число.\n";
-            }
-            catch (const std::exception& e) {
-                cout << "Ошибка ввода: " << e.what() << '\n';
-            }
+            if (auto v = parseDouble(line); v.has_value()) return *v;
+            cout << "Введите корректное число.\n";
         }
     }
 
@@ -45,18 +72,9 @@ namespace {
             getline(cin, line);
             if (line.empty()) return defaultValue;
 
-            try {
-                size_t used = 0;
-                long long v = stoll(line, &used);
-                if (used == line.size() && v >= minimum && v <= 1000000) {
-                    return static_cast<int>(v);
-                }
-                cout << "Введите целое число от " << minimum
-                    << " до 1000000.\n";
-            }
-            catch (const std::exception& e) {
-                cout << "Ошибка ввода: " << e.what() << '\n';
-            }
+            if (auto v = parseLongLong(line, minimum, 1000000); v.has_value())
+                return static_cast<int>(*v);
+            cout << "Введите целое число от " << minimum << " до 1000000.\n";
         }
     }
 
@@ -66,15 +84,9 @@ namespace {
             string line;
             getline(cin, line);
 
-            try {
-                size_t used = 0;
-                int v = stoi(line, &used);
-                if (used == line.size() && v >= 1 && v <= maximum) return v;
-                cout << "Выберите пункт от 1 до " << maximum << ".\n";
-            }
-            catch (const std::exception& e) {
-                cout << "Ошибка ввода: " << e.what() << '\n';
-            }
+            if (auto v = parseLongLong(line, 1, maximum); v.has_value())
+                return static_cast<int>(*v);
+            cout << "Выберите пункт от 1 до " << maximum << ".\n";
         }
     }
 
@@ -181,7 +193,8 @@ namespace {
                 cout << "Допуск должен быть > 0.\n";
                 cfg.errorTolerance = readNumber("Допуск |e| ≤ ε", 0.01);
             }
-            cfg.consecutiveSteps = readInteger("Сколько шагов подряд |e| ≤ ε", 3, 1);
+            cfg.consecutiveSteps = readInteger(
+                "Сколько шагов подряд |e| ≤ ε", 3, 1);
         }
         return cfg;
     }
@@ -203,19 +216,23 @@ namespace {
 #endif
     }
 
-    // Один break: условие dir.empty() ушло в заголовок for.
+    // Цикл: условие зависит только от счётчика i, а не от dir.
+    // Все выходы — через return, break отсутствует.
     filesystem::path findProjectRoot(const filesystem::path& exePath) {
-        filesystem::path dir = exePath.parent_path();
-        for (int i = 0; i < 8 && !dir.empty(); ++i) {
+        const filesystem::path fallback = exePath.parent_path();
+        filesystem::path dir = fallback;
+        if (dir.empty()) return fallback;
+
+        for (int i = 0; i < 8; ++i) {
             if (filesystem::exists(dir / "CMakeLists.txt") &&
                 filesystem::exists(dir / "src" / "plot.py"))
                 return dir;
 
             const auto parent = dir.parent_path();
-            if (parent == dir) break;
+            if (parent == dir) return fallback;
             dir = parent;
         }
-        return exePath.parent_path();
+        return fallback;
     }
 
     void createPlot(const filesystem::path& scriptPath,
@@ -244,7 +261,8 @@ namespace {
         }
 #endif
         if (rc != 0)
-            cout << "Не удалось построить график. Проверьте Python и Matplotlib.\n";
+            cout << "Не удалось построить график. "
+            "Проверьте Python и Matplotlib.\n";
     }
 
 } // namespace
