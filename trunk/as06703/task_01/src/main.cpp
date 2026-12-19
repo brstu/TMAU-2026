@@ -643,9 +643,7 @@ static int runPlotScript(
 ) {
     const fs::path scriptPath(PLOT_SCRIPT_PATH);
 
-    error_code ec;
-
-    if (!fs::is_regular_file(scriptPath, ec) || ec) {
+    if (error_code ec; !fs::is_regular_file(scriptPath, ec) || ec) {
         cerr << "Не найден файл построения графиков.\n";
         return -1;
     }
