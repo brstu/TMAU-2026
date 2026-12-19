@@ -1,4 +1,3 @@
-
 #include "input_signal.h"
 #include "model.h"
 #include "simulator.h"
@@ -31,9 +30,8 @@ namespace {
             if (line.empty()) return defaultValue;
 
             istringstream stream(line);
-            double value;
 
-            if (stream >> value) {
+            if (double value; stream >> value) {
                 stream >> ws;
                 if (stream.eof() && isfinite(value)) return value;
             }
@@ -51,9 +49,8 @@ namespace {
             if (line.empty()) return defaultValue;
 
             istringstream stream(line);
-            long long value;
 
-            if (stream >> value) {
+            if (long long value; stream >> value) {
                 stream >> ws;
                 if (stream.eof() && value >= minimum && value <= 1000000) {
                     return static_cast<int>(value);
@@ -71,9 +68,8 @@ namespace {
             getline(cin, line);
 
             istringstream stream(line);
-            int value;
 
-            if (stream >> value) {
+            if (int value; stream >> value) {
                 stream >> ws;
                 if (stream.eof() && value >= 1 && value <= maximum) {
                     return value;
