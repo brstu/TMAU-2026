@@ -3,7 +3,6 @@
 #include "pid_controller.h"
 #include <gtest/gtest.h>
 #include <cmath>
-#include <stdexcept>
 #include <tuple>
 
 // ============ TEST_P: сходимость DelayModel на проверенных параметрах ============
@@ -31,7 +30,6 @@ INSTANTIATE_TEST_SUITE_P(
     DelayModelConvergence,
     SimulatorConvergenceTest,
     ::testing::Values(
-        // Проверенные устойчивые комбинации
         std::make_tuple(0.5, 0.5, 1, 0.5, 0.5),
         std::make_tuple(0.4, 0.4, 1, 0.5, 0.5)
     )
@@ -75,9 +73,9 @@ TEST(SimulatorTest, RejectsInvalidConfiguration) {
 
     SimulationConfig cfg;
     cfg.maxSteps = 0;
-    EXPECT_THROW(Simulator{}.run(model, pid, cfg), std::invalid_argument);
+    EXPECT_THROW(Simulator{}.run(model, pid, cfg), SimulationException);
 
     cfg.maxSteps = 10;
     cfg.dt = 0.0;
-    EXPECT_THROW(Simulator{}.run(model, pid, cfg), std::invalid_argument);
+    EXPECT_THROW(Simulator{}.run(model, pid, cfg), SimulationException);
 }

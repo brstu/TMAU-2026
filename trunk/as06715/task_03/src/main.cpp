@@ -25,18 +25,16 @@ namespace {
             string line;
             getline(cin, line);
             if (line.empty()) return defaultValue;
+
             try {
                 size_t used = 0;
                 double v = stod(line, &used);
                 if (used == line.size() && isfinite(v)) return v;
+                cout << "Введите корректное число.\n";
             }
-            catch (const std::invalid_argument&) {
-                // не число — повторим ввод
+            catch (const std::exception& e) {
+                cout << "Ошибка ввода: " << e.what() << '\n';
             }
-            catch (const std::out_of_range&) {
-                // вне диапазона double — повторим ввод
-            }
-            cout << "Введите корректное число.\n";
         }
     }
 
@@ -46,19 +44,19 @@ namespace {
             string line;
             getline(cin, line);
             if (line.empty()) return defaultValue;
+
             try {
                 size_t used = 0;
                 long long v = stoll(line, &used);
-                if (used == line.size() && v >= minimum && v <= 1000000)
+                if (used == line.size() && v >= minimum && v <= 1000000) {
                     return static_cast<int>(v);
+                }
+                cout << "Введите целое число от " << minimum
+                    << " до 1000000.\n";
             }
-            catch (const std::invalid_argument&) {
-                // не число — повторим ввод
+            catch (const std::exception& e) {
+                cout << "Ошибка ввода: " << e.what() << '\n';
             }
-            catch (const std::out_of_range&) {
-                // вне диапазона long long — повторим ввод
-            }
-            cout << "Введите целое число от " << minimum << " до 1000000.\n";
         }
     }
 
@@ -67,18 +65,16 @@ namespace {
             cout << prompt;
             string line;
             getline(cin, line);
+
             try {
                 size_t used = 0;
                 int v = stoi(line, &used);
                 if (used == line.size() && v >= 1 && v <= maximum) return v;
+                cout << "Выберите пункт от 1 до " << maximum << ".\n";
             }
-            catch (const std::invalid_argument&) {
-                // не число — повторим ввод
+            catch (const std::exception& e) {
+                cout << "Ошибка ввода: " << e.what() << '\n';
             }
-            catch (const std::out_of_range&) {
-                // вне диапазона int — повторим ввод
-            }
-            cout << "Выберите пункт от 1 до " << maximum << ".\n";
         }
     }
 
@@ -207,13 +203,14 @@ namespace {
 #endif
     }
 
+    // Один break: условие dir.empty() ушло в заголовок for.
     filesystem::path findProjectRoot(const filesystem::path& exePath) {
         filesystem::path dir = exePath.parent_path();
-        for (int i = 0; i < 8; ++i) {
-            if (dir.empty()) break;
+        for (int i = 0; i < 8 && !dir.empty(); ++i) {
             if (filesystem::exists(dir / "CMakeLists.txt") &&
                 filesystem::exists(dir / "src" / "plot.py"))
                 return dir;
+
             const auto parent = dir.parent_path();
             if (parent == dir) break;
             dir = parent;

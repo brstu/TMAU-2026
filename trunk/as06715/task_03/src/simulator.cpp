@@ -11,6 +11,22 @@
 
 namespace {
 
+    // Внутреннее состояние одной симуляции — упаковывает 5 параметров
+    // в одну структуру, чтобы executeStep принимал <= 7 аргументов.
+    struct SimulationState {
+        std::vector<double> y;
+        std::vector<double> u;
+        std::vector<double> yOpen;
+        std::vector<double> uOpen;
+        bool openLoopStopped = false;
+    };
+
+    struct StepOutcome {
+        double control;
+        double nextY;
+        double nextOpen;
+    };
+
     void validateConfig(const SimulationConfig& config) {
         if (config.maxSteps < 1)
             throw SimulationException("Количество шагов должно быть положительным.");
@@ -24,45 +40,34 @@ namespace {
             throw SimulationException("Число шагов подряд должно быть >= 1.");
     }
 
-    struct StepOutcome {
-        double control;
-        double nextY;
-        double nextOpen;
-    };
-
-    StepOutcome executeStep(
-        const DynamicModel& model,
+    StepOutcome executeStep(const DynamicModel& model,
         PIDController& pid,
         const SimulationConfig& config,
         int tau,
-        std::vector<double>& y,
-        std::vector<double>& u,
-        std::vector<double>& yOpen,
-        std::vector<double>& uOpen,
-        bool& openLoopStopped) {
+        SimulationState& state) {
+        const double control = pid.calculate(
+            config.setpoint, state.y[static_cast<std::size_t>(tau)], config.dt);
+        state.u.push_back(control);
 
-        const double control =
-            pid.calculate(config.setpoint, y[static_cast<std::size_t>(tau)], config.dt);
-        u.push_back(control);
-
-        const double nextY = model.calculateNext(tau, y, u);
+        const double nextY = model.calculateNext(tau, state.y, state.u);
         if (!std::isfinite(nextY)) {
             throw SimulationException(
                 "Получено некорректное значение на шаге " +
                 std::to_string(tau + 1));
         }
-        y.push_back(nextY);
+        state.y.push_back(nextY);
 
         double nextOpen = std::numeric_limits<double>::quiet_NaN();
-        if (!openLoopStopped) {
-            uOpen.push_back(config.setpoint);
-            const double candidate = model.calculateNext(tau, yOpen, uOpen);
+        if (!state.openLoopStopped) {
+            state.uOpen.push_back(config.setpoint);
+            const double candidate =
+                model.calculateNext(tau, state.yOpen, state.uOpen);
             if (std::isfinite(candidate)) {
                 nextOpen = candidate;
-                yOpen.push_back(candidate);
+                state.yOpen.push_back(candidate);
             }
             else {
-                openLoopStopped = true;
+                state.openLoopStopped = true;
             }
         }
 
@@ -97,28 +102,23 @@ SimulationResult Simulator::run(const DynamicModel& model,
     const auto reserveSize = static_cast<std::size_t>(config.maxSteps) + 1;
     result.points.reserve(reserveSize);
 
-    std::vector<double> y;
-    std::vector<double> u;
-    std::vector<double> yOpen;
-    std::vector<double> uOpen;
-    y.reserve(reserveSize);
-    u.reserve(reserveSize);
-    yOpen.reserve(reserveSize);
-    uOpen.reserve(reserveSize);
-
-    y.push_back(config.initialValue);
-    yOpen.push_back(config.initialValue);
+    SimulationState state;
+    state.y.reserve(reserveSize);
+    state.u.reserve(reserveSize);
+    state.yOpen.reserve(reserveSize);
+    state.uOpen.reserve(reserveSize);
+    state.y.push_back(config.initialValue);
+    state.yOpen.push_back(config.initialValue);
 
     result.points.push_back({
-        0, config.setpoint, config.setpoint - y[0], 0.0, y[0], yOpen[0]
+        0, config.setpoint, config.setpoint - state.y[0],
+        0.0, state.y[0], state.yOpen[0]
         });
 
     int convergenceCounter = 0;
-    bool openLoopStopped = false;
 
     for (int tau = 0; tau < config.maxSteps; ++tau) {
-        const StepOutcome step = executeStep(
-            model, pid, config, tau, y, u, yOpen, uOpen, openLoopStopped);
+        const StepOutcome step = executeStep(model, pid, config, tau, state);
 
         const double error = config.setpoint - step.nextY;
         result.points.push_back({
