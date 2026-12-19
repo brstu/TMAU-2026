@@ -1,0 +1,52 @@
+# Doxygen configuration for laboratory work No. 3.
+#
+# Run from the task_03 directory:
+#     doxygen Doxyfile
+#
+# The generated HTML documentation is written to doc/html and can be
+# published with GitHub Pages.
+
+PROJECT_NAME           = "ТМАУ. Лабораторная работа №3"
+PROJECT_BRIEF          = "ПИД-регулятор для объектов управления из ЛР №1"
+PROJECT_NUMBER         = "Вариант 18"
+OUTPUT_DIRECTORY       = doc
+OUTPUT_LANGUAGE        = Russian
+CREATE_SUBDIRS         = NO
+ALLOW_UNICODE_NAMES    = YES
+
+INPUT                  = src test
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.hpp *.cpp *.h *.md
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */build/* */_deps/*
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+QUIET                  = NO
+
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = LIGHT
+GENERATE_TREEVIEW      = YES
+USE_MATHJAX            = YES
+MATHJAX_FORMAT         = HTML-CSS
+FULL_PATH_NAMES        = NO
+STRIP_FROM_PATH        = src
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+ALPHABETICAL_INDEX     = YES
+SEARCHENGINE           = YES
+
+GENERATE_LATEX         = NO
+GENERATE_MAN           = NO
+GENERATE_RTF           = NO
+GENERATE_XML           = NO
+
+HAVE_DOT               = NO
