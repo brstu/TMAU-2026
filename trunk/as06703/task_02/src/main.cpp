@@ -2,28 +2,26 @@
 #include "models.h"
 #include "StabilityAnalyzer.h"
 
-#include <algorithm>
-#include <array>
 #include <cerrno>
 #include <cmath>
-#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
-#include <limits>
 #include <locale>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include <utility>
 
 #ifdef _WIN32
 #include <windows.h>
 #include <process.h>
 #else
 #include <spawn.h>
+#include <sys/types.h>
 #include <sys/wait.h>
 extern char** environ;
 #endif
@@ -37,15 +35,70 @@ using namespace std;
 
 class InputException : public runtime_error {
 public:
-    explicit InputException(const string& message)
-        : runtime_error(message) {}
+    using runtime_error::runtime_error;
 };
 
 class FileSaveException : public runtime_error {
 public:
-    explicit FileSaveException(const string& message)
-        : runtime_error(message) {}
+    using runtime_error::runtime_error;
 };
+
+enum class ModelKind {
+    Linear,
+    Nonlinear,
+    Differential
+};
+
+enum class CsvKind {
+    Step,
+    Impulse,
+    Harmonic
+};
+
+static string modelName(ModelKind model) {
+    switch (model) {
+    case ModelKind::Linear:
+        return "Model 1.4 — дискретный интегратор с потерями";
+
+    case ModelKind::Nonlinear:
+        return "Model 2.6 — асимметричная полиномиальная модель";
+
+    case ModelKind::Differential:
+        return "Model 3.8 — линейно-квадратичное затухание";
+    }
+
+    throw invalid_argument("Недопустимый тип модели.");
+}
+
+static string modelId(ModelKind model) {
+    switch (model) {
+    case ModelKind::Linear:
+        return "Model_1_4";
+
+    case ModelKind::Nonlinear:
+        return "Model_2_6";
+
+    case ModelKind::Differential:
+        return "Model_3_8";
+    }
+
+    throw invalid_argument("Недопустимый идентификатор модели.");
+}
+
+static const char* csvFileName(CsvKind kind) {
+    switch (kind) {
+    case CsvKind::Step:
+        return "results_step.csv";
+
+    case CsvKind::Impulse:
+        return "results_impulse.csv";
+
+    case CsvKind::Harmonic:
+        return "results_harmonic.csv";
+    }
+
+    throw invalid_argument("Недопустимый тип CSV-файла.");
+}
 
 static string readLine(const string& prompt) {
     cout << prompt;
@@ -53,9 +106,7 @@ static string readLine(const string& prompt) {
     string line;
 
     if (!getline(cin, line)) {
-        throw InputException(
-            "Ввод был неожиданно завершён."
-        );
+        throw InputException("Ввод был неожиданно завершён.");
     }
 
     return line;
@@ -77,9 +128,9 @@ static int readIntDefault(
         }
 
         istringstream input(line);
-        int value;
 
-        if ((input >> value) &&
+        if (int value;
+            (input >> value) &&
             (input >> ws).eof() &&
             value >= minValue &&
             value <= maxValue) {
@@ -114,9 +165,8 @@ static double readDoubleDefault(
         istringstream input(line);
         input.imbue(locale::classic());
 
-        double value;
-
-        if ((input >> value) &&
+        if (double value;
+            (input >> value) &&
             (input >> ws).eof() &&
             isfinite(value)) {
             return value;
@@ -129,10 +179,10 @@ static double readDoubleDefault(
 
 static void printTable(
     const vector<Row>& rows,
-    const string& modelName,
+    const string& modelTitle,
     const string& signalName
 ) {
-    cout << "\n" << modelName << "\n"
+    cout << "\n" << modelTitle << "\n"
          << signalName << "\n";
 
     cout << "------------------------------------------------------\n";
@@ -154,31 +204,18 @@ static void printTable(
 
 static void saveCsv(
     const vector<Row>& rows,
-    const string& fileSuffix
+    CsvKind kind
 ) {
-    static const array<string, 3> allowedSuffixes = {
-        "step",
-        "impulse",
-        "harmonic"
-    };
+    const char* fileName = csvFileName(kind);
 
-    if (find(
-        allowedSuffixes.begin(),
-        allowedSuffixes.end(),
-        fileSuffix
-    ) == allowedSuffixes.end()) {
-        throw invalid_argument(
-            "Недопустимое имя файла результатов."
-        );
-    }
-
-    const string fileName = "results_" + fileSuffix + ".csv";
-
-    ofstream file(fileName);
+    ofstream file(
+        fileName,
+        ios::out | ios::trunc
+    );
 
     if (!file.is_open()) {
         throw FileSaveException(
-            "Не удалось создать файл " + fileName
+            string("Не удалось создать файл ") + fileName
         );
     }
 
@@ -192,74 +229,85 @@ static void saveCsv(
              << row.output << '\n';
     }
 
-    if (!file.good()) {
+    file.close();
+
+    if (file.fail()) {
         throw FileSaveException(
-            "Ошибка записи файла " + fileName
+            string("Ошибка записи файла ") + fileName
         );
     }
 }
 
 static void clearOldResults() {
-    for (const char* suffix : {
-        "step",
-        "impulse",
-        "harmonic"
-    }) {
+    const CsvKind kinds[] = {
+        CsvKind::Step,
+        CsvKind::Impulse,
+        CsvKind::Harmonic
+    };
+
+    for (CsvKind kind : kinds) {
         error_code ec;
 
-        fs::remove(
-            string("results_") + suffix + ".csv",
-            ec
-        );
+        fs::remove(csvFileName(kind), ec);
 
-        fs::remove(
-            string("plot_data_") + suffix + ".csv",
-            ec
-        );
+        string plotFileName = "plot_data_";
+        switch (kind) {
+        case CsvKind::Step:
+            plotFileName += "step.csv";
+            break;
+
+        case CsvKind::Impulse:
+            plotFileName += "impulse.csv";
+            break;
+
+        case CsvKind::Harmonic:
+            plotFileName += "harmonic.csv";
+            break;
+        }
+
+        ec.clear();
+        fs::remove(plotFileName, ec);
     }
 }
 
 static unique_ptr<Model> createModel(
-    int modelChoice,
+    ModelKind model,
     double p1,
     double p2,
     double p3
 ) {
-    if (modelChoice == 1) {
+    switch (model) {
+    case ModelKind::Linear:
         return make_unique<Model14>(p1, p2);
-    }
 
-    if (modelChoice == 2) {
+    case ModelKind::Nonlinear:
         return make_unique<Model26>(p1, p2, p3);
+
+    case ModelKind::Differential:
+        return make_unique<Model38>(p1, p2, p3);
     }
 
-    return make_unique<Model38>(p1, p2, p3);
-}
-
-static bool isAllowedCsv(const string& fileName) {
-    static const array<string, 3> allowedFiles = {
-        "results_step.csv",
-        "results_impulse.csv",
-        "results_harmonic.csv"
-    };
-
-    return find(
-        allowedFiles.begin(),
-        allowedFiles.end(),
-        fileName
-    ) != allowedFiles.end();
+    throw invalid_argument("Недопустимый тип модели.");
 }
 
 static int startProcess(
     const string& interpreter,
     const vector<string>& arguments
 ) {
-#ifdef _WIN32
-    vector<const char*> argv;
+    vector<string> argumentStorage;
+    argumentStorage.reserve(arguments.size() + 1);
 
-    argv.push_back(interpreter.c_str());
+    argumentStorage.push_back(interpreter);
 
     for (const string& argument : arguments) {
+        argumentStorage.push_back(argument);
+    }
+
+#ifdef _WIN32
+    vector<const char*> argv;
+    argv.reserve(argumentStorage.size() + 1);
+
+    for (const string& argument : argumentStorage) {
         argv.push_back(argument.c_str());
     }
 
@@ -274,40 +322,37 @@ static int startProcess(
     );
 #else
     vector<char*> argv;
+    argv.reserve(argumentStorage.size() + 1);
 
-    argv.push_back(
-        const_cast<char*>(interpreter.c_str())
-    );
-
-    for (const string& argument : arguments) {
-        argv.push_back(
-            const_cast<char*>(argument.c_str())
-        );
+    for (string& argument : argumentStorage) {
+        argv.push_back(argument.data());
     }
 
     argv.push_back(nullptr);
 
     pid_t processId = 0;
 
-    int spawnResult = posix_spawnp(
-        &processId,
-        interpreter.c_str(),
-        nullptr,
-        nullptr,
-        argv.data(),
-        environ
-    );
-
-    if (spawnResult != 0) {
+    if (int spawnResult = posix_spawnp(
+            &processId,
+            interpreter.c_str(),
+            nullptr,
+            nullptr,
+            argv.data(),
+            environ
+        );
+        spawnResult != 0) {
         return -1;
     }
 
     int status = 0;
+    pid_t waitResult = 0;
 
-    while (waitpid(processId, &status, 0) == -1) {
-        if (errno != EINTR) {
-            return -1;
-        }
+    do {
+        waitResult = waitpid(processId, &status, 0);
+    } while (waitResult == -1 && errno == EINTR);
+
+    if (waitResult == -1) {
+        return -1;
     }
 
     if (WIFEXITED(status)) {
@@ -319,10 +364,10 @@ static int startProcess(
 }
 
 static int runPlotScript(
-    const string& modelId,
-    const vector<string>& csvFiles
+    ModelKind model,
+    const vector<CsvKind>& csvFiles
 ) {
-    fs::path scriptPath(PLOT_SCRIPT_PATH);
+    const fs::path scriptPath(PLOT_SCRIPT_PATH);
 
     if (!fs::exists(scriptPath) ||
         !fs::is_regular_file(scriptPath)) {
@@ -332,29 +377,13 @@ static int runPlotScript(
         return -1;
     }
 
-    if (modelId != "Model_1_4" &&
-        modelId != "Model_2_6" &&
-        modelId != "Model_3_8") {
-        throw invalid_argument(
-            "Недопустимый идентификатор модели."
-        );
-    }
-
-    for (const string& fileName : csvFiles) {
-        if (!isAllowedCsv(fileName)) {
-            throw invalid_argument(
-                "Недопустимое имя CSV-файла."
-            );
-        }
-    }
-
     vector<string> arguments;
 
     arguments.push_back(scriptPath.string());
-    arguments.push_back(modelId);
+    arguments.push_back(modelId(model));
 
-    for (const string& fileName : csvFiles) {
-        arguments.push_back(fileName);
+    for (CsvKind kind : csvFiles) {
+        arguments.push_back(csvFileName(kind));
     }
 
 #ifdef _WIN32
@@ -376,12 +405,8 @@ static int runPlotScript(
 
         cout.flush();
 
-        int result = startProcess(
-            interpreter,
-            arguments
-        );
-
-        if (result == 0) {
+        if (int result = startProcess(interpreter, arguments);
+            result == 0) {
             return 0;
         }
     }
@@ -419,20 +444,19 @@ int main() {
             1
         );
 
-        string modelTitle;
+        ModelKind selectedModel;
 
         if (modelChoice == 1) {
-            modelTitle =
-                "Model 1.4 — дискретный интегратор с потерями";
+            selectedModel = ModelKind::Linear;
         }
         else if (modelChoice == 2) {
-            modelTitle =
-                "Model 2.6 — асимметричная полиномиальная модель";
+            selectedModel = ModelKind::Nonlinear;
         }
         else {
-            modelTitle =
-                "Model 3.8 — линейно-квадратичное затухание";
+            selectedModel = ModelKind::Differential;
         }
+
+        const string modelTitle = modelName(selectedModel);
 
         int n = readIntDefault(
             "Количество шагов симуляции n (1..10000)",
@@ -448,18 +472,19 @@ int main() {
         double yZero = 0.0;
         double dt = 1.0;
 
-        if (modelChoice == 1) {
+        if (selectedModel == ModelKind::Linear) {
             cout << "\nПараметры Model 1.4: "
                  << "y(t+1) = a*y(t) + b*(u(t)-u(t-1))\n";
 
             p1 = readDoubleDefault("Коэффициент a", 0.5);
             p2 = readDoubleDefault("Коэффициент b", 1.0);
+
             yZero = readDoubleDefault(
                 "Начальное значение y(0)",
                 0.0
             );
         }
-        else if (modelChoice == 2) {
+        else if (selectedModel == ModelKind::Nonlinear) {
             cout << "\nПараметры Model 2.6: "
                  << "y(t+1) = a1*y(t)^3 - a2*y(t-1) + b*u(t)^2\n";
 
@@ -507,11 +532,11 @@ int main() {
 
         StabilityResult stability;
 
-        if (modelChoice == 1) {
+        if (selectedModel == ModelKind::Linear) {
             stability =
                 StabilityAnalyzer::analyzeFirstOrder(p1);
         }
-        else if (modelChoice == 2) {
+        else if (selectedModel == ModelKind::Nonlinear) {
             stability =
                 StabilityAnalyzer::analyzeSecondOrderNonlinear(
                     p1,
@@ -549,7 +574,8 @@ int main() {
             1
         );
 
-        vector<unique_ptr<InputSignal>> signals;
+        unique_ptr<InputSignal> signal;
+        CsvKind selectedCsv;
 
         if (signalChoice == 1) {
             double constantValue = readDoubleDefault(
@@ -557,90 +583,51 @@ int main() {
                 1.0
             );
 
-            signals.push_back(
-                make_unique<StepInput>(constantValue)
-            );
+            signal = make_unique<StepInput>(constantValue);
+            selectedCsv = CsvKind::Step;
         }
         else if (signalChoice == 2) {
-            signals.push_back(
-                make_unique<ImpulseInput>()
-            );
+            signal = make_unique<ImpulseInput>();
+            selectedCsv = CsvKind::Impulse;
         }
         else {
-            signals.push_back(
-                make_unique<HarmonicInput>()
-            );
+            signal = make_unique<HarmonicInput>();
+            selectedCsv = CsvKind::Harmonic;
         }
 
         clearOldResults();
 
-        struct Result {
-            string signalName;
-            string fileSuffix;
-            vector<Row> rows;
-        };
+        unique_ptr<Model> model = createModel(
+            selectedModel,
+            p1,
+            p2,
+            p3
+        );
 
-        vector<Result> results;
+        vector<Row> rows = simulate(
+            *model,
+            *signal,
+            n,
+            dt,
+            yMinusOne,
+            yZero
+        );
 
-        for (const auto& signal : signals) {
-            unique_ptr<Model> model = createModel(
-                modelChoice,
-                p1,
-                p2,
-                p3
-            );
+        saveCsv(rows, selectedCsv);
 
-            Result result;
+        printTable(
+            rows,
+            modelTitle,
+            signal->name()
+        );
 
-            result.signalName = signal->name();
-            result.fileSuffix = signal->fileSuffix();
+        const char* fileName = csvFileName(selectedCsv);
 
-            result.rows = simulate(
-                *model,
-                *signal,
-                n,
-                dt,
-                yMinusOne,
-                yZero
-            );
+        cout << "Результаты сохранены в файл: "
+             << fileName << "\n";
 
-            results.push_back(std::move(result));
-        }
-
-        vector<string> plotFiles;
-
-        for (const Result& result : results) {
-            saveCsv(
-                result.rows,
-                result.fileSuffix
-            );
-
-            const string fileName =
-                "results_" + result.fileSuffix + ".csv";
-
-            plotFiles.push_back(fileName);
-
-            printTable(
-                result.rows,
-                modelTitle,
-                result.signalName
-            );
-
-            cout << "Результаты сохранены в файл: "
-                 << fileName << "\n";
-        }
-
-        string modelId;
-
-        if (modelChoice == 1) {
-            modelId = "Model_1_4";
-        }
-        else if (modelChoice == 2) {
-            modelId = "Model_2_6";
-        }
-        else {
-            modelId = "Model_3_8";
-        }
+        vector<CsvKind> plotFiles;
+        plotFiles.push_back(selectedCsv);
 
         cout << "\nМоделирование завершено. "
              << "Передача результатов в plot.py...\n";
@@ -648,7 +635,7 @@ int main() {
         cout.flush();
 
         int plotResult = runPlotScript(
-            modelId,
+            selectedModel,
             plotFiles
         );
 
