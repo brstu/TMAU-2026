@@ -87,6 +87,8 @@ static string cleanText(const string& value) {
     for (unsigned char ch : value) {
         if (ch >= 32 && ch != 127) {
             result += static_cast<char>(ch);
+        } else if (ch == '\t') {
+            result += ' ';
         }
     }
 
@@ -172,7 +174,9 @@ protected:
         double dt
     ) = 0;
 
-    virtual void resetInternal() noexcept {}
+    virtual void resetInternal() noexcept {
+        // Базовая модель не содержит дополнительных внутренних состояний для сброса.
+    }
 
 public:
     virtual ~Model() = default;
@@ -311,7 +315,6 @@ struct Row {
 struct SimulationResult {
     string signalName;
     CsvKind fileKind;
-    string csvFile;
     vector<Row> rows;
 };
 
@@ -330,7 +333,7 @@ public:
 };
 
 static string readLine(const string& prompt) {
-    cout << prompt;
+    cout << cleanText(prompt);
 
     string line;
 
@@ -411,8 +414,11 @@ static void printTable(
     const string& modelName,
     const string& signalName
 ) {
-    cout << "\n" << cleanText(modelName)
-         << "\n" << cleanText(signalName) << "\n";
+    const string safeModelName = cleanText(modelName);
+    const string safeSignalName = cleanText(signalName);
+
+    cout << "\n" << safeModelName
+         << "\n" << safeSignalName << "\n";
 
     cout << "------------------------------------------------------\n";
 
@@ -637,11 +643,10 @@ static int runPlotScript(
 ) {
     const fs::path scriptPath(PLOT_SCRIPT_PATH);
 
-    if (!fs::exists(scriptPath) ||
-        !fs::is_regular_file(scriptPath)) {
-        cerr << "Не найден файл построения графиков: "
-             << scriptPath.string() << '\n';
+    error_code ec;
 
+    if (!fs::is_regular_file(scriptPath, ec) || ec) {
+        cerr << "Не найден файл построения графиков.\n";
         return -1;
     }
 
@@ -720,15 +725,11 @@ int main() {
 
         if (modelChoice == 1) {
             selectedModel = ModelKind::Linear;
-        }
-        else if (modelChoice == 2) {
+        } else if (modelChoice == 2) {
             selectedModel = ModelKind::Nonlinear;
-        }
-        else {
+        } else {
             selectedModel = ModelKind::Differential;
         }
-
-        unique_ptr<Model> model;
 
         double p1 = 0.0;
         double p2 = 0.0;
@@ -755,8 +756,7 @@ int main() {
                 "Начальное значение y(0)",
                 0.0
             );
-        }
-        else if (selectedModel == ModelKind::Nonlinear) {
+        } else if (selectedModel == ModelKind::Nonlinear) {
             cout << "\nПараметры Model 2.6: "
                  << "y(t+1) = a1*y(t)^3 - a2*y(t-1) + b*u(t)^2\n";
 
@@ -773,8 +773,7 @@ int main() {
                 "Начальное значение y(0)",
                 0.1
             );
-        }
-        else {
+        } else {
             cout << "\nПараметры Model 3.8: "
                  << "dy/dt = -a1*y - a2*y^2 + b*u\n";
 
@@ -802,7 +801,7 @@ int main() {
             );
         }
 
-        model = createModel(
+        unique_ptr<Model> model = createModel(
             selectedModel,
             p1,
             p2,
@@ -825,11 +824,9 @@ int main() {
 
         if (signalChoice == 1) {
             selectedSignal = CsvKind::Step;
-        }
-        else if (signalChoice == 2) {
+        } else if (signalChoice == 2) {
             selectedSignal = CsvKind::Impulse;
-        }
-        else {
+        } else {
             selectedSignal = CsvKind::Harmonic;
         }
 
@@ -868,8 +865,6 @@ int main() {
             result.fileKind
         );
 
-        result.csvFile = csvFileName(result.fileKind);
-
         printTable(
             result.rows,
             model->name(),
@@ -895,13 +890,11 @@ int main() {
         if (plotResult == 0) {
             cout << "График построен и сохранён "
                  << "в results_plot.png.\n";
-        }
-        else {
+        } else {
             cout << "Расчёт завершён, но график "
                  << "автоматически построить не удалось.\n";
         }
-    }
-    catch (const exception& error) {
+    } catch (const exception& error) {
         cerr << "\nОшибка: "
              << cleanText(error.what()) << '\n';
 
