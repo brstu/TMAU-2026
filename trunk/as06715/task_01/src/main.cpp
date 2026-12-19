@@ -35,8 +35,7 @@ namespace {
             if (line.empty()) return defaultValue;
 
             istringstream stream(line);
-            double value;
-            if (stream >> value) {
+            if (double value; stream >> value) {
                 stream >> ws;
                 if (stream.eof() && isfinite(value)) return value;
             }
@@ -53,8 +52,7 @@ namespace {
             if (line.empty()) return defaultValue;
 
             istringstream stream(line);
-            long long value;
-            if (stream >> value) {
+            if (long long value; stream >> value) {
                 stream >> ws;
                 if (stream.eof() && value >= minimum && value <= 1000000)
                     return static_cast<int>(value);
@@ -71,8 +69,7 @@ namespace {
             getline(cin, line);
 
             istringstream stream(line);
-            int value;
-            if (stream >> value) {
+            if (int value; stream >> value) {
                 stream >> ws;
                 if (stream.eof() && value >= 1 && value <= maximum)
                     return value;
@@ -133,7 +130,9 @@ namespace {
         const int choice = readChoice("Номер воздействия: ", 3);
 
         if (choice == 1)
-            return make_unique<StepSignal>(readNumber("Значение постоянного сигнала", 1.0));
+            return make_unique<StepSignal>(
+                readNumber("Значение постоянного сигнала", 1.0)
+            );
 
         if (choice == 2)
             return make_unique<ImpulseSignal>();
@@ -144,18 +143,24 @@ namespace {
     filesystem::path getExecutablePath() {
 #ifdef _WIN32
         wstring buffer(32768, L'\0');
+
         const DWORD length = GetModuleFileNameW(
-            nullptr, buffer.data(), static_cast<DWORD>(buffer.size())
+            nullptr,
+            buffer.data(),
+            static_cast<DWORD>(buffer.size())
         );
 
         if (length == 0 || length >= buffer.size())
-            throw ProjectDirectoryError("Не удалось определить расположение исполняемого файла.");
+            throw ProjectDirectoryError(
+                "Не удалось определить расположение исполняемого файла."
+            );
 
         buffer.resize(length);
         return filesystem::path(buffer);
 #else
         error_code error;
-        filesystem::path executable = filesystem::read_symlink("/proc/self/exe", error);
+        filesystem::path executable =
+            filesystem::read_symlink("/proc/self/exe", error);
 
         if (!error) return executable;
 
@@ -163,8 +168,11 @@ namespace {
 #endif
     }
 
-    filesystem::path getProjectDirectory(const filesystem::path& executablePath) {
-        const filesystem::path executableDirectory = executablePath.parent_path();
+    filesystem::path getProjectDirectory(
+        const filesystem::path& executablePath
+    ) {
+        const filesystem::path executableDirectory =
+            executablePath.parent_path();
 
         const array<filesystem::path, 4> candidates = {
             executableDirectory,
@@ -174,8 +182,10 @@ namespace {
         };
 
         for (const auto& candidate : candidates) {
-            if (!candidate.empty() && filesystem::exists(candidate / "plot.py"))
+            if (!candidate.empty() &&
+                filesystem::exists(candidate / "plot.py")) {
                 return candidate;
+            }
         }
 
         throw ProjectDirectoryError(
@@ -184,8 +194,11 @@ namespace {
     }
 
     void createPlot(const filesystem::path& projectDirectory) {
-        const filesystem::path scriptPath = projectDirectory / "plot.py";
-        const filesystem::path csvPath = projectDirectory / "experiment.csv";
+        const filesystem::path scriptPath =
+            projectDirectory / "plot.py";
+
+        const filesystem::path csvPath =
+            projectDirectory / "experiment.csv";
 
         if (!filesystem::exists(scriptPath)) {
             cout << "Не найден файл построения графиков: "
@@ -194,31 +207,45 @@ namespace {
         }
 
 #ifdef _WIN32
-        const wstring scriptArgument = L"\"" + scriptPath.wstring() + L"\"";
-        const wstring csvArgument = L"\"" + csvPath.wstring() + L"\"";
-        wstring command = L"py -3 " + scriptArgument + L" " + csvArgument;
+        const wstring scriptArgument =
+            L"\"" + scriptPath.wstring() + L"\"";
+
+        const wstring csvArgument =
+            L"\"" + csvPath.wstring() + L"\"";
+
+        wstring command =
+            L"py -3 " + scriptArgument + L" " + csvArgument;
 
         int result = _wsystem(command.c_str());
 
         if (result != 0) {
-            command = L"python " + scriptArgument + L" " + csvArgument;
+            command =
+                L"python " + scriptArgument + L" " + csvArgument;
             result = _wsystem(command.c_str());
         }
 #else
-        const string scriptArgument = "\"" + scriptPath.string() + "\"";
-        const string csvArgument = "\"" + csvPath.string() + "\"";
-        string command = "python3 " + scriptArgument + " " + csvArgument;
+        const string scriptArgument =
+            "\"" + scriptPath.string() + "\"";
+
+        const string csvArgument =
+            "\"" + csvPath.string() + "\"";
+
+        string command =
+            "python3 " + scriptArgument + " " + csvArgument;
 
         int result = system(command.c_str());
 
         if (result != 0) {
-            command = "python " + scriptArgument + " " + csvArgument;
+            command =
+                "python " + scriptArgument + " " + csvArgument;
             result = system(command.c_str());
         }
 #endif
 
-        if (result != 0)
-            cout << "Не удалось построить график. Проверьте установку Python и Matplotlib.\n";
+        if (result != 0) {
+            cout << "Не удалось построить график. "
+                << "Проверьте установку Python и Matplotlib.\n";
+        }
     }
 
 }
@@ -236,8 +263,11 @@ int main() {
     cout.imbue(locale::classic());
 
     try {
-        const filesystem::path executablePath = getExecutablePath();
-        const filesystem::path projectDirectory = getProjectDirectory(executablePath);
+        const filesystem::path executablePath =
+            getExecutablePath();
+
+        const filesystem::path projectDirectory =
+            getProjectDirectory(executablePath);
 
         cout << "==============================================\n";
         cout << "       МОДЕЛИРОВАНИЕ ОБЪЕКТА — ВАРИАНТ 21\n";
@@ -246,36 +276,59 @@ int main() {
         unique_ptr<DynamicModel> model = chooseModel();
         unique_ptr<InputSignal> signal = chooseSignal();
 
-        const int steps = readInteger("Количество шагов n", 50, 1);
-        const double initial = readNumber("Начальное значение y(0)", 0.0);
+        const int steps =
+            readInteger("Количество шагов n", 50, 1);
 
-        cout << "\nВыбрана модель: " << model->number()
-            << " — " << model->name() << '\n';
-        cout << "Уравнение: " << model->formula() << '\n';
-        cout << "Вход: " << signal->title() << '\n';
+        const double initial =
+            readNumber("Начальное значение y(0)", 0.0);
 
-        if (const auto* delayed = dynamic_cast<const DelayModel*>(model.get())) {
+        cout << "\nВыбрана модель: "
+            << model->number() << " — "
+            << model->name() << '\n';
+
+        cout << "Уравнение: "
+            << model->formula() << '\n';
+
+        cout << "Вход: "
+            << signal->title() << '\n';
+
+        if (const auto* delayed =
+            dynamic_cast<const DelayModel*>(model.get())) {
+
             cout << "\nПроверка устойчивости: z - a = 0, z = "
                 << delayed->getA() << '\n';
+
             cout << "Критерий: |z| < 1.\n";
 
-            if (!delayed->isStable())
-                cout << "ПРЕДУПРЕЖДЕНИЕ: выбранные коэффициенты приводят к неустойчивой системе.\n";
-            else
+            if (!delayed->isStable()) {
+                cout << "ПРЕДУПРЕЖДЕНИЕ: выбранные коэффициенты "
+                    << "приводят к неустойчивой системе.\n";
+            }
+            else {
                 cout << "Система устойчива.\n";
+            }
         }
 
         Simulator simulator;
-        const SimulationResult result = simulator.run(
-            *model, *signal, steps, initial
-        );
+
+        const SimulationResult result =
+            simulator.run(*model, *signal, steps, initial);
 
         simulator.printTable(result);
 
-        const filesystem::path csvPath = projectDirectory / "experiment.csv";
-        simulator.saveCsv(csvPath, *model, *signal, result);
+        const filesystem::path csvPath =
+            projectDirectory / "experiment.csv";
 
-        cout << "\nТаблица сохранена в " << csvPath.string() << '\n';
+        simulator.saveCsv(
+            csvPath,
+            *model,
+            *signal,
+            result
+        );
+
+        cout << "\nТаблица сохранена в "
+            << csvPath.string() << '\n';
+
         cout << "\nПостроение графиков...\n";
 
         createPlot(projectDirectory);
