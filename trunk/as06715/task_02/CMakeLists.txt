@@ -81,7 +81,6 @@ if(BUILD_TESTING)
         GTest::gmock_main
     )
 
-    # MSVC не определяет M_PI в <cmath> без этой макро-константы
     target_compile_definitions(variant21_tests PRIVATE _USE_MATH_DEFINES)
 
     target_compile_options(variant21_tests PRIVATE
