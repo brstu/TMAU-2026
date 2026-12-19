@@ -2,6 +2,7 @@
 #include "models.h"
 #include "StabilityAnalyzer.h"
 
+#include <array>
 #include <cerrno>
 #include <cmath>
 #include <filesystem>
@@ -20,10 +21,9 @@
 #include <windows.h>
 #include <process.h>
 #else
-#include <spawn.h>
 #include <sys/types.h>
 #include <sys/wait.h>
-extern char** environ;
+#include <unistd.h>
 #endif
 
 namespace fs = std::filesystem;
@@ -59,10 +59,8 @@ static string modelName(ModelKind model) {
     switch (model) {
     case ModelKind::Linear:
         return "Model 1.4 — дискретный интегратор с потерями";
-
     case ModelKind::Nonlinear:
         return "Model 2.6 — асимметричная полиномиальная модель";
-
     case ModelKind::Differential:
         return "Model 3.8 — линейно-квадратичное затухание";
     }
@@ -74,10 +72,8 @@ static string modelId(ModelKind model) {
     switch (model) {
     case ModelKind::Linear:
         return "Model_1_4";
-
     case ModelKind::Nonlinear:
         return "Model_2_6";
-
     case ModelKind::Differential:
         return "Model_3_8";
     }
@@ -89,10 +85,8 @@ static const char* csvFileName(CsvKind kind) {
     switch (kind) {
     case CsvKind::Step:
         return "results_step.csv";
-
     case CsvKind::Impulse:
         return "results_impulse.csv";
-
     case CsvKind::Harmonic:
         return "results_harmonic.csv";
     }
@@ -239,7 +233,7 @@ static void saveCsv(
 }
 
 static void clearOldResults() {
-    const CsvKind kinds[] = {
+    const array<CsvKind, 3> kinds = {
         CsvKind::Step,
         CsvKind::Impulse,
         CsvKind::Harmonic
@@ -251,15 +245,14 @@ static void clearOldResults() {
         fs::remove(csvFileName(kind), ec);
 
         string plotFileName = "plot_data_";
+
         switch (kind) {
         case CsvKind::Step:
             plotFileName += "step.csv";
             break;
-
         case CsvKind::Impulse:
             plotFileName += "impulse.csv";
             break;
-
         case CsvKind::Harmonic:
             plotFileName += "harmonic.csv";
             break;
@@ -279,10 +272,8 @@ static unique_ptr<Model> createModel(
     switch (model) {
     case ModelKind::Linear:
         return make_unique<Model14>(p1, p2);
-
     case ModelKind::Nonlinear:
         return make_unique<Model26>(p1, p2, p3);
-
     case ModelKind::Differential:
         return make_unique<Model38>(p1, p2, p3);
     }
@@ -297,10 +288,10 @@ static int startProcess(
     vector<string> argumentStorage;
     argumentStorage.reserve(arguments.size() + 1);
 
-    argumentStorage.push_back(interpreter);
+    argumentStorage.emplace_back(interpreter);
 
     for (const string& argument : arguments) {
-        argumentStorage.push_back(argument);
+        argumentStorage.emplace_back(argument);
     }
 
 #ifdef _WIN32
@@ -308,10 +299,10 @@ static int startProcess(
     argv.reserve(argumentStorage.size() + 1);
 
     for (const string& argument : argumentStorage) {
-        argv.push_back(argument.c_str());
+        argv.emplace_back(argument.c_str());
     }
 
-    argv.push_back(nullptr);
+    argv.emplace_back(nullptr);
 
     return static_cast<int>(
         _spawnvp(
@@ -325,23 +316,20 @@ static int startProcess(
     argv.reserve(argumentStorage.size() + 1);
 
     for (string& argument : argumentStorage) {
-        argv.push_back(argument.data());
+        argv.emplace_back(argument.data());
     }
 
-    argv.push_back(nullptr);
+    argv.emplace_back(nullptr);
 
-    pid_t processId = 0;
+    pid_t processId = fork();
 
-    if (int spawnResult = posix_spawnp(
-            &processId,
-            interpreter.c_str(),
-            nullptr,
-            nullptr,
-            argv.data(),
-            environ
-        );
-        spawnResult != 0) {
+    if (processId < 0) {
         return -1;
+    }
+
+    if (processId == 0) {
+        execvp(interpreter.c_str(), argv.data());
+        _exit(127);
     }
 
     int status = 0;
@@ -379,11 +367,11 @@ static int runPlotScript(
 
     vector<string> arguments;
 
-    arguments.push_back(scriptPath.string());
-    arguments.push_back(modelId(model));
+    arguments.emplace_back(scriptPath.string());
+    arguments.emplace_back(modelId(model));
 
     for (CsvKind kind : csvFiles) {
-        arguments.push_back(csvFileName(kind));
+        arguments.emplace_back(csvFileName(kind));
     }
 
 #ifdef _WIN32
@@ -627,7 +615,7 @@ int main() {
              << fileName << "\n";
 
         vector<CsvKind> plotFiles;
-        plotFiles.push_back(selectedCsv);
+        plotFiles.emplace_back(selectedCsv);
 
         cout << "\nМоделирование завершено. "
              << "Передача результатов в plot.py...\n";
