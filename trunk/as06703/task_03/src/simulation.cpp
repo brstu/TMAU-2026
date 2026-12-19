@@ -1,3 +1,4 @@
+
 #include "simulation.h"
 
 #include <cmath>
@@ -23,9 +24,7 @@ std::vector<SimulationRecord> runClosedLoop(
         ? request.fixedSteps
         : request.maxSteps;
 
-    bool finished = false;
-
-    for (int k = 0; k <= limit && !finished; ++k) {
+    for (int k = 0; k <= limit; ++k) {
         const double error = request.setpoint - yCurrent;
 
         rows.push_back({
@@ -40,36 +39,36 @@ std::vector<SimulationRecord> runClosedLoop(
         if (request.mode == SimulationMode::UntilError &&
             std::fabs(error) <= request.epsilon && k > 0) {
             rows.back().control = uPrevious;
-            finished = true;
+            return rows;
         }
-        else if (k == limit) {
+
+        if (k == limit) {
             rows.back().control = uPrevious;
+            return rows;
         }
-        else {
-            const double uCurrent = pid.compute(
-                request.setpoint,
-                yCurrent
-            );
 
-            rows.back().control = uCurrent;
+        const double uCurrent = pid.compute(
+            request.setpoint,
+            yCurrent
+        );
 
-            const double yNext = model.nextStep(
-                yCurrent,
-                yPrevious,
-                uCurrent,
-                uPrevious,
-                request.dt
-            );
+        rows.back().control = uCurrent;
 
-            if (!std::isfinite(yNext)) {
-                finished = true;
-            }
-            else {
-                yPrevious = yCurrent;
-                yCurrent = yNext;
-                uPrevious = uCurrent;
-            }
+        const double yNext = model.nextStep(
+            yCurrent,
+            yPrevious,
+            uCurrent,
+            uPrevious,
+            request.dt
+        );
+
+        if (!std::isfinite(yNext)) {
+            return rows;
         }
+
+        yPrevious = yCurrent;
+        yCurrent = yNext;
+        uPrevious = uCurrent;
     }
 
     return rows;

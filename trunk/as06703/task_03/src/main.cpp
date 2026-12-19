@@ -252,10 +252,9 @@ static int runPlot(
 
     return startProcess("python", arguments);
 #else
-    const int python3Result = startProcess("python3", arguments);
-
-    if (python3Result != 127 && python3Result != -1) {
-        return python3Result;
+    if (const int python3Result = startProcess("python3", arguments);
+        python3Result == 0) {
+        return 0;
     }
 
     return startProcess("python", arguments);
@@ -281,8 +280,8 @@ int main(int argc, char* argv[]) {
 
     const int plantChoice = readInt("Номер объекта", 3, 1, 3);
 
-    const double dt = 0.1;
-    std::unique_ptr<Model> model = createModel(plantChoice, const_cast<double&>(dt));
+    double dt = 0.1;
+    std::unique_ptr<Model> model = createModel(plantChoice, dt);
 
     std::cout << "\nВыберите режим симуляции:\n";
     std::cout << "1. Режим А — фиксированное количество шагов n\n";
