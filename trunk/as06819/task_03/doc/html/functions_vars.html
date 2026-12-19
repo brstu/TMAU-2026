@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 20): Члены классов - Переменные</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 20)<span id="projectnumber">&#160;as06819</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.10, 2.4, 3.8)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_vars.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Список всех переменных со ссылками на классы, к которым они относятся:</div><br/>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="#index_y">Y</a></div>
+
+
+<h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>a1_&#160;:&#160;<a class="el" href="classlab03_1_1_differential_quadratic_plant38.html#a8b067178aedc8b9501106dbe9d3a00d3">lab03::DifferentialQuadraticPlant38</a>, <a class="el" href="classlab03_1_1_linear_delay_plant110.html#a439c4e70d0e104cf854c189e66b704fd">lab03::LinearDelayPlant110</a></li>
+<li>a2_&#160;:&#160;<a class="el" href="classlab03_1_1_differential_quadratic_plant38.html#aaf6b7319ce5664a4f354ac5786be66f8">lab03::DifferentialQuadraticPlant38</a></li>
+<li>a_&#160;:&#160;<a class="el" href="classlab03_1_1_nonlinear_cos_log_plant24.html#a38246961828ad6ec98f1d62a795dec25">lab03::NonlinearCosLogPlant24</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
+<li>b1_&#160;:&#160;<a class="el" href="classlab03_1_1_linear_delay_plant110.html#ad2ab53ac29eead0137ae54961eb7807e">lab03::LinearDelayPlant110</a></li>
+<li>b2_&#160;:&#160;<a class="el" href="classlab03_1_1_linear_delay_plant110.html#a6e8d9644749a889056ae37174a59bb63">lab03::LinearDelayPlant110</a></li>
+<li>b_&#160;:&#160;<a class="el" href="classlab03_1_1_differential_quadratic_plant38.html#ac9fbea905b9baa8c7b95951ec0fefd97">lab03::DifferentialQuadraticPlant38</a>, <a class="el" href="classlab03_1_1_nonlinear_cos_log_plant24.html#a37e1e4a4d4b031c491b2edd3885e358c">lab03::NonlinearCosLogPlant24</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>control&#160;:&#160;<a class="el" href="structlab03_1_1_loop_record.html#ab109058c0f934f13ca1ae23f56d821f9">lab03::LoopRecord</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_e" name="index_e"></a>- e -</h3><ul>
+<li>error&#160;:&#160;<a class="el" href="structlab03_1_1_loop_record.html#ac98d7eb2731b7677f905963a7b42c58f">lab03::LoopRecord</a></li>
+<li>errPrev1_&#160;:&#160;<a class="el" href="classlab03_1_1_incremental_pid.html#a33192a92bdd4b5ce828ad5fd544a3722">lab03::IncrementalPid</a></li>
+<li>errPrev2_&#160;:&#160;<a class="el" href="classlab03_1_1_incremental_pid.html#aa11c46cb6a645693e39c47c4f26090cb">lab03::IncrementalPid</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_g" name="index_g"></a>- g -</h3><ul>
+<li>gains_&#160;:&#160;<a class="el" href="classlab03_1_1_incremental_pid.html#ade99430e5754f4a86395541948c01bc7">lab03::IncrementalPid</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_h" name="index_h"></a>- h -</h3><ul>
+<li>hasHistory_&#160;:&#160;<a class="el" href="classlab03_1_1_incremental_pid.html#a03004f9b3b203907eb443c1e9aba002b">lab03::IncrementalPid</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
+<li>initialOutput&#160;:&#160;<a class="el" href="structlab03_1_1_simulation_config.html#a446ba23666930317b81f3207851e1fe4">lab03::SimulationConfig</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_k" name="index_k"></a>- k -</h3><ul>
+<li>kd&#160;:&#160;<a class="el" href="structlab03_1_1_pid_gains.html#a6a79b4e59a1385eec46f35d9d54d2499">lab03::PidGains</a></li>
+<li>ki&#160;:&#160;<a class="el" href="structlab03_1_1_pid_gains.html#abf2a132cf1b3d93301b94d12a1a174fc">lab03::PidGains</a></li>
+<li>kp&#160;:&#160;<a class="el" href="structlab03_1_1_pid_gains.html#a2435d8ef3931cb0158740b141a9e2470">lab03::PidGains</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
+<li>maxSteps&#160;:&#160;<a class="el" href="structlab03_1_1_simulation_config.html#ad33ec3d1220d3a99d83595a41501d83c">lab03::SimulationConfig</a></li>
+<li>mode&#160;:&#160;<a class="el" href="structlab03_1_1_simulation_config.html#abff236fe92a950bb2aaab6a9ea1e164e">lab03::SimulationConfig</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>output&#160;:&#160;<a class="el" href="structlab03_1_1_loop_record.html#a29bc0b5e0335ff6cc880ea77a34a88f1">lab03::LoopRecord</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_p" name="index_p"></a>- p -</h3><ul>
+<li>plant_&#160;:&#160;<a class="el" href="classlab03_1_1_closed_loop_simulator.html#afe61607e715d655a301c6cbcb27b9394">lab03::ClosedLoopSimulator</a></li>
+<li>prevControl_&#160;:&#160;<a class="el" href="classlab03_1_1_incremental_pid.html#aebbb50a9d005bc3b07687326814daf54">lab03::IncrementalPid</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>regulator_&#160;:&#160;<a class="el" href="classlab03_1_1_closed_loop_simulator.html#ac5d579c1c088c3ba5877379ddeac868e">lab03::ClosedLoopSimulator</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>setpoint&#160;:&#160;<a class="el" href="structlab03_1_1_loop_record.html#abcf8de435a5ed551838d310290697652">lab03::LoopRecord</a>, <a class="el" href="structlab03_1_1_simulation_config.html#ade9c922b06b183100e445046141afe04">lab03::SimulationConfig</a></li>
+<li>steadyHoldSteps&#160;:&#160;<a class="el" href="structlab03_1_1_simulation_config.html#a9012d425fd79e54f570dde0fa8f8e86a">lab03::SimulationConfig</a></li>
+<li>step&#160;:&#160;<a class="el" href="structlab03_1_1_loop_record.html#a4f3e8963a67a6ab4f6105f0e9542bb31">lab03::LoopRecord</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_t" name="index_t"></a>- t -</h3><ul>
+<li>time&#160;:&#160;<a class="el" href="structlab03_1_1_loop_record.html#ad3da678a8c11e530219c6243ef2d6c45">lab03::LoopRecord</a></li>
+<li>timeStep&#160;:&#160;<a class="el" href="structlab03_1_1_simulation_config.html#a8bc88c923ff7b87d94f4d38caed3958e">lab03::SimulationConfig</a></li>
+<li>tolerance&#160;:&#160;<a class="el" href="structlab03_1_1_simulation_config.html#ac59c9716aa8478f935c0cfaac2f655bb">lab03::SimulationConfig</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_u" name="index_u"></a>- u -</h3><ul>
+<li>uMax&#160;:&#160;<a class="el" href="structlab03_1_1_pid_gains.html#a6de4eeb63321d88d75c99db5bccaa8e9">lab03::PidGains</a></li>
+<li>uMin&#160;:&#160;<a class="el" href="structlab03_1_1_pid_gains.html#aa9a3937ac63df3070948dbd9c5dd6187">lab03::PidGains</a></li>
+<li>uPrev1_&#160;:&#160;<a class="el" href="classlab03_1_1_linear_delay_plant110.html#a3bbe631b4e1096e3cfebaac9b82287b6">lab03::LinearDelayPlant110</a></li>
+<li>uPrev2_&#160;:&#160;<a class="el" href="classlab03_1_1_linear_delay_plant110.html#aaa07f68456e8e787eee6493626656034">lab03::LinearDelayPlant110</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_y" name="index_y"></a>- y -</h3><ul>
+<li>yCurr_&#160;:&#160;<a class="el" href="classlab03_1_1_differential_quadratic_plant38.html#a6a87a9fd62b418f149a01a9614e1f664">lab03::DifferentialQuadraticPlant38</a>, <a class="el" href="classlab03_1_1_linear_delay_plant110.html#a1fc54e054d75c0a568d3bb555a395276">lab03::LinearDelayPlant110</a>, <a class="el" href="classlab03_1_1_nonlinear_cos_log_plant24.html#aba8ac964019a38ce13657ade7a088b0a">lab03::NonlinearCosLogPlant24</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

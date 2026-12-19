@@ -1,0 +1,520 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 20): Класс lab03::IncrementalPid</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 20)<span id="projectnumber">&#160;as06819</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.10, 2.4, 3.8)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classlab03_1_1_incremental_pid.html','','classlab03_1_1_incremental_pid-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс lab03::IncrementalPid</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Дискретный рекуррентный (инкрементный) ПИД-регулятор с ограничением выхода (clamping anti-windup).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="pid__regulator_8hpp_source.html">pid_regulator.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a5041830c1455920f09723a43a89d9621" id="r_a5041830c1455920f09723a43a89d9621"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5041830c1455920f09723a43a89d9621">IncrementalPid</a> (const <a class="el" href="structlab03_1_1_pid_gains.html">PidGains</a> &amp;gains)</td></tr>
+<tr class="memdesc:a5041830c1455920f09723a43a89d9621"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт экземпляр регулятора с заданными параметрами.  <br /></td></tr>
+<tr class="memitem:a32e0af6b26d501f268767b019d76b37d" id="r_a32e0af6b26d501f268767b019d76b37d"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a32e0af6b26d501f268767b019d76b37d">compute</a> (double setpoint, double measuredOutput, double timeStep)</td></tr>
+<tr class="memdesc:a32e0af6b26d501f268767b019d76b37d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вычисляет управляющее воздействие на текущем такте по заданию и выходу объекта.  <br /></td></tr>
+<tr class="memitem:abe47fab9a8f1ffb4a97f0b0d367401cb" id="r_abe47fab9a8f1ffb4a97f0b0d367401cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abe47fab9a8f1ffb4a97f0b0d367401cb">reset</a> () noexcept</td></tr>
+<tr class="memdesc:abe47fab9a8f1ffb4a97f0b0d367401cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает накопленное управление u(tau-1) и историю ошибок e(tau-1), e(tau-2).  <br /></td></tr>
+<tr class="memitem:ae66e09ab7f6538aad514ee021ac6148e" id="r_ae66e09ab7f6538aad514ee021ac6148e"><td class="memItemLeft">const <a class="el" href="structlab03_1_1_pid_gains.html">PidGains</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ae66e09ab7f6538aad514ee021ac6148e">gains</a> () const noexcept</td></tr>
+<tr class="memdesc:ae66e09ab7f6538aad514ee021ac6148e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущие настроечные параметры регулятора.  <br /></td></tr>
+<tr class="memitem:a37aeaf2e3275200046e334dfe580d4d3" id="r_a37aeaf2e3275200046e334dfe580d4d3"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a37aeaf2e3275200046e334dfe580d4d3">lastControl</a> () const noexcept</td></tr>
+<tr class="memdesc:a37aeaf2e3275200046e334dfe580d4d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает последнее сформированное управляющее воздействие.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:ade99430e5754f4a86395541948c01bc7" id="r_ade99430e5754f4a86395541948c01bc7"><td class="memItemLeft"><a class="el" href="structlab03_1_1_pid_gains.html">PidGains</a>&#160;</td><td class="memItemRight"><a class="el" href="#ade99430e5754f4a86395541948c01bc7">gains_</a></td></tr>
+<tr class="memitem:aebbb50a9d005bc3b07687326814daf54" id="r_aebbb50a9d005bc3b07687326814daf54"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aebbb50a9d005bc3b07687326814daf54">prevControl_</a> {0.0}</td></tr>
+<tr class="memitem:a33192a92bdd4b5ce828ad5fd544a3722" id="r_a33192a92bdd4b5ce828ad5fd544a3722"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a33192a92bdd4b5ce828ad5fd544a3722">errPrev1_</a> {0.0}</td></tr>
+<tr class="memitem:aa11c46cb6a645693e39c47c4f26090cb" id="r_aa11c46cb6a645693e39c47c4f26090cb"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aa11c46cb6a645693e39c47c4f26090cb">errPrev2_</a> {0.0}</td></tr>
+<tr class="memitem:a03004f9b3b203907eb443c1e9aba002b" id="r_a03004f9b3b203907eb443c1e9aba002b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a03004f9b3b203907eb443c1e9aba002b">hasHistory_</a> {false}</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Дискретный рекуррентный (инкрементный) ПИД-регулятор с ограничением выхода (clamping anti-windup). </p>
+<p>Реализует разностный закон управления: du(tau) = Kp * (e(tau) - e(tau-1)) + Ki * e(tau) * dt + (Kd / dt) * (e(tau) - 2*e(tau-1) + e(tau-2)), u(tau) = clamp(u(tau-1) + du(tau), uMin, uMax). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8hpp_source.html">pid_regulator.hpp</a> строка <a class="el" href="pid__regulator_8hpp_source.html#l00040">40</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a5041830c1455920f09723a43a89d9621" name="a5041830c1455920f09723a43a89d9621"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5041830c1455920f09723a43a89d9621">&#9670;&#160;</a></span>IncrementalPid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">lab03::IncrementalPid::IncrementalPid </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlab03_1_1_pid_gains.html">PidGains</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>gains</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создаёт экземпляр регулятора с заданными параметрами. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gains</td><td>Структура коэффициентов Kp, Ki, Kd и пределов насыщения [uMin, uMax]. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab03_1_1_regulator_config_error.html" title="Исключение при некорректной настройке коэффициентов или ограничений ПИД-регулятора.">RegulatorConfigError</a></td><td>Если коэффициенты не конечны или uMin &gt;= uMax. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8cpp_source.html">pid_regulator.cpp</a> строка <a class="el" href="pid__regulator_8cpp_source.html#l00013">13</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   13</span>                                                    : <a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>(<a class="code hl_function" href="#ae66e09ab7f6538aad514ee021ac6148e">gains</a>) {</div>
+<div class="line"><span class="lineno">   14</span>    <span class="keywordflow">if</span> (!std::isfinite(<a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#a2435d8ef3931cb0158740b141a9e2470">kp</a>) || !std::isfinite(<a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#abf2a132cf1b3d93301b94d12a1a174fc">ki</a>) || !std::isfinite(<a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#a6a79b4e59a1385eec46f35d9d54d2499">kd</a>)) {</div>
+<div class="line"><span class="lineno">   15</span>        <span class="keywordflow">throw</span> RegulatorConfigError(<span class="stringliteral">&quot;Коэффициенты регулятора Kp, Ki, Kd должны быть конечными числами.&quot;</span>);</div>
+<div class="line"><span class="lineno">   16</span>    }</div>
+<div class="line"><span class="lineno">   17</span>    <span class="keywordflow">if</span> (!std::isfinite(<a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#aa9a3937ac63df3070948dbd9c5dd6187">uMin</a>) || !std::isfinite(<a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#a6de4eeb63321d88d75c99db5bccaa8e9">uMax</a>) || <a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#aa9a3937ac63df3070948dbd9c5dd6187">uMin</a> &gt;= <a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#a6de4eeb63321d88d75c99db5bccaa8e9">uMax</a>) {</div>
+<div class="line"><span class="lineno">   18</span>        <span class="keywordflow">throw</span> RegulatorConfigError(<span class="stringliteral">&quot;Границы насыщения [uMin, uMax] заданы некорректно.&quot;</span>);</div>
+<div class="line"><span class="lineno">   19</span>    }</div>
+<div class="line"><span class="lineno">   20</span>}</div>
+<div class="ttc" id="aclasslab03_1_1_incremental_pid_html_ade99430e5754f4a86395541948c01bc7"><div class="ttname"><a href="#ade99430e5754f4a86395541948c01bc7">lab03::IncrementalPid::gains_</a></div><div class="ttdeci">PidGains gains_</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00076">pid_regulator.hpp:76</a></div></div>
+<div class="ttc" id="aclasslab03_1_1_incremental_pid_html_ae66e09ab7f6538aad514ee021ac6148e"><div class="ttname"><a href="#ae66e09ab7f6538aad514ee021ac6148e">lab03::IncrementalPid::gains</a></div><div class="ttdeci">const PidGains &amp; gains() const noexcept</div><div class="ttdoc">Возвращает текущие настроечные параметры регулятора.</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8cpp_source.html#l00057">pid_regulator.cpp:57</a></div></div>
+<div class="ttc" id="astructlab03_1_1_pid_gains_html_a2435d8ef3931cb0158740b141a9e2470"><div class="ttname"><a href="structlab03_1_1_pid_gains.html#a2435d8ef3931cb0158740b141a9e2470">lab03::PidGains::kp</a></div><div class="ttdeci">double kp</div><div class="ttdoc">Пропорциональный коэффициент усиления K_p.</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00026">pid_regulator.hpp:26</a></div></div>
+<div class="ttc" id="astructlab03_1_1_pid_gains_html_a6a79b4e59a1385eec46f35d9d54d2499"><div class="ttname"><a href="structlab03_1_1_pid_gains.html#a6a79b4e59a1385eec46f35d9d54d2499">lab03::PidGains::kd</a></div><div class="ttdeci">double kd</div><div class="ttdoc">Дифференциальный коэффициент усиления K_d (0 отключает Д-составляющую).</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00028">pid_regulator.hpp:28</a></div></div>
+<div class="ttc" id="astructlab03_1_1_pid_gains_html_a6de4eeb63321d88d75c99db5bccaa8e9"><div class="ttname"><a href="structlab03_1_1_pid_gains.html#a6de4eeb63321d88d75c99db5bccaa8e9">lab03::PidGains::uMax</a></div><div class="ttdeci">double uMax</div><div class="ttdoc">Верхний предел выходного управляющего сигнала актуатора.</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00030">pid_regulator.hpp:30</a></div></div>
+<div class="ttc" id="astructlab03_1_1_pid_gains_html_aa9a3937ac63df3070948dbd9c5dd6187"><div class="ttname"><a href="structlab03_1_1_pid_gains.html#aa9a3937ac63df3070948dbd9c5dd6187">lab03::PidGains::uMin</a></div><div class="ttdeci">double uMin</div><div class="ttdoc">Нижний предел выходного управляющего сигнала актуатора.</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00029">pid_regulator.hpp:29</a></div></div>
+<div class="ttc" id="astructlab03_1_1_pid_gains_html_abf2a132cf1b3d93301b94d12a1a174fc"><div class="ttname"><a href="structlab03_1_1_pid_gains.html#abf2a132cf1b3d93301b94d12a1a174fc">lab03::PidGains::ki</a></div><div class="ttdeci">double ki</div><div class="ttdoc">Интегральный коэффициент усиления K_i (0 отключает И-составляющую).</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00027">pid_regulator.hpp:27</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a32e0af6b26d501f268767b019d76b37d" name="a32e0af6b26d501f268767b019d76b37d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32e0af6b26d501f268767b019d76b37d">&#9670;&#160;</a></span>compute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::IncrementalPid::compute </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>setpoint</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>measuredOutput</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Вычисляет управляющее воздействие на текущем такте по заданию и выходу объекта. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">setpoint</td><td>Требуемое значение регулируемой величины w(tau). </td></tr>
+    <tr><td class="paramname">measuredOutput</td><td>Текущее измеренное значение выхода объекта y(tau). </td></tr>
+    <tr><td class="paramname">timeStep</td><td>Шаг дискретизации по времени delta_t (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Ограниченный управляющий сигнал u(tau) в диапазоне [uMin, uMax]. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8cpp_source.html">pid_regulator.cpp</a> строка <a class="el" href="pid__regulator_8cpp_source.html#l00022">22</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   22</span>                                                                                      {</div>
+<div class="line"><span class="lineno">   23</span>    <span class="keywordflow">if</span> (!std::isfinite(setpoint) || !std::isfinite(measuredOutput)) {</div>
+<div class="line"><span class="lineno">   24</span>        <span class="keywordflow">throw</span> RegulatorConfigError(<span class="stringliteral">&quot;Задание w(tau) и выход y(tau) должны быть конечными числами.&quot;</span>);</div>
+<div class="line"><span class="lineno">   25</span>    }</div>
+<div class="line"><span class="lineno">   26</span>    <span class="keywordflow">if</span> (!std::isfinite(timeStep) || timeStep &lt;= 0.0) {</div>
+<div class="line"><span class="lineno">   27</span>        <span class="keywordflow">throw</span> RegulatorConfigError(<span class="stringliteral">&quot;Шаг квантования delta_t должен быть строго положительным.&quot;</span>);</div>
+<div class="line"><span class="lineno">   28</span>    }</div>
+<div class="line"><span class="lineno">   29</span> </div>
+<div class="line"><span class="lineno">   30</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> errCurr = setpoint - measuredOutput;</div>
+<div class="line"><span class="lineno">   31</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="#a03004f9b3b203907eb443c1e9aba002b">hasHistory_</a>) {</div>
+<div class="line"><span class="lineno">   32</span>        <a class="code hl_variable" href="#a33192a92bdd4b5ce828ad5fd544a3722">errPrev1_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   33</span>        <a class="code hl_variable" href="#aa11c46cb6a645693e39c47c4f26090cb">errPrev2_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   34</span>        <a class="code hl_variable" href="#a03004f9b3b203907eb443c1e9aba002b">hasHistory_</a> = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   35</span>    }</div>
+<div class="line"><span class="lineno">   36</span> </div>
+<div class="line"><span class="lineno">   37</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> pDelta = <a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#a2435d8ef3931cb0158740b141a9e2470">kp</a> * (errCurr - <a class="code hl_variable" href="#a33192a92bdd4b5ce828ad5fd544a3722">errPrev1_</a>);</div>
+<div class="line"><span class="lineno">   38</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> iDelta = <a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#abf2a132cf1b3d93301b94d12a1a174fc">ki</a> * errCurr * timeStep;</div>
+<div class="line"><span class="lineno">   39</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> dDelta = (<a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#a6a79b4e59a1385eec46f35d9d54d2499">kd</a> / timeStep) * (errCurr - 2.0 * <a class="code hl_variable" href="#a33192a92bdd4b5ce828ad5fd544a3722">errPrev1_</a> + <a class="code hl_variable" href="#aa11c46cb6a645693e39c47c4f26090cb">errPrev2_</a>);</div>
+<div class="line"><span class="lineno">   40</span> </div>
+<div class="line"><span class="lineno">   41</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> rawControl = <a class="code hl_variable" href="#aebbb50a9d005bc3b07687326814daf54">prevControl_</a> + pDelta + iDelta + dDelta;</div>
+<div class="line"><span class="lineno">   42</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> clampedControl = std::clamp(rawControl, <a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#aa9a3937ac63df3070948dbd9c5dd6187">uMin</a>, <a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>.<a class="code hl_variable" href="structlab03_1_1_pid_gains.html#a6de4eeb63321d88d75c99db5bccaa8e9">uMax</a>);</div>
+<div class="line"><span class="lineno">   43</span> </div>
+<div class="line"><span class="lineno">   44</span>    <a class="code hl_variable" href="#aa11c46cb6a645693e39c47c4f26090cb">errPrev2_</a> = <a class="code hl_variable" href="#a33192a92bdd4b5ce828ad5fd544a3722">errPrev1_</a>;</div>
+<div class="line"><span class="lineno">   45</span>    <a class="code hl_variable" href="#a33192a92bdd4b5ce828ad5fd544a3722">errPrev1_</a> = errCurr;</div>
+<div class="line"><span class="lineno">   46</span>    <a class="code hl_variable" href="#aebbb50a9d005bc3b07687326814daf54">prevControl_</a> = clampedControl;</div>
+<div class="line"><span class="lineno">   47</span>    <span class="keywordflow">return</span> clampedControl;</div>
+<div class="line"><span class="lineno">   48</span>}</div>
+<div class="ttc" id="aclasslab03_1_1_incremental_pid_html_a03004f9b3b203907eb443c1e9aba002b"><div class="ttname"><a href="#a03004f9b3b203907eb443c1e9aba002b">lab03::IncrementalPid::hasHistory_</a></div><div class="ttdeci">bool hasHistory_</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00080">pid_regulator.hpp:80</a></div></div>
+<div class="ttc" id="aclasslab03_1_1_incremental_pid_html_a33192a92bdd4b5ce828ad5fd544a3722"><div class="ttname"><a href="#a33192a92bdd4b5ce828ad5fd544a3722">lab03::IncrementalPid::errPrev1_</a></div><div class="ttdeci">double errPrev1_</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00078">pid_regulator.hpp:78</a></div></div>
+<div class="ttc" id="aclasslab03_1_1_incremental_pid_html_aa11c46cb6a645693e39c47c4f26090cb"><div class="ttname"><a href="#aa11c46cb6a645693e39c47c4f26090cb">lab03::IncrementalPid::errPrev2_</a></div><div class="ttdeci">double errPrev2_</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00079">pid_regulator.hpp:79</a></div></div>
+<div class="ttc" id="aclasslab03_1_1_incremental_pid_html_aebbb50a9d005bc3b07687326814daf54"><div class="ttname"><a href="#aebbb50a9d005bc3b07687326814daf54">lab03::IncrementalPid::prevControl_</a></div><div class="ttdeci">double prevControl_</div><div class="ttdef"><b>Определения</b> <a href="pid__regulator_8hpp_source.html#l00077">pid_regulator.hpp:77</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ae66e09ab7f6538aad514ee021ac6148e" name="ae66e09ab7f6538aad514ee021ac6148e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66e09ab7f6538aad514ee021ac6148e">&#9670;&#160;</a></span>gains()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structlab03_1_1_pid_gains.html">PidGains</a> &amp; lab03::IncrementalPid::gains </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущие настроечные параметры регулятора. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Константная ссылка на структуру <a class="el" href="structlab03_1_1_pid_gains.html" title="Набор настроечных коэффициентов и границ насыщения регулятора.">PidGains</a>. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8cpp_source.html">pid_regulator.cpp</a> строка <a class="el" href="pid__regulator_8cpp_source.html#l00057">57</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   57</span>                                                     {</div>
+<div class="line"><span class="lineno">   58</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#ade99430e5754f4a86395541948c01bc7">gains_</a>;</div>
+<div class="line"><span class="lineno">   59</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a37aeaf2e3275200046e334dfe580d4d3" name="a37aeaf2e3275200046e334dfe580d4d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37aeaf2e3275200046e334dfe580d4d3">&#9670;&#160;</a></span>lastControl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::IncrementalPid::lastControl </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает последнее сформированное управляющее воздействие. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущий сигнал u(tau). </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8cpp_source.html">pid_regulator.cpp</a> строка <a class="el" href="pid__regulator_8cpp_source.html#l00061">61</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   61</span>                                                  {</div>
+<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#aebbb50a9d005bc3b07687326814daf54">prevControl_</a>;</div>
+<div class="line"><span class="lineno">   63</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="abe47fab9a8f1ffb4a97f0b0d367401cb" name="abe47fab9a8f1ffb4a97f0b0d367401cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe47fab9a8f1ffb4a97f0b0d367401cb">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab03::IncrementalPid::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает накопленное управление u(tau-1) и историю ошибок e(tau-1), e(tau-2). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8cpp_source.html">pid_regulator.cpp</a> строка <a class="el" href="pid__regulator_8cpp_source.html#l00050">50</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   50</span>                                    {</div>
+<div class="line"><span class="lineno">   51</span>    <a class="code hl_variable" href="#aebbb50a9d005bc3b07687326814daf54">prevControl_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   52</span>    <a class="code hl_variable" href="#a33192a92bdd4b5ce828ad5fd544a3722">errPrev1_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   53</span>    <a class="code hl_variable" href="#aa11c46cb6a645693e39c47c4f26090cb">errPrev2_</a> = 0.0;</div>
+<div class="line"><span class="lineno">   54</span>    <a class="code hl_variable" href="#a03004f9b3b203907eb443c1e9aba002b">hasHistory_</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   55</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a33192a92bdd4b5ce828ad5fd544a3722" name="a33192a92bdd4b5ce828ad5fd544a3722"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33192a92bdd4b5ce828ad5fd544a3722">&#9670;&#160;</a></span>errPrev1_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::IncrementalPid::errPrev1_ {0.0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8hpp_source.html">pid_regulator.hpp</a> строка <a class="el" href="pid__regulator_8hpp_source.html#l00078">78</a></p>
+
+</div>
+</div>
+<a id="aa11c46cb6a645693e39c47c4f26090cb" name="aa11c46cb6a645693e39c47c4f26090cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa11c46cb6a645693e39c47c4f26090cb">&#9670;&#160;</a></span>errPrev2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::IncrementalPid::errPrev2_ {0.0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8hpp_source.html">pid_regulator.hpp</a> строка <a class="el" href="pid__regulator_8hpp_source.html#l00079">79</a></p>
+
+</div>
+</div>
+<a id="ade99430e5754f4a86395541948c01bc7" name="ade99430e5754f4a86395541948c01bc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade99430e5754f4a86395541948c01bc7">&#9670;&#160;</a></span>gains_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structlab03_1_1_pid_gains.html">PidGains</a> lab03::IncrementalPid::gains_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8hpp_source.html">pid_regulator.hpp</a> строка <a class="el" href="pid__regulator_8hpp_source.html#l00076">76</a></p>
+
+</div>
+</div>
+<a id="a03004f9b3b203907eb443c1e9aba002b" name="a03004f9b3b203907eb443c1e9aba002b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03004f9b3b203907eb443c1e9aba002b">&#9670;&#160;</a></span>hasHistory_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool lab03::IncrementalPid::hasHistory_ {false}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8hpp_source.html">pid_regulator.hpp</a> строка <a class="el" href="pid__regulator_8hpp_source.html#l00080">80</a></p>
+
+</div>
+</div>
+<a id="aebbb50a9d005bc3b07687326814daf54" name="aebbb50a9d005bc3b07687326814daf54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebbb50a9d005bc3b07687326814daf54">&#9670;&#160;</a></span>prevControl_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double lab03::IncrementalPid::prevControl_ {0.0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="pid__regulator_8hpp_source.html">pid_regulator.hpp</a> строка <a class="el" href="pid__regulator_8hpp_source.html#l00077">77</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="pid__regulator_8hpp_source.html">pid_regulator.hpp</a></li>
+<li>src/<a class="el" href="pid__regulator_8cpp_source.html">pid_regulator.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacelab03.html">lab03</a></li><li class="navelem"><a href="classlab03_1_1_incremental_pid.html">IncrementalPid</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
