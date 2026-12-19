@@ -12,6 +12,8 @@ add_library(task03_core
     src/Model.cpp
     src/StabilityAnalyzer.cpp
     src/PIDController.cpp
+    src/SetpointSchedule.cpp
+    src/ToleranceMonitor.cpp
     src/Simulation.cpp
     src/ResponseMetrics.cpp
     src/PIDTuner.cpp
@@ -45,6 +47,7 @@ if(BUILD_TESTING)
         FetchContent_MakeAvailable(googletest)
     endif()
     add_executable(task03_tests
+        test/schedule_tests.cpp
         test/pid_tests.cpp
         test/simulation_tests.cpp
         test/stability_tests.cpp

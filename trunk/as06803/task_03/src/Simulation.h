@@ -7,6 +7,7 @@
 #define SIMULATION_H
 
 #include "Model.h"
+#include "SetpointSchedule.h"
 #include "PIDController.h"
 
 #include <string>
@@ -49,6 +50,14 @@ struct SimulationConfig {
  */
 std::vector<SimulationPoint> runPIDSimulation(
     const Model& model, PIDController& controller, const SimulationConfig& config);
+
+/** @brief Моделирует смену уставок без сброса состояния между ступенями.
+ * Расписание заменяет config.setpoint. В режиме Б допуск проверяется
+ * с последней смены уставки. Начальный отсчёт в серию не включается.
+ */
+std::vector<SimulationPoint> runPIDSimulation(
+    const Model& model, PIDController& controller, const SimulationConfig& config,
+    const SetpointSchedule& schedule);
 
 /**
  * @brief Сохраняет результаты моделирования в CSV-файл.

@@ -100,6 +100,18 @@ int main() {
         }
     }
 
+    SetpointSchedule schedule(0.5);
+    schedule.addChange(101, 1.5);
+    schedule.addChange(251, 1.0);
+    SimulationConfig config;
+    config.steps = 400;
+    PIDController controller(2.0, 0.5, 0.0);
+    const auto trace = runPIDSimulation(model, controller, config, schedule);
+    if (!savePIDCsv(trace, model.name(), "experiment_schedule.csv")) {
+        std::cerr << "Cannot save scheduled response.\n";
+        return 1;
+    }
+    std::cout << "Scheduled response: experiment_schedule.csv\n";
     printTuningResults();
     return 0;
 }
