@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 3 - PID Controller: Архитектура системы автоматического управления</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 3 - PID Controller
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Архитектура системы автоматического управления </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_doc_2architecture"></a></p>
+<p>Документация лабораторной работы № 3, вариант 8. Проект моделирует замкнутую систему управления на основе линейной, нелинейной и дифференциальной математических моделей.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Компоненты проекта</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Компонент  </th><th class="markdownTableHeadNone">Ответственность  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_model.html" title="Общий интерфейс объекта управления.">Model</a></span> и производные классы  </td><td class="markdownTableBodyNone">Вычисление следующего состояния объекта управления  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_p_i_d_controller.html" title="Реализует ПИД-регулятор позиционного типа.">PIDController</a></span>  </td><td class="markdownTableBodyNone">Расчёт пропорциональной, интегральной, дифференциальной составляющих и ограничение управления  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Simulation</span>  </td><td class="markdownTableBodyNone">Цикл обратной связи, остановка симуляции и запись CSV  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_stability_analyzer.html" title="Аналитическое исследование собственной динамики модели 1.8.">StabilityAnalyzer</a></span>  </td><td class="markdownTableBodyNone">Анализ свободной динамики линейного объекта 1.8 по характеристическому уравнению  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="struct_response_metrics.html" title="Numerical quality measures of a simulated closed-loop response.">ResponseMetrics</a></span>  </td><td class="markdownTableBodyNone">Количественная оценка качества переходного процесса  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">PIDTuner</span>  </td><td class="markdownTableBodyNone">Сравнение комбинаций коэффициентов регулятора на фиксированном горизонте  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">PIDExperiment</span>  </td><td class="markdownTableBodyNone">Воспроизводимые эксперименты с регуляторами и моделями  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Последовательность одного такта</h1>
+<ol type="1">
+<li>Получить текущее состояние объекта и вычислить ошибку как разность уставки и измеренного выхода.</li>
+<li>Определить составляющие ПИД-регулятора, учитывая прошлую ошибку и накопленную интегральную сумму.</li>
+<li>Ограничить управление физически допустимым диапазоном.</li>
+<li>Передать управляющий сигнал математической модели и вычислить новое состояние.</li>
+<li>Сохранить результат с порядковым номером отсчёта и обновить внутреннюю историю.</li>
+<li>Проверить условие завершения: установленное число итераций или последовательное пребывание ошибки в заданном допуске.</li>
+</ol>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Интерпретация качества</h1>
+<p>MAE учитывает средний модуль ошибки, RMSE дополнительно выделяет крупные отклонения, IAE оценивает накопленное рассогласование за всю длительность моделирования. При подборе коэффициентов используется минимальная MAE среди допустимых вариантов; это не является доказательством глобальной оптимальности или устойчивости для других начальных условий.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Сборка и запуск</h1>
+<p>Командный файл <span class="tt">run_all.bat</span> последовательно выполняет конфигурирование CMake, компиляцию, запуск Google Test, создание Doxygen-документации, автоматизированные эксперименты с визуализацией и интерактивную симуляцию.</p>
+<p>Исполняемые файлы размещаются в каталоге <span class="tt">build</span>, изображения отчёта — в <span class="tt">doc</span>, документация — в <span class="tt">doc/html</span>. Данные каждого эксперимента сохраняются в отдельный CSV-файл. </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 3 - PID Controller: Структура StabilityReport</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 3 - PID Controller
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_stability_report.html','','struct_stability_report-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура StabilityReport</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Корни характеристического уравнения и результат их классификации.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_stability_analyzer_8h_source.html">StabilityAnalyzer.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a8db65114213e4b24af1a52fd8e18d47f" id="r_a8db65114213e4b24af1a52fd8e18d47f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a8db65114213e4b24af1a52fd8e18d47f">isStable</a> () const</td></tr>
+<tr class="memitem:a0e9c48486e4994c274036d9b3149c0b3" id="r_a0e9c48486e4994c274036d9b3149c0b3"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a0e9c48486e4994c274036d9b3149c0b3">message</a> () const</td></tr>
+<tr class="memdesc:a0e9c48486e4994c274036d9b3149c0b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Формирует сообщение с корнями, модулями и статусом.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:a9296cafc7dbf6db4a6633c1037e3355b" id="r_a9296cafc7dbf6db4a6633c1037e3355b"><td class="memItemLeft">std::complex&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9296cafc7dbf6db4a6633c1037e3355b">firstRoot</a> {}</td></tr>
+<tr class="memitem:aa94134d092849abd848225be7f614c81" id="r_aa94134d092849abd848225be7f614c81"><td class="memItemLeft">std::complex&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa94134d092849abd848225be7f614c81">secondRoot</a> {}</td></tr>
+<tr class="memitem:a6761cb0fe44359270405b7e6ffb104bc" id="r_a6761cb0fe44359270405b7e6ffb104bc"><td class="memItemLeft"><a class="el" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05a">StabilityStatus</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6761cb0fe44359270405b7e6ffb104bc">status</a> {<a class="el" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa16eda536c5a9f951aa496fa52f400fd5">StabilityStatus::InvalidParameters</a>}</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Корни характеристического уравнения и результат их классификации. </p>
+<p>Устойчивость определяется по свободному движению линейной модели 1.8; результат не учитывает коэффициенты ПИД-регулятора. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a8db65114213e4b24af1a52fd8e18d47f" name="a8db65114213e4b24af1a52fd8e18d47f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8db65114213e4b24af1a52fd8e18d47f">&#9670;&#160;</a></span>isStable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool StabilityReport::isStable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>true, только если оба корня строго внутри единичной окружности. </dd></dl>
+
+</div>
+</div>
+<a id="a0e9c48486e4994c274036d9b3149c0b3" name="a0e9c48486e4994c274036d9b3149c0b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e9c48486e4994c274036d9b3149c0b3">&#9670;&#160;</a></span>message()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string StabilityReport::message </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Формирует сообщение с корнями, модулями и статусом. </p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a9296cafc7dbf6db4a6633c1037e3355b" name="a9296cafc7dbf6db4a6633c1037e3355b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9296cafc7dbf6db4a6633c1037e3355b">&#9670;&#160;</a></span>firstRoot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::complex&lt;double&gt; StabilityReport::firstRoot {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa94134d092849abd848225be7f614c81" name="aa94134d092849abd848225be7f614c81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa94134d092849abd848225be7f614c81">&#9670;&#160;</a></span>secondRoot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::complex&lt;double&gt; StabilityReport::secondRoot {}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6761cb0fe44359270405b7e6ffb104bc" name="a6761cb0fe44359270405b7e6ffb104bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6761cb0fe44359270405b7e6ffb104bc">&#9670;&#160;</a></span>status</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05a">StabilityStatus</a> StabilityReport::status {<a class="el" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa16eda536c5a9f951aa496fa52f400fd5">StabilityStatus::InvalidParameters</a>}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Объявления и описания членов структур находятся в файлах:<ul>
+<li>src/<a class="el" href="_stability_analyzer_8h_source.html">StabilityAnalyzer.h</a></li>
+<li>src/<a class="el" href="_stability_analyzer_8cpp.html">StabilityAnalyzer.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_stability_report.html">StabilityReport</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

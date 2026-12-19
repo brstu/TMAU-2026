@@ -1,0 +1,245 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 3 - PID Controller: Исходный файл src/Model.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 3 - PID Controller
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_model_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Model.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_model_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef MODEL_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define MODEL_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;complex&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00013" data-start="{" data-end="};">
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6ba">   13</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6ba">InputSignal</a> {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa48c7c41b72e1d678923ce3571aa65b2d">   14</a></span>    <a class="code hl_enumvalue" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa48c7c41b72e1d678923ce3571aa65b2d">Step</a> = 1,</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa6b0a227bd9315bcde12dbcf6c217a9d7">   15</a></span>    <a class="code hl_enumvalue" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa6b0a227bd9315bcde12dbcf6c217a9d7">Impulse</a> = 2,</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa9a0b88b2920076082bc28d827b18d9fb">   16</a></span>    <a class="code hl_enumvalue" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa9a0b88b2920076082bc28d827b18d9fb">Harmonic</a> = 3</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>};</div>
+</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="class_model.html">   24</a></span><span class="keyword">class </span><a class="code hl_class" href="class_model.html">Model</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="class_model.html#a2efbe4ec768191fa70ad86f260ec2fd6">   26</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="class_model.html#a2efbe4ec768191fa70ad86f260ec2fd6">~Model</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_model.html#a4cc0d94febc191ee604a5084cc56c972">   37</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">double</span> <a class="code hl_function" href="class_model.html#a4cc0d94febc191ee604a5084cc56c972">nextStep</a>(<span class="keywordtype">double</span> yCurrent,</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>                            <span class="keywordtype">double</span> yPrevious,</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                            <span class="keywordtype">double</span> uCurrent,</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                            <span class="keywordtype">double</span> uPrevious,</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                            <span class="keywordtype">double</span> deltaT) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_model.html#a4a798ae484d2e9045e499c0e42837272">   44</a></span>    <span class="keyword">virtual</span> std::string <a class="code hl_function" href="class_model.html#a4a798ae484d2e9045e499c0e42837272">name</a>() <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_model.html#a44967a859ee137c8df9f5ac8be343494">isStable</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">virtual</span> std::string <a class="code hl_function" href="class_model.html#accc056f72d5c29f8085ba5bbcb1409a3">stabilityInfo</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="};">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="class_linear_model18.html">   61</a></span><span class="keyword">class </span><a class="code hl_function" href="class_linear_model18.html#a9c523c1a30ba701691561f06fe2236bd">LinearModel18</a> : <span class="keyword">public</span> <a class="code hl_class" href="class_model.html">Model</a> {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">double</span> a1;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">double</span> a2;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">double</span> b1;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">double</span> b2;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_function" href="class_linear_model18.html#a9c523c1a30ba701691561f06fe2236bd">LinearModel18</a>(<span class="keywordtype">double</span> a1, <span class="keywordtype">double</span> a2, <span class="keywordtype">double</span> b1, <span class="keywordtype">double</span> b2);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_linear_model18.html#a3afc72b68a1e1fac146a08c5f87c3598">nextStep</a>(<span class="keywordtype">double</span> yCurrent,</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                    <span class="keywordtype">double</span> yPrevious,</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                    <span class="keywordtype">double</span> uCurrent,</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                    <span class="keywordtype">double</span> uPrevious,</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                    <span class="keywordtype">double</span> deltaT) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    std::string <a class="code hl_function" href="class_linear_model18.html#ada6ac521ea3e6daf0dafa1cdbb16c287">name</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_linear_model18.html#afaf0e87a0d5a899ba8419728ee438ade">isStable</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    std::string <a class="code hl_function" href="class_linear_model18.html#af27f8dc6ea1ab9c0f54d6f000bb07af3">stabilityInfo</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>};</div>
+</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="};">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="class_nonlinear_model210.html">   94</a></span><span class="keyword">class </span><a class="code hl_function" href="class_nonlinear_model210.html#a944a3132fcf097e6b171ed091aa33519">NonlinearModel210</a> : <span class="keyword">public</span> <a class="code hl_class" href="class_model.html">Model</a> {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordtype">double</span> a;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordtype">double</span> b;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <a class="code hl_function" href="class_nonlinear_model210.html#a944a3132fcf097e6b171ed091aa33519">NonlinearModel210</a>(<span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_nonlinear_model210.html#a236934c7335bcd6e50be4eaaac9a2d82">nextStep</a>(<span class="keywordtype">double</span> yCurrent,</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>                    <span class="keywordtype">double</span> yPrevious,</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>                    <span class="keywordtype">double</span> uCurrent,</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>                    <span class="keywordtype">double</span> uPrevious,</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>                    <span class="keywordtype">double</span> deltaT) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    std::string <a class="code hl_function" href="class_nonlinear_model210.html#a1ebe7feff678999f2fe8e33f3b2039cd">name</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>};</div>
+</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
+<div class="foldopen" id="foldopen00121" data-start="{" data-end="};">
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="class_differential_model32.html">  121</a></span><span class="keyword">class </span><a class="code hl_function" href="class_differential_model32.html#a01bfed784481f6f0dd6c1e6d32177a75">DifferentialModel32</a> : <span class="keyword">public</span> <a class="code hl_class" href="class_model.html">Model</a> {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordtype">double</span> b;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_differential_model32.html#a01bfed784481f6f0dd6c1e6d32177a75">DifferentialModel32</a>(<span class="keywordtype">double</span> b);</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="class_differential_model32.html#af2317fac3f78010cd028eccc886419f7">nextStep</a>(<span class="keywordtype">double</span> yCurrent,</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>                    <span class="keywordtype">double</span> yPrevious,</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>                    <span class="keywordtype">double</span> uCurrent,</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>                    <span class="keywordtype">double</span> uPrevious,</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>                    <span class="keywordtype">double</span> deltaT) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    std::string <a class="code hl_function" href="class_differential_model32.html#ac4a0fe371db40619c03f2414017b13e2">name</a>() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>};</div>
+</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="keywordtype">double</span> <a class="code hl_function" href="_model_8cpp.html#a9f36b9c268c19d3b9144fe4c5e3e7c9b">getInputValue</a>(<a class="code hl_enumeration" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6ba">InputSignal</a> signal, <span class="keywordtype">int</span> tau, <span class="keywordtype">double</span> stepAmplitude);</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>std::string <a class="code hl_function" href="_model_8cpp.html#a00b1fa37d5ac017ec4ee622895a5be0a">getInputSignalName</a>(<a class="code hl_enumeration" href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6ba">InputSignal</a> signal);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a_model_8cpp_html_a00b1fa37d5ac017ec4ee622895a5be0a"><div class="ttname"><a href="_model_8cpp.html#a00b1fa37d5ac017ec4ee622895a5be0a">getInputSignalName</a></div><div class="ttdeci">std::string getInputSignalName(InputSignal signal)</div><div class="ttdoc">Возвращает русскоязычное название вида воздействия.</div><div class="ttdef"><b>Определения</b> Model.cpp:90</div></div>
+<div class="ttc" id="a_model_8cpp_html_a9f36b9c268c19d3b9144fe4c5e3e7c9b"><div class="ttname"><a href="_model_8cpp.html#a9f36b9c268c19d3b9144fe4c5e3e7c9b">getInputValue</a></div><div class="ttdeci">double getInputValue(InputSignal signal, int tau, double stepAmplitude)</div><div class="ttdoc">Возвращает значение выбранного входного воздействия.</div><div class="ttdef"><b>Определения</b> Model.cpp:74</div></div>
+<div class="ttc" id="a_model_8h_html_acc6a34a851e8d2628501e9bdd26ee6ba"><div class="ttname"><a href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6ba">InputSignal</a></div><div class="ttdeci">InputSignal</div><div class="ttdoc">Виды дискретных входных воздействий для вспомогательных исследований.</div><div class="ttdef"><b>Определения</b> Model.h:13</div></div>
+<div class="ttc" id="a_model_8h_html_acc6a34a851e8d2628501e9bdd26ee6baa48c7c41b72e1d678923ce3571aa65b2d"><div class="ttname"><a href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa48c7c41b72e1d678923ce3571aa65b2d">InputSignal::Step</a></div><div class="ttdeci">@ Step</div><div class="ttdef"><b>Определения</b> Model.h:14</div></div>
+<div class="ttc" id="a_model_8h_html_acc6a34a851e8d2628501e9bdd26ee6baa6b0a227bd9315bcde12dbcf6c217a9d7"><div class="ttname"><a href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa6b0a227bd9315bcde12dbcf6c217a9d7">InputSignal::Impulse</a></div><div class="ttdeci">@ Impulse</div><div class="ttdef"><b>Определения</b> Model.h:15</div></div>
+<div class="ttc" id="a_model_8h_html_acc6a34a851e8d2628501e9bdd26ee6baa9a0b88b2920076082bc28d827b18d9fb"><div class="ttname"><a href="_model_8h.html#acc6a34a851e8d2628501e9bdd26ee6baa9a0b88b2920076082bc28d827b18d9fb">InputSignal::Harmonic</a></div><div class="ttdeci">@ Harmonic</div><div class="ttdef"><b>Определения</b> Model.h:16</div></div>
+<div class="ttc" id="aclass_differential_model32_html_a01bfed784481f6f0dd6c1e6d32177a75"><div class="ttname"><a href="class_differential_model32.html#a01bfed784481f6f0dd6c1e6d32177a75">DifferentialModel32::DifferentialModel32</a></div><div class="ttdeci">DifferentialModel32(double b)</div><div class="ttdef"><b>Определения</b> Model.cpp:60</div></div>
+<div class="ttc" id="aclass_differential_model32_html_ac4a0fe371db40619c03f2414017b13e2"><div class="ttname"><a href="class_differential_model32.html#ac4a0fe371db40619c03f2414017b13e2">DifferentialModel32::name</a></div><div class="ttdeci">std::string name() const override</div><div class="ttdoc">Возвращает название объекта для консоли и CSV.</div><div class="ttdef"><b>Определения</b> Model.cpp:70</div></div>
+<div class="ttc" id="aclass_differential_model32_html_af2317fac3f78010cd028eccc886419f7"><div class="ttname"><a href="class_differential_model32.html#af2317fac3f78010cd028eccc886419f7">DifferentialModel32::nextStep</a></div><div class="ttdeci">double nextStep(double yCurrent, double yPrevious, double uCurrent, double uPrevious, double deltaT) const override</div><div class="ttdoc">Вычисляет выходную величину на следующем шаге.</div><div class="ttdef"><b>Определения</b> Model.cpp:64</div></div>
+<div class="ttc" id="aclass_linear_model18_html_a3afc72b68a1e1fac146a08c5f87c3598"><div class="ttname"><a href="class_linear_model18.html#a3afc72b68a1e1fac146a08c5f87c3598">LinearModel18::nextStep</a></div><div class="ttdeci">double nextStep(double yCurrent, double yPrevious, double uCurrent, double uPrevious, double deltaT) const override</div><div class="ttdoc">Вычисляет выходную величину на следующем шаге.</div><div class="ttdef"><b>Определения</b> Model.cpp:22</div></div>
+<div class="ttc" id="aclass_linear_model18_html_a9c523c1a30ba701691561f06fe2236bd"><div class="ttname"><a href="class_linear_model18.html#a9c523c1a30ba701691561f06fe2236bd">LinearModel18::LinearModel18</a></div><div class="ttdeci">LinearModel18(double a1, double a2, double b1, double b2)</div><div class="ttdoc">Инициализирует четыре коэффициента разностного уравнения.</div><div class="ttdef"><b>Определения</b> Model.cpp:14</div></div>
+<div class="ttc" id="aclass_linear_model18_html_ada6ac521ea3e6daf0dafa1cdbb16c287"><div class="ttname"><a href="class_linear_model18.html#ada6ac521ea3e6daf0dafa1cdbb16c287">LinearModel18::name</a></div><div class="ttdeci">std::string name() const override</div><div class="ttdoc">Возвращает название объекта для консоли и CSV.</div><div class="ttdef"><b>Определения</b> Model.cpp:30</div></div>
+<div class="ttc" id="aclass_linear_model18_html_af27f8dc6ea1ab9c0f54d6f000bb07af3"><div class="ttname"><a href="class_linear_model18.html#af27f8dc6ea1ab9c0f54d6f000bb07af3">LinearModel18::stabilityInfo</a></div><div class="ttdeci">std::string stabilityInfo() const override</div><div class="ttdoc">Формирует текст о наличии или результате анализа устойчивости.</div><div class="ttdef"><b>Определения</b> Model.cpp:39</div></div>
+<div class="ttc" id="aclass_linear_model18_html_afaf0e87a0d5a899ba8419728ee438ade"><div class="ttname"><a href="class_linear_model18.html#afaf0e87a0d5a899ba8419728ee438ade">LinearModel18::isStable</a></div><div class="ttdeci">bool isStable() const override</div><div class="ttdoc">Возвращает признак устойчивости в соответствии с реализацией модели.</div><div class="ttdef"><b>Определения</b> Model.cpp:34</div></div>
+<div class="ttc" id="aclass_model_html"><div class="ttname"><a href="class_model.html">Model</a></div><div class="ttdoc">Общий интерфейс объекта управления.</div><div class="ttdef"><b>Определения</b> Model.h:24</div></div>
+<div class="ttc" id="aclass_model_html_a2efbe4ec768191fa70ad86f260ec2fd6"><div class="ttname"><a href="class_model.html#a2efbe4ec768191fa70ad86f260ec2fd6">Model::~Model</a></div><div class="ttdeci">virtual ~Model()=default</div></div>
+<div class="ttc" id="aclass_model_html_a44967a859ee137c8df9f5ac8be343494"><div class="ttname"><a href="class_model.html#a44967a859ee137c8df9f5ac8be343494">Model::isStable</a></div><div class="ttdeci">virtual bool isStable() const</div><div class="ttdoc">Возвращает признак устойчивости в соответствии с реализацией модели.</div><div class="ttdef"><b>Определения</b> Model.cpp:6</div></div>
+<div class="ttc" id="aclass_model_html_a4a798ae484d2e9045e499c0e42837272"><div class="ttname"><a href="class_model.html#a4a798ae484d2e9045e499c0e42837272">Model::name</a></div><div class="ttdeci">virtual std::string name() const =0</div><div class="ttdoc">Возвращает название объекта для консоли и CSV.</div></div>
+<div class="ttc" id="aclass_model_html_a4cc0d94febc191ee604a5084cc56c972"><div class="ttname"><a href="class_model.html#a4cc0d94febc191ee604a5084cc56c972">Model::nextStep</a></div><div class="ttdeci">virtual double nextStep(double yCurrent, double yPrevious, double uCurrent, double uPrevious, double deltaT) const =0</div><div class="ttdoc">Вычисляет выходную величину на следующем шаге.</div></div>
+<div class="ttc" id="aclass_model_html_accc056f72d5c29f8085ba5bbcb1409a3"><div class="ttname"><a href="class_model.html#accc056f72d5c29f8085ba5bbcb1409a3">Model::stabilityInfo</a></div><div class="ttdeci">virtual std::string stabilityInfo() const</div><div class="ttdoc">Формирует текст о наличии или результате анализа устойчивости.</div><div class="ttdef"><b>Определения</b> Model.cpp:10</div></div>
+<div class="ttc" id="aclass_nonlinear_model210_html_a1ebe7feff678999f2fe8e33f3b2039cd"><div class="ttname"><a href="class_nonlinear_model210.html#a1ebe7feff678999f2fe8e33f3b2039cd">NonlinearModel210::name</a></div><div class="ttdeci">std::string name() const override</div><div class="ttdoc">Возвращает название объекта для консоли и CSV.</div><div class="ttdef"><b>Определения</b> Model.cpp:56</div></div>
+<div class="ttc" id="aclass_nonlinear_model210_html_a236934c7335bcd6e50be4eaaac9a2d82"><div class="ttname"><a href="class_nonlinear_model210.html#a236934c7335bcd6e50be4eaaac9a2d82">NonlinearModel210::nextStep</a></div><div class="ttdeci">double nextStep(double yCurrent, double yPrevious, double uCurrent, double uPrevious, double deltaT) const override</div><div class="ttdoc">Вычисляет выходную величину на следующем шаге.</div><div class="ttdef"><b>Определения</b> Model.cpp:48</div></div>
+<div class="ttc" id="aclass_nonlinear_model210_html_a944a3132fcf097e6b171ed091aa33519"><div class="ttname"><a href="class_nonlinear_model210.html#a944a3132fcf097e6b171ed091aa33519">NonlinearModel210::NonlinearModel210</a></div><div class="ttdeci">NonlinearModel210(double a, double b)</div><div class="ttdoc">Устанавливает коэффициенты нелинейного объекта.</div><div class="ttdef"><b>Определения</b> Model.cpp:44</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_model_8h.html">Model.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 3 - PID Controller: Исходный файл src/PIDTuner.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 3 - PID Controller
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_p_i_d_tuner_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">PIDTuner.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_p_i_d_tuner_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef PID_TUNER_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define PID_TUNER_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="_response_metrics_8h.html">ResponseMetrics.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="struct_p_i_d_gains.html">   15</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_p_i_d_gains.html">PIDGains</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="struct_p_i_d_gains.html#a9129c1202b19d56f5020020764a6240f">   16</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_p_i_d_gains.html#a9129c1202b19d56f5020020764a6240f">kp</a>; </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="struct_p_i_d_gains.html#a17ba2f832ecff43eda4f6455b291af1d">   17</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_p_i_d_gains.html#a17ba2f832ecff43eda4f6455b291af1d">ki</a>; </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="struct_p_i_d_gains.html#a252f616ef29cb1e40ae98dbe74825f57">   18</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_p_i_d_gains.html#a252f616ef29cb1e40ae98dbe74825f57">kd</a>; </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>};</div>
+</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="struct_tuning_options.html">   22</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_tuning_options.html">TuningOptions</a> {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="struct_tuning_options.html#aba771e2d57d7e58e184a41bd78f71685">   23</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_tuning_options.html#aba771e2d57d7e58e184a41bd78f71685">minControl</a> = -5.0;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="struct_tuning_options.html#a0f084fdb4afe2b0619a9fdaf660c8bf7">   24</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_tuning_options.html#a0f084fdb4afe2b0619a9fdaf660c8bf7">maxControl</a> = 5.0;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="struct_tuning_options.html#a9925cb449ff922cae2ad8398d4db3d45">   25</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_tuning_options.html#a9925cb449ff922cae2ad8398d4db3d45">tolerance</a> = 0.05;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>};</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="struct_tuning_result.html">   29</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_tuning_result.html">TuningResult</a> {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="struct_tuning_result.html#a474702ecd1c38e3172e6c3d97ae823c8">   30</a></span>    <a class="code hl_struct" href="struct_p_i_d_gains.html">PIDGains</a> <a class="code hl_variable" href="struct_tuning_result.html#a474702ecd1c38e3172e6c3d97ae823c8">gains</a>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="struct_tuning_result.html#a28357aa7eed66e666711e05127e61ae7">   31</a></span>    <a class="code hl_struct" href="struct_response_metrics.html">ResponseMetrics</a> <a class="code hl_variable" href="struct_tuning_result.html#a28357aa7eed66e666711e05127e61ae7">metrics</a>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="struct_tuning_result.html#a027bff50f80b10a6b0deb80953a4de16">   32</a></span>    std::size_t <a class="code hl_variable" href="struct_tuning_result.html#a027bff50f80b10a6b0deb80953a4de16">evaluatedCandidates</a>; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="struct_tuning_result.html#a77bfdfc2edbd73da1d4de3c3bccdb8af">   33</a></span>    std::size_t <a class="code hl_variable" href="struct_tuning_result.html#a77bfdfc2edbd73da1d4de3c3bccdb8af">rejectedCandidates</a>; </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>};</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><a class="code hl_struct" href="struct_tuning_result.html">TuningResult</a> <a class="code hl_function" href="_p_i_d_tuner_8cpp.html#a13f6d93b438e1391da27d7da3af16f34">tunePID</a>(<span class="keyword">const</span> <a class="code hl_class" href="class_model.html">Model</a>&amp; model, <span class="keyword">const</span> <a class="code hl_struct" href="struct_simulation_config.html">SimulationConfig</a>&amp; config,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                     <span class="keyword">const</span> std::vector&lt;PIDGains&gt;&amp; candidates,</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                     <span class="keyword">const</span> <a class="code hl_struct" href="struct_tuning_options.html">TuningOptions</a>&amp; options = {});</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a_p_i_d_tuner_8cpp_html_a13f6d93b438e1391da27d7da3af16f34"><div class="ttname"><a href="_p_i_d_tuner_8cpp.html#a13f6d93b438e1391da27d7da3af16f34">tunePID</a></div><div class="ttdeci">TuningResult tunePID(const Model &amp;model, const SimulationConfig &amp;config, const std::vector&lt; PIDGains &gt; &amp;candidates, const TuningOptions &amp;options)</div><div class="ttdoc">Compares gain combinations on the same fixed simulation horizon.</div><div class="ttdef"><b>Определения</b> PIDTuner.cpp:39</div></div>
+<div class="ttc" id="a_response_metrics_8h_html"><div class="ttname"><a href="_response_metrics_8h.html">ResponseMetrics.h</a></div><div class="ttdoc">Показатели качества и оценка момента установления переходного процесса.</div></div>
+<div class="ttc" id="aclass_model_html"><div class="ttname"><a href="class_model.html">Model</a></div><div class="ttdoc">Общий интерфейс объекта управления.</div><div class="ttdef"><b>Определения</b> Model.h:24</div></div>
+<div class="ttc" id="astruct_p_i_d_gains_html"><div class="ttname"><a href="struct_p_i_d_gains.html">PIDGains</a></div><div class="ttdoc">Gains of the proportional, integral and derivative terms.</div><div class="ttdef"><b>Определения</b> PIDTuner.h:15</div></div>
+<div class="ttc" id="astruct_p_i_d_gains_html_a17ba2f832ecff43eda4f6455b291af1d"><div class="ttname"><a href="struct_p_i_d_gains.html#a17ba2f832ecff43eda4f6455b291af1d">PIDGains::ki</a></div><div class="ttdeci">double ki</div><div class="ttdoc">Интегральная составляющая.</div><div class="ttdef"><b>Определения</b> PIDTuner.h:17</div></div>
+<div class="ttc" id="astruct_p_i_d_gains_html_a252f616ef29cb1e40ae98dbe74825f57"><div class="ttname"><a href="struct_p_i_d_gains.html#a252f616ef29cb1e40ae98dbe74825f57">PIDGains::kd</a></div><div class="ttdeci">double kd</div><div class="ttdoc">Дифференциальная составляющая.</div><div class="ttdef"><b>Определения</b> PIDTuner.h:18</div></div>
+<div class="ttc" id="astruct_p_i_d_gains_html_a9129c1202b19d56f5020020764a6240f"><div class="ttname"><a href="struct_p_i_d_gains.html#a9129c1202b19d56f5020020764a6240f">PIDGains::kp</a></div><div class="ttdeci">double kp</div><div class="ttdoc">Пропорциональная составляющая.</div><div class="ttdef"><b>Определения</b> PIDTuner.h:16</div></div>
+<div class="ttc" id="astruct_response_metrics_html"><div class="ttname"><a href="struct_response_metrics.html">ResponseMetrics</a></div><div class="ttdoc">Numerical quality measures of a simulated closed-loop response.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.h:14</div></div>
+<div class="ttc" id="astruct_simulation_config_html"><div class="ttname"><a href="struct_simulation_config.html">SimulationConfig</a></div><div class="ttdoc">Параметры запуска ПИД-моделирования.</div><div class="ttdef"><b>Определения</b> Simulation.h:32</div></div>
+<div class="ttc" id="astruct_tuning_options_html"><div class="ttname"><a href="struct_tuning_options.html">TuningOptions</a></div><div class="ttdoc">Limits and the admissible tracking error during comparative tuning.</div><div class="ttdef"><b>Определения</b> PIDTuner.h:22</div></div>
+<div class="ttc" id="astruct_tuning_options_html_a0f084fdb4afe2b0619a9fdaf660c8bf7"><div class="ttname"><a href="struct_tuning_options.html#a0f084fdb4afe2b0619a9fdaf660c8bf7">TuningOptions::maxControl</a></div><div class="ttdeci">double maxControl</div><div class="ttdef"><b>Определения</b> PIDTuner.h:24</div></div>
+<div class="ttc" id="astruct_tuning_options_html_a9925cb449ff922cae2ad8398d4db3d45"><div class="ttname"><a href="struct_tuning_options.html#a9925cb449ff922cae2ad8398d4db3d45">TuningOptions::tolerance</a></div><div class="ttdeci">double tolerance</div><div class="ttdef"><b>Определения</b> PIDTuner.h:25</div></div>
+<div class="ttc" id="astruct_tuning_options_html_aba771e2d57d7e58e184a41bd78f71685"><div class="ttname"><a href="struct_tuning_options.html#aba771e2d57d7e58e184a41bd78f71685">TuningOptions::minControl</a></div><div class="ttdeci">double minControl</div><div class="ttdef"><b>Определения</b> PIDTuner.h:23</div></div>
+<div class="ttc" id="astruct_tuning_result_html"><div class="ttname"><a href="struct_tuning_result.html">TuningResult</a></div><div class="ttdoc">Best valid candidate according to MAE and search statistics.</div><div class="ttdef"><b>Определения</b> PIDTuner.h:29</div></div>
+<div class="ttc" id="astruct_tuning_result_html_a027bff50f80b10a6b0deb80953a4de16"><div class="ttname"><a href="struct_tuning_result.html#a027bff50f80b10a6b0deb80953a4de16">TuningResult::evaluatedCandidates</a></div><div class="ttdeci">std::size_t evaluatedCandidates</div><div class="ttdoc">Число пригодных рассчитанных вариантов.</div><div class="ttdef"><b>Определения</b> PIDTuner.h:32</div></div>
+<div class="ttc" id="astruct_tuning_result_html_a28357aa7eed66e666711e05127e61ae7"><div class="ttname"><a href="struct_tuning_result.html#a28357aa7eed66e666711e05127e61ae7">TuningResult::metrics</a></div><div class="ttdeci">ResponseMetrics metrics</div><div class="ttdef"><b>Определения</b> PIDTuner.h:31</div></div>
+<div class="ttc" id="astruct_tuning_result_html_a474702ecd1c38e3172e6c3d97ae823c8"><div class="ttname"><a href="struct_tuning_result.html#a474702ecd1c38e3172e6c3d97ae823c8">TuningResult::gains</a></div><div class="ttdeci">PIDGains gains</div><div class="ttdef"><b>Определения</b> PIDTuner.h:30</div></div>
+<div class="ttc" id="astruct_tuning_result_html_a77bfdfc2edbd73da1d4de3c3bccdb8af"><div class="ttname"><a href="struct_tuning_result.html#a77bfdfc2edbd73da1d4de3c3bccdb8af">TuningResult::rejectedCandidates</a></div><div class="ttdeci">std::size_t rejectedCandidates</div><div class="ttdoc">Число отброшенных вариантов.</div><div class="ttdef"><b>Определения</b> PIDTuner.h:33</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_p_i_d_tuner_8h.html">PIDTuner.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

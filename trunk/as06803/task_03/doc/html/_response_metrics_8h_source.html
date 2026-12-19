@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 3 - PID Controller: Исходный файл src/ResponseMetrics.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 3 - PID Controller
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_response_metrics_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ResponseMetrics.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_response_metrics_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef RESPONSE_METRICS_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define RESPONSE_METRICS_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="_simulation_8h.html">Simulation.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;optional&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="struct_response_metrics.html">   14</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_response_metrics.html">ResponseMetrics</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="struct_response_metrics.html#a49a625525815edd85041b75826c21e3b">   15</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_response_metrics.html#a49a625525815edd85041b75826c21e3b">meanAbsoluteError</a>; </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="struct_response_metrics.html#a92c40d813b2318457c05c811fb628fd7">   16</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_response_metrics.html#a92c40d813b2318457c05c811fb628fd7">rootMeanSquareError</a>; </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="struct_response_metrics.html#a50c8371b607310417e0c7b4fade9d4f9">   17</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_response_metrics.html#a50c8371b607310417e0c7b4fade9d4f9">integralAbsoluteError</a>; </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="struct_response_metrics.html#a61e34ad92675e7e303d46cbdaa5711c1">   18</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_response_metrics.html#a61e34ad92675e7e303d46cbdaa5711c1">maximumAbsoluteError</a>; </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="struct_response_metrics.html#a8a16bb561ea1a7c941238d984537b66a">   19</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="struct_response_metrics.html#a8a16bb561ea1a7c941238d984537b66a">finalAbsoluteError</a>; </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="struct_response_metrics.html#aee5a43b827dd42a34151babb94c1b732">   20</a></span>    std::optional&lt;int&gt; <a class="code hl_variable" href="struct_response_metrics.html#aee5a43b827dd42a34151babb94c1b732">settlingStep</a>; </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
+</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><a class="code hl_struct" href="struct_response_metrics.html">ResponseMetrics</a> <a class="code hl_function" href="_response_metrics_8cpp.html#ab7608d5b677b3e3effb7ff4f0d20f122">evaluateResponse</a>(<span class="keyword">const</span> std::vector&lt;SimulationPoint&gt;&amp; points,</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>                                 <span class="keywordtype">double</span> deltaT, <span class="keywordtype">double</span> tolerance);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a_response_metrics_8cpp_html_ab7608d5b677b3e3effb7ff4f0d20f122"><div class="ttname"><a href="_response_metrics_8cpp.html#ab7608d5b677b3e3effb7ff4f0d20f122">evaluateResponse</a></div><div class="ttdeci">ResponseMetrics evaluateResponse(const std::vector&lt; SimulationPoint &gt; &amp;points, double deltaT, double tolerance)</div><div class="ttdoc">Computes quality measures from equally spaced simulation points.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.cpp:7</div></div>
+<div class="ttc" id="a_simulation_8h_html"><div class="ttname"><a href="_simulation_8h.html">Simulation.h</a></div><div class="ttdoc">Параметры, табличные отсчёты и интерфейс замкнутого моделирования.</div></div>
+<div class="ttc" id="astruct_response_metrics_html"><div class="ttname"><a href="struct_response_metrics.html">ResponseMetrics</a></div><div class="ttdoc">Numerical quality measures of a simulated closed-loop response.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.h:14</div></div>
+<div class="ttc" id="astruct_response_metrics_html_a49a625525815edd85041b75826c21e3b"><div class="ttname"><a href="struct_response_metrics.html#a49a625525815edd85041b75826c21e3b">ResponseMetrics::meanAbsoluteError</a></div><div class="ttdeci">double meanAbsoluteError</div><div class="ttdoc">Среднее абсолютное рассогласование по всем точкам.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.h:15</div></div>
+<div class="ttc" id="astruct_response_metrics_html_a50c8371b607310417e0c7b4fade9d4f9"><div class="ttname"><a href="struct_response_metrics.html#a50c8371b607310417e0c7b4fade9d4f9">ResponseMetrics::integralAbsoluteError</a></div><div class="ttdeci">double integralAbsoluteError</div><div class="ttdoc">Интеграл абсолютной ошибки методом трапеций.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.h:17</div></div>
+<div class="ttc" id="astruct_response_metrics_html_a61e34ad92675e7e303d46cbdaa5711c1"><div class="ttname"><a href="struct_response_metrics.html#a61e34ad92675e7e303d46cbdaa5711c1">ResponseMetrics::maximumAbsoluteError</a></div><div class="ttdeci">double maximumAbsoluteError</div><div class="ttdoc">Наибольший модуль рассогласования.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.h:18</div></div>
+<div class="ttc" id="astruct_response_metrics_html_a8a16bb561ea1a7c941238d984537b66a"><div class="ttname"><a href="struct_response_metrics.html#a8a16bb561ea1a7c941238d984537b66a">ResponseMetrics::finalAbsoluteError</a></div><div class="ttdeci">double finalAbsoluteError</div><div class="ttdoc">Абсолютная ошибка последнего измерения.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.h:19</div></div>
+<div class="ttc" id="astruct_response_metrics_html_a92c40d813b2318457c05c811fb628fd7"><div class="ttname"><a href="struct_response_metrics.html#a92c40d813b2318457c05c811fb628fd7">ResponseMetrics::rootMeanSquareError</a></div><div class="ttdeci">double rootMeanSquareError</div><div class="ttdoc">Корень из среднего квадрата ошибки.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.h:16</div></div>
+<div class="ttc" id="astruct_response_metrics_html_aee5a43b827dd42a34151babb94c1b732"><div class="ttname"><a href="struct_response_metrics.html#aee5a43b827dd42a34151babb94c1b732">ResponseMetrics::settlingStep</a></div><div class="ttdeci">std::optional&lt; int &gt; settlingStep</div><div class="ttdoc">Начало последнего непрерывного пребывания в допуске.</div><div class="ttdef"><b>Определения</b> ResponseMetrics.h:20</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_response_metrics_8h.html">ResponseMetrics.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

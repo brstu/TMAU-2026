@@ -1,0 +1,255 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 3 - PID Controller: Структура ResponseMetrics</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 3 - PID Controller
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_response_metrics.html','','struct_response_metrics-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура ResponseMetrics</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Numerical quality measures of a simulated closed-loop response.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_response_metrics_8h_source.html">ResponseMetrics.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:a49a625525815edd85041b75826c21e3b" id="r_a49a625525815edd85041b75826c21e3b"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a49a625525815edd85041b75826c21e3b">meanAbsoluteError</a></td></tr>
+<tr class="memdesc:a49a625525815edd85041b75826c21e3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Среднее абсолютное рассогласование по всем точкам.  <br /></td></tr>
+<tr class="memitem:a92c40d813b2318457c05c811fb628fd7" id="r_a92c40d813b2318457c05c811fb628fd7"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a92c40d813b2318457c05c811fb628fd7">rootMeanSquareError</a></td></tr>
+<tr class="memdesc:a92c40d813b2318457c05c811fb628fd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Корень из среднего квадрата ошибки.  <br /></td></tr>
+<tr class="memitem:a50c8371b607310417e0c7b4fade9d4f9" id="r_a50c8371b607310417e0c7b4fade9d4f9"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a50c8371b607310417e0c7b4fade9d4f9">integralAbsoluteError</a></td></tr>
+<tr class="memdesc:a50c8371b607310417e0c7b4fade9d4f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Интеграл абсолютной ошибки методом трапеций.  <br /></td></tr>
+<tr class="memitem:a61e34ad92675e7e303d46cbdaa5711c1" id="r_a61e34ad92675e7e303d46cbdaa5711c1"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a61e34ad92675e7e303d46cbdaa5711c1">maximumAbsoluteError</a></td></tr>
+<tr class="memdesc:a61e34ad92675e7e303d46cbdaa5711c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Наибольший модуль рассогласования.  <br /></td></tr>
+<tr class="memitem:a8a16bb561ea1a7c941238d984537b66a" id="r_a8a16bb561ea1a7c941238d984537b66a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8a16bb561ea1a7c941238d984537b66a">finalAbsoluteError</a></td></tr>
+<tr class="memdesc:a8a16bb561ea1a7c941238d984537b66a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Абсолютная ошибка последнего измерения.  <br /></td></tr>
+<tr class="memitem:aee5a43b827dd42a34151babb94c1b732" id="r_aee5a43b827dd42a34151babb94c1b732"><td class="memItemLeft">std::optional&lt; int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aee5a43b827dd42a34151babb94c1b732">settlingStep</a></td></tr>
+<tr class="memdesc:aee5a43b827dd42a34151babb94c1b732"><td class="mdescLeft">&#160;</td><td class="mdescRight">Начало последнего непрерывного пребывания в допуске.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Numerical quality measures of a simulated closed-loop response. </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a8a16bb561ea1a7c941238d984537b66a" name="a8a16bb561ea1a7c941238d984537b66a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a16bb561ea1a7c941238d984537b66a">&#9670;&#160;</a></span>finalAbsoluteError</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ResponseMetrics::finalAbsoluteError</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Абсолютная ошибка последнего измерения. </p>
+
+</div>
+</div>
+<a id="a50c8371b607310417e0c7b4fade9d4f9" name="a50c8371b607310417e0c7b4fade9d4f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50c8371b607310417e0c7b4fade9d4f9">&#9670;&#160;</a></span>integralAbsoluteError</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ResponseMetrics::integralAbsoluteError</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Интеграл абсолютной ошибки методом трапеций. </p>
+
+</div>
+</div>
+<a id="a61e34ad92675e7e303d46cbdaa5711c1" name="a61e34ad92675e7e303d46cbdaa5711c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61e34ad92675e7e303d46cbdaa5711c1">&#9670;&#160;</a></span>maximumAbsoluteError</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ResponseMetrics::maximumAbsoluteError</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Наибольший модуль рассогласования. </p>
+
+</div>
+</div>
+<a id="a49a625525815edd85041b75826c21e3b" name="a49a625525815edd85041b75826c21e3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49a625525815edd85041b75826c21e3b">&#9670;&#160;</a></span>meanAbsoluteError</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ResponseMetrics::meanAbsoluteError</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Среднее абсолютное рассогласование по всем точкам. </p>
+
+</div>
+</div>
+<a id="a92c40d813b2318457c05c811fb628fd7" name="a92c40d813b2318457c05c811fb628fd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92c40d813b2318457c05c811fb628fd7">&#9670;&#160;</a></span>rootMeanSquareError</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double ResponseMetrics::rootMeanSquareError</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Корень из среднего квадрата ошибки. </p>
+
+</div>
+</div>
+<a id="aee5a43b827dd42a34151babb94c1b732" name="aee5a43b827dd42a34151babb94c1b732"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee5a43b827dd42a34151babb94c1b732">&#9670;&#160;</a></span>settlingStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;int&gt; ResponseMetrics::settlingStep</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Начало последнего непрерывного пребывания в допуске. </p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов структуры находятся в файле:<ul>
+<li>src/<a class="el" href="_response_metrics_8h_source.html">ResponseMetrics.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_response_metrics.html">ResponseMetrics</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

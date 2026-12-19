@@ -12,8 +12,11 @@ add_library(task03_core
     src/Model.cpp
     src/StabilityAnalyzer.cpp
     src/PIDController.cpp
+    src/SetpointSchedule.cpp
+    src/ToleranceMonitor.cpp
     src/Simulation.cpp
-    src/Analysis.cpp
+    src/ResponseMetrics.cpp
+    src/PIDTuner.cpp
 )
 target_include_directories(task03_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_options(task03_core PRIVATE
@@ -44,10 +47,12 @@ if(BUILD_TESTING)
         FetchContent_MakeAvailable(googletest)
     endif()
     add_executable(task03_tests
+        test/schedule_tests.cpp
         test/pid_tests.cpp
         test/simulation_tests.cpp
         test/stability_tests.cpp
-        test/analysis_tests.cpp)
+        test/response_metrics_tests.cpp
+        test/pid_tuner_tests.cpp)
     target_link_libraries(task03_tests PRIVATE task03_core GTest::gtest_main)
     include(GoogleTest)
     gtest_discover_tests(task03_tests)

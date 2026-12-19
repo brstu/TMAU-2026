@@ -1,7 +1,8 @@
 #include "Model.h"
 #include "PIDController.h"
 #include "Simulation.h"
-#include "Analysis.h"
+#include "ResponseMetrics.h"
+#include "PIDTuner.h"
 
 #include <array>
 #include <iomanip>

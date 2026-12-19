@@ -1,0 +1,314 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 3 - PID Controller: Файл src/Simulation.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 3 - PID Controller
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_simulation_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл Simulation.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Параметры, табличные отсчёты и интерфейс замкнутого моделирования.  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="_model_8h_source.html">Model.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_setpoint_schedule_8h_source.html">SetpointSchedule.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a>&quot;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div>
+<p><a href="_simulation_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:SimulationPoint" id="r_SimulationPoint"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_simulation_point.html">SimulationPoint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Результаты одного шага моделирования.  <a href="struct_simulation_point.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:SimulationConfig" id="r_SimulationConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_simulation_config.html">SimulationConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Параметры запуска ПИД-моделирования.  <a href="struct_simulation_config.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a2c385f642822975febcc3c48fb9605bd" id="r_a2c385f642822975febcc3c48fb9605bd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a> { <a class="el" href="#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">FixedSteps</a> = 1
+, <a class="el" href="#a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0">UntilTolerance</a> = 2
+ }</td></tr>
+<tr class="memdesc:a2c385f642822975febcc3c48fb9605bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Режим выполнения моделирования.  <a href="#a2c385f642822975febcc3c48fb9605bd">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:aa4ebfd4fc830437b57a99f0817d3a33c" id="r_aa4ebfd4fc830437b57a99f0817d3a33c"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_simulation_point.html">SimulationPoint</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa4ebfd4fc830437b57a99f0817d3a33c">runPIDSimulation</a> (const <a class="el" href="class_model.html">Model</a> &amp;model, <a class="el" href="class_p_i_d_controller.html">PIDController</a> &amp;controller, const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config)</td></tr>
+<tr class="memdesc:aa4ebfd4fc830437b57a99f0817d3a33c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет замкнутое моделирование объекта с ПИД-регулятором.  <br /></td></tr>
+<tr class="memitem:a75e87ddb7def47e5a86cc1bce39696d5" id="r_a75e87ddb7def47e5a86cc1bce39696d5"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_simulation_point.html">SimulationPoint</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a75e87ddb7def47e5a86cc1bce39696d5">runPIDSimulation</a> (const <a class="el" href="class_model.html">Model</a> &amp;model, <a class="el" href="class_p_i_d_controller.html">PIDController</a> &amp;controller, const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;config, const <a class="el" href="class_setpoint_schedule.html">SetpointSchedule</a> &amp;schedule)</td></tr>
+<tr class="memdesc:a75e87ddb7def47e5a86cc1bce39696d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Моделирует смену уставок без сброса состояния между ступенями. Расписание заменяет config.setpoint. В режиме Б допуск проверяется с последней смены уставки. Начальный отсчёт в серию не включается.  <br /></td></tr>
+<tr class="memitem:ae0dd62163e1b3f22213ef86a9421722e" id="r_ae0dd62163e1b3f22213ef86a9421722e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae0dd62163e1b3f22213ef86a9421722e">savePIDCsv</a> (const std::vector&lt; <a class="el" href="struct_simulation_point.html">SimulationPoint</a> &gt; &amp;points, const std::string &amp;modelName, const std::string &amp;fileName)</td></tr>
+<tr class="memdesc:ae0dd62163e1b3f22213ef86a9421722e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сохраняет результаты моделирования в CSV-файл.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Параметры, табличные отсчёты и интерфейс замкнутого моделирования. </p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Перечисления</h2>
+<a id="a2c385f642822975febcc3c48fb9605bd" name="a2c385f642822975febcc3c48fb9605bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c385f642822975febcc3c48fb9605bd">&#9670;&#160;</a></span>SimulationMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Режим выполнения моделирования. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc" name="a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc"></a>FixedSteps&#160;</td><td class="fielddoc"><p>Режим А: заранее заданное число шагов. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0" name="a2c385f642822975febcc3c48fb9605bdad40de6a1008dfee7ca12e8118f52d0e0"></a>UntilTolerance&#160;</td><td class="fielddoc"><p>Режим Б: выполнение до устойчивого попадания в допуск. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="aa4ebfd4fc830437b57a99f0817d3a33c" name="aa4ebfd4fc830437b57a99f0817d3a33c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4ebfd4fc830437b57a99f0817d3a33c">&#9670;&#160;</a></span>runPIDSimulation() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="struct_simulation_point.html">SimulationPoint</a> &gt; runPIDSimulation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_model.html">Model</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_p_i_d_controller.html">PIDController</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>controller</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Выполняет замкнутое моделирование объекта с ПИД-регулятором. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">model</td><td>Выбранная математическая модель. </td></tr>
+    <tr><td class="paramname">controller</td><td>Регулятор, внутреннее состояние которого сбрасывается перед запуском. </td></tr>
+    <tr><td class="paramname">config</td><td>Начальные условия и параметры остановки. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Последовательность отсчётов, начиная с нулевого состояния. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>Если параметры симуляции недопустимы. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a75e87ddb7def47e5a86cc1bce39696d5" name="a75e87ddb7def47e5a86cc1bce39696d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75e87ddb7def47e5a86cc1bce39696d5">&#9670;&#160;</a></span>runPIDSimulation() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="struct_simulation_point.html">SimulationPoint</a> &gt; runPIDSimulation </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_model.html">Model</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>model</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_p_i_d_controller.html">PIDController</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>controller</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_simulation_config.html">SimulationConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_setpoint_schedule.html">SetpointSchedule</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>schedule</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Моделирует смену уставок без сброса состояния между ступенями. Расписание заменяет config.setpoint. В режиме Б допуск проверяется с последней смены уставки. Начальный отсчёт в серию не включается. </p>
+
+</div>
+</div>
+<a id="ae0dd62163e1b3f22213ef86a9421722e" name="ae0dd62163e1b3f22213ef86a9421722e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0dd62163e1b3f22213ef86a9421722e">&#9670;&#160;</a></span>savePIDCsv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool savePIDCsv </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="struct_simulation_point.html">SimulationPoint</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>points</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>modelName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>fileName</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Сохраняет результаты моделирования в CSV-файл. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">points</td><td>Набор вычисленных отсчётов. </td></tr>
+    <tr><td class="paramname">modelName</td><td>Название использованного объекта управления. </td></tr>
+    <tr><td class="paramname">fileName</td><td>Путь к выходному CSV-файлу. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>true при успешном завершении записи.</dd></dl>
+<p>Используется UTF-8 BOM и десятичная точка для согласованного чтения таблицы Python-скриптом построения переходных процессов. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_simulation_8h.html">Simulation.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

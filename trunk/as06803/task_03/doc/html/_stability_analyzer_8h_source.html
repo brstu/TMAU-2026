@@ -1,0 +1,174 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 3 - PID Controller: Исходный файл src/StabilityAnalyzer.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 3 - PID Controller
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_stability_analyzer_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">StabilityAnalyzer.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_stability_analyzer_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef STABILITY_ANALYZER_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define STABILITY_ANALYZER_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;complex&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05a">   16</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05a">StabilityStatus</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aafa3aff3c185c6dc7754235f397c2099a">   17</a></span>    <a class="code hl_enumvalue" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aafa3aff3c185c6dc7754235f397c2099a">Stable</a>,</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aae234de581c9c5ef91322f1469a585f9e">   18</a></span>    <a class="code hl_enumvalue" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aae234de581c9c5ef91322f1469a585f9e">Boundary</a>,</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa80aea4b565631bb63168bcae21cbbe1b">   19</a></span>    <a class="code hl_enumvalue" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa80aea4b565631bb63168bcae21cbbe1b">Unstable</a>,</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa16eda536c5a9f951aa496fa52f400fd5">   20</a></span>    <a class="code hl_enumvalue" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa16eda536c5a9f951aa496fa52f400fd5">InvalidParameters</a></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>};</div>
+</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span></div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="struct_stability_report.html">   28</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_stability_report.html">StabilityReport</a> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="struct_stability_report.html#a9296cafc7dbf6db4a6633c1037e3355b">   29</a></span>    std::complex&lt;double&gt; <a class="code hl_variable" href="struct_stability_report.html#a9296cafc7dbf6db4a6633c1037e3355b">firstRoot</a>{};</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="struct_stability_report.html#aa94134d092849abd848225be7f614c81">   30</a></span>    std::complex&lt;double&gt; <a class="code hl_variable" href="struct_stability_report.html#aa94134d092849abd848225be7f614c81">secondRoot</a>{};</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="struct_stability_report.html#a6761cb0fe44359270405b7e6ffb104bc">   31</a></span>    <a class="code hl_enumeration" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05a">StabilityStatus</a> <a class="code hl_variable" href="struct_stability_report.html#a6761cb0fe44359270405b7e6ffb104bc">status</a>{<a class="code hl_enumvalue" href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa16eda536c5a9f951aa496fa52f400fd5">StabilityStatus::InvalidParameters</a>};</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="struct_stability_report.html#a8db65114213e4b24af1a52fd8e18d47f">isStable</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    std::string <a class="code hl_function" href="struct_stability_report.html#a0e9c48486e4994c274036d9b3149c0b3">message</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>};</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="};">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="class_stability_analyzer.html">   40</a></span><span class="keyword">class </span><a class="code hl_class" href="class_stability_analyzer.html">StabilityAnalyzer</a> {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">static</span> <a class="code hl_struct" href="struct_stability_report.html">StabilityReport</a> <a class="code hl_function" href="class_stability_analyzer.html#ab3c54f3248ac35464f96f9f6567d13ea">analyzeModel18</a>(<span class="keywordtype">double</span> a1, <span class="keywordtype">double</span> a2);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
+</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a_stability_analyzer_8h_html_a0fdb990b9f179685782d6abb6bf3b05a"><div class="ttname"><a href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05a">StabilityStatus</a></div><div class="ttdeci">StabilityStatus</div><div class="ttdoc">Классификация по расположению корней относительно единичной окружности.</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:16</div></div>
+<div class="ttc" id="a_stability_analyzer_8h_html_a0fdb990b9f179685782d6abb6bf3b05aa16eda536c5a9f951aa496fa52f400fd5"><div class="ttname"><a href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa16eda536c5a9f951aa496fa52f400fd5">StabilityStatus::InvalidParameters</a></div><div class="ttdeci">@ InvalidParameters</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:20</div></div>
+<div class="ttc" id="a_stability_analyzer_8h_html_a0fdb990b9f179685782d6abb6bf3b05aa80aea4b565631bb63168bcae21cbbe1b"><div class="ttname"><a href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aa80aea4b565631bb63168bcae21cbbe1b">StabilityStatus::Unstable</a></div><div class="ttdeci">@ Unstable</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:19</div></div>
+<div class="ttc" id="a_stability_analyzer_8h_html_a0fdb990b9f179685782d6abb6bf3b05aae234de581c9c5ef91322f1469a585f9e"><div class="ttname"><a href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aae234de581c9c5ef91322f1469a585f9e">StabilityStatus::Boundary</a></div><div class="ttdeci">@ Boundary</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:18</div></div>
+<div class="ttc" id="a_stability_analyzer_8h_html_a0fdb990b9f179685782d6abb6bf3b05aafa3aff3c185c6dc7754235f397c2099a"><div class="ttname"><a href="_stability_analyzer_8h.html#a0fdb990b9f179685782d6abb6bf3b05aafa3aff3c185c6dc7754235f397c2099a">StabilityStatus::Stable</a></div><div class="ttdeci">@ Stable</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:17</div></div>
+<div class="ttc" id="aclass_stability_analyzer_html"><div class="ttname"><a href="class_stability_analyzer.html">StabilityAnalyzer</a></div><div class="ttdoc">Аналитическое исследование собственной динамики модели 1.8.</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:40</div></div>
+<div class="ttc" id="aclass_stability_analyzer_html_ab3c54f3248ac35464f96f9f6567d13ea"><div class="ttname"><a href="class_stability_analyzer.html#ab3c54f3248ac35464f96f9f6567d13ea">StabilityAnalyzer::analyzeModel18</a></div><div class="ttdeci">static StabilityReport analyzeModel18(double a1, double a2)</div><div class="ttdoc">Решает квадратное характеристическое уравнение z^2-a1*z-a2=0.</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.cpp:12</div></div>
+<div class="ttc" id="astruct_stability_report_html"><div class="ttname"><a href="struct_stability_report.html">StabilityReport</a></div><div class="ttdoc">Корни характеристического уравнения и результат их классификации.</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:28</div></div>
+<div class="ttc" id="astruct_stability_report_html_a0e9c48486e4994c274036d9b3149c0b3"><div class="ttname"><a href="struct_stability_report.html#a0e9c48486e4994c274036d9b3149c0b3">StabilityReport::message</a></div><div class="ttdeci">std::string message() const</div><div class="ttdoc">Формирует сообщение с корнями, модулями и статусом.</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.cpp:54</div></div>
+<div class="ttc" id="astruct_stability_report_html_a6761cb0fe44359270405b7e6ffb104bc"><div class="ttname"><a href="struct_stability_report.html#a6761cb0fe44359270405b7e6ffb104bc">StabilityReport::status</a></div><div class="ttdeci">StabilityStatus status</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:31</div></div>
+<div class="ttc" id="astruct_stability_report_html_a8db65114213e4b24af1a52fd8e18d47f"><div class="ttname"><a href="struct_stability_report.html#a8db65114213e4b24af1a52fd8e18d47f">StabilityReport::isStable</a></div><div class="ttdeci">bool isStable() const</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.cpp:50</div></div>
+<div class="ttc" id="astruct_stability_report_html_a9296cafc7dbf6db4a6633c1037e3355b"><div class="ttname"><a href="struct_stability_report.html#a9296cafc7dbf6db4a6633c1037e3355b">StabilityReport::firstRoot</a></div><div class="ttdeci">std::complex&lt; double &gt; firstRoot</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:29</div></div>
+<div class="ttc" id="astruct_stability_report_html_aa94134d092849abd848225be7f614c81"><div class="ttname"><a href="struct_stability_report.html#aa94134d092849abd848225be7f614c81">StabilityReport::secondRoot</a></div><div class="ttdeci">std::complex&lt; double &gt; secondRoot</div><div class="ttdef"><b>Определения</b> StabilityAnalyzer.h:30</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_stability_analyzer_8h.html">StabilityAnalyzer.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
