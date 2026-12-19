@@ -1,0 +1,57 @@
+#include "model.h"
+
+#include <cmath>
+#include <stdexcept>
+
+DelayModel::DelayModel(double aValue, double bValue, int delayValue)
+    : a(aValue), b(bValue), delay(delayValue) {
+    if (delay < 1) throw std::invalid_argument("Задержка k должна быть не меньше 1.");
+}
+
+double DelayModel::calculateNext(int step, const std::vector<double>& y,
+                                 const std::vector<double>& u) const {
+    const int delayedStep = step - delay;
+    const double delayedInput = delayedStep >= 0 ? u[static_cast<std::size_t>(delayedStep)] : 0.0;
+    return a * y[static_cast<std::size_t>(step)] + b * delayedInput;
+}
+
+std::string DelayModel::name() const { return "Линейная система с запаздыванием управления"; }
+std::string DelayModel::number() const { return "Model 1.2"; }
+std::string DelayModel::formula() const { return "y(τ+1) = a·y(τ) + b·u(τ-k)"; }
+bool DelayModel::isStable() const { return std::abs(a) < 1.0; }
+double DelayModel::getA() const { return a; }
+
+RelayModel::RelayModel(double aValue, double bValue, double epsilonValue)
+    : a(aValue), b(bValue), epsilon(epsilonValue) {
+    if (epsilon < 0.0) throw std::invalid_argument("Порог гистерезиса не может быть отрицательным.");
+}
+
+double RelayModel::relay(double input, double output) const {
+    if (input > epsilon || (input >= -epsilon && output > 0.0)) return 1.0;
+    return -1.0;
+}
+
+double RelayModel::calculateNext(int step, const std::vector<double>& y,
+                                 const std::vector<double>& u) const {
+    const auto index = static_cast<std::size_t>(step);
+    return a * y[index] + b * relay(u[index], y[index]);
+}
+
+std::string RelayModel::name() const { return "Релейная модель с гистерезисом"; }
+std::string RelayModel::number() const { return "Model 2.7"; }
+std::string RelayModel::formula() const { return "y(τ+1) = a·y(τ) + b·relay(u(τ), y(τ))"; }
+
+DifferentialModel::DifferentialModel(double bValue, double dtValue)
+    : b(bValue), dt(dtValue) {
+    if (dt <= 0.0) throw std::invalid_argument("Шаг интегрирования Δt должен быть больше нуля.");
+}
+
+double DifferentialModel::calculateNext(int step, const std::vector<double>& y,
+                                         const std::vector<double>& u) const {
+    const auto index = static_cast<std::size_t>(step);
+    return y[index] + dt * b * std::sin(u[index]);
+}
+
+std::string DifferentialModel::name() const { return "Гармоническая движущая сила"; }
+std::string DifferentialModel::number() const { return "Model 3.5"; }
+std::string DifferentialModel::formula() const { return "dy/dt = b·sin(u); метод Эйлера"; }
