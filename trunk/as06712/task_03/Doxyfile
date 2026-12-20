@@ -1,0 +1,7 @@
+PROJECT_NAME           = "PID Control - Lab 3 (as06712)"
+OUTPUT_DIRECTORY       = doc
+INPUT                  = src ../task_01/src
+RECURSIVE              = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+EXTRACT_ALL            = YES
