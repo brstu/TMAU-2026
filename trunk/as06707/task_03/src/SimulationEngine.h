@@ -14,14 +14,14 @@ struct SimStep {
 };
 
 /**
- * @brief
+ * @brief Движок симуляции замкнутого контура.
  */
 class SimulationEngine {
 private:
     IPlant& plant_;
     PIDController& pid_;
     double dt_;
-    int step_;
+    int step_ = 0;
     double y_;
 
 public:

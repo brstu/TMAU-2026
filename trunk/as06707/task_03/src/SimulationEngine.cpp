@@ -1,22 +1,17 @@
 #include "SimulationEngine.h"
-#include <stdexcept>
 #include <cmath>
+#include <stdexcept>
 
 SimulationEngine::SimulationEngine(IPlant& plant, PIDController& pid, double dt)
-    : plant_(plant), pid_(pid), dt_(dt), step_(0), y_(plant.get_output()) {
+    : plant_(plant), pid_(pid), dt_(dt), y_(plant.get_output()) {
     if (dt_ <= 0.0) {
         throw std::invalid_argument("SimulationEngine: dt must be > 0");
     }
 }
 
 SimStep SimulationEngine::do_step(double setpoint, double disturbance) {
-    // Ошибка до шага используется регулятором.
     const double u = pid_.compute(setpoint, y_);
-
-    // Объект делает шаг с учётом возмущения.
     y_ = plant_.update(u, disturbance);
-
-    // Ошибка после шага — для таблицы, CSV и остановки в Режиме Б.
     const double e_after = setpoint - y_;
 
     SimStep s{step_, static_cast<double>(step_) * dt_,

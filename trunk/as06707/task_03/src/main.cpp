@@ -37,8 +37,7 @@ static double readDouble(const string& prompt, double def,
 
         istringstream in(line);
         double value = 0.0;
-        char extra = 0;
-        if (!(in >> value) || (in >> extra) ||
+        if (char extra = 0; !(in >> value) || (in >> extra) ||
             !isfinite(value) || value < minVal || value > maxVal) {
             cout << "Ошибка: введите число от " << minVal
                  << " до " << maxVal << ".\n";
@@ -56,8 +55,7 @@ static int readInt(const string& prompt, int def,
 
         istringstream in(line);
         int value = 0;
-        char extra = 0;
-        if (!(in >> value) || (in >> extra) ||
+        if (char extra = 0; !(in >> value) || (in >> extra) ||
             value < minVal || value > maxVal) {
             cout << "Ошибка: введите целое от " << minVal
                  << " до " << maxVal << ".\n";
@@ -104,7 +102,7 @@ static void runDemo() {
     SimulationEngine epid(lin, pid, dt);
     CSVExporter::export_closed_loop("tune_pid.csv", epid.run_mode_a(25.0, 50));
 
-    // Открытый контур (внутри run_open_loop сам сбрасывает модель)
+    // Открытый контур
     CSVExporter::export_closed_loop("open_loop.csv",
         SimulationEngine::run_open_loop(lin, 6.25, 50, dt));
 
@@ -140,12 +138,16 @@ static void runManual() {
         "Модель (1 - линейная, 2 - нелинейная, 3 - дифф. уравнение)",
         1, 1, 3);
 
-    const double defaultW =
-        (modelChoice == 1) ? 25.0 :
-        (modelChoice == 2) ? 1.0 : 10.0;
+    double defaultW = 10.0;
+    if (modelChoice == 1) {
+        defaultW = 25.0;
+    } else if (modelChoice == 2) {
+        defaultW = 1.0;
+    }
 
     const int mode = readInt(
-        "Режим (1 - фиксированное число шагов, 2 - до установления)",
+        "Режим: 1 - Режим А (фиксированное число шагов), "
+        "2 - Режим Б (до установления |e| < epsilon)",
         1, 1, 2);
 
     const double w = readDouble("Заданное значение w", defaultW, -1000.0, 1000.0);
@@ -238,7 +240,7 @@ int main() {
     system("chcp 65001 > nul");
 #endif
 
-    // Ищем корень проекта (где лежит scripts/plot.py).
+    // Ищем корень проекта
     fs::path root = fs::current_path();
     while (!fs::exists(root / "scripts" / "plot.py") && root.has_parent_path()) {
         root = root.parent_path();

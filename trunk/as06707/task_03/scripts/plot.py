@@ -6,6 +6,10 @@ import matplotlib
 matplotlib.use("TkAgg")
 import matplotlib.pyplot as plt
 
+LABEL_TIME = "Время"
+LABEL_OUTPUT = "Выход y"
+LABEL_CONTROL = "Управление u"
+
 
 def project_root():
     here = os.path.dirname(os.path.abspath(__file__))
@@ -47,9 +51,9 @@ def plot_tuning():
     w = float(pid_rows[0]["w"])
     ax.axhline(w, color="gray", linestyle=":", label=f"w = {w}")
 
-    ax.set_title("Сравнение П, ПИ и ПИД регуляторов")
-    ax.set_xlabel("Время")
-    ax.set_ylabel("Выход y")
+    ax.set_title("Режим А (фиксированные 50 шагов): сравнение П, ПИ и ПИД")
+    ax.set_xlabel(LABEL_TIME)
+    ax.set_ylabel(LABEL_OUTPUT)
     ax.grid(True, linestyle=":")
     ax.legend()
 
@@ -75,9 +79,9 @@ def plot_setpoints():
         ax.plot([float(r["time"]) for r in rows],
                 [float(r["y"]) for r in rows], label=label)
 
-    ax.set_title("ПИД-регулятор при разных заданных температурах")
-    ax.set_xlabel("Время")
-    ax.set_ylabel("Выход y")
+    ax.set_title("Режим А: ПИД-регулятор при разных заданных температурах (w = 25, 50, 75)")
+    ax.set_xlabel(LABEL_TIME)
+    ax.set_ylabel(LABEL_OUTPUT)
     ax.grid(True, linestyle=":")
     ax.legend()
 
@@ -106,8 +110,8 @@ def plot_mode_b():
     ax.axhline(w, color="gray", linestyle="--", label=f"w = {w}")
 
     ax.set_title("Режим Б: останов по |e| < epsilon")
-    ax.set_xlabel("Время")
-    ax.set_ylabel("Выход y")
+    ax.set_xlabel(LABEL_TIME)
+    ax.set_ylabel(LABEL_OUTPUT)
     ax.grid(True, linestyle=":")
     ax.legend()
 
@@ -133,14 +137,14 @@ def plot_manual():
 
     ax1.plot(t, y, color="blue", linewidth=2, label="y(t)")
     ax1.axhline(w, color="gray", linestyle=":", label="w")
-    ax1.set_xlabel("Время")
-    ax1.set_ylabel("Выход y", color="blue")
+    ax1.set_xlabel(LABEL_TIME)
+    ax1.set_ylabel(LABEL_OUTPUT, color="blue")
     ax1.grid(True, linestyle=":")
     ax1.legend(loc="upper left")
 
     ax2 = ax1.twinx()
     ax2.plot(t, u, color="red", linestyle="--", label="u(t)")
-    ax2.set_ylabel("Управление u", color="red")
+    ax2.set_ylabel(LABEL_CONTROL, color="red")
     ax2.legend(loc="upper right")
 
     ax1.set_title("Ручной режим симуляции")

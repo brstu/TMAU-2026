@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @brief 
+ * @brief Позиционный дискретный ПИД-регулятор с anti-windup.
  */
 class PIDController {
 private:
@@ -11,11 +11,11 @@ private:
     double dt_;
     double u_min_;
     double u_max_;
-    double integral_;
-    double prev_err_;
-    bool first_;
-    double integral_min_;
-    double integral_max_;
+    double integral_ = 0.0;
+    double prev_err_ = 0.0;
+    bool first_ = true;
+    double integral_min_ = -1000.0;
+    double integral_max_ = 1000.0;
 
 public:
     explicit PIDController(double p, double i, double d,
