@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "Build, test and document Lab 3",
+    "type": "shell",
+    "command": "cmd",
+    "args": ["/c", "run_all.bat"],
+    "options": {"cwd": "${workspaceFolder}"},
+    "group": {"kind": "build", "isDefault": true},
+    "problemMatcher": []
+  }]
+}

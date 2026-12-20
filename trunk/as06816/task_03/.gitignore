@@ -1,0 +1,4 @@
+build/
+result_*.csv
+result_*.png
+__pycache__/

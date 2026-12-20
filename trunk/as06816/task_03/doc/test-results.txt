@@ -1,0 +1,127 @@
+Test project build_lab3_v14
+      Start  1: Reset.Linear
+ 1/61 Test  #1: Reset.Linear ..................................................   Passed    0.00 sec
+      Start  2: Reset.Logistic
+ 2/61 Test  #2: Reset.Logistic ................................................   Passed    0.00 sec
+      Start  3: Reset.Euler
+ 3/61 Test  #3: Reset.Euler ...................................................   Passed    0.00 sec
+      Start  4: Stability.Root
+ 4/61 Test  #4: Stability.Root ................................................   Passed    0.00 sec
+      Start  5: PID.PureProportional
+ 5/61 Test  #5: PID.PureProportional ..........................................   Passed    0.00 sec
+      Start  6: PID.IntegralAccumulatesWithTimeStep
+ 6/61 Test  #6: PID.IntegralAccumulatesWithTimeStep ...........................   Passed    0.00 sec
+      Start  7: PID.DerivativeUsesDifferenceDividedByDt
+ 7/61 Test  #7: PID.DerivativeUsesDifferenceDividedByDt .......................   Passed    0.00 sec
+      Start  8: PID.FullPositionFormula
+ 8/61 Test  #8: PID.FullPositionFormula .......................................   Passed    0.00 sec
+      Start  9: PID.UpperSaturationAndAntiWindup
+ 9/61 Test  #9: PID.UpperSaturationAndAntiWindup ..............................   Passed    0.00 sec
+      Start 10: PID.LowerSaturationAndAntiWindup
+10/61 Test #10: PID.LowerSaturationAndAntiWindup ..............................   Passed    0.00 sec
+      Start 11: PID.IntegralCanUnwindWhenOutputSaturated
+11/61 Test #11: PID.IntegralCanUnwindWhenOutputSaturated ......................   Passed    0.00 sec
+      Start 12: PID.PureIntegralCanReachNegativeActuatorLimit
+12/61 Test #12: PID.PureIntegralCanReachNegativeActuatorLimit .................   Passed    0.00 sec
+      Start 13: PID.ResetClearsHistory
+13/61 Test #13: PID.ResetClearsHistory ........................................   Passed    0.00 sec
+      Start 14: PID.RejectsNonPositiveTimeStep
+14/61 Test #14: PID.RejectsNonPositiveTimeStep ................................   Passed    0.00 sec
+      Start 15: PID.RejectsInvalidCoefficientsAndLimits
+15/61 Test #15: PID.RejectsInvalidCoefficientsAndLimits .......................   Passed    0.00 sec
+      Start 16: PID.RejectsNonFiniteValues
+16/61 Test #16: PID.RejectsNonFiniteValues ....................................   Passed    0.00 sec
+      Start 17: PID.OverflowDetected
+17/61 Test #17: PID.OverflowDetected ..........................................   Passed    0.00 sec
+      Start 18: Simulation.FixedModeProducesNPlusOnePoints
+18/61 Test #18: Simulation.FixedModeProducesNPlusOnePoints ....................   Passed    0.00 sec
+      Start 19: Simulation.ErrorAndActuationAreAligned
+19/61 Test #19: Simulation.ErrorAndActuationAreAligned ........................   Passed    0.00 sec
+      Start 20: Simulation.UntilToleranceRequiresConsecutiveSamples
+20/61 Test #20: Simulation.UntilToleranceRequiresConsecutiveSamples ...........   Passed    0.00 sec
+      Start 21: Simulation.LinearUntilModeStopsAtSafetyLimit
+21/61 Test #21: Simulation.LinearUntilModeStopsAtSafetyLimit ..................   Passed    0.00 sec
+      Start 22: Simulation.DifferentialRespondsToControlAndTimeStep
+22/61 Test #22: Simulation.DifferentialRespondsToControlAndTimeStep ...........   Passed    0.00 sec
+      Start 23: Simulation.DifferentialReachesTolerance
+23/61 Test #23: Simulation.DifferentialReachesTolerance .......................   Passed    0.00 sec
+      Start 24: Simulation.LinearOutputVanishesAfterActuatorSaturates
+24/61 Test #24: Simulation.LinearOutputVanishesAfterActuatorSaturates .........   Passed    0.00 sec
+      Start 25: Simulation.ResetsPlantAndControllerBetweenRuns
+25/61 Test #25: Simulation.ResetsPlantAndControllerBetweenRuns ................   Passed    0.00 sec
+      Start 26: Simulation.ActuatorIsLimitedAtEachStep
+26/61 Test #26: Simulation.ActuatorIsLimitedAtEachStep ........................   Passed    0.00 sec
+      Start 27: Simulation.DetectsNumericDivergence
+27/61 Test #27: Simulation.DetectsNumericDivergence ...........................   Passed    0.00 sec
+      Start 28: Simulation.InvalidConfiguration
+28/61 Test #28: Simulation.InvalidConfiguration ...............................   Passed    0.00 sec
+      Start 29: Application.SelectsVariantModels
+29/61 Test #29: Application.SelectsVariantModels ..............................   Passed    0.00 sec
+      Start 30: Application.SelectsIndividualControllerSettings
+30/61 Test #30: Application.SelectsIndividualControllerSettings ...............   Passed    0.00 sec
+      Start 31: Application.RejectsMalformedMenuInput
+31/61 Test #31: Application.RejectsMalformedMenuInput .........................   Passed    0.00 sec
+      Start 32: Application.EofIsHandled
+32/61 Test #32: Application.EofIsHandled ......................................   Passed    0.00 sec
+      Start 33: Csv.OutputsHeaderAndCorrectNumberOfRows
+33/61 Test #33: Csv.OutputsHeaderAndCorrectNumberOfRows .......................   Passed    0.00 sec
+      Start 34: Inputs/LinearSteps.KnownValues/DefaultStepInput
+34/61 Test #34: Inputs/LinearSteps.KnownValues/DefaultStepInput ...............   Passed    0.00 sec
+      Start 35: Inputs/LinearSteps.KnownValues/ImpulseThenZero
+35/61 Test #35: Inputs/LinearSteps.KnownValues/ImpulseThenZero ................   Passed    0.00 sec
+      Start 36: Inputs/LinearSteps.KnownValues/ZeroCoefficient
+36/61 Test #36: Inputs/LinearSteps.KnownValues/ZeroCoefficient ................   Passed    0.00 sec
+      Start 37: Inputs/LinearSteps.KnownValues/NegativeCoefficient
+37/61 Test #37: Inputs/LinearSteps.KnownValues/NegativeCoefficient ............   Passed    0.00 sec
+      Start 38: Inputs/LinearSteps.KnownValues/ZeroInput
+38/61 Test #38: Inputs/LinearSteps.KnownValues/ZeroInput ......................   Passed    0.00 sec
+      Start 39: Inputs/LinearSteps.KnownValues/UnstableCoefficient
+39/61 Test #39: Inputs/LinearSteps.KnownValues/UnstableCoefficient ............   Passed    0.00 sec
+      Start 40: Inputs/LogisticSteps.KnownValues/DefaultParameters
+40/61 Test #40: Inputs/LogisticSteps.KnownValues/DefaultParameters ............   Passed    0.00 sec
+      Start 41: Inputs/LogisticSteps.KnownValues/ConstantPositiveInput
+41/61 Test #41: Inputs/LogisticSteps.KnownValues/ConstantPositiveInput ........   Passed    0.00 sec
+      Start 42: Inputs/LogisticSteps.KnownValues/ZeroInput
+42/61 Test #42: Inputs/LogisticSteps.KnownValues/ZeroInput ....................   Passed    0.00 sec
+      Start 43: Inputs/LogisticSteps.KnownValues/LinearLimit
+43/61 Test #43: Inputs/LogisticSteps.KnownValues/LinearLimit ..................   Passed    0.00 sec
+      Start 44: Inputs/LogisticSteps.KnownValues/ZeroNonlinearCoefficient
+44/61 Test #44: Inputs/LogisticSteps.KnownValues/ZeroNonlinearCoefficient .....   Passed    0.00 sec
+      Start 45: Inputs/EulerSteps.MatchesExactConstantInput/StandardStep
+45/61 Test #45: Inputs/EulerSteps.MatchesExactConstantInput/StandardStep ......   Passed    0.00 sec
+      Start 46: Inputs/EulerSteps.MatchesExactConstantInput/SmallStep
+46/61 Test #46: Inputs/EulerSteps.MatchesExactConstantInput/SmallStep .........   Passed    0.00 sec
+      Start 47: Inputs/EulerSteps.MatchesExactConstantInput/NegativeInput
+47/61 Test #47: Inputs/EulerSteps.MatchesExactConstantInput/NegativeInput .....   Passed    0.00 sec
+      Start 48: Inputs/EulerSteps.MatchesExactConstantInput/ZeroCoefficient
+48/61 Test #48: Inputs/EulerSteps.MatchesExactConstantInput/ZeroCoefficient ...   Passed    0.00 sec
+      Start 49: Inputs/EulerSteps.MatchesExactConstantInput/ZeroInput
+49/61 Test #49: Inputs/EulerSteps.MatchesExactConstantInput/ZeroInput .........   Passed    0.00 sec
+      Start 50: Roots/StabilityCases.Classification/StablePositive
+50/61 Test #50: Roots/StabilityCases.Classification/StablePositive ............   Passed    0.00 sec
+      Start 51: Roots/StabilityCases.Classification/StableNegative
+51/61 Test #51: Roots/StabilityCases.Classification/StableNegative ............   Passed    0.00 sec
+      Start 52: Roots/StabilityCases.Classification/StableZero
+52/61 Test #52: Roots/StabilityCases.Classification/StableZero ................   Passed    0.00 sec
+      Start 53: Roots/StabilityCases.Classification/BoundaryPositive
+53/61 Test #53: Roots/StabilityCases.Classification/BoundaryPositive ..........   Passed    0.00 sec
+      Start 54: Roots/StabilityCases.Classification/BoundaryNegative
+54/61 Test #54: Roots/StabilityCases.Classification/BoundaryNegative ..........   Passed    0.00 sec
+      Start 55: Roots/StabilityCases.Classification/UnstablePositive
+55/61 Test #55: Roots/StabilityCases.Classification/UnstablePositive ..........   Passed    0.00 sec
+      Start 56: Roots/StabilityCases.Classification/UnstableNegative
+56/61 Test #56: Roots/StabilityCases.Classification/UnstableNegative ..........   Passed    0.00 sec
+      Start 57: Roots/StabilityCases.Classification/InfiniteCoefficient
+57/61 Test #57: Roots/StabilityCases.Classification/InfiniteCoefficient .......   Passed    0.00 sec
+      Start 58: Roots/StabilityCases.Classification/NotANumberCoefficient
+58/61 Test #58: Roots/StabilityCases.Classification/NotANumberCoefficient .....   Passed    0.00 sec
+      Start 59: MenuFixedSmoke
+59/61 Test #59: MenuFixedSmoke ................................................   Passed    0.01 sec
+      Start 60: MenuToleranceSmoke
+60/61 Test #60: MenuToleranceSmoke ............................................   Passed    0.01 sec
+      Start 61: ExamplesSmoke
+61/61 Test #61: ExamplesSmoke .................................................   Passed    0.00 sec
+
+100% tests passed out of 61
+
+Total Test time (real) =   0.21 sec

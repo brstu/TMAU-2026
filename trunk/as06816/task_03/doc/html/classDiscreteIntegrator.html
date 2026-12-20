@@ -1,0 +1,460 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU Lab 3 — PID Controller: Класс DiscreteIntegrator</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU Lab 3 — PID Controller<span id="projectnumber">&#160;Variant 14 / as06816</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classDiscreteIntegrator.html','','classDiscreteIntegrator-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс DiscreteIntegrator</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Модель 1.4: y(k+1)=a*y(k)+b*(u(k)-u(k-1)).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:DiscreteIntegrator:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classDiscreteIntegrator.png" usemap="#DiscreteIntegrator_map" alt=""/>
+  <map id="DiscreteIntegrator_map" name="DiscreteIntegrator_map">
+<area href="classModel.html" title="Базовый интерфейс объекта управления варианта 14." alt="Model" shape="rect" coords="0,0,113,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:af2ea98ed831701333492456836fd741e" id="r_af2ea98ed831701333492456836fd741e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af2ea98ed831701333492456836fd741e">DiscreteIntegrator</a> ()=default</td></tr>
+<tr class="memitem:a4f369e5a8ca19008c1f1fd236ced4288" id="r_a4f369e5a8ca19008c1f1fd236ced4288"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4f369e5a8ca19008c1f1fd236ced4288">DiscreteIntegrator</a> (double aCoef, double bCoef)</td></tr>
+<tr class="memitem:a61d8ff4e21514ecaf9e48a6d4c778b73" id="r_a61d8ff4e21514ecaf9e48a6d4c778b73"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a61d8ff4e21514ecaf9e48a6d4c778b73">step</a> (double u) override</td></tr>
+<tr class="memdesc:a61d8ff4e21514ecaf9e48a6d4c778b73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сохраняет формулу объекта из ЛР №1 без изменений.  <br /></td></tr>
+<tr class="memitem:a7330891934de25863c2b7ceccc41e02b" id="r_a7330891934de25863c2b7ceccc41e02b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7330891934de25863c2b7ceccc41e02b">reset</a> () override</td></tr>
+<tr class="memdesc:a7330891934de25863c2b7ceccc41e02b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает исходные начальные условия, включая память модели.  <br /></td></tr>
+<tr class="memitem:aa6c87e86d9e0d14a78f438b87983b0cb" id="r_aa6c87e86d9e0d14a78f438b87983b0cb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa6c87e86d9e0d14a78f438b87983b0cb">readParameters</a> (std::istream &amp;in, std::ostream &amp;out) override</td></tr>
+<tr class="memdesc:aa6c87e86d9e0d14a78f438b87983b0cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Считывает коэффициенты объекта из потока.  <br /></td></tr>
+<tr class="memitem:a1f3d8cd460415be1dbc7f85997253de1" id="r_a1f3d8cd460415be1dbc7f85997253de1"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a1f3d8cd460415be1dbc7f85997253de1">coefficientA</a> () const</td></tr>
+<tr class="memitem:a12eb39e08313b81ba458d0e8920f41b0" id="r_a12eb39e08313b81ba458d0e8920f41b0"><td class="memItemLeft">std::unique_ptr&lt; <a class="el" href="classModel.html">Model</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a12eb39e08313b81ba458d0e8920f41b0">clone</a> () const override</td></tr>
+<tr class="memdesc:a12eb39e08313b81ba458d0e8920f41b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Копирует объект для разомкнутого эксперимента.  <br /></td></tr>
+<tr class="memitem:ac9193f466d88bb914fd78068a3d21264" id="r_ac9193f466d88bb914fd78068a3d21264"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ac9193f466d88bb914fd78068a3d21264">name</a> () const override</td></tr>
+<tr class="memdesc:ac9193f466d88bb914fd78068a3d21264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Название модели для консольного меню.  <br /></td></tr>
+<tr class="memitem:a6f65cceaee72f86d32de0d659b33ede8" id="r_a6f65cceaee72f86d32de0d659b33ede8"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a6f65cceaee72f86d32de0d659b33ede8">code</a> () const override</td></tr>
+<tr class="memdesc:a6f65cceaee72f86d32de0d659b33ede8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Номер модели в лабораторной работе №1.  <br /></td></tr>
+<tr class="inherit_header pub_methods_classModel"><td colspan="2">Открытые члены унаследованные от <a class="el" href="classModel.html">Model</a></td></tr>
+<tr class="memitem:a2efbe4ec768191fa70ad86f260ec2fd6 pub_methods_classModel" id="r_a2efbe4ec768191fa70ad86f260ec2fd6"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classModel.html#a2efbe4ec768191fa70ad86f260ec2fd6">~Model</a> ()=default</td></tr>
+<tr class="memitem:a90ad521abc0f39daf0076dc5f0202d8b pub_methods_classModel" id="r_a90ad521abc0f39daf0076dc5f0202d8b"><td class="memItemLeft">virtual double&#160;</td><td class="memItemRight"><a class="el" href="classModel.html#a90ad521abc0f39daf0076dc5f0202d8b">timeStep</a> () const</td></tr>
+<tr class="memdesc:a90ad521abc0f39daf0076dc5f0202d8b pub_methods_classModel"><td class="mdescLeft">&#160;</td><td class="mdescRight">Интервал между соседними отсчётами.  <br /></td></tr>
+<tr class="memitem:a214f9442d611d3f5cf5ea73fed44af56 pub_methods_classModel" id="r_a214f9442d611d3f5cf5ea73fed44af56"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="classModel.html#a214f9442d611d3f5cf5ea73fed44af56">output</a> () const</td></tr>
+<tr class="memdesc:a214f9442d611d3f5cf5ea73fed44af56 pub_methods_classModel"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текущее значение выхода объекта.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+Дополнительные унаследованные члены</h2></td></tr>
+<tr class="inherit_header pro_methods_classModel"><td colspan="2">Защищенные члены унаследованные от <a class="el" href="classModel.html">Model</a></td></tr>
+<tr class="memitem:a3e066c06380638af0118d2dc362efc53 pro_methods_classModel" id="r_a3e066c06380638af0118d2dc362efc53"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classModel.html#a3e066c06380638af0118d2dc362efc53">setOutput</a> (double value)</td></tr>
+<tr class="memdesc:a3e066c06380638af0118d2dc362efc53 pro_methods_classModel"><td class="mdescLeft">&#160;</td><td class="mdescRight">Устанавливает текущий выход модели.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Модель 1.4: y(k+1)=a*y(k)+b*(u(k)-u(k-1)). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00008">8</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="af2ea98ed831701333492456836fd741e" name="af2ea98ed831701333492456836fd741e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2ea98ed831701333492456836fd741e">&#9670;&#160;</a></span>DiscreteIntegrator() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DiscreteIntegrator::DiscreteIntegrator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4f369e5a8ca19008c1f1fd236ced4288" name="a4f369e5a8ca19008c1f1fd236ced4288"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f369e5a8ca19008c1f1fd236ced4288">&#9670;&#160;</a></span>DiscreteIntegrator() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DiscreteIntegrator::DiscreteIntegrator </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>aCoef</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>bCoef</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00014">14</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a12eb39e08313b81ba458d0e8920f41b0" name="a12eb39e08313b81ba458d0e8920f41b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12eb39e08313b81ba458d0e8920f41b0">&#9670;&#160;</a></span>clone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="classModel.html">Model</a> &gt; DiscreteIntegrator::clone </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Копирует объект для разомкнутого эксперимента. </p>
+
+<p>Замещает <a class="el" href="classModel.html#a4226f74108c24dc81b9e2167d5ea5914">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00033">33</a></p>
+
+</div>
+</div>
+<a id="a6f65cceaee72f86d32de0d659b33ede8" name="a6f65cceaee72f86d32de0d659b33ede8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f65cceaee72f86d32de0d659b33ede8">&#9670;&#160;</a></span>code()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string DiscreteIntegrator::code </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Номер модели в лабораторной работе №1. </p>
+
+<p>Замещает <a class="el" href="classModel.html#a77dbdeac51ccb95f163c246892a8dd45">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00035">35</a></p>
+
+</div>
+</div>
+<a id="a1f3d8cd460415be1dbc7f85997253de1" name="a1f3d8cd460415be1dbc7f85997253de1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f3d8cd460415be1dbc7f85997253de1">&#9670;&#160;</a></span>coefficientA()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double DiscreteIntegrator::coefficientA </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00032">32</a></p>
+
+</div>
+</div>
+<a id="ac9193f466d88bb914fd78068a3d21264" name="ac9193f466d88bb914fd78068a3d21264"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9193f466d88bb914fd78068a3d21264">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string DiscreteIntegrator::name </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Название модели для консольного меню. </p>
+
+<p>Замещает <a class="el" href="classModel.html#a4a798ae484d2e9045e499c0e42837272">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00034">34</a></p>
+
+</div>
+</div>
+<a id="aa6c87e86d9e0d14a78f438b87983b0cb" name="aa6c87e86d9e0d14a78f438b87983b0cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6c87e86d9e0d14a78f438b87983b0cb">&#9670;&#160;</a></span>readParameters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DiscreteIntegrator::readParameters </td>
+          <td>(</td>
+          <td class="paramtype">std::istream &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Считывает коэффициенты объекта из потока. </p>
+
+<p>Замещает <a class="el" href="classModel.html#ae2c7dd98468ac9676d7873c0c2cb3289">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00027">27</a></p>
+
+</div>
+</div>
+<a id="a7330891934de25863c2b7ceccc41e02b" name="a7330891934de25863c2b7ceccc41e02b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7330891934de25863c2b7ceccc41e02b">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void DiscreteIntegrator::reset </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает исходные начальные условия, включая память модели. </p>
+
+<p>Замещает <a class="el" href="classModel.html#a6e2f20f21dccde450c3eb1b8eef3126b">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00023">23</a></p>
+
+</div>
+</div>
+<a id="a61d8ff4e21514ecaf9e48a6d4c778b73" name="a61d8ff4e21514ecaf9e48a6d4c778b73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61d8ff4e21514ecaf9e48a6d4c778b73">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double DiscreteIntegrator::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>u</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сохраняет формулу объекта из ЛР №1 без изменений. </p>
+
+<p>Замещает <a class="el" href="classModel.html#a2760860942f4f0f4af29099508dce374">Model</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a> строка <a class="el" href="DiscreteIntegrator_8h_source.html#l00016">16</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>src/<a class="el" href="DiscreteIntegrator_8h_source.html">DiscreteIntegrator.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="classDiscreteIntegrator.html">DiscreteIntegrator</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

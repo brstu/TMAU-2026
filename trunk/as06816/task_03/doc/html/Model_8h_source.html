@@ -1,0 +1,163 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU Lab 3 — PID Controller: Исходный файл src/Model.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU Lab 3 — PID Controller<span id="projectnumber">&#160;Variant 14 / as06816</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('Model_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Model.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Model_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef MODEL_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define MODEL_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
+<div class="foldopen" id="foldopen00009" data-start="{" data-end="};">
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="classModel.html">    9</a></span><span class="keyword">class </span><a class="code hl_class" href="classModel.html">Model</a> {</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keywordtype">double</span> y = 0.0;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classModel.html#a3e066c06380638af0118d2dc362efc53">   14</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classModel.html#a3e066c06380638af0118d2dc362efc53">setOutput</a>(<span class="keywordtype">double</span> value) { y = value; }</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classModel.html#a2efbe4ec768191fa70ad86f260ec2fd6">   16</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="classModel.html#a2efbe4ec768191fa70ad86f260ec2fd6">~Model</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classModel.html#a2760860942f4f0f4af29099508dce374">   18</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">double</span> <a class="code hl_function" href="classModel.html#a2760860942f4f0f4af29099508dce374">step</a>(<span class="keywordtype">double</span> u) = 0;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classModel.html#a6e2f20f21dccde450c3eb1b8eef3126b">   20</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classModel.html#a6e2f20f21dccde450c3eb1b8eef3126b">reset</a>() = 0;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classModel.html#a4a798ae484d2e9045e499c0e42837272">   22</a></span>    <span class="keyword">virtual</span> std::string <a class="code hl_function" href="classModel.html#a4a798ae484d2e9045e499c0e42837272">name</a>() <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classModel.html#a77dbdeac51ccb95f163c246892a8dd45">   24</a></span>    <span class="keyword">virtual</span> std::string <a class="code hl_function" href="classModel.html#a77dbdeac51ccb95f163c246892a8dd45">code</a>() <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classModel.html#a4226f74108c24dc81b9e2167d5ea5914">   26</a></span>    <span class="keyword">virtual</span> std::unique_ptr&lt;Model&gt; <a class="code hl_function" href="classModel.html#a4226f74108c24dc81b9e2167d5ea5914">clone</a>() <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classModel.html#ae2c7dd98468ac9676d7873c0c2cb3289">   28</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classModel.html#ae2c7dd98468ac9676d7873c0c2cb3289">readParameters</a>(std::istream&amp;, std::ostream&amp;) = 0;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classModel.html#a90ad521abc0f39daf0076dc5f0202d8b">   30</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">double</span> <a class="code hl_function" href="classModel.html#a90ad521abc0f39daf0076dc5f0202d8b">timeStep</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> 1.0; }</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classModel.html#a214f9442d611d3f5cf5ea73fed44af56">   32</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classModel.html#a214f9442d611d3f5cf5ea73fed44af56">output</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> y; }</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>};</div>
+</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassModel_html"><div class="ttname"><a href="classModel.html">Model</a></div><div class="ttdoc">Базовый интерфейс объекта управления варианта 14.</div><div class="ttdef"><b>Определения</b> <a href="#l00009">Model.h:9</a></div></div>
+<div class="ttc" id="aclassModel_html_a214f9442d611d3f5cf5ea73fed44af56"><div class="ttname"><a href="classModel.html#a214f9442d611d3f5cf5ea73fed44af56">Model::output</a></div><div class="ttdeci">double output() const</div><div class="ttdoc">Текущее значение выхода объекта.</div><div class="ttdef"><b>Определения</b> <a href="#l00032">Model.h:32</a></div></div>
+<div class="ttc" id="aclassModel_html_a2760860942f4f0f4af29099508dce374"><div class="ttname"><a href="classModel.html#a2760860942f4f0f4af29099508dce374">Model::step</a></div><div class="ttdeci">virtual double step(double u)=0</div><div class="ttdoc">Вычисляет следующий отсчёт по текущему управляющему воздействию.</div></div>
+<div class="ttc" id="aclassModel_html_a2efbe4ec768191fa70ad86f260ec2fd6"><div class="ttname"><a href="classModel.html#a2efbe4ec768191fa70ad86f260ec2fd6">Model::~Model</a></div><div class="ttdeci">virtual ~Model()=default</div></div>
+<div class="ttc" id="aclassModel_html_a3e066c06380638af0118d2dc362efc53"><div class="ttname"><a href="classModel.html#a3e066c06380638af0118d2dc362efc53">Model::setOutput</a></div><div class="ttdeci">void setOutput(double value)</div><div class="ttdoc">Устанавливает текущий выход модели.</div><div class="ttdef"><b>Определения</b> <a href="#l00014">Model.h:14</a></div></div>
+<div class="ttc" id="aclassModel_html_a4226f74108c24dc81b9e2167d5ea5914"><div class="ttname"><a href="classModel.html#a4226f74108c24dc81b9e2167d5ea5914">Model::clone</a></div><div class="ttdeci">virtual std::unique_ptr&lt; Model &gt; clone() const =0</div><div class="ttdoc">Копирует объект для разомкнутого эксперимента.</div></div>
+<div class="ttc" id="aclassModel_html_a4a798ae484d2e9045e499c0e42837272"><div class="ttname"><a href="classModel.html#a4a798ae484d2e9045e499c0e42837272">Model::name</a></div><div class="ttdeci">virtual std::string name() const =0</div><div class="ttdoc">Название модели для консольного меню.</div></div>
+<div class="ttc" id="aclassModel_html_a6e2f20f21dccde450c3eb1b8eef3126b"><div class="ttname"><a href="classModel.html#a6e2f20f21dccde450c3eb1b8eef3126b">Model::reset</a></div><div class="ttdeci">virtual void reset()=0</div><div class="ttdoc">Возвращает исходные начальные условия, включая память модели.</div></div>
+<div class="ttc" id="aclassModel_html_a77dbdeac51ccb95f163c246892a8dd45"><div class="ttname"><a href="classModel.html#a77dbdeac51ccb95f163c246892a8dd45">Model::code</a></div><div class="ttdeci">virtual std::string code() const =0</div><div class="ttdoc">Номер модели в лабораторной работе №1.</div></div>
+<div class="ttc" id="aclassModel_html_a90ad521abc0f39daf0076dc5f0202d8b"><div class="ttname"><a href="classModel.html#a90ad521abc0f39daf0076dc5f0202d8b">Model::timeStep</a></div><div class="ttdeci">virtual double timeStep() const</div><div class="ttdoc">Интервал между соседними отсчётами.</div><div class="ttdef"><b>Определения</b> <a href="#l00030">Model.h:30</a></div></div>
+<div class="ttc" id="aclassModel_html_ae2c7dd98468ac9676d7873c0c2cb3289"><div class="ttname"><a href="classModel.html#ae2c7dd98468ac9676d7873c0c2cb3289">Model::readParameters</a></div><div class="ttdeci">virtual void readParameters(std::istream &amp;, std::ostream &amp;)=0</div><div class="ttdoc">Считывает коэффициенты объекта из потока.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="Model_8h.html">Model.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
