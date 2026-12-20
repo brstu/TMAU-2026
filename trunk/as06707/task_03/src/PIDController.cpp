@@ -1,27 +1,45 @@
 #include "PIDController.h"
+#include <algorithm>
+#include <stdexcept>
 
-PIDController::PIDController(double p, double i, double d, double step, double min_u, double max_u)
-    : kp(p), ki(i), kd(d), dt(step), u_min(min_u), u_max(max_u) {}
+PIDController::PIDController(double p, double i, double d,
+                             double dt,
+                             double min_u,
+                             double max_u)
+    : kp_(p), ki_(i), kd_(d), dt_(dt),
+      u_min_(min_u), u_max_(max_u),
+      integral_(0.0), prev_err_(0.0), first_(true),
+      integral_min_(-1000.0), integral_max_(1000.0) {
+    if (dt_ <= 0.0 || u_min_ > u_max_) {
+        throw std::invalid_argument("PID: invalid dt or output limits");
+    }
+}
 
 double PIDController::compute(double target, double current) {
-    double err = target - current;
-    integral += err * dt;
-    double deriv = (err - prev_err) / dt;
-    double u = kp * err + ki * integral + kd * deriv;
-    
-    if (u > u_max) {
-        u = u_max;
-        integral -= err * dt;
-    } else if (u < u_min) {
-        u = u_min;
-        integral -= err * dt;
+    const double err = target - current;
+
+    const double deriv = first_ ? 0.0 : (err - prev_err_) / dt_;
+
+    double candidate = integral_ + err * dt_;
+    candidate = std::clamp(candidate, integral_min_, integral_max_);
+
+    const double raw = kp_ * err + ki_ * candidate + kd_ * deriv;
+    const double u = std::clamp(raw, u_min_, u_max_);
+
+    const bool sat_high = (raw > u_max_ && err > 0.0);
+    const bool sat_low  = (raw < u_min_ && err < 0.0);
+
+    if (!sat_high && !sat_low) {
+        integral_ = candidate;
     }
-    
-    prev_err = err;
+
+    prev_err_ = err;
+    first_ = false;
     return u;
 }
 
 void PIDController::reset() {
-    integral = 0.0;
-    prev_err = 0.0;
+    integral_ = 0.0;
+    prev_err_ = 0.0;
+    first_ = true;
 }

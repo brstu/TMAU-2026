@@ -20,7 +20,7 @@ if %errorlevel% neq 0 (
 
 echo.
 echo [2/3] Запуск тестов (ctest)...
-ctest --output-on-failure
+ctest --output-on-failure -C Release
 
 echo.
 echo [3/3] Генерация Doxygen-документации...
@@ -28,7 +28,16 @@ cmake --build . --target doc
 
 echo.
 echo ===================================================
-echo ГОТОВО! Документация в doc/html/index.html
+echo ЗАПУСК ПРОГРАММЫ...
 echo ===================================================
 cd ..
+
+if not exist "build\task_03.exe" (
+    echo ОШИБКА: build\task_03.exe не найден!
+    pause
+    exit /b
+)
+
+start "" "build\task_03.exe"
+
 pause

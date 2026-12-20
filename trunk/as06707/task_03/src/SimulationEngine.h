@@ -5,24 +5,41 @@
 
 struct SimStep {
     int step;
+    double time;
     double w;
     double e;
     double u;
     double y;
+    double disturbance;
 };
 
+/**
+ * @brief
+ */
 class SimulationEngine {
 private:
-    IPlant& plant;
-    PIDController& pid;
-    int current_step = 0;      
-    double current_y = 0.0;    
+    IPlant& plant_;
+    PIDController& pid_;
+    double dt_;
+    int step_;
+    double y_;
 
 public:
-    SimulationEngine(IPlant& p, PIDController& c);
-    SimStep do_step(double setpoint);
+    explicit SimulationEngine(IPlant& plant, PIDController& pid, double dt = 1.0);
+
+    SimStep do_step(double setpoint, double disturbance = 0.0);
     void reset_engine();
-    std::vector<SimStep> run_mode_a(double w, int n);
-    std::vector<SimStep> run_mode_b(double w, double eps, int max_steps = 5000);
-    static std::vector<SimStep> run_open_loop(IPlant& p, double u_const, int n);
+
+    std::vector<SimStep> run_mode_a(double w, int n, double disturbance = 0.0);
+
+    std::vector<SimStep> run_mode_b(double w, double eps,
+                                    int max_steps = 5000,
+                                    double disturbance = 0.0,
+                                    int stable_samples = 3);
+
+    static std::vector<SimStep> run_open_loop(IPlant& plant,
+                                              double u_const,
+                                              int n,
+                                              double dt = 1.0,
+                                              double disturbance = 0.0);
 };
