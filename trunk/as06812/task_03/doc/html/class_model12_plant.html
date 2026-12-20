@@ -1,0 +1,560 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 2): Класс Model12Plant</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 2)<span id="projectnumber">&#160;as06812</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.2, 2.4, 3.6)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_model12_plant.html','','class_model12_plant-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс Model12Plant</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Линейная модель 1.2 с чистой задержкой управления: y(t+1) = a*y(t) + b*u(t-k).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_plant_models_8h_source.html">PlantModels.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:Model12Plant:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_model12_plant.png" usemap="#Model12Plant_map" alt=""/>
+  <map id="Model12Plant_map" name="Model12Plant_map">
+<area href="class_i_plant.html" title="Абстрактный интерфейс дискретного объекта с одним входом u и одним выходом y." alt="IPlant" shape="rect" coords="0,0,89,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a93916a27f45bf3a511a10a527506f506" id="r_a93916a27f45bf3a511a10a527506f506"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a93916a27f45bf3a511a10a527506f506">Model12Plant</a> (double aVal, double bVal, int kVal)</td></tr>
+<tr class="memdesc:a93916a27f45bf3a511a10a527506f506"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструирует линейную модель с задержкой.  <br /></td></tr>
+<tr class="memitem:a9abf8c9b18773e25ab918c32f93f5e8d" id="r_a9abf8c9b18773e25ab918c32f93f5e8d"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a9abf8c9b18773e25ab918c32f93f5e8d">processStep</a> (double u) override</td></tr>
+<tr class="memdesc:a9abf8c9b18773e25ab918c32f93f5e8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет один шаг объекта при заданном управляющем воздействии.  <br /></td></tr>
+<tr class="memitem:a08ba592c03f51f15f98b883b490cee03" id="r_a08ba592c03f51f15f98b883b490cee03"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a08ba592c03f51f15f98b883b490cee03">getState</a> () const override</td></tr>
+<tr class="memdesc:a08ba592c03f51f15f98b883b490cee03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее значение выхода объекта без выполнения шага.  <br /></td></tr>
+<tr class="memitem:af2422ca877bee8f34c62af51e16716c8" id="r_af2422ca877bee8f34c62af51e16716c8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af2422ca877bee8f34c62af51e16716c8">resetState</a> () override</td></tr>
+<tr class="memdesc:af2422ca877bee8f34c62af51e16716c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает внутреннее состояние объекта в нулевое.  <br /></td></tr>
+<tr class="memitem:aef34c7bdfaa516fd8ebe58c5cf80ee73" id="r_aef34c7bdfaa516fd8ebe58c5cf80ee73"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#aef34c7bdfaa516fd8ebe58c5cf80ee73">getName</a> () const override</td></tr>
+<tr class="memdesc:aef34c7bdfaa516fd8ebe58c5cf80ee73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает имя модели объекта.  <br /></td></tr>
+<tr class="memitem:aca093e29aede7fa5bd36f5342e5a36a7" id="r_aca093e29aede7fa5bd36f5342e5a36a7"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#aca093e29aede7fa5bd36f5342e5a36a7">getEquation</a> () const override</td></tr>
+<tr class="memdesc:aca093e29aede7fa5bd36f5342e5a36a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает уравнение объекта в текстовом виде.  <br /></td></tr>
+<tr class="inherit_header pub_methods_class_i_plant"><td colspan="2">Открытые члены унаследованные от <a class="el" href="class_i_plant.html">IPlant</a></td></tr>
+<tr class="memitem:afc66894de3cba426ac875c0069605424 pub_methods_class_i_plant" id="r_afc66894de3cba426ac875c0069605424"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_i_plant.html#afc66894de3cba426ac875c0069605424">~IPlant</a> ()=default</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a8984e300cb490a55a456c12c224948d3" id="r_a8984e300cb490a55a456c12c224948d3"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a8984e300cb490a55a456c12c224948d3">a</a></td></tr>
+<tr class="memdesc:a8984e300cb490a55a456c12c224948d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Коэффициент при состоянии.  <br /></td></tr>
+<tr class="memitem:a2eb012bde25299c32f291a22880b08dc" id="r_a2eb012bde25299c32f291a22880b08dc"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a2eb012bde25299c32f291a22880b08dc">b</a></td></tr>
+<tr class="memdesc:a2eb012bde25299c32f291a22880b08dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Коэффициент при входе.  <br /></td></tr>
+<tr class="memitem:a3b25c0f0021e4dff76f3963481355eef" id="r_a3b25c0f0021e4dff76f3963481355eef"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a3b25c0f0021e4dff76f3963481355eef">k</a></td></tr>
+<tr class="memdesc:a3b25c0f0021e4dff76f3963481355eef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Задержка управления в шагах.  <br /></td></tr>
+<tr class="memitem:afa0c0470857b0015c966f5cfa987feae" id="r_afa0c0470857b0015c966f5cfa987feae"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#afa0c0470857b0015c966f5cfa987feae">y</a> = 0.0</td></tr>
+<tr class="memdesc:afa0c0470857b0015c966f5cfa987feae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текущее значение выхода.  <br /></td></tr>
+<tr class="memitem:a9e80a1517c22b280a8909e427863d94e" id="r_a9e80a1517c22b280a8909e427863d94e"><td class="memItemLeft">std::queue&lt; double &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9e80a1517c22b280a8909e427863d94e">uHistory</a></td></tr>
+<tr class="memdesc:a9e80a1517c22b280a8909e427863d94e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Очередь прошлых воздействий для задержки.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Линейная модель 1.2 с чистой задержкой управления: y(t+1) = a*y(t) + b*u(t-k). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8h_source.html">PlantModels.h</a> строка <a class="el" href="_plant_models_8h_source.html#l00017">17</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a93916a27f45bf3a511a10a527506f506" name="a93916a27f45bf3a511a10a527506f506"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93916a27f45bf3a511a10a527506f506">&#9670;&#160;</a></span>Model12Plant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Model12Plant::Model12Plant </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>aVal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>bVal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>kVal</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Конструирует линейную модель с задержкой. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">aVal</td><td>Коэффициент при состоянии. </td></tr>
+    <tr><td class="paramname">bVal</td><td>Коэффициент при входе. </td></tr>
+    <tr><td class="paramname">kVal</td><td>Задержка управления в шагах. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8cpp_source.html">PlantModels.cpp</a> строка <a class="el" href="_plant_models_8cpp_source.html#l00013">13</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   14</span>    : <a class="code hl_variable" href="#a8984e300cb490a55a456c12c224948d3">a</a>(aVal), <a class="code hl_variable" href="#a2eb012bde25299c32f291a22880b08dc">b</a>(bVal), <a class="code hl_variable" href="#a3b25c0f0021e4dff76f3963481355eef">k</a>(kVal)</div>
+<div class="line"><span class="lineno">   15</span>{</div>
+<div class="line"><span class="lineno">   16</span>}</div>
+<div class="ttc" id="aclass_model12_plant_html_a2eb012bde25299c32f291a22880b08dc"><div class="ttname"><a href="#a2eb012bde25299c32f291a22880b08dc">Model12Plant::b</a></div><div class="ttdeci">double b</div><div class="ttdoc">Коэффициент при входе.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8h_source.html#l00036">PlantModels.h:36</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a3b25c0f0021e4dff76f3963481355eef"><div class="ttname"><a href="#a3b25c0f0021e4dff76f3963481355eef">Model12Plant::k</a></div><div class="ttdeci">int k</div><div class="ttdoc">Задержка управления в шагах.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8h_source.html#l00037">PlantModels.h:37</a></div></div>
+<div class="ttc" id="aclass_model12_plant_html_a8984e300cb490a55a456c12c224948d3"><div class="ttname"><a href="#a8984e300cb490a55a456c12c224948d3">Model12Plant::a</a></div><div class="ttdeci">double a</div><div class="ttdoc">Коэффициент при состоянии.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8h_source.html#l00035">PlantModels.h:35</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="aca093e29aede7fa5bd36f5342e5a36a7" name="aca093e29aede7fa5bd36f5342e5a36a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca093e29aede7fa5bd36f5342e5a36a7">&#9670;&#160;</a></span>getEquation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string Model12Plant::getEquation </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает уравнение объекта в текстовом виде. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка с уравнением модели. </dd></dl>
+
+<p>Замещает <a class="el" href="class_i_plant.html#ac4e1db3eb528c0c25b924b9421a9ba94">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8cpp_source.html">PlantModels.cpp</a> строка <a class="el" href="_plant_models_8cpp_source.html#l00044">44</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   45</span>{</div>
+<div class="line"><span class="lineno">   46</span>    ostringstream out;</div>
+<div class="line"><span class="lineno">   47</span>    out &lt;&lt; fixed &lt;&lt; setprecision(4)</div>
+<div class="line"><span class="lineno">   48</span>        &lt;&lt; <span class="stringliteral">&quot;y(t+1) = &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a8984e300cb490a55a456c12c224948d3">a</a> &lt;&lt; <span class="stringliteral">&quot;*y(t) + &quot;</span> &lt;&lt; <a class="code hl_variable" href="#a2eb012bde25299c32f291a22880b08dc">b</a> &lt;&lt; <span class="stringliteral">&quot;*u(t-&quot;</span> &lt;&lt; <a class="code hl_variable" href="#a3b25c0f0021e4dff76f3963481355eef">k</a> &lt;&lt; <span class="stringliteral">&quot;)&quot;</span>;</div>
+<div class="line"><span class="lineno">   49</span>    <span class="keywordflow">return</span> out.str();</div>
+<div class="line"><span class="lineno">   50</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="aef34c7bdfaa516fd8ebe58c5cf80ee73" name="aef34c7bdfaa516fd8ebe58c5cf80ee73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef34c7bdfaa516fd8ebe58c5cf80ee73">&#9670;&#160;</a></span>getName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string Model12Plant::getName </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает имя модели объекта. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Строка с именем модели. </dd></dl>
+
+<p>Замещает <a class="el" href="class_i_plant.html#abce74ba13029f1f725b0206c6bccb033">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8cpp_source.html">PlantModels.cpp</a> строка <a class="el" href="_plant_models_8cpp_source.html#l00039">39</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   40</span>{</div>
+<div class="line"><span class="lineno">   41</span>    <span class="keywordflow">return</span> <span class="stringliteral">&quot;Model_1_2&quot;</span>;</div>
+<div class="line"><span class="lineno">   42</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a08ba592c03f51f15f98b883b490cee03" name="a08ba592c03f51f15f98b883b490cee03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08ba592c03f51f15f98b883b490cee03">&#9670;&#160;</a></span>getState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model12Plant::getState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее значение выхода объекта без выполнения шага. </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущее значение выходной величины. </dd></dl>
+
+<p>Замещает <a class="el" href="class_i_plant.html#ae9a82c1a94862473a1aff8ee4bcae7f1">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8cpp_source.html">PlantModels.cpp</a> строка <a class="el" href="_plant_models_8cpp_source.html#l00128">128</a></p>
+<div class="fragment"><div class="line"><span class="lineno">  129</span>{</div>
+<div class="line"><span class="lineno">  130</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#afa0c0470857b0015c966f5cfa987feae">y</a>;</div>
+<div class="line"><span class="lineno">  131</span>}</div>
+<div class="ttc" id="aclass_model12_plant_html_afa0c0470857b0015c966f5cfa987feae"><div class="ttname"><a href="#afa0c0470857b0015c966f5cfa987feae">Model12Plant::y</a></div><div class="ttdeci">double y</div><div class="ttdoc">Текущее значение выхода.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8h_source.html#l00038">PlantModels.h:38</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a9abf8c9b18773e25ab918c32f93f5e8d" name="a9abf8c9b18773e25ab918c32f93f5e8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9abf8c9b18773e25ab918c32f93f5e8d">&#9670;&#160;</a></span>processStep()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model12Plant::processStep </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>u</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет один шаг объекта при заданном управляющем воздействии. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">u</td><td>Управляющее воздействие на текущем шаге. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое значение выходной величины. </dd></dl>
+
+<p>Замещает <a class="el" href="class_i_plant.html#ae98e7bea314781aaf7e6497cdea1f340">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8cpp_source.html">PlantModels.cpp</a> строка <a class="el" href="_plant_models_8cpp_source.html#l00018">18</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   19</span>{</div>
+<div class="line"><span class="lineno">   20</span>    <a class="code hl_variable" href="#a9e80a1517c22b280a8909e427863d94e">uHistory</a>.push(u);</div>
+<div class="line"><span class="lineno">   21</span> </div>
+<div class="line"><span class="lineno">   22</span>    <span class="keywordtype">double</span> uDelayed = 0.0;</div>
+<div class="line"><span class="lineno">   23</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a9e80a1517c22b280a8909e427863d94e">uHistory</a>.size() &gt; <span class="keyword">static_cast&lt;</span><span class="keywordtype">size_t</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="#a3b25c0f0021e4dff76f3963481355eef">k</a>))</div>
+<div class="line"><span class="lineno">   24</span>    {</div>
+<div class="line"><span class="lineno">   25</span>        uDelayed = <a class="code hl_variable" href="#a9e80a1517c22b280a8909e427863d94e">uHistory</a>.front();</div>
+<div class="line"><span class="lineno">   26</span>        <a class="code hl_variable" href="#a9e80a1517c22b280a8909e427863d94e">uHistory</a>.pop();</div>
+<div class="line"><span class="lineno">   27</span>    }</div>
+<div class="line"><span class="lineno">   28</span> </div>
+<div class="line"><span class="lineno">   29</span>    <a class="code hl_variable" href="#afa0c0470857b0015c966f5cfa987feae">y</a> = <a class="code hl_variable" href="#a8984e300cb490a55a456c12c224948d3">a</a> * <a class="code hl_variable" href="#afa0c0470857b0015c966f5cfa987feae">y</a> + <a class="code hl_variable" href="#a2eb012bde25299c32f291a22880b08dc">b</a> * uDelayed;</div>
+<div class="line"><span class="lineno">   30</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#afa0c0470857b0015c966f5cfa987feae">y</a>;</div>
+<div class="line"><span class="lineno">   31</span>}</div>
+<div class="ttc" id="aclass_model12_plant_html_a9e80a1517c22b280a8909e427863d94e"><div class="ttname"><a href="#a9e80a1517c22b280a8909e427863d94e">Model12Plant::uHistory</a></div><div class="ttdeci">std::queue&lt; double &gt; uHistory</div><div class="ttdoc">Очередь прошлых воздействий для задержки.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8h_source.html#l00039">PlantModels.h:39</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="af2422ca877bee8f34c62af51e16716c8" name="af2422ca877bee8f34c62af51e16716c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2422ca877bee8f34c62af51e16716c8">&#9670;&#160;</a></span>resetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Model12Plant::resetState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает внутреннее состояние объекта в нулевое. </p>
+
+<p>Замещает <a class="el" href="class_i_plant.html#a4cf8db077d00026f9d6539e66a9f14c4">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8cpp_source.html">PlantModels.cpp</a> строка <a class="el" href="_plant_models_8cpp_source.html#l00033">33</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   34</span>{</div>
+<div class="line"><span class="lineno">   35</span>    <a class="code hl_variable" href="#afa0c0470857b0015c966f5cfa987feae">y</a> = 0.0;</div>
+<div class="line"><span class="lineno">   36</span>    <a class="code hl_variable" href="#a9e80a1517c22b280a8909e427863d94e">uHistory</a> = queue&lt;double&gt;();</div>
+<div class="line"><span class="lineno">   37</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a8984e300cb490a55a456c12c224948d3" name="a8984e300cb490a55a456c12c224948d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8984e300cb490a55a456c12c224948d3">&#9670;&#160;</a></span>a</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model12Plant::a</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Коэффициент при состоянии. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8h_source.html">PlantModels.h</a> строка <a class="el" href="_plant_models_8h_source.html#l00035">35</a></p>
+
+</div>
+</div>
+<a id="a2eb012bde25299c32f291a22880b08dc" name="a2eb012bde25299c32f291a22880b08dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2eb012bde25299c32f291a22880b08dc">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model12Plant::b</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Коэффициент при входе. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8h_source.html">PlantModels.h</a> строка <a class="el" href="_plant_models_8h_source.html#l00036">36</a></p>
+
+</div>
+</div>
+<a id="a3b25c0f0021e4dff76f3963481355eef" name="a3b25c0f0021e4dff76f3963481355eef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b25c0f0021e4dff76f3963481355eef">&#9670;&#160;</a></span>k</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Model12Plant::k</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Задержка управления в шагах. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8h_source.html">PlantModels.h</a> строка <a class="el" href="_plant_models_8h_source.html#l00037">37</a></p>
+
+</div>
+</div>
+<a id="a9e80a1517c22b280a8909e427863d94e" name="a9e80a1517c22b280a8909e427863d94e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e80a1517c22b280a8909e427863d94e">&#9670;&#160;</a></span>uHistory</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::queue&lt;double&gt; Model12Plant::uHistory</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Очередь прошлых воздействий для задержки. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8h_source.html">PlantModels.h</a> строка <a class="el" href="_plant_models_8h_source.html#l00039">39</a></p>
+
+</div>
+</div>
+<a id="afa0c0470857b0015c966f5cfa987feae" name="afa0c0470857b0015c966f5cfa987feae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa0c0470857b0015c966f5cfa987feae">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double Model12Plant::y = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текущее значение выхода. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_plant_models_8h_source.html">PlantModels.h</a> строка <a class="el" href="_plant_models_8h_source.html#l00038">38</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="_plant_models_8h_source.html">PlantModels.h</a></li>
+<li>src/<a class="el" href="_plant_models_8cpp_source.html">PlantModels.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_model12_plant.html">Model12Plant</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

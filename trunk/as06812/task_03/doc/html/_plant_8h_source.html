@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Лабораторная работа №3 (Вариант 2): Исходный файл src/Plant.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Лабораторная работа №3 (Вариант 2)<span id="projectnumber">&#160;as06812</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.2, 2.4, 3.6)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_plant_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Plant.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_plant_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="class_i_plant.html">   15</a></span><span class="keyword">class </span><a class="code hl_class" href="class_i_plant.html">IPlant</a></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>{</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="class_i_plant.html#afc66894de3cba426ac875c0069605424">   18</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="class_i_plant.html#afc66894de3cba426ac875c0069605424">~IPlant</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_i_plant.html#ae98e7bea314781aaf7e6497cdea1f340">   25</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">double</span> <a class="code hl_function" href="class_i_plant.html#ae98e7bea314781aaf7e6497cdea1f340">processStep</a>(<span class="keywordtype">double</span> u) = 0;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="class_i_plant.html#ae9a82c1a94862473a1aff8ee4bcae7f1">   31</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">double</span> <a class="code hl_function" href="class_i_plant.html#ae9a82c1a94862473a1aff8ee4bcae7f1">getState</a>() <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="class_i_plant.html#a4cf8db077d00026f9d6539e66a9f14c4">   36</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">void</span> <a class="code hl_function" href="class_i_plant.html#a4cf8db077d00026f9d6539e66a9f14c4">resetState</a>() = 0;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="class_i_plant.html#abce74ba13029f1f725b0206c6bccb033">   42</a></span>    <span class="keyword">virtual</span> std::string <a class="code hl_function" href="class_i_plant.html#abce74ba13029f1f725b0206c6bccb033">getName</a>() <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="class_i_plant.html#ac4e1db3eb528c0c25b924b9421a9ba94">   48</a></span>    <span class="keyword">virtual</span> std::string <a class="code hl_function" href="class_i_plant.html#ac4e1db3eb528c0c25b924b9421a9ba94">getEquation</a>() <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
+</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="};">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">   55</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517aa83d8bbadbc83cd23bde521bde3df037">   57</a></span>    <a class="code hl_enumvalue" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517aa83d8bbadbc83cd23bde521bde3df037">Model12</a>, </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517ae753a86a43e7cfd1836aea14f3297f9a">   58</a></span>    <a class="code hl_enumvalue" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517ae753a86a43e7cfd1836aea14f3297f9a">Model24</a>, </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517a94f8253fda8962d8d9be8d163c45f609">   59</a></span>    <a class="code hl_enumvalue" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517a94f8253fda8962d8d9be8d163c45f609">Model36</a> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>};</div>
+</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="foldopen" id="foldopen00066" data-start="{" data-end="};">
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="class_plant_factory.html">   66</a></span><span class="keyword">class </span><a class="code hl_class" href="class_plant_factory.html">PlantFactory</a></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>{</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">static</span> std::unique_ptr&lt;IPlant&gt; <a class="code hl_function" href="class_plant_factory.html#ae6cb1ae3343ed5823969e56be7ade41b">create</a>(<a class="code hl_enumeration" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind, <span class="keywordtype">double</span> a, <span class="keywordtype">double</span> b, <span class="keywordtype">double</span> extra);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>};</div>
+</div>
+<div class="ttc" id="a_plant_8h_html_a405258c76214c70c170906f02bdf1517"><div class="ttname"><a href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a></div><div class="ttdeci">PlantKind</div><div class="ttdoc">Перечисление доступных объектов управления варианта 2.</div><div class="ttdef"><b>Определения</b> <a href="#l00055">Plant.h:56</a></div></div>
+<div class="ttc" id="a_plant_8h_html_a405258c76214c70c170906f02bdf1517a94f8253fda8962d8d9be8d163c45f609"><div class="ttname"><a href="_plant_8h.html#a405258c76214c70c170906f02bdf1517a94f8253fda8962d8d9be8d163c45f609">PlantKind::Model36</a></div><div class="ttdeci">@ Model36</div><div class="ttdoc">Дифференциальная модель с кубическим членом.</div><div class="ttdef"><b>Определения</b> <a href="#l00059">Plant.h:59</a></div></div>
+<div class="ttc" id="a_plant_8h_html_a405258c76214c70c170906f02bdf1517aa83d8bbadbc83cd23bde521bde3df037"><div class="ttname"><a href="_plant_8h.html#a405258c76214c70c170906f02bdf1517aa83d8bbadbc83cd23bde521bde3df037">PlantKind::Model12</a></div><div class="ttdeci">@ Model12</div><div class="ttdoc">Линейная модель с задержкой управления.</div><div class="ttdef"><b>Определения</b> <a href="#l00057">Plant.h:57</a></div></div>
+<div class="ttc" id="a_plant_8h_html_a405258c76214c70c170906f02bdf1517ae753a86a43e7cfd1836aea14f3297f9a"><div class="ttname"><a href="_plant_8h.html#a405258c76214c70c170906f02bdf1517ae753a86a43e7cfd1836aea14f3297f9a">PlantKind::Model24</a></div><div class="ttdeci">@ Model24</div><div class="ttdoc">Нелинейная логарифмическая модель.</div><div class="ttdef"><b>Определения</b> <a href="#l00058">Plant.h:58</a></div></div>
+<div class="ttc" id="aclass_i_plant_html"><div class="ttname"><a href="class_i_plant.html">IPlant</a></div><div class="ttdoc">Абстрактный интерфейс дискретного объекта с одним входом u и одним выходом y.</div><div class="ttdef"><b>Определения</b> <a href="#l00015">Plant.h:16</a></div></div>
+<div class="ttc" id="aclass_i_plant_html_a4cf8db077d00026f9d6539e66a9f14c4"><div class="ttname"><a href="class_i_plant.html#a4cf8db077d00026f9d6539e66a9f14c4">IPlant::resetState</a></div><div class="ttdeci">virtual void resetState()=0</div><div class="ttdoc">Сбрасывает внутреннее состояние объекта в нулевое.</div></div>
+<div class="ttc" id="aclass_i_plant_html_abce74ba13029f1f725b0206c6bccb033"><div class="ttname"><a href="class_i_plant.html#abce74ba13029f1f725b0206c6bccb033">IPlant::getName</a></div><div class="ttdeci">virtual std::string getName() const =0</div><div class="ttdoc">Возвращает имя модели объекта.</div></div>
+<div class="ttc" id="aclass_i_plant_html_ac4e1db3eb528c0c25b924b9421a9ba94"><div class="ttname"><a href="class_i_plant.html#ac4e1db3eb528c0c25b924b9421a9ba94">IPlant::getEquation</a></div><div class="ttdeci">virtual std::string getEquation() const =0</div><div class="ttdoc">Возвращает уравнение объекта в текстовом виде.</div></div>
+<div class="ttc" id="aclass_i_plant_html_ae98e7bea314781aaf7e6497cdea1f340"><div class="ttname"><a href="class_i_plant.html#ae98e7bea314781aaf7e6497cdea1f340">IPlant::processStep</a></div><div class="ttdeci">virtual double processStep(double u)=0</div><div class="ttdoc">Выполняет один шаг объекта при заданном управляющем воздействии.</div></div>
+<div class="ttc" id="aclass_i_plant_html_ae9a82c1a94862473a1aff8ee4bcae7f1"><div class="ttname"><a href="class_i_plant.html#ae9a82c1a94862473a1aff8ee4bcae7f1">IPlant::getState</a></div><div class="ttdeci">virtual double getState() const =0</div><div class="ttdoc">Возвращает текущее значение выхода объекта без выполнения шага.</div></div>
+<div class="ttc" id="aclass_i_plant_html_afc66894de3cba426ac875c0069605424"><div class="ttname"><a href="class_i_plant.html#afc66894de3cba426ac875c0069605424">IPlant::~IPlant</a></div><div class="ttdeci">virtual ~IPlant()=default</div></div>
+<div class="ttc" id="aclass_plant_factory_html"><div class="ttname"><a href="class_plant_factory.html">PlantFactory</a></div><div class="ttdoc">Фабрика создания объектов управления по их типу.</div><div class="ttdef"><b>Определения</b> <a href="#l00066">Plant.h:67</a></div></div>
+<div class="ttc" id="aclass_plant_factory_html_ae6cb1ae3343ed5823969e56be7ade41b"><div class="ttname"><a href="class_plant_factory.html#ae6cb1ae3343ed5823969e56be7ade41b">PlantFactory::create</a></div><div class="ttdeci">static std::unique_ptr&lt; IPlant &gt; create(PlantKind kind, double a, double b, double extra)</div><div class="ttdoc">Создаёт объект управления заданного типа.</div><div class="ttdef"><b>Определения</b> <a href="_plant_models_8cpp_source.html#l00114">PlantModels.cpp:114</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_plant_8h.html">Plant.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
