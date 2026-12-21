@@ -1,0 +1,14 @@
+build/
+output/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.csv
+__pycache__/
+*.pyc
+.vs/
+
+# Сгенерированная Doxygen HTML-документация (создаётся run_all.bat и workflow GitHub Pages)
+doc/html/

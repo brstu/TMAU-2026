@@ -1,0 +1,45 @@
+name: Publish as06801 task_03 documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - trunk/as06801/task_03/src/**
+      - trunk/as06801/task_03/Doxyfile
+      - .github/workflows/as06801-task03-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Doxygen
+        run: sudo apt-get update && sudo apt-get install -y doxygen
+      - name: Generate Doxygen HTML
+        working-directory: trunk/as06801/task_03
+        run: doxygen Doxyfile
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: trunk/as06801/task_03/doc/html
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Deploy Doxygen documentation
+        id: pages
+        uses: actions/deploy-pages@v4
