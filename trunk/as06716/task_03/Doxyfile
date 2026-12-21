@@ -1,0 +1,19 @@
+# Doxygen configuration for task_03 (run: doxygen Doxyfile)
+PROJECT_NAME           = "task_03_as06716: PID controller"
+OUTPUT_DIRECTORY       = doc
+HTML_OUTPUT            = html
+OUTPUT_LANGUAGE        = English
+INPUT                  = src
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.hpp *.cpp
+RECURSIVE              = NO
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+SOURCE_BROWSER         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+USE_MATHJAX            = YES
+MARKDOWN_SUPPORT       = YES
+WARN_IF_UNDOCUMENTED   = YES
+QUIET                  = YES
