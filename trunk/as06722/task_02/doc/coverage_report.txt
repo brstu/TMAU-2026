@@ -1,0 +1,17 @@
+Отчёт о покрытии кода (OpenCppCoverage)
+=========================================
+
+Всего строк: 113
+Покрыто строк: 113
+Покрытие: 100.0 %
+
+Файл                     Покрыто / всего   Процент
+InputSignal.h             7 / 7            100.0 %
+Model.h                   1 / 1            100.0 %
+Models.h                 28 / 28           100.0 %
+ResultWriter.cpp         20 / 20           100.0 %
+Simulator.cpp            18 / 18           100.0 %
+StabilityAnalyzer.cpp    39 / 39           100.0 %
+
+HTML-отчёт: doc/coverage/index.html
+Cobertura:  doc/coverage.xml
