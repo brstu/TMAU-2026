@@ -1,0 +1,41 @@
+# Пример workflow для публикации документации в личном форке.
+# Скопируйте файл в .github/workflows/<login>-task03-pages.yml своего форка.
+# В общий репозиторий активный workflow не добавляйте: там уже есть общий CI.
+
+name: Publish task 03 documentation
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - "trunk/as06804/task_03/doc/html/**"
+            - "trunk/as06804/task_03/doc/**"
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+concurrency:
+    group: pages
+    cancel-in-progress: false
+
+jobs:
+    deploy:
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+            - name: Configure Pages
+              uses: actions/configure-pages@v5
+            - name: Upload artifact
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: trunk/as06804/task_03/doc/html
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4

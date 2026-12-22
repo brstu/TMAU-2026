@@ -1,0 +1,10 @@
+/build/
+/results.csv
+/results.png
+
+/.vs/
+/__pycache__/
+src/__pycache__/
+
+# Локальная папка сборки и временные CSV примеров.
+/doc/html/.buildinfo
