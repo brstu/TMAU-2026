@@ -1,0 +1,17 @@
+# Локальная сборка
+build/
+build_coverage/
+
+# Локальное Python-окружение (в этом проекте не используется)
+venv/
+__pycache__/
+
+# Исполняемые файлы
+*.exe
+
+# Результаты пользовательского запуска
+custom_result.csv
+doc/img/custom_result.png
+
+# CSV-���������� (������������� run_all.bat)
+*.csv

@@ -1,0 +1,477 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 14): Класс NonlinearModel2_8</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 14)<span id="projectnumber">&#160;as06814</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.4, 2.8, 3.2)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('class_nonlinear_model2__8.html','','class_nonlinear_model2__8-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс NonlinearModel2_8</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Нелинейная дискретная модель (Вариант 14, Модель 2.8).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="models_8h_source.html">models.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:NonlinearModel2_8:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_nonlinear_model2__8.png" usemap="#NonlinearModel2_5F8_map" alt=""/>
+  <map id="NonlinearModel2_5F8_map" name="NonlinearModel2_5F8_map">
+<area href="class_i_plant.html" title="Базовый абстрактный интерфейс объекта управления (Plant) для САУ." alt="IPlant" shape="rect" coords="0,0,123,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a7eb18eab2f82a29655e3279c85423d71" id="r_a7eb18eab2f82a29655e3279c85423d71"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7eb18eab2f82a29655e3279c85423d71">NonlinearModel2_8</a> (double a_val, double b_val, double c_val)</td></tr>
+<tr class="memdesc:a7eb18eab2f82a29655e3279c85423d71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструирует нелинейную модель 2.8.  <br /></td></tr>
+<tr class="memitem:ad1bc6e924eb737693c7b47c169e6e966" id="r_ad1bc6e924eb737693c7b47c169e6e966"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad1bc6e924eb737693c7b47c169e6e966">~NonlinearModel2_8</a> () override=default</td></tr>
+<tr class="memitem:a9c378d16f68440bcd0f871a436756ac4" id="r_a9c378d16f68440bcd0f871a436756ac4"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a9c378d16f68440bcd0f871a436756ac4">step</a> (double controlSignal, double timeStep) override</td></tr>
+<tr class="memdesc:a9c378d16f68440bcd0f871a436756ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Выполняет один дискретный шаг расчёта выходной переменной объекта.  <br /></td></tr>
+<tr class="memitem:ae463148f8df1efe17cb0d1b9be6986d1" id="r_ae463148f8df1efe17cb0d1b9be6986d1"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae463148f8df1efe17cb0d1b9be6986d1">getOutput</a> () const override</td></tr>
+<tr class="memdesc:ae463148f8df1efe17cb0d1b9be6986d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущее состояние объекта y(tau).  <br /></td></tr>
+<tr class="memitem:afe6ed63f8553c1502938c944c873df22" id="r_afe6ed63f8553c1502938c944c873df22"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afe6ed63f8553c1502938c944c873df22">reset</a> (double initial_state=0.0) override</td></tr>
+<tr class="memdesc:afe6ed63f8553c1502938c944c873df22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сбрасывает внутреннее состояние и историю входов объекта к начальному значению.  <br /></td></tr>
+<tr class="inherit_header pub_methods_class_i_plant"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_class_i_plant')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Открытые члены унаследованные от <a class="el" href="class_i_plant.html">IPlant</a></td></tr>
+<tr class="memitem:afc66894de3cba426ac875c0069605424 inherit pub_methods_class_i_plant" id="r_afc66894de3cba426ac875c0069605424"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_i_plant.html#afc66894de3cba426ac875c0069605424">~IPlant</a> ()=default</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a2083d1a09a8e5ca7f2b25703492e6b00" id="r_a2083d1a09a8e5ca7f2b25703492e6b00"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a2083d1a09a8e5ca7f2b25703492e6b00">a</a></td></tr>
+<tr class="memitem:ac3b5fcacd27bc59ba9d055bd4526b7cb" id="r_ac3b5fcacd27bc59ba9d055bd4526b7cb"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ac3b5fcacd27bc59ba9d055bd4526b7cb">b</a></td></tr>
+<tr class="memitem:a3d4c2dbe30c2e89e36acffe07f5d0e8a" id="r_a3d4c2dbe30c2e89e36acffe07f5d0e8a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a3d4c2dbe30c2e89e36acffe07f5d0e8a">c</a></td></tr>
+<tr class="memitem:a678bdcded39137c3b7d0c19b74e006d8" id="r_a678bdcded39137c3b7d0c19b74e006d8"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a678bdcded39137c3b7d0c19b74e006d8">y_curr</a> = 0.0</td></tr>
+<tr class="memitem:aa64fded5418321aef9e7446c315b0557" id="r_aa64fded5418321aef9e7446c315b0557"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aa64fded5418321aef9e7446c315b0557">y_prev</a> = 0.0</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Нелинейная дискретная модель (Вариант 14, Модель 2.8). </p>
+<p>Реализует уравнение: y(tau+1) = a*y(tau)*(1 - y(tau)) + b*u(tau) + c*sin(y(tau-1)*u(tau)). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="models_8h_source.html">models.h</a> строка <a class="el" href="models_8h_source.html#l00072">72</a></p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a7eb18eab2f82a29655e3279c85423d71" name="a7eb18eab2f82a29655e3279c85423d71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7eb18eab2f82a29655e3279c85423d71">&#9670;&#160;</a></span>NonlinearModel2_8()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">NonlinearModel2_8::NonlinearModel2_8 </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a_val</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b_val</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>c_val</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Конструирует нелинейную модель 2.8. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a_val</td><td>Коэффициент линейной обратной связи. </td></tr>
+    <tr><td class="paramname">b_val</td><td>Коэффициент нелинейного члена. </td></tr>
+    <tr><td class="paramname">c_val</td><td>Коэффициент передачи по каналу управления. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="models_8cpp_source.html">models.cpp</a> строка <a class="el" href="models_8cpp_source.html#l00027">27</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   28</span>    : <a class="code hl_variable" href="#a2083d1a09a8e5ca7f2b25703492e6b00">a</a>(a_val), <a class="code hl_variable" href="#ac3b5fcacd27bc59ba9d055bd4526b7cb">b</a>(b_val), <a class="code hl_variable" href="#a3d4c2dbe30c2e89e36acffe07f5d0e8a">c</a>(c_val) {}</div>
+<div class="ttc" id="aclass_nonlinear_model2__8_html_a2083d1a09a8e5ca7f2b25703492e6b00"><div class="ttname"><a href="#a2083d1a09a8e5ca7f2b25703492e6b00">NonlinearModel2_8::a</a></div><div class="ttdeci">double a</div><div class="ttdef"><b>Определения</b> <a href="models_8h_source.html#l00074">models.h:74</a></div></div>
+<div class="ttc" id="aclass_nonlinear_model2__8_html_a3d4c2dbe30c2e89e36acffe07f5d0e8a"><div class="ttname"><a href="#a3d4c2dbe30c2e89e36acffe07f5d0e8a">NonlinearModel2_8::c</a></div><div class="ttdeci">double c</div><div class="ttdef"><b>Определения</b> <a href="models_8h_source.html#l00076">models.h:76</a></div></div>
+<div class="ttc" id="aclass_nonlinear_model2__8_html_ac3b5fcacd27bc59ba9d055bd4526b7cb"><div class="ttname"><a href="#ac3b5fcacd27bc59ba9d055bd4526b7cb">NonlinearModel2_8::b</a></div><div class="ttdeci">double b</div><div class="ttdef"><b>Определения</b> <a href="models_8h_source.html#l00075">models.h:75</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad1bc6e924eb737693c7b47c169e6e966" name="ad1bc6e924eb737693c7b47c169e6e966"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1bc6e924eb737693c7b47c169e6e966">&#9670;&#160;</a></span>~NonlinearModel2_8()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">NonlinearModel2_8::~NonlinearModel2_8 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="ae463148f8df1efe17cb0d1b9be6986d1" name="ae463148f8df1efe17cb0d1b9be6986d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae463148f8df1efe17cb0d1b9be6986d1">&#9670;&#160;</a></span>getOutput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NonlinearModel2_8::getOutput </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущее состояние объекта y(tau). </p>
+<dl class="section return"><dt>Возвращает</dt><dd>Текущая выходная величина. </dd></dl>
+
+<p>Замещает <a class="el" href="class_i_plant.html#a82e3eec774145cf0e0ffafd2ab672489">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="models_8cpp_source.html">models.cpp</a> строка <a class="el" href="models_8cpp_source.html#l00038">38</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   38</span>                                          {</div>
+<div class="line"><span class="lineno">   39</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a678bdcded39137c3b7d0c19b74e006d8">y_curr</a>;</div>
+<div class="line"><span class="lineno">   40</span>}</div>
+<div class="ttc" id="aclass_nonlinear_model2__8_html_a678bdcded39137c3b7d0c19b74e006d8"><div class="ttname"><a href="#a678bdcded39137c3b7d0c19b74e006d8">NonlinearModel2_8::y_curr</a></div><div class="ttdeci">double y_curr</div><div class="ttdef"><b>Определения</b> <a href="models_8h_source.html#l00077">models.h:77</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="afe6ed63f8553c1502938c944c873df22" name="afe6ed63f8553c1502938c944c873df22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe6ed63f8553c1502938c944c873df22">&#9670;&#160;</a></span>reset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NonlinearModel2_8::reset </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>initial_state</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Сбрасывает внутреннее состояние и историю входов объекта к начальному значению. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">initial_state</td><td>Начальное состояние y0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Замещает <a class="el" href="class_i_plant.html#a097a2cbe2e08bc5799777b9b3fe84112">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="models_8cpp_source.html">models.cpp</a> строка <a class="el" href="models_8cpp_source.html#l00042">42</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   42</span>                                                  {</div>
+<div class="line"><span class="lineno">   43</span>    <a class="code hl_variable" href="#a678bdcded39137c3b7d0c19b74e006d8">y_curr</a> = initial_state;</div>
+<div class="line"><span class="lineno">   44</span>    <a class="code hl_variable" href="#aa64fded5418321aef9e7446c315b0557">y_prev</a> = 0.0;</div>
+<div class="line"><span class="lineno">   45</span>}</div>
+<div class="ttc" id="aclass_nonlinear_model2__8_html_aa64fded5418321aef9e7446c315b0557"><div class="ttname"><a href="#aa64fded5418321aef9e7446c315b0557">NonlinearModel2_8::y_prev</a></div><div class="ttdeci">double y_prev</div><div class="ttdef"><b>Определения</b> <a href="models_8h_source.html#l00078">models.h:78</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a9c378d16f68440bcd0f871a436756ac4" name="a9c378d16f68440bcd0f871a436756ac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c378d16f68440bcd0f871a436756ac4">&#9670;&#160;</a></span>step()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NonlinearModel2_8::step </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>controlSignal</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>timeStep</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Выполняет один дискретный шаг расчёта выходной переменной объекта. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">controlSignal</td><td>Текущее управляющее воздействие u(tau). </td></tr>
+    <tr><td class="paramname">timeStep</td><td>Шаг дискретизации по времени delta_t (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Новое значение регулируемой переменной y(tau + 1). </dd></dl>
+
+<p>Замещает <a class="el" href="class_i_plant.html#ab62154ee3dbad6c985d6530153618a9d">IPlant</a>.</p>
+
+<p class="definition">См. определение в файле <a class="el" href="models_8cpp_source.html">models.cpp</a> строка <a class="el" href="models_8cpp_source.html#l00030">30</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   30</span>                                                                    {</div>
+<div class="line"><span class="lineno">   31</span>    (void)timeStep;</div>
+<div class="line"><span class="lineno">   32</span>    <span class="keywordtype">double</span> y_next = <a class="code hl_variable" href="#a2083d1a09a8e5ca7f2b25703492e6b00">a</a> * <a class="code hl_variable" href="#a678bdcded39137c3b7d0c19b74e006d8">y_curr</a> * (1.0 - <a class="code hl_variable" href="#a678bdcded39137c3b7d0c19b74e006d8">y_curr</a>) + <a class="code hl_variable" href="#ac3b5fcacd27bc59ba9d055bd4526b7cb">b</a> * controlSignal + <a class="code hl_variable" href="#a3d4c2dbe30c2e89e36acffe07f5d0e8a">c</a> * std::sin(<a class="code hl_variable" href="#aa64fded5418321aef9e7446c315b0557">y_prev</a> * controlSignal);</div>
+<div class="line"><span class="lineno">   33</span>    <a class="code hl_variable" href="#aa64fded5418321aef9e7446c315b0557">y_prev</a> = <a class="code hl_variable" href="#a678bdcded39137c3b7d0c19b74e006d8">y_curr</a>;</div>
+<div class="line"><span class="lineno">   34</span>    <a class="code hl_variable" href="#a678bdcded39137c3b7d0c19b74e006d8">y_curr</a> = y_next;</div>
+<div class="line"><span class="lineno">   35</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="#a678bdcded39137c3b7d0c19b74e006d8">y_curr</a>;</div>
+<div class="line"><span class="lineno">   36</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a2083d1a09a8e5ca7f2b25703492e6b00" name="a2083d1a09a8e5ca7f2b25703492e6b00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2083d1a09a8e5ca7f2b25703492e6b00">&#9670;&#160;</a></span>a</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NonlinearModel2_8::a</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="models_8h_source.html">models.h</a> строка <a class="el" href="models_8h_source.html#l00074">74</a></p>
+
+</div>
+</div>
+<a id="ac3b5fcacd27bc59ba9d055bd4526b7cb" name="ac3b5fcacd27bc59ba9d055bd4526b7cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3b5fcacd27bc59ba9d055bd4526b7cb">&#9670;&#160;</a></span>b</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NonlinearModel2_8::b</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="models_8h_source.html">models.h</a> строка <a class="el" href="models_8h_source.html#l00075">75</a></p>
+
+</div>
+</div>
+<a id="a3d4c2dbe30c2e89e36acffe07f5d0e8a" name="a3d4c2dbe30c2e89e36acffe07f5d0e8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d4c2dbe30c2e89e36acffe07f5d0e8a">&#9670;&#160;</a></span>c</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NonlinearModel2_8::c</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="models_8h_source.html">models.h</a> строка <a class="el" href="models_8h_source.html#l00076">76</a></p>
+
+</div>
+</div>
+<a id="a678bdcded39137c3b7d0c19b74e006d8" name="a678bdcded39137c3b7d0c19b74e006d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a678bdcded39137c3b7d0c19b74e006d8">&#9670;&#160;</a></span>y_curr</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NonlinearModel2_8::y_curr = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="models_8h_source.html">models.h</a> строка <a class="el" href="models_8h_source.html#l00077">77</a></p>
+
+</div>
+</div>
+<a id="aa64fded5418321aef9e7446c315b0557" name="aa64fded5418321aef9e7446c315b0557"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa64fded5418321aef9e7446c315b0557">&#9670;&#160;</a></span>y_prev</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double NonlinearModel2_8::y_prev = 0.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="models_8h_source.html">models.h</a> строка <a class="el" href="models_8h_source.html#l00078">78</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="models_8h_source.html">models.h</a></li>
+<li>src/<a class="el" href="models_8cpp_source.html">models.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_nonlinear_model2__8.html">NonlinearModel2_8</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 14): Структура LoopRecord</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 14)<span id="projectnumber">&#160;as06814</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.4, 2.8, 3.2)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('struct_loop_record.html','','struct_loop_record-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура LoopRecord</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Структура записи данных одного шага симуляции для экспорта.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="simulator_8h_source.html">simulator.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:aae0f18ed82dfb419f0e71147626bf84c" id="r_aae0f18ed82dfb419f0e71147626bf84c"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aae0f18ed82dfb419f0e71147626bf84c">step</a></td></tr>
+<tr class="memitem:a0018fe2d9079466d5664ccc3c6299e7e" id="r_a0018fe2d9079466d5664ccc3c6299e7e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a0018fe2d9079466d5664ccc3c6299e7e">time</a></td></tr>
+<tr class="memitem:a7a314e81338c09c6ecbd5e957a2a6cd9" id="r_a7a314e81338c09c6ecbd5e957a2a6cd9"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a7a314e81338c09c6ecbd5e957a2a6cd9">setpoint</a></td></tr>
+<tr class="memitem:a93705d0a8f465a6a4f0ff291c49b51f5" id="r_a93705d0a8f465a6a4f0ff291c49b51f5"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a93705d0a8f465a6a4f0ff291c49b51f5">output</a></td></tr>
+<tr class="memitem:a84d74a0f685b173839dc9d2a01ed588a" id="r_a84d74a0f685b173839dc9d2a01ed588a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a84d74a0f685b173839dc9d2a01ed588a">error</a></td></tr>
+<tr class="memitem:a0446992343a76a79d24b6b771d82f594" id="r_a0446992343a76a79d24b6b771d82f594"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a0446992343a76a79d24b6b771d82f594">control</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Структура записи данных одного шага симуляции для экспорта. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00041">41</a></p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a0446992343a76a79d24b6b771d82f594" name="a0446992343a76a79d24b6b771d82f594"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0446992343a76a79d24b6b771d82f594">&#9670;&#160;</a></span>control</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LoopRecord::control</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00047">47</a></p>
+
+</div>
+</div>
+<a id="a84d74a0f685b173839dc9d2a01ed588a" name="a84d74a0f685b173839dc9d2a01ed588a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84d74a0f685b173839dc9d2a01ed588a">&#9670;&#160;</a></span>error</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LoopRecord::error</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00046">46</a></p>
+
+</div>
+</div>
+<a id="a93705d0a8f465a6a4f0ff291c49b51f5" name="a93705d0a8f465a6a4f0ff291c49b51f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93705d0a8f465a6a4f0ff291c49b51f5">&#9670;&#160;</a></span>output</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LoopRecord::output</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00045">45</a></p>
+
+</div>
+</div>
+<a id="a7a314e81338c09c6ecbd5e957a2a6cd9" name="a7a314e81338c09c6ecbd5e957a2a6cd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a314e81338c09c6ecbd5e957a2a6cd9">&#9670;&#160;</a></span>setpoint</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LoopRecord::setpoint</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00044">44</a></p>
+
+</div>
+</div>
+<a id="aae0f18ed82dfb419f0e71147626bf84c" name="aae0f18ed82dfb419f0e71147626bf84c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae0f18ed82dfb419f0e71147626bf84c">&#9670;&#160;</a></span>step</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int LoopRecord::step</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00042">42</a></p>
+
+</div>
+</div>
+<a id="a0018fe2d9079466d5664ccc3c6299e7e" name="a0018fe2d9079466d5664ccc3c6299e7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0018fe2d9079466d5664ccc3c6299e7e">&#9670;&#160;</a></span>time</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double LoopRecord::time</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00043">43</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов структуры находятся в файле:<ul>
+<li>src/<a class="el" href="simulator_8h_source.html">simulator.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_loop_record.html">LoopRecord</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>

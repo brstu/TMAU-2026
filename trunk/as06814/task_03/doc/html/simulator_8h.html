@@ -1,0 +1,182 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026: Практическая работа №3 (Вариант 14): Файл src/simulator.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026: Практическая работа №3 (Вариант 14)<span id="projectnumber">&#160;as06814</span>
+   </div>
+   <div id="projectbrief">Дискретный ПИД-регулятор и модели объектов управления (1.4, 2.8, 3.2)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('simulator_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл simulator.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Объявление класса симуляции замкнутой системы автоматического управления.  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &quot;<a class="el" href="models_8h_source.html">models.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="pid__regulator_8h_source.html">pid_regulator.h</a>&quot;</code><br />
+</div>
+<p><a href="simulator_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:SimulationConfig" id="r_SimulationConfig"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_simulation_config.html">SimulationConfig</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конфигурация параметров симуляции.  <a href="struct_simulation_config.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:LoopRecord" id="r_LoopRecord"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_loop_record.html">LoopRecord</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Структура записи данных одного шага симуляции для экспорта.  <a href="struct_loop_record.html#details">Подробнее...</a><br /></td></tr>
+<tr class="memitem:Simulator" id="r_Simulator"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_simulator.html">Simulator</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Класс для проведения симуляции замкнутой системы и экспорта данных.  <a href="class_simulator.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a2c385f642822975febcc3c48fb9605bd" id="r_a2c385f642822975febcc3c48fb9605bd"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a> { <a class="el" href="#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">FixedSteps</a>
+, <a class="el" href="#a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee">SteadyTolerance</a>
+ }</td></tr>
+<tr class="memdesc:a2c385f642822975febcc3c48fb9605bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Режимы работы симуляции.  <a href="#a2c385f642822975febcc3c48fb9605bd">Подробнее...</a><br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Объявление класса симуляции замкнутой системы автоматического управления. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a></p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Перечисления</h2>
+<a id="a2c385f642822975febcc3c48fb9605bd" name="a2c385f642822975febcc3c48fb9605bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c385f642822975febcc3c48fb9605bd">&#9670;&#160;</a></span>SimulationMode</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2c385f642822975febcc3c48fb9605bd">SimulationMode</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Режимы работы симуляции. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc" name="a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc"></a>FixedSteps&#160;</td><td class="fielddoc"><p>Режим А: фиксированное число шагов </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee" name="a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee"></a>SteadyTolerance&#160;</td><td class="fielddoc"><p>Режим Б: до достижения заданной точности </p>
+</td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="simulator_8h_source.html">simulator.h</a> строка <a class="el" href="simulator_8h_source.html#l00018">18</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   18</span>                          {</div>
+<div class="line"><span class="lineno">   19</span>    <a class="code hl_enumvalue" href="#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">FixedSteps</a>,      </div>
+<div class="line"><span class="lineno">   20</span>    <a class="code hl_enumvalue" href="#a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee">SteadyTolerance</a>  </div>
+<div class="line"><span class="lineno">   21</span>};</div>
+<div class="ttc" id="asimulator_8h_html_a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc"><div class="ttname"><a href="#a2c385f642822975febcc3c48fb9605bda14dea9c73b8771143699cd59f2f7b4bc">SimulationMode::FixedSteps</a></div><div class="ttdeci">@ FixedSteps</div><div class="ttdoc">Режим А: фиксированное число шагов</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00019">simulator.h:19</a></div></div>
+<div class="ttc" id="asimulator_8h_html_a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee"><div class="ttname"><a href="#a2c385f642822975febcc3c48fb9605bda1d069cb1758d2d1d743c57e67fea20ee">SimulationMode::SteadyTolerance</a></div><div class="ttdeci">@ SteadyTolerance</div><div class="ttdoc">Режим Б: до достижения заданной точности</div><div class="ttdef"><b>Определения</b> <a href="simulator_8h_source.html#l00020">simulator.h:20</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="simulator_8h.html">simulator.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>
