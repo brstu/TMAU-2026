@@ -1,0 +1,47 @@
+# Doxygen configuration: practical work 3, as06720 (variant 15)
+# Run from the task_03 folder:  doxygen Doxyfile   ->  doc/html/index.html
+PROJECT_NAME           = "TMAU Practical work 3: PID controller (as06720)"
+PROJECT_BRIEF          = "Вариант 15: ПИД-регулятор для моделей 1.5, 2.9 и 3.3"
+OUTPUT_DIRECTORY       = doc
+HTML_OUTPUT            = html
+CREATE_SUBDIRS         = NO
+OUTPUT_LANGUAGE        = Russian
+INPUT_ENCODING         = UTF-8
+
+INPUT                  = doc/mainpage.md \
+                         src \
+                         ../task_01/src/Model.h \
+                         ../task_01/src/Model1_5.h \
+                         ../task_01/src/Model1_5.cpp \
+                         ../task_01/src/Model2_9.h \
+                         ../task_01/src/Model2_9.cpp \
+                         ../task_01/src/Model3_3.h \
+                         ../task_01/src/Model3_3.cpp
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = NO
+USE_MDFILE_AS_MAINPAGE = doc/mainpage.md
+STRIP_FROM_PATH        = .. .
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+EXTRACT_ANON_NSPACES   = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+JAVADOC_AUTOBRIEF      = YES
+MARKDOWN_SUPPORT       = YES
+SORT_MEMBER_DOCS       = NO
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+
+CLASS_GRAPH            = YES
+HAVE_DOT               = NO
+
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = YES

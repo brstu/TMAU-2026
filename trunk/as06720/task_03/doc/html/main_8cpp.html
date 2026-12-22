@@ -1,0 +1,233 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU Practical work 3: PID controller (as06720): Файл src/main.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU Practical work 3: PID controller (as06720)
+   </div>
+   <div id="projectbrief">Вариант 15: ПИД-регулятор для моделей 1.5, 2.9 и 3.3</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл main.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Практическая работа №3, вариант 15: САУ с ПИД-регулятором.  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;cstdlib&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;filesystem&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &quot;<a class="el" href="_closed_loop_8h_source.html">ClosedLoop.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_plant_8h_source.html">Plant.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_result_writer_8h_source.html">ResultWriter.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_ziegler_nichols_8h_source.html">ZieglerNichols.h</a>&quot;</code><br />
+</div>
+<p><a href="main_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Пространства имен</h2></td></tr>
+<tr class="memitem:anonymous_5Fnamespace_7Bmain_2Ecpp_7D" id="r_anonymous_5Fnamespace_7Bmain_2Ecpp_7D"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html">anonymous_namespace{main.cpp}</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a08cc074d52c11a2f4390b3638f4722f0" id="r_a08cc074d52c11a2f4390b3638f4722f0"><td class="memItemLeft"><a class="el" href="struct_pid_gains.html">PidGains</a>&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a08cc074d52c11a2f4390b3638f4722f0">anonymous_namespace{main.cpp}::tunedGains</a> (<a class="el" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind)</td></tr>
+<tr class="memdesc:a08cc074d52c11a2f4390b3638f4722f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Коэффициенты, полученные последовательным подбором (см. doc/readme.md).  <br /></td></tr>
+<tr class="memitem:a2fc140f32caf6682b31b6ff0962690ec" id="r_a2fc140f32caf6682b31b6ff0962690ec"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a2fc140f32caf6682b31b6ff0962690ec">anonymous_namespace{main.cpp}::defaultSteps</a> (<a class="el" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind)</td></tr>
+<tr class="memdesc:a2fc140f32caf6682b31b6ff0962690ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Число шагов по умолчанию: 60 тактов для 1.5 и 2.9, 15 с для 3.3.  <br /></td></tr>
+<tr class="memitem:a8122711699e759fdd6d1f9c351d929fc" id="r_a8122711699e759fdd6d1f9c351d929fc"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a8122711699e759fdd6d1f9c351d929fc">anonymous_namespace{main.cpp}::readParam</a> (const char *title, double preset)</td></tr>
+<tr class="memdesc:a8122711699e759fdd6d1f9c351d929fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Читает число; при пустой или ошибочной строке остаётся значение по умолчанию  <br /></td></tr>
+<tr class="memitem:a55f28e520a518bf080f384019d523d81" id="r_a55f28e520a518bf080f384019d523d81"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a55f28e520a518bf080f384019d523d81">anonymous_namespace{main.cpp}::readOption</a> (const char *title, int count, int preset=1)</td></tr>
+<tr class="memitem:a345f65150d0c009ed45a6b327a3d64b5" id="r_a345f65150d0c009ed45a6b327a3d64b5"><td class="memItemLeft"><a class="el" href="struct_plant_params.html">PlantParams</a>&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a345f65150d0c009ed45a6b327a3d64b5">anonymous_namespace{main.cpp}::readPlantParams</a> (<a class="el" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind)</td></tr>
+<tr class="memitem:a50f3181149dbae41f4c843a405c7c43f" id="r_a50f3181149dbae41f4c843a405c7c43f"><td class="memItemLeft"><a class="el" href="struct_pid_gains.html">PidGains</a>&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a50f3181149dbae41f4c843a405c7c43f">anonymous_namespace{main.cpp}::readGains</a> (<a class="el" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind, const <a class="el" href="struct_plant_params.html">PlantParams</a> &amp;params, double setpoint)</td></tr>
+<tr class="memitem:a226e60607f38d21228f4ccc788451b31" id="r_a226e60607f38d21228f4ccc788451b31"><td class="memItemLeft"><a class="el" href="struct_sim_config.html">SimConfig</a>&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a226e60607f38d21228f4ccc788451b31">anonymous_namespace{main.cpp}::readConfig</a> (<a class="el" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind)</td></tr>
+<tr class="memitem:ad7aba3eb76ef16983e7662859ccb3d38" id="r_ad7aba3eb76ef16983e7662859ccb3d38"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#ad7aba3eb76ef16983e7662859ccb3d38">anonymous_namespace{main.cpp}::interactiveRun</a> ()</td></tr>
+<tr class="memitem:ab4f7a69abce18324dde4b449ff516448" id="r_ab4f7a69abce18324dde4b449ff516448"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#ab4f7a69abce18324dde4b449ff516448">anonymous_namespace{main.cpp}::tag</a> (double value)</td></tr>
+<tr class="memitem:a60ffb95820b396c3aa857f8abbebdfc5" id="r_a60ffb95820b396c3aa857f8abbebdfc5"><td class="memItemLeft"><a class="el" href="struct_sim_result.html">SimResult</a>&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a60ffb95820b396c3aa857f8abbebdfc5">anonymous_namespace{main.cpp}::runAndSave</a> (<a class="el" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind, const <a class="el" href="struct_plant_params.html">PlantParams</a> &amp;params, const <a class="el" href="struct_pid_gains.html">PidGains</a> &amp;g, double setpoint, int steps, const std::string &amp;file, std::ostream &amp;log, std::ostream &amp;index)</td></tr>
+<tr class="memdesc:a60ffb95820b396c3aa857f8abbebdfc5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Симуляция в режиме А с записью CSV и строкой показателей  <br /></td></tr>
+<tr class="memitem:a5edbdf82219d9af59ed6bcb4a713f37c" id="r_a5edbdf82219d9af59ed6bcb4a713f37c"><td class="memItemLeft">std::vector&lt; <a class="el" href="struct_pid_gains.html">PidGains</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a5edbdf82219d9af59ed6bcb4a713f37c">anonymous_namespace{main.cpp}::tuningSteps</a> (<a class="el" href="_plant_8h.html#a405258c76214c70c170906f02bdf1517">PlantKind</a> kind)</td></tr>
+<tr class="memdesc:a5edbdf82219d9af59ed6bcb4a713f37c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Шаги последовательного подбора для каждой модели  <br /></td></tr>
+<tr class="memitem:ac79a15754fabccc6ea6ea5ddd7a9a64d" id="r_ac79a15754fabccc6ea6ea5ddd7a9a64d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#ac79a15754fabccc6ea6ea5ddd7a9a64d">anonymous_namespace{main.cpp}::generateReport</a> ()</td></tr>
+<tr class="memitem:af67b7627f4d4212b74e1abc8e067996f" id="r_af67b7627f4d4212b74e1abc8e067996f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#af67b7627f4d4212b74e1abc8e067996f">anonymous_namespace{main.cpp}::printHelp</a> ()</td></tr>
+<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Переменные</h2></td></tr>
+<tr class="memitem:af9117421b3e4ccb6da88be92caae02c7" id="r_af9117421b3e4ccb6da88be92caae02c7"><td class="memItemLeft">const std::string&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#af9117421b3e4ccb6da88be92caae02c7">anonymous_namespace{main.cpp}::kDataDir</a> = &quot;doc/data/&quot;</td></tr>
+<tr class="memdesc:af9117421b3e4ccb6da88be92caae02c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Каталог для CSV-файлов (программа запускается из task_03).  <br /></td></tr>
+<tr class="memitem:a6eef82740f8c452694567251151184d0" id="r_a6eef82740f8c452694567251151184d0"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a6eef82740f8c452694567251151184d0">anonymous_namespace{main.cpp}::kUMin</a> = 0.0</td></tr>
+<tr class="memdesc:a6eef82740f8c452694567251151184d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Пределы исполнительного устройства (мощность нагревателя), по умолчанию  <br /></td></tr>
+<tr class="memitem:a28445954ce5ec3a4a738c7820db1a718" id="r_a28445954ce5ec3a4a738c7820db1a718"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="namespaceanonymous__namespace_02main_8cpp_03.html#a28445954ce5ec3a4a738c7820db1a718">anonymous_namespace{main.cpp}::kUMax</a> = 100.0</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Практическая работа №3, вариант 15: САУ с ПИД-регулятором. </p>
+<p>Запуск без аргументов — интерактивный режим (выбор объекта, регулятора, уставки и режима симуляции). Запуск с ключом <span class="tt">--report</span> — расчёт всех наборов данных для отчёта в каталог doc/data. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a></p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="a0ddf1224851353fc92bfbff6f499fa97" name="a0ddf1224851353fc92bfbff6f499fa97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ddf1224851353fc92bfbff6f499fa97">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>argc</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>argv</em></span>[]&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00301">301</a></p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_3b8f5334fb64880bb41881ce5b78ecce.html">src</a></li><li class="navelem"><a href="main_8cpp.html">main.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
