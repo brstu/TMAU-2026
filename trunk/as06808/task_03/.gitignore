@@ -1,0 +1,10 @@
+build/
+build-*/
+out/
+*.csv
+*.exe
+*.obj
+*.pdb
+*.ilk
+test_report.*
+coverage.*
