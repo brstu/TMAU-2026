@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.7"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026. Лабораторная работа №3: Файл test/test_simulation.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026. Лабораторная работа №3
+   </div>
+   <div id="projectbrief">САУ с дискретным ПИД-регулятором (вариант 1)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.9.7 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Поиск');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('test__simulation_8cpp.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Классы</a> &#124;
+<a href="#namespaces">Пространства имен</a> &#124;
+<a href="#func-members">Функции</a>  </div>
+  <div class="headertitle"><div class="title">Файл test_simulation.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Тесты замкнутого контура на моделях из ЛР №1.  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &lt;gtest/gtest.h&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &quot;<a class="el" href="_p_i_d_8h_source.html">PID.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_simulation_8h_source.html">Simulation.h</a>&quot;</code><br />
+</div>
+<p><a href="test__simulation_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_static_case.html">anonymous_namespace{test_simulation.cpp}::StaticCase</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_static_error_test.html">anonymous_namespace{test_simulation.cpp}::StaticErrorTest</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_case.html">anonymous_namespace{test_simulation.cpp}::PlantCase</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_convergence_test.html">anonymous_namespace{test_simulation.cpp}::ConvergenceTest</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_name_case.html">anonymous_namespace{test_simulation.cpp}::NameCase</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_switch_test.html">anonymous_namespace{test_simulation.cpp}::PlantSwitchTest</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Пространства имен</h2></td></tr>
+<tr class="memitem:namespaceanonymous__namespace_02test__simulation_8cpp_03"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html">anonymous_namespace{test_simulation.cpp}</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a5a9fa32d039d9f5b41a41473a5f0e7c3"><td class="memTemplParams" colspan="2">template&lt;class T &gt; </td></tr>
+<tr class="memitem:a5a9fa32d039d9f5b41a41473a5f0e7c3"><td class="memTemplItemLeft" align="right" valign="top">std::string&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a5a9fa32d039d9f5b41a41473a5f0e7c3">anonymous_namespace{test_simulation.cpp}::caseName</a> (const testing::TestParamInfo&lt; T &gt; &amp;info)</td></tr>
+<tr class="separator:a5a9fa32d039d9f5b41a41473a5f0e7c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a57493f7b369567ce22f02ce5254804"><td class="memItemLeft" align="right" valign="top"><a class="el" href="struct_plant_params.html">PlantParams</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a3a57493f7b369567ce22f02ce5254804">anonymous_namespace{test_simulation.cpp}::linearParams</a> ()</td></tr>
+<tr class="separator:a3a57493f7b369567ce22f02ce5254804"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37b1c26e0759e7db27d7231fe21a29fa"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a37b1c26e0759e7db27d7231fe21a29fa">anonymous_namespace{test_simulation.cpp}::TEST</a> (ClosedLoop, FirstStepsMatchHandCalculation)</td></tr>
+<tr class="separator:a37b1c26e0759e7db27d7231fe21a29fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa8a63491a23f39fea4dea435b567300"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#aaa8a63491a23f39fea4dea435b567300">anonymous_namespace{test_simulation.cpp}::TEST_P</a> (<a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_static_error_test.html">StaticErrorTest</a>, ProportionalLeavesStaticError)</td></tr>
+<tr class="separator:aaa8a63491a23f39fea4dea435b567300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a50906bcc8690960ad4b5d1222b339946"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a50906bcc8690960ad4b5d1222b339946">anonymous_namespace{test_simulation.cpp}::INSTANTIATE_TEST_SUITE_P</a> (PController, <a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_static_error_test.html">StaticErrorTest</a>, testing::Values(<a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_static_case.html">StaticCase</a>{1.0, 10.0}, <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_static_case.html">StaticCase</a>{4.0, 10.0}, <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_static_case.html">StaticCase</a>{2.0, 50.0}), <a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a5a9fa32d039d9f5b41a41473a5f0e7c3">caseName</a>&lt; <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_static_case.html">StaticCase</a> &gt;)</td></tr>
+<tr class="separator:a50906bcc8690960ad4b5d1222b339946"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a226f29239c3bc0b99ff3576869d8079f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a226f29239c3bc0b99ff3576869d8079f">anonymous_namespace{test_simulation.cpp}::TEST_P</a> (<a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_convergence_test.html">ConvergenceTest</a>, ReachesSetpoint)</td></tr>
+<tr class="separator:a226f29239c3bc0b99ff3576869d8079f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab42358a9cdc7a9e5dea2ef2274208063"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#ab42358a9cdc7a9e5dea2ef2274208063">anonymous_namespace{test_simulation.cpp}::INSTANTIATE_TEST_SUITE_P</a> (Plants, <a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_convergence_test.html">ConvergenceTest</a>, testing::Values(<a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_case.html">PlantCase</a>{<a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a850413edfe9cb430de7afd8feb43eb21">PlantType::Linear_1_1</a>, 1.0, 2.0, 0.5, 0.0, -100.0, 100.0, 10.0}, <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_case.html">PlantCase</a>{<a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a850413edfe9cb430de7afd8feb43eb21">PlantType::Linear_1_1</a>, 1.0, 2.0, 0.5, 0.0, -100.0, 100.0, 40.0}, <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_case.html">PlantCase</a>{<a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a4a606c50a464e34c1164db442086018d">PlantType::Deadzone_2_3</a>, 1.0, 2.0, 0.5, 0.0, -100.0, 100.0, 10.0}, <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_case.html">PlantCase</a>{<a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a30925d362c0a842d3cb0a798910f6a57">PlantType::Diff_3_5</a>, 0.1, 1.0, 0.5, 0.0, -1.5, 1.5, 5.0}), <a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a5a9fa32d039d9f5b41a41473a5f0e7c3">caseName</a>&lt; <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_case.html">PlantCase</a> &gt;)</td></tr>
+<tr class="separator:ab42358a9cdc7a9e5dea2ef2274208063"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add6754031328dec9fbc8ad53bd6fafca"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#add6754031328dec9fbc8ad53bd6fafca">anonymous_namespace{test_simulation.cpp}::TEST</a> (ModeB, StopsAtMaxStepsWhenNotSteady)</td></tr>
+<tr class="separator:add6754031328dec9fbc8ad53bd6fafca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1742ab4297ee91c60690a2d8b6aa3c9e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a1742ab4297ee91c60690a2d8b6aa3c9e">anonymous_namespace{test_simulation.cpp}::TEST</a> (ModeB, LastRowsAreInsideTolerance)</td></tr>
+<tr class="separator:a1742ab4297ee91c60690a2d8b6aa3c9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a792911c17f772aa7c403bdddb8bf76d5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a792911c17f772aa7c403bdddb8bf76d5">anonymous_namespace{test_simulation.cpp}::TEST</a> (OpenLoop, LinearPlantReachesStaticGainTimesW)</td></tr>
+<tr class="separator:a792911c17f772aa7c403bdddb8bf76d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af7f8989629507e68d8eaa84cd6a16c64"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#af7f8989629507e68d8eaa84cd6a16c64">anonymous_namespace{test_simulation.cpp}::TEST</a> (Records, TimeAndInitialRow)</td></tr>
+<tr class="separator:af7f8989629507e68d8eaa84cd6a16c64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee8e7217501f09ca24728942efbbe83c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#aee8e7217501f09ca24728942efbbe83c">anonymous_namespace{test_simulation.cpp}::TEST</a> (Records, RepeatedRunsGiveSameResult)</td></tr>
+<tr class="separator:aee8e7217501f09ca24728942efbbe83c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b60df654e2c954267d1d1be7338d521"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a9b60df654e2c954267d1d1be7338d521">anonymous_namespace{test_simulation.cpp}::TEST_P</a> (<a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_switch_test.html">PlantSwitchTest</a>, FactoryCreatesRequestedModel)</td></tr>
+<tr class="separator:a9b60df654e2c954267d1d1be7338d521"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3ee705b204406821c602e78f6e14049"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#ab3ee705b204406821c602e78f6e14049">anonymous_namespace{test_simulation.cpp}::INSTANTIATE_TEST_SUITE_P</a> (Factory, <a class="el" href="classanonymous__namespace_02test__simulation_8cpp_03_1_1_plant_switch_test.html">PlantSwitchTest</a>, testing::Values(<a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_name_case.html">NameCase</a>{<a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a850413edfe9cb430de7afd8feb43eb21">PlantType::Linear_1_1</a>, &quot;1.1&quot;}, <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_name_case.html">NameCase</a>{<a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a4a606c50a464e34c1164db442086018d">PlantType::Deadzone_2_3</a>, &quot;2.3&quot;}, <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_name_case.html">NameCase</a>{<a class="el" href="_simulation_8h.html#a8743e475d2b07b95770e561332188de0a30925d362c0a842d3cb0a798910f6a57">PlantType::Diff_3_5</a>, &quot;3.5&quot;}), <a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a5a9fa32d039d9f5b41a41473a5f0e7c3">caseName</a>&lt; <a class="el" href="structanonymous__namespace_02test__simulation_8cpp_03_1_1_name_case.html">NameCase</a> &gt;)</td></tr>
+<tr class="separator:ab3ee705b204406821c602e78f6e14049"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3de608c4ca8c368c1f59e9a1d56e434"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#af3de608c4ca8c368c1f59e9a1d56e434">anonymous_namespace{test_simulation.cpp}::TEST</a> (PlantSwitch, UnknownTypeThrows)</td></tr>
+<tr class="separator:af3de608c4ca8c368c1f59e9a1d56e434"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acbc9e7d6f5d1847f95f1785ae16d3f3c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#acbc9e7d6f5d1847f95f1785ae16d3f3c">anonymous_namespace{test_simulation.cpp}::TEST</a> (Output, TableHasHeaderAndAllRows)</td></tr>
+<tr class="separator:acbc9e7d6f5d1847f95f1785ae16d3f3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a575f0168f708dda19960c69163123966"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#a575f0168f708dda19960c69163123966">anonymous_namespace{test_simulation.cpp}::TEST</a> (Output, CsvIsWritten)</td></tr>
+<tr class="separator:a575f0168f708dda19960c69163123966"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc57e898254f90fa9b53992ade66fe66"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceanonymous__namespace_02test__simulation_8cpp_03.html#acc57e898254f90fa9b53992ade66fe66">anonymous_namespace{test_simulation.cpp}::TEST</a> (Output, CsvFailsForBadPath)</td></tr>
+<tr class="separator:acc57e898254f90fa9b53992ade66fe66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Тесты замкнутого контура на моделях из ЛР №1. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="test__simulation_8cpp_source.html">test_simulation.cpp</a></p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_f47661e8204a0003f05fa9e8e4d4af09.html">test</a></li><li class="navelem"><a class="el" href="test__simulation_8cpp.html">test_simulation.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.7 </li>
+  </ul>
+</div>
+</body>
+</html>
