@@ -28,7 +28,7 @@ class PIDController {
 
 public:
     /** @brief Создаёт регулятор и проверяет диапазоны параметров. */
-    explicit PIDController(PIDParameters p = {}) : p_(p) {
+    explicit PIDController(const PIDParameters& p = {}) : p_(p) {
         if (!std::isfinite(p.kp) || !std::isfinite(p.ki) || !std::isfinite(p.kd) ||
             !std::isfinite(p.uMin) || !std::isfinite(p.uMax) ||
             p.kp < 0 || p.ki < 0 || p.kd < 0 || p.uMin >= p.uMax)

@@ -3,11 +3,18 @@
 #include "Application.h"
 #include <filesystem>
 
+/** @brief Ошибка сохранения отчётного эксперимента. */
+class ExampleWriteError : public std::runtime_error {
+public:
+    explicit ExampleWriteError(const std::string& name)
+        : std::runtime_error("Cannot write example: " + name) {}
+};
+
 /** @brief Воспроизводит отчётные эксперименты для моделей варианта 14. */
 inline int generateExamples(const std::filesystem::path& dir, std::ostream& out) {
     std::filesystem::create_directories(dir);
     auto save = [&](const std::string& name, int modelId, double g,
-                    PIDParameters params, std::size_t steps = 100) {
+                    const PIDParameters& params, std::size_t steps = 100) {
         auto model = makeModel(modelId);
         PIDController pid(params);
         SimulationConfig cfg;
@@ -15,7 +22,7 @@ inline int generateExamples(const std::filesystem::path& dir, std::ostream& out)
         cfg.maxSteps = steps;
         auto result = runSimulation(*model, pid, cfg);
         if (!writeSimulationCsv(dir / (name + ".csv"), result))
-            throw std::runtime_error("Cannot write example: " + name);
+            throw ExampleWriteError(name);
         out << name << ": " << result.points.size() - 1 << " steps, "
             << "y=" << result.points.back().y << ", e=" << result.points.back().e << '\n';
     };

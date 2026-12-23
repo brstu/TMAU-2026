@@ -79,12 +79,12 @@ inline SimulationResult runSimulation(Model& model, PIDController& pid,
             u = pid.update(cfg.setpoint - model.output(), dt);
         } catch (const std::overflow_error&) {
             result.reason = StopReason::Diverged;
-            break;
+            return result;
         }
         const double y = model.step(u);
         if (!std::isfinite(y) || std::abs(y) > divergenceLimit) {
             result.reason = StopReason::Diverged;
-            break;
+            return result;
         }
         double yOpen = std::numeric_limits<double>::quiet_NaN();
         if (openValid) {
@@ -95,7 +95,7 @@ inline SimulationResult runSimulation(Model& model, PIDController& pid,
             }
         }
         const double e = cfg.setpoint - y;
-        result.points.push_back({k, k * dt, cfg.setpoint, y, e, u, yOpen});
+        result.points.push_back({k, static_cast<double>(k) * dt, cfg.setpoint, y, e, u, yOpen});
         if (cfg.mode == SimulationMode::UntilTolerance) {
             consecutive = std::abs(e) <= cfg.tolerance ? consecutive + 1 : 0;
             if (consecutive >= cfg.holdSteps) {

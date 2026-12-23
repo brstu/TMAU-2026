@@ -23,8 +23,7 @@ inline int readInt(const std::string& prompt, int minValue, int maxValue,
         if (!std::getline(input, line)) throw InputEnded();
         std::istringstream in(line);
         int value;
-        std::string rest;
-        if (in >> value && !(in >> rest) && value >= minValue && value <= maxValue)
+        if (std::string rest; in >> value && !(in >> rest) && value >= minValue && value <= maxValue)
             return value;
         output << "Ошибка: нужно целое число от " << minValue << " до " << maxValue << "\n";
     }
