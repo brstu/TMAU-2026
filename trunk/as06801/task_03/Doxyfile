@@ -1,0 +1,18 @@
+# Конфигурация Doxygen для практической работы №3 (вариант 13).
+PROJECT_NAME           = "TMAU Practice 3 - PID Control (as06801, variant 13)"
+PROJECT_BRIEF          = "Models 1.3, 2.7, 3.1 and discrete PID controller"
+OUTPUT_DIRECTORY       = doc
+INPUT                  = src
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.cpp
+EXTRACT_ALL            = YES
+JAVADOC_AUTOBRIEF      = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+SEARCHENGINE           = NO
+GENERATE_TREEVIEW      = NO
+SOURCE_BROWSER         = NO
+USE_MATHJAX            = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
