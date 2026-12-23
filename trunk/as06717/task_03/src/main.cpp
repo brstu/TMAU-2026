@@ -23,7 +23,7 @@ static double promptDouble(const std::string& msg) {
 int main() {
     std::cout << "TMAU-2026 | Лабораторная работа №3 | Вариант 8\n";
 
-    const int plantChoice = static_cast<int>(
+    const auto plantChoice = static_cast<int>(
         promptDouble("Модель (1 - Model1_8, 2 - Model2_10, 3 - Model3_2): "));
 
     std::unique_ptr<IDynamicPlant> plant;
