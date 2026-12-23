@@ -1,0 +1,16 @@
+file(MAKE_DIRECTORY "${WORK_DIR}")
+file(REMOVE "${WORK_DIR}/${EXPECTED_FILE}")
+execute_process(COMMAND "${APP}" INPUT_FILE "${INPUT_FILE}"
+    WORKING_DIRECTORY "${WORK_DIR}" RESULT_VARIABLE code
+    OUTPUT_VARIABLE output ERROR_VARIABLE err TIMEOUT 10)
+if(NOT code EQUAL 0)
+    message(FATAL_ERROR "Program did not complete: ${code}\n${output}\n${err}")
+endif()
+if(NOT EXISTS "${WORK_DIR}/${EXPECTED_FILE}")
+    message(FATAL_ERROR "Expected CSV is missing: ${output}")
+endif()
+file(STRINGS "${WORK_DIR}/${EXPECTED_FILE}" rows)
+list(LENGTH rows count)
+if(NOT count EQUAL EXPECTED_ROWS)
+    message(FATAL_ERROR "Unexpected number of CSV lines: ${count}; expected ${EXPECTED_ROWS}")
+endif()

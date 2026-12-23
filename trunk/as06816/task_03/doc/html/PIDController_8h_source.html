@@ -1,0 +1,215 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU Lab 3 — PID Controller: Исходный файл src/PIDController.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU Lab 3 — PID Controller<span id="projectnumber">&#160;Variant 14 / as06816</span>
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('PIDController_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">PIDController.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="PIDController_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef PID_CONTROLLER_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define PID_CONTROLLER_H</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
+<div class="foldopen" id="foldopen00009" data-start="{" data-end="};">
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="structPIDParameters.html">    9</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structPIDParameters.html">PIDParameters</a> {</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="structPIDParameters.html#a9f7c920d193e2b171779136a2787b505">   10</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structPIDParameters.html#a9f7c920d193e2b171779136a2787b505">kp</a> = 1.0; </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="structPIDParameters.html#a928fc5ea2d5566cecb0dda12447425e8">   11</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structPIDParameters.html#a928fc5ea2d5566cecb0dda12447425e8">ki</a> = 0.5; </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="structPIDParameters.html#a2417bcf11095c66693f2713eb6299466">   12</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structPIDParameters.html#a2417bcf11095c66693f2713eb6299466">kd</a> = 0.15; </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno"><a class="line" href="structPIDParameters.html#a84d354f1a575d318eed1b8561231b9d0">   13</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structPIDParameters.html#a84d354f1a575d318eed1b8561231b9d0">uMin</a> = -10.0; </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="structPIDParameters.html#a26ad9f3cf456c41db27e46601d4f3872">   14</a></span>    <span class="keywordtype">double</span> <a class="code hl_variable" href="structPIDParameters.html#a26ad9f3cf456c41db27e46601d4f3872">uMax</a> = 10.0; </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>};</div>
+</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classPIDController.html">   23</a></span><span class="keyword">class </span><a class="code hl_function" href="classPIDController.html#a90a6a3f8c363e4516f26df956d56684b">PIDController</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_struct" href="structPIDParameters.html">PIDParameters</a> p_;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordtype">double</span> integral_ = 0.0;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordtype">double</span> previousError_ = 0.0;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordtype">bool</span> first_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classPIDController.html#a90a6a3f8c363e4516f26df956d56684b">   31</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classPIDController.html#a90a6a3f8c363e4516f26df956d56684b">PIDController</a>(<a class="code hl_struct" href="structPIDParameters.html">PIDParameters</a> p = {}) : p_(p) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">if</span> (!std::isfinite(p.kp) || !std::isfinite(p.ki) || !std::isfinite(p.kd) ||</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            !std::isfinite(p.uMin) || !std::isfinite(p.uMax) ||</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            p.kp &lt; 0 || p.ki &lt; 0 || p.kd &lt; 0 || p.uMin &gt;= p.uMax)</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>            <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;Invalid PID parameters&quot;</span>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    }</div>
+</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00039" data-start="{" data-end="}">
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classPIDController.html#ab6adfbffa30414f0a83b95ba999a2fea">   39</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classPIDController.html#ab6adfbffa30414f0a83b95ba999a2fea">reset</a>() {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        integral_ = 0.0;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        previousError_ = 0.0;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        first_ = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    }</div>
+</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="}">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classPIDController.html#a6a34ca8e80d6fb47974f61a4367fba07">   51</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classPIDController.html#a6a34ca8e80d6fb47974f61a4367fba07">update</a>(<span class="keywordtype">double</span> error, <span class="keywordtype">double</span> dt) {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">if</span> (!std::isfinite(error) || !std::isfinite(dt) || dt &lt;= 0)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            <span class="keywordflow">throw</span> std::invalid_argument(<span class="stringliteral">&quot;Invalid error or time step&quot;</span>);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> p = p_.kp * error;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> d = first_ ? 0.0 : p_.kd * (error - previousError_) / dt;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> deltaI = p_.ki * error * dt;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> candidate = integral_ + deltaI;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> candidateU = p + candidate + d;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">if</span> (!std::isfinite(candidateU) || !std::isfinite(candidate))</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <span class="keywordflow">throw</span> std::overflow_error(<span class="stringliteral">&quot;PID arithmetic overflow&quot;</span>);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> base = p + integral_ + d;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">if</span> (!std::isfinite(base)) <span class="keywordflow">throw</span> std::overflow_error(<span class="stringliteral">&quot;PID arithmetic overflow&quot;</span>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="comment">// Retain only the part of deltaI that fits within the actuator range.</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="comment">// If P+D already exceeds the limit, freeze integration in that direction.</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">if</span> (candidateU &gt; p_.uMax &amp;&amp; deltaI &gt; 0.0)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            integral_ += std::min(deltaI, std::max(0.0, p_.uMax - base));</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keywordflow">else</span> <span class="keywordflow">if</span> (candidateU &lt; p_.uMin &amp;&amp; deltaI &lt; 0.0)</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            integral_ += std::max(deltaI, std::min(0.0, p_.uMin - base));</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            integral_ = candidate;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> u = p + integral_ + d;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keywordflow">if</span> (!std::isfinite(u)) <span class="keywordflow">throw</span> std::overflow_error(<span class="stringliteral">&quot;PID arithmetic overflow&quot;</span>);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        previousError_ = error;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        first_ = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">return</span> std::clamp(u, p_.uMin, p_.uMax);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classPIDController.html#a7ad1e61067602268ef0b810ede579fc5">   81</a></span>    <span class="keywordtype">double</span> <a class="code hl_function" href="classPIDController.html#a7ad1e61067602268ef0b810ede579fc5">integral</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> integral_; }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="classPIDController.html#aeae2c2e3aa57f44154c9c2a70ab29aed">   83</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structPIDParameters.html">PIDParameters</a>&amp; <a class="code hl_function" href="classPIDController.html#aeae2c2e3aa57f44154c9c2a70ab29aed">parameters</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> p_; }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>};</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassPIDController_html_a6a34ca8e80d6fb47974f61a4367fba07"><div class="ttname"><a href="classPIDController.html#a6a34ca8e80d6fb47974f61a4367fba07">PIDController::update</a></div><div class="ttdeci">double update(double error, double dt)</div><div class="ttdoc">Вычисляет воздействие по текущей ошибке.</div><div class="ttdef"><b>Определения</b> <a href="#l00051">PIDController.h:51</a></div></div>
+<div class="ttc" id="aclassPIDController_html_a7ad1e61067602268ef0b810ede579fc5"><div class="ttname"><a href="classPIDController.html#a7ad1e61067602268ef0b810ede579fc5">PIDController::integral</a></div><div class="ttdeci">double integral() const</div><div class="ttdoc">Текущее интегральное слагаемое Ki*sum(e*dt).</div><div class="ttdef"><b>Определения</b> <a href="#l00081">PIDController.h:81</a></div></div>
+<div class="ttc" id="aclassPIDController_html_a90a6a3f8c363e4516f26df956d56684b"><div class="ttname"><a href="classPIDController.html#a90a6a3f8c363e4516f26df956d56684b">PIDController::PIDController</a></div><div class="ttdeci">PIDController(PIDParameters p={})</div><div class="ttdoc">Создаёт регулятор и проверяет диапазоны параметров.</div><div class="ttdef"><b>Определения</b> <a href="#l00031">PIDController.h:31</a></div></div>
+<div class="ttc" id="aclassPIDController_html_ab6adfbffa30414f0a83b95ba999a2fea"><div class="ttname"><a href="classPIDController.html#ab6adfbffa30414f0a83b95ba999a2fea">PIDController::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Очищает накопленную ошибку и историю регулятора.</div><div class="ttdef"><b>Определения</b> <a href="#l00039">PIDController.h:39</a></div></div>
+<div class="ttc" id="aclassPIDController_html_aeae2c2e3aa57f44154c9c2a70ab29aed"><div class="ttname"><a href="classPIDController.html#aeae2c2e3aa57f44154c9c2a70ab29aed">PIDController::parameters</a></div><div class="ttdeci">const PIDParameters &amp; parameters() const</div><div class="ttdoc">Параметры регулятора.</div><div class="ttdef"><b>Определения</b> <a href="#l00083">PIDController.h:83</a></div></div>
+<div class="ttc" id="astructPIDParameters_html"><div class="ttname"><a href="structPIDParameters.html">PIDParameters</a></div><div class="ttdoc">Коэффициенты позиционного ПИД-регулятора и ограничения актуатора.</div><div class="ttdef"><b>Определения</b> <a href="#l00009">PIDController.h:9</a></div></div>
+<div class="ttc" id="astructPIDParameters_html_a2417bcf11095c66693f2713eb6299466"><div class="ttname"><a href="structPIDParameters.html#a2417bcf11095c66693f2713eb6299466">PIDParameters::kd</a></div><div class="ttdeci">double kd</div><div class="ttdoc">Дифференциальный коэффициент.</div><div class="ttdef"><b>Определения</b> <a href="#l00012">PIDController.h:12</a></div></div>
+<div class="ttc" id="astructPIDParameters_html_a26ad9f3cf456c41db27e46601d4f3872"><div class="ttname"><a href="structPIDParameters.html#a26ad9f3cf456c41db27e46601d4f3872">PIDParameters::uMax</a></div><div class="ttdeci">double uMax</div><div class="ttdoc">Верхний предел управляющего сигнала.</div><div class="ttdef"><b>Определения</b> <a href="#l00014">PIDController.h:14</a></div></div>
+<div class="ttc" id="astructPIDParameters_html_a84d354f1a575d318eed1b8561231b9d0"><div class="ttname"><a href="structPIDParameters.html#a84d354f1a575d318eed1b8561231b9d0">PIDParameters::uMin</a></div><div class="ttdeci">double uMin</div><div class="ttdoc">Нижний предел управляющего сигнала.</div><div class="ttdef"><b>Определения</b> <a href="#l00013">PIDController.h:13</a></div></div>
+<div class="ttc" id="astructPIDParameters_html_a928fc5ea2d5566cecb0dda12447425e8"><div class="ttname"><a href="structPIDParameters.html#a928fc5ea2d5566cecb0dda12447425e8">PIDParameters::ki</a></div><div class="ttdeci">double ki</div><div class="ttdoc">Интегральный коэффициент.</div><div class="ttdef"><b>Определения</b> <a href="#l00011">PIDController.h:11</a></div></div>
+<div class="ttc" id="astructPIDParameters_html_a9f7c920d193e2b171779136a2787b505"><div class="ttname"><a href="structPIDParameters.html#a9f7c920d193e2b171779136a2787b505">PIDParameters::kp</a></div><div class="ttdeci">double kp</div><div class="ttdoc">Пропорциональный коэффициент.</div><div class="ttdef"><b>Определения</b> <a href="#l00010">PIDController.h:10</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="PIDController_8h.html">PIDController.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
