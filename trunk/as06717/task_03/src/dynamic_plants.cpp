@@ -4,8 +4,7 @@
 namespace var8_sau {
 
 Plant8Model1_8::Plant8Model1_8(double a1, double a2, double b1, double b2)
-    : a1_(a1), a2_(a2), b1_(b1), b2_(b2),
-      yPrev1_(0.0), yPrev2_(0.0), uPrev1_(0.0), uPrev2_(0.0) {}
+    : a1_(a1), a2_(a2), b1_(b1), b2_(b2) {}
 
 void Plant8Model1_8::resetState(double y0) {
     yPrev1_ = y0;
@@ -34,7 +33,7 @@ std::string Plant8Model1_8::name() const {
 }
 
 Plant8Model2_10::Plant8Model2_10(double alpha, double beta)
-    : alpha_(alpha), beta_(beta), y_(0.0) {}
+    : alpha_(alpha), beta_(beta) {}
 
 void Plant8Model2_10::resetState(double y0) {
     y_ = y0;
@@ -57,7 +56,7 @@ std::string Plant8Model2_10::name() const {
 }
 
 Plant8Model3_2::Plant8Model3_2(double beta)
-    : beta_(beta), y_(0.0) {}
+    : beta_(beta) {}
 
 void Plant8Model3_2::resetState(double y0) {
     y_ = y0;
