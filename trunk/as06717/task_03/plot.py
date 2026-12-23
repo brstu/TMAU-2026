@@ -47,7 +47,7 @@ def main():
     plt.savefig(out_path, dpi=150)
     print(f"Plot saved to {out_path}")
     
-    # 🔥 ВОТ ЭТА СТРОКА ЗАСТАВИТ ОКНО С ГРАФИКОМ ВЫЛЕТЕТЬ
+
     plt.show()
 
 if __name__ == "__main__":
