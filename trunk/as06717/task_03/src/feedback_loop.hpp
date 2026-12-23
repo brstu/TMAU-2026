@@ -1,10 +1,25 @@
 #pragma once
+#include <string>
+#include <vector>
 #include "discrete_pid.hpp"
 #include "dynamic_plants.hpp"
-#include <vector>
-#include <string>
 
 namespace var8_sau {
+
+enum class TerminationRule {
+    FixedIterations,
+    ErrorTolerance
+};
+
+struct EngineOptions {
+    double setpoint = 1.0;
+    double initialOutput = 0.0;
+    double timeStep = 0.01;
+    int maxIterations = 1000;
+    TerminationRule rule = TerminationRule::FixedIterations;
+    double epsilon = 1e-3;
+    int confirmTicks = 5;
+};
 
 struct Telemetry {
     int step;
@@ -15,24 +30,12 @@ struct Telemetry {
     double u;
 };
 
-enum class TerminationRule { FixedIterations = 1, ErrorTolerance = 2 };
-
-struct EngineOptions {
-    // ИСПРАВЛЕНИЕ: добавлена область видимости TerminationRule::
-    TerminationRule rule{TerminationRule::FixedIterations}; 
-    double setpoint{50.0};
-    double initialOutput{0.0};
-    double timeStep{0.1};
-    int maxIterations{100};
-    double epsilon{0.05};
-    int confirmTicks{3};
-};
-
 class FeedbackLoopEngine {
 public:
     FeedbackLoopEngine(IDynamicPlant& plant, DiscretePidController& pid);
     std::vector<Telemetry> runLoop(const EngineOptions& options);
     static void saveCsv(const std::string& path, const std::vector<Telemetry>& data);
+
 private:
     IDynamicPlant& plant_;
     DiscretePidController& pid_;
