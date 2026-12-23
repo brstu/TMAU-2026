@@ -6,8 +6,7 @@ namespace var8_sau {
 
 class ModelDomainException : public std::runtime_error {
 public:
-    explicit ModelDomainException(const std::string& msg)
-        : std::runtime_error(msg) {}
+    using std::runtime_error::runtime_error;
 };
 
 class IDynamicPlant {
