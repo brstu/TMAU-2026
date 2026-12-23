@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import sys
 
 def main():
-    # Аргумент, чтобы понимать, для какой модели строим (например, "linear")
+
     model_name = sys.argv[1] if len(sys.argv) > 1 else "model"
     
     csv_path = Path("doc/results.csv")
@@ -21,7 +21,7 @@ def main():
             u_vals.append(float(row["u"]))
             w_vals.append(float(row["w"]))
             
-    fig, ax1 = plt.subplots(figsize=(10, 6))
+    _, ax1 = plt.subplots(figsize=(10, 6))
     
     # 1. Зеленая линия (уставка)
     ax1.plot(steps, w_vals, color='green', linestyle='-', alpha=0.5, label="Желаемый сигнал (без регулятора)")
