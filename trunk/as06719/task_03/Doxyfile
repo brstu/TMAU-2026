@@ -1,0 +1,29 @@
+# Минимальный Doxyfile для ЛР №3. Запуск из каталога task_03:  doxygen Doxyfile
+PROJECT_NAME           = "PID control, variant 19"
+PROJECT_BRIEF          = "Lab 3: discrete PID controller for plants 1.9, 2.3, 3.7"
+OUTPUT_LANGUAGE        = Russian
+OUTPUT_DIRECTORY       = doc
+HTML_OUTPUT            = html
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+
+INPUT                  = src
+FILE_PATTERNS          = *.h *.cpp *.dox
+RECURSIVE              = NO
+EXCLUDE_PATTERNS       = */plot.py
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+JAVADOC_AUTOBRIEF      = YES
+MARKDOWN_SUPPORT       = YES
+SOURCE_BROWSER         = YES
+
+# Формулы @f$ ... @f$ отображаются через MathJax (без установки LaTeX)
+USE_MATHJAX            = YES
+MATHJAX_VERSION        = MathJax_3
+
+# Graphviz не обязателен
+HAVE_DOT               = NO
+QUIET                  = NO
+WARN_IF_UNDOCUMENTED   = YES
