@@ -18,7 +18,6 @@ Plant8Model1_8::Plant8Model1_8(double a1, double a2, double b1, double b2, doubl
 
 double Plant8Model1_8::stepForward(double u, double) {
     ensureFinite(u, "u");
-    // y(k+1) = a1*y(k) + a2*y(k-1) + b1*u(k) + b2*u(k-1)
     double nextY = a1_ * y0_ + a2_ * y1_ + b1_ * u + b2_ * u1_;
     y1_ = y0_; u1_ = u; y0_ = nextY;
     return y0_;
@@ -34,7 +33,7 @@ Plant8Model2_10::Plant8Model2_10(double alpha, double beta, double y0)
 
 double Plant8Model2_10::stepForward(double u, double) {
     ensureFinite(u, "u");
-    // y(k+1) = alpha * tanh(y(k)) + beta * u^3
+
     double cubed = u * u * u;
     y0_ = alpha_ * std::tanh(y0_) + beta_ * cubed;
     return y0_;
@@ -49,7 +48,7 @@ Plant8Model3_2::Plant8Model3_2(double beta, double y0) : beta_(beta), y0_(y0) {
 
 double Plant8Model3_2::stepForward(double u, double dt) {
     ensureFinite(u, "u"); ensureFinite(dt, "dt");
-    // y(k+1) = y(k) + dt * beta * u
+
     y0_ = y0_ + dt * (beta_ * u);
     return y0_;
 }
