@@ -1,62 +1,65 @@
 #pragma once
 #include <stdexcept>
-#include <string_view>
+#include <string>
 
 namespace var8_sau {
 
 class ModelDomainException : public std::runtime_error {
 public:
-    using std::runtime_error::runtime_error;
+    explicit ModelDomainException(const std::string& msg) : std::runtime_error(msg) {}
 };
 
-// Базовый интерфейс объекта управления
+class PidParameterException : public std::runtime_error {
+public:
+    explicit PidParameterException(const std::string& msg) : std::runtime_error(msg) {}
+};
+
 class IDynamicPlant {
 public:
     virtual ~IDynamicPlant() = default;
-    virtual double stepForward(double u, double dt) = 0;
-    virtual double output() const noexcept = 0;
-    virtual void resetState(double y0) = 0;
-    virtual std::string_view title() const noexcept = 0;
+    virtual double step(double u) = 0;
+    virtual void reset(double y0) = 0;
+    virtual std::string name() const = 0;
 };
 
-// Model 1.8: AR Linear Model
-class Plant8Model1_8 final : public IDynamicPlant {
+class Plant8Model1_8 : public IDynamicPlant {
 public:
-    Plant8Model1_8(double a1, double a2, double b1, double b2, double y0 = 0.0);
-    double stepForward(double u, double dt) override;
-    double output() const noexcept override;
-    void resetState(double y0) override;
-    std::string_view title() const noexcept override;
+    Plant8Model1_8(double a1, double a2, double b1, double b2);
+    double step(double u) override;
+    void reset(double y0) override;
+    std::string name() const override;
 private:
-    double a1_, a2_, b1_, b2_;
-    double y0_, y1_{0.0};
-    double u1_{0.0};
+    double a1_;
+    double a2_;
+    double b1_;
+    double b2_;
+    double y_prev1_;
+    double y_prev2_;
+    double u_prev1_;
+    double u_prev2_;
 };
 
-// Model 2.10: Tanh Smoothing Model
-class Plant8Model2_10 final : public IDynamicPlant {
+class Plant8Model2_10 : public IDynamicPlant {
 public:
-    Plant8Model2_10(double alpha, double beta, double y0 = 0.0);
-    double stepForward(double u, double dt) override;
-    double output() const noexcept override;
-    void resetState(double y0) override;
-    std::string_view title() const noexcept override;
+    Plant8Model2_10(double alpha, double beta);
+    double step(double u) override;
+    void reset(double y0) override;
+    std::string name() const override;
 private:
-    double alpha_, beta_;
-    double y0_;
+    double alpha_;
+    double beta_;
+    double y_;
 };
 
-// Model 3.2: Integrator Model
-class Plant8Model3_2 final : public IDynamicPlant {
+class Plant8Model3_2 : public IDynamicPlant {
 public:
-    Plant8Model3_2(double beta, double y0 = 0.0);
-    double stepForward(double u, double dt) override;
-    double output() const noexcept override;
-    void resetState(double y0) override;
-    std::string_view title() const noexcept override;
+    explicit Plant8Model3_2(double beta);
+    double step(double u) override;
+    void reset(double y0) override;
+    std::string name() const override;
 private:
     double beta_;
-    double y0_;
+    double y_;
 };
 
 } // namespace var8_sau
