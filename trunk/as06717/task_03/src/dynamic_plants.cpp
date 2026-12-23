@@ -1,59 +1,55 @@
-#include "dynamic_plants.hpp"
+#include "feedback_loop.hpp"
+#include <fstream>
+#include <iomanip>
 #include <cmath>
-#include <string>
 
 namespace var8_sau {
 
-static void ensureFinite(double val, const char* field) {
-    if (!std::isfinite(val)) {
-        throw ModelDomainException(std::string("Value must be finite: ") + field);
+FeedbackLoopEngine::FeedbackLoopEngine(IDynamicPlant& plant, DiscretePidController& pid) 
+    : plant_(plant), pid_(pid) {}
+
+std::vector<Telemetry> FeedbackLoopEngine::runLoop(const EngineOptions& options) {
+    plant_.resetState(options.initialOutput);
+    pid_.resetMemory();
+    std::vector<Telemetry> series;
+    int streakCount = 0;
+
+    for (int step = 0; step <= options.maxIterations; ++step) {
+        double y = plant_.output();
+        double e = options.setpoint - y;
+        double u = pid_.evaluate(options.setpoint, y, options.timeStep);
+        series.push_back({step, step * options.timeStep, options.setpoint, y, e, u});
+
+        bool shouldStop = false;
+
+        if (options.rule == TerminationRule::FixedIterations && step == options.maxIterations) {
+            shouldStop = true;
+        } else if (options.rule == TerminationRule::ErrorTolerance) {
+            if (std::abs(e) <= options.epsilon) {
+                streakCount++;
+                shouldStop = (streakCount >= options.confirmTicks);
+            } else {
+                streakCount = 0;
+            }
+        }
+
+        if (shouldStop) {
+            break;
+        }
+
+        plant_.stepForward(u, options.timeStep);
+    }
+    return series;
+}
+
+void FeedbackLoopEngine::saveCsv(const std::string& path, const std::vector<Telemetry>& data) {
+    std::ofstream out(path);
+    if (!out) throw ModelDomainException("Cannot open file: " + path);
+    out << "step,t,w,y,e,u\n" << std::fixed << std::setprecision(6);
+    for (const auto& row : data) {
+        out << row.step << "," << row.t << "," << row.w << ","
+            << row.y << "," << row.e << "," << row.u << "\n";
     }
 }
-
-Plant8Model1_8::Plant8Model1_8(double a1, double a2, double b1, double b2, double y0)
-    : a1_(a1), a2_(a2), b1_(b1), b2_(b2), y0_(y0) {
-    ensureFinite(a1, "a1"); ensureFinite(a2, "a2"); 
-    ensureFinite(b1, "b1"); ensureFinite(b2, "b2");
-}
-
-double Plant8Model1_8::stepForward(double u, double) {
-    ensureFinite(u, "u");
-    double nextY = a1_ * y0_ + a2_ * y1_ + b1_ * u + b2_ * u1_;
-    y1_ = y0_; u1_ = u; y0_ = nextY;
-    return y0_;
-}
-double Plant8Model1_8::output() const noexcept { return y0_; }
-void Plant8Model1_8::resetState(double y0) { y0_ = y0; y1_ = 0; u1_ = 0; }
-std::string_view Plant8Model1_8::title() const noexcept { return "Model 1.8: AR Linear Model"; }
-
-Plant8Model2_10::Plant8Model2_10(double alpha, double beta, double y0)
-    : alpha_(alpha), beta_(beta), y0_(y0) {
-    ensureFinite(alpha, "alpha"); ensureFinite(beta, "beta");
-}
-
-double Plant8Model2_10::stepForward(double u, double) {
-    ensureFinite(u, "u");
-
-    double cubed = u * u * u;
-    y0_ = alpha_ * std::tanh(y0_) + beta_ * cubed;
-    return y0_;
-}
-double Plant8Model2_10::output() const noexcept { return y0_; }
-void Plant8Model2_10::resetState(double y0) { y0_ = y0; }
-std::string_view Plant8Model2_10::title() const noexcept { return "Model 2.10: Tanh Smoothing Model"; }
-
-Plant8Model3_2::Plant8Model3_2(double beta, double y0) : beta_(beta), y0_(y0) {
-    ensureFinite(beta, "beta"); ensureFinite(y0, "y0");
-}
-
-double Plant8Model3_2::stepForward(double u, double dt) {
-    ensureFinite(u, "u"); ensureFinite(dt, "dt");
-
-    y0_ = y0_ + dt * (beta_ * u);
-    return y0_;
-}
-double Plant8Model3_2::output() const noexcept { return y0_; }
-void Plant8Model3_2::resetState(double y0) { y0_ = y0; }
-std::string_view Plant8Model3_2::title() const noexcept { return "Model 3.2: Integrator Model"; }
 
 } // namespace var8_sau
