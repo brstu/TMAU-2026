@@ -9,6 +9,7 @@
 #include <functional>
 #include <iomanip>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 
@@ -125,10 +126,10 @@ inline int runApplication(std::istream& in, std::ostream& out,
         } while (again);
     } catch (const InputEnded&) {
         out << "\nВвод завершён.\n";
-    } catch (const std::logic_error& e) {
+    } catch (const std::invalid_argument& e) {
         out << "\nОшибка: " << e.what() << '\n';
         return 1;
-    } catch (const std::runtime_error& e) {
+    } catch (const std::overflow_error& e) {
         out << "\nОшибка: " << e.what() << '\n';
         return 1;
     }
