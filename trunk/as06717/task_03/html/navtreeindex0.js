@@ -1,0 +1,24 @@
+var NAVTREEINDEX0 =
+{
+"annotated.html":[0,0],
+"classes.html":[0,1],
+"classvar8__sau_1_1_discrete_pid_controller.html":[0,0,0,0],
+"classvar8__sau_1_1_feedback_loop_engine.html":[0,0,0,2],
+"classvar8__sau_1_1_i_dynamic_plant.html":[0,0,0,3],
+"classvar8__sau_1_1_model_domain_exception.html":[0,0,0,4],
+"classvar8__sau_1_1_pid_parameter_exception.html":[0,0,0,5],
+"classvar8__sau_1_1_plant8_model1__8.html":[0,0,0,6],
+"classvar8__sau_1_1_plant8_model2__10.html":[0,0,0,7],
+"classvar8__sau_1_1_plant8_model3__2.html":[0,0,0,8],
+"dir_68267d1309a1af8e8297ef4c3efbcdba.html":[1,0,0],
+"discrete__pid_8hpp_source.html":[1,0,0,0],
+"dynamic__plants_8hpp_source.html":[1,0,0,1],
+"feedback__loop_8hpp_source.html":[1,0,0,2],
+"files.html":[1,0],
+"hierarchy.html":[0,2],
+"index.html":[],
+"pages.html":[],
+"structvar8__sau_1_1_engine_options.html":[0,0,0,1],
+"structvar8__sau_1_1_regulator_coeffs.html":[0,0,0,9],
+"structvar8__sau_1_1_telemetry.html":[0,0,0,10]
+};
