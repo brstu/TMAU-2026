@@ -5,7 +5,7 @@
 
 namespace var8_sau {
 
-FeedbackLoopEngine::FeedbackLoopEngine(IDynamicPlant& plant, DiscretePidController& pid) 
+FeedbackLoopEngine::FeedbackLoopEngine(IDynamicPlant& plant, DiscretePidController& pid)
     : plant_(plant), pid_(pid) {}
 
 std::vector<Telemetry> FeedbackLoopEngine::runLoop(const EngineOptions& options) {
@@ -18,18 +18,25 @@ std::vector<Telemetry> FeedbackLoopEngine::runLoop(const EngineOptions& options)
         double y = plant_.output();
         double e = options.setpoint - y;
         double u = pid_.evaluate(options.setpoint, y, options.timeStep);
-
         series.push_back({step, step * options.timeStep, options.setpoint, y, e, u});
 
-        if (options.rule == TerminationRule::FixedIterations && step == options.maxIterations) break;
-        if (options.rule == TerminationRule::ErrorTolerance) {
+        bool shouldStop = false;
+
+        if (options.rule == TerminationRule::FixedIterations && step == options.maxIterations) {
+            shouldStop = true;
+        } else if (options.rule == TerminationRule::ErrorTolerance) {
             if (std::abs(e) <= options.epsilon) {
                 streakCount++;
-                if (streakCount >= options.confirmTicks) break;
+                shouldStop = (streakCount >= options.confirmTicks);
             } else {
                 streakCount = 0;
             }
         }
+
+        if (shouldStop) {
+            break;
+        }
+
         plant_.stepForward(u, options.timeStep);
     }
     return series;
