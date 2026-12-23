@@ -5,6 +5,7 @@
 #include <filesystem>
 #include <limits>
 #include <string>
+#include <cmath>
 
 #ifdef _WIN32
 #ifndef NOMINMAX
