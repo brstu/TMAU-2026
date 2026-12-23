@@ -1,12 +1,12 @@
 #pragma once
 #include <stdexcept>
+#include <string>
 
 namespace var8_sau {
 
 class PidParameterException : public std::runtime_error {
 public:
-    explicit PidParameterException(const std::string& msg)
-        : std::runtime_error(msg) {}
+    using std::runtime_error::runtime_error;
 };
 
 struct RegulatorCoeffs {
