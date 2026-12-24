@@ -1,0 +1,16 @@
+add_library(as06713_sim STATIC models.cpp stability.cpp simulation.cpp console.cpp)
+target_include_directories(as06713_sim PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_features(as06713_sim PUBLIC cxx_std_17)
+add_executable(as06713_task02 main.cpp)
+target_link_libraries(as06713_task02 PRIVATE as06713_sim)
+
+if(MSVC)
+    target_compile_options(as06713_sim PRIVATE /utf-8)
+elseif(MINGW)
+    target_link_options(as06713_task02 PRIVATE -static)
+endif()
+
+if(MEASURE_COVERAGE AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    target_compile_options(as06713_sim PUBLIC -O0 -g --coverage)
+    target_link_options(as06713_sim PUBLIC --coverage)
+endif()
