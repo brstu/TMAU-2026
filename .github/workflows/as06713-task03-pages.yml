@@ -1,0 +1,33 @@
+name: Lab 03 documentation (as06713)
+
+on:
+  push:
+    branches: [as06713-task-03]
+    paths:
+      - 'trunk/as06713/task_03/doc/html/**'
+      - '.github/workflows/as06713-task03-pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: as06713-lab3-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'ssashkll/TMAU-2026'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: trunk/as06713/task_03/doc/html
+      - uses: actions/deploy-pages@v4
+        id: deploy

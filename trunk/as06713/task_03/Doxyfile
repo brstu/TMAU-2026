@@ -1,0 +1,15 @@
+PROJECT_NAME           = "ТиМАУ · ЛР 3 · Масюк · Вариант 20"
+OUTPUT_DIRECTORY       = doc
+INPUT                  = src/control.hpp src/control.cpp src/main.cpp
+FILE_PATTERNS          = *.hpp *.cpp
+OUTPUT_LANGUAGE        = Russian
+INPUT_ENCODING         = UTF-8
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HTML_OUTPUT            = html
+SEARCHENGINE           = NO
+SOURCE_BROWSER         = YES
+HAVE_DOT               = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO
+TIMESTAMP              = NO
