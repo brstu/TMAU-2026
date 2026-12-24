@@ -57,11 +57,11 @@ int console(std::istream& in, std::ostream& screen, std::ostream& csv) {
         const double level = mode == 1 ? ask(in, screen, "Уровень ступени", 1.0, -1e6, 1e6) : 1.0;
         const Model model = parameters(choice, in, screen);
         const int steps = ask(in, screen, "Количество шагов", 20, 1, 100000);
-        constexpr std::array<const char*, 3> names = {"1.10", "2.4", "3.8"};
-        constexpr std::array<const char*, 3> signals = {"Ступень", "Импульс", "Синус"};
+        static constexpr std::array<const char*, 3> names = {"1.10", "2.4", "3.8"};
+        static constexpr std::array<const char*, 3> signals = {"Ступень", "Импульс", "Синус"};
         screen << '\n';
         csv << "Model;Input;Tau;Time;u_tau;y_tau\n" << std::setprecision(17);
-        const auto writeRow = [&screen, &csv, choice, mode, &names, &signals](const Sample& s) {
+        const auto writeRow = [&screen, &csv, choice, mode](const Sample& s) {
             if (s.k == 0) {
                 screen << "k\tВремя\tu[k]\ty[k]\n";
             }
