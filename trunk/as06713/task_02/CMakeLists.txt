@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.20)
+project(as06713_lab02 LANGUAGES CXX)
+option(MEASURE_COVERAGE "Collect GCC coverage for the simulator" OFF)
+add_subdirectory(src)
+
+include(CTest)
+if(BUILD_TESTING)
+    include(FetchContent)
+    set(INSTALL_GTEST OFF CACHE BOOL "")
+    set(BUILD_GMOCK OFF CACHE BOOL "")
+    set(gtest_force_shared_crt ON CACHE BOOL "")
+    if(POLICY CMP0135)
+        cmake_policy(SET CMP0135 NEW)
+    endif()
+    FetchContent_Declare(googletest
+        URL https://github.com/google/googletest/archive/refs/tags/v1.16.0.tar.gz
+        URL_HASH SHA256=78c676fc63881529bf97bf9d45948d905a66833fbfa5318ea2cd7478cb98f399)
+    FetchContent_MakeAvailable(googletest)
+    add_executable(lab02_tests test/dynamics_test.cpp test/console_test.cpp)
+    target_link_libraries(lab02_tests PRIVATE as06713_sim GTest::gtest_main)
+    if(MSVC)
+        target_compile_options(lab02_tests PRIVATE /utf-8)
+    endif()
+    add_test(NAME lab02 COMMAND lab02_tests --gtest_output=xml:${CMAKE_BINARY_DIR}/tests.xml)
+    foreach(scenario IN ITEMS impulse blocked)
+        add_test(NAME cli_${scenario} COMMAND ${CMAKE_COMMAND}
+            "-DPROGRAM=$<TARGET_FILE:as06713_task02>" -DCASE=${scenario}
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/test/cli.cmake")
+    endforeach()
+endif()
