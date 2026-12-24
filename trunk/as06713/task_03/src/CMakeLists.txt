@@ -1,0 +1,6 @@
+add_library(as06713_thermal STATIC control.cpp)
+target_compile_features(as06713_thermal PUBLIC cxx_std_17)
+target_include_directories(as06713_thermal PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+add_executable(as06713_pid20 main.cpp)
+target_link_libraries(as06713_pid20 PRIVATE as06713_thermal)
+set_target_properties(as06713_pid20 PROPERTIES OUTPUT_NAME pid20)

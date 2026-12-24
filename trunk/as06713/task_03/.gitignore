@@ -1,0 +1,7 @@
+build/
+tools/*.gz
+tools/*.zip
+tools/*.7z
+reports/
+results.csv
+__pycache__/
