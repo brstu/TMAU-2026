@@ -38,13 +38,18 @@ std::vector<std::string> menu() {
     return fields;
 }
 
+class UnknownStopCondition final : public std::logic_error {
+public:
+    UnknownStopCondition() : std::logic_error("Unknown stop condition") {}
+};
+
 const char* reasonFor(thermal::Stop stop) {
     switch (stop) {
     case thermal::Stop::completed: return "fixed";
     case thermal::Stop::reached: return "tolerance";
     case thermal::Stop::limit: return "limit";
     }
-    throw std::logic_error("Unknown stop condition");
+    throw UnknownStopCondition{};
 }
 }
 /// Без аргументов открыть меню. Пакетный порядок аргументов приведён в отчёте.
