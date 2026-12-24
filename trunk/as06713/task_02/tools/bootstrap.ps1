@@ -32,7 +32,7 @@ try {
     }
 } catch {
     Write-Error ("Cannot prepare tools. Internet is required for the first source-only run. " +
-        "Alternatively extract the complete TMAU-20-Python.zip release asset for offline use. " +
+        "Alternatively put both release dependency archives into the tools folder for offline use. " +
         $_.Exception.Message)
     exit 1
 }
