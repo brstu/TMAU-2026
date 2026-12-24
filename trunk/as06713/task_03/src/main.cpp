@@ -8,10 +8,14 @@
 #include <vector>
 
 namespace {
+constexpr char resultFile[] = "results.csv";
+
 template<class T> T number(const std::string& value) {
     std::istringstream input(value);
     T parsed{};
-    if (char extra{}; !(input >> parsed) || (input >> extra)) throw std::invalid_argument("Invalid number: " + value);
+    if (char extra{}; !(input >> parsed) || (input >> extra)) {
+        throw std::invalid_argument("Expected a numeric parameter");
+    }
     return parsed;
 }
 std::string ask(const std::string& prompt, const std::string& fallback) {
@@ -31,15 +35,23 @@ std::vector<std::string> menu() {
     fields.push_back(ask("Kp", std::to_string(gains.kp)));
     fields.push_back(ask("Ki", std::to_string(gains.ki)));
     fields.push_back(ask("Kd", std::to_string(gains.kd)));
-    fields.emplace_back("results.csv");
     return fields;
+}
+
+const char* reasonFor(thermal::Stop stop) {
+    switch (stop) {
+    case thermal::Stop::completed: return "fixed";
+    case thermal::Stop::reached: return "tolerance";
+    case thermal::Stop::limit: return "limit";
+    }
+    throw std::logic_error("Unknown stop condition");
 }
 }
 /// Без аргументов открыть меню. Пакетный порядок аргументов приведён в отчёте.
 int main(int argc, char** argv) {
     try {
         const auto f = argc == 1 ? menu() : std::vector<std::string>(argv+1, argv+argc);
-        if (f.size() != 9) throw std::invalid_argument("Usage: pid20 plant A|B target steps eps kp ki kd output.csv");
+        if (f.size() != 8) throw std::invalid_argument("Usage: pid20 plant A|B target steps eps kp ki kd");
         const auto object = static_cast<thermal::Object>(number<int>(f[0]));
         (void)thermal::preset(object);
         if (f[1] != "A" && f[1] != "B") throw std::invalid_argument("Mode must be A or B");
@@ -47,13 +59,12 @@ int main(int argc, char** argv) {
             {number<double>(f[5]),number<double>(f[6]),number<double>(f[7])},
             number<double>(f[2]),number<double>(f[4]),number<int>(f[3])};
         const auto result = thermal::run(s);
-        std::ofstream out(f[8]);
+        std::ofstream out(resultFile);
         thermal::writeCsv(out, s, result);
         out.close();
         if (!out) throw std::ios_base::failure("Cannot finish CSV");
-        const auto reason = result.stop == thermal::Stop::completed ? "fixed" :
-            (result.stop == thermal::Stop::reached ? "tolerance" : "limit");
-        std::cout << reason << " k=" << result.samples.back().k << " csv=" << f[8] << '\n';
+        std::cout << reasonFor(result.stop) << " k=" << result.samples.back().k
+                  << " csv=" << resultFile << '\n';
     } catch (const std::exception& ex) {
         std::cerr << ex.what() << '\n';
         return 1;

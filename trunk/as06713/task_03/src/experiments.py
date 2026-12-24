@@ -1,8 +1,10 @@
 """Run C++ experiments and display the five report figures in one window."""
 import argparse
 import csv
+import math
 from pathlib import Path
 import subprocess
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
@@ -12,15 +14,18 @@ MODELS = {
     3: ("3.8", "Затухание с квадратичным членом", (1.20, 0.70, 0.04)),
 }
 TARGETS = (20.5, 21.0)
-TOLERANCES = (0.05, 0.02, 0.005)
+PLOT_TOLERANCE = 0.02
+TOLERANCES = (0.05, PLOT_TOLERANCE, 0.005)
 COLORS = ("#007e87", "#69449e", "#c06a20")
 STEPS = 200
 
 def experiment(model, mode, target, epsilon, gains, name):
     file = BUILD / "examples" / f"{name}.csv"
-    args = (model, mode, target, STEPS, epsilon, *gains, file.relative_to(BUILD))
-    run = subprocess.run([str(BUILD / "pid20.exe"), *map(str, args)], check=True,
-                         cwd=BUILD, capture_output=True, text=True, encoding="utf-8")
+    args = (model, mode, target, STEPS, epsilon, *gains)
+    with TemporaryDirectory(dir=file.parent) as working_directory:
+        run = subprocess.run([str(BUILD / "pid20.exe"), *map(str, args)], check=True,
+                             cwd=working_directory, capture_output=True, text=True, encoding="utf-8")
+        (Path(working_directory) / "results.csv").replace(file)
     with file.open(newline="", encoding="utf-8") as handle:
         rows = [{key: float(value) for key, value in row.items()} for row in csv.DictReader(handle)]
     return rows, run.stdout.split()[0]
@@ -81,9 +86,9 @@ def tolerance_page():
                 final = rows[-1]
                 observations.append((code, target, eps, int(final["k"]), final["time"],
                                      abs(final["error"]), stop))
-                if eps == 0.02:
+                if math.isclose(eps, PLOT_TOLERANCE, rel_tol=0.0, abs_tol=1e-12):
                     panel(axes[index], rows, "error", code, COLORS[model-1], end_marker=True)
-        for boundary in (-0.02, 0.02):
+        for boundary in (-PLOT_TOLERANCE, PLOT_TOLERANCE):
             target_line(axes[index], boundary, "#445769")
     style_axes(axes, ("Ошибка при 20,5 °C", "Ошибка при 21,0 °C"))
     return fig, observations

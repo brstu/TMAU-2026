@@ -33,11 +33,11 @@ function Get-DependencyArchive([string]$File, [string]$Url, [string]$Hash) {
         if ((Read-ArchiveHash $saved) -eq $Hash) {
             return $saved
         }
-        Write-Host "Replacing invalid cached archive $File"
+        Write-Information "Replacing invalid cached archive $File" -InformationAction Continue
     }
 
     $partial = "$saved.partial"
-    Write-Host "Downloading $File ..."
+    Write-Information "Downloading $File ..." -InformationAction Continue
     & $curl --fail --location --retry 2 --connect-timeout 20 --progress-bar --output $partial $Url
     if ($LASTEXITCODE -ne 0) { throw "Download failed for $File ($Url)" }
     Assert-ArchiveHash $partial $Hash
