@@ -2,6 +2,7 @@
 import csv
 import gzip
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -17,6 +18,10 @@ REPORTS = LAB / "reports"
 REPORTS.mkdir(exist_ok=True)
 os.chdir(BUILD)
 os.environ.update(GCOV_PREFIX=".", GCOV_PREFIX_STRIP="999", LANG="C", LC_ALL="C")
+TEST_EXECUTABLE = "tests.exe"
+MODEL_EXECUTABLE = "model.exe"
+TEST_XML = "tests.xml"
+SIMULATION_CSV = "simulation.csv"
 GCC = BUILD / "gcc/bin/g++.exe"
 LOG = REPORTS / "build.log"
 LOG.write_text("", encoding="utf-8")
@@ -42,11 +47,11 @@ def build():
         path.unlink()
     files = ["models", "stability", "simulation", "console", "main"]
     command(common + ["--coverage", "-g", "-c"] + [f"src/{name}.cpp" for name in files])
-    command(common + ["-c", "test/dynamics_test.cpp", "test/console_test.cpp"])
+    command(common + ["--coverage", "-g", "-c", "test/dynamics_test.cpp", "test/console_test.cpp"])
     link = [GCC, "-static", "--coverage"] + [f"{name}.o" for name in files[:-1]]
-    command(link + ["main.o", "-o", "model.exe"])
+    command(link + ["main.o", "-o", MODEL_EXECUTABLE])
     command(link + ["dynamics_test.o", "console_test.o", "gtest-all.o", "gtest_main.o",
-                    "-o", "tests.exe"])
+                    "-o", TEST_EXECUTABLE])
 
 GROUPS = {
     "Dialog": "Ввод параметров и запись результатов",
@@ -61,11 +66,10 @@ GROUPS = {
     "Safety": "Остановка при переполнении",
 }
 
-def tests():
-    discovered = command([BUILD / "tests.exe", "--gtest_list_tests"]).stdout
+def discover_tests():
     names = []
     suite = ""
-    for line in discovered.splitlines():
+    for line in command([BUILD / TEST_EXECUTABLE, "--gtest_list_tests"]).stdout.splitlines():
         name = line.split("#", 1)[0].strip()
         if not name:
             continue
@@ -75,43 +79,50 @@ def tests():
             names.append(suite + name)
     if not names:
         raise RuntimeError("Google Test не обнаружил тесты")
+    return names
+
+def run_single_test(index, total, name, log):
+    print(f"      Start {index:2}: {name}", flush=True)
+    started = time.perf_counter()
+    result = subprocess.run([str(BUILD / TEST_EXECUTABLE), f"--gtest_filter={name}",
+                            "--gtest_output=xml:single.xml", "--gtest_color=no"],
+                            capture_output=True, text=True, encoding="utf-8", errors="replace")
+    elapsed = time.perf_counter() - started
+    log.write(result.stdout + result.stderr)
+    single = ET.parse("single.xml").getroot()
+    if int(single.get("tests", 0)) != 1:
+        raise RuntimeError(f"Ожидался один тест — {name}")
+    status = "Passed" if result.returncode == 0 else "FAILED"
+    print(f"{index:2}/{total} Test #{index:2}: {name:.<76} {status:>7}  {elapsed:.2f} sec", flush=True)
+    return single, int(result.returncode != 0)
+
+def suite_summary(suite):
+    count = int(suite.get("tests", 0))
+    bad = int(suite.get("failures", 0)) + int(suite.get("errors", 0))
+    label = GROUPS.get(suite.get("name"), suite.get("name"))
+    status = "Пройдено" if not bad else "ОШИБКА"
+    return f"  {status:<9} {label:<48} {count - bad}/{count}"
+
+def tests():
+    names = discover_tests()
     total = len(names) + 2
     print(f"\nTest project: Variant 20 — {total} checks\n", flush=True)
     root = ET.Element("testsuites", tests=str(len(names)), failures="0", errors="0", disabled="0")
     failed = 0
     with (REPORTS / "tests.log").open("w", encoding="utf-8") as log:
         for index, name in enumerate(names, 1):
-            print(f"      Start {index:2}: {name}", flush=True)
-            started = time.perf_counter()
-            result = subprocess.run([str(BUILD / "tests.exe"), f"--gtest_filter={name}",
-                                     "--gtest_output=xml:single.xml", "--gtest_color=no"],
-                                    capture_output=True, text=True, encoding="utf-8", errors="replace")
-            elapsed = time.perf_counter() - started
-            log.write(result.stdout + result.stderr)
-            single = ET.parse("single.xml").getroot()
-            if int(single.get("tests", 0)) != 1:
-                raise RuntimeError(f"Ожидался один тест — {name}")
-            failed += int(result.returncode != 0)
+            single, bad = run_single_test(index, total, name, log)
             root.extend(list(single))
-            print(f"{index:2}/{total} Test #{index:2}: {name:.<76} "
-                  f"{'Passed' if result.returncode == 0 else 'FAILED':>7}  {elapsed:.2f} sec", flush=True)
+            failed += bad
     root.set("failures", str(failed))
-    ET.ElementTree(root).write("tests.xml", encoding="utf-8", xml_declaration=True)
-    shutil.copyfile("tests.xml", REPORTS / "tests.xml")
-    root = ET.parse("tests.xml").getroot()
-    lines = []
-    for suite in root:
-        count = int(suite.get("tests", 0))
-        bad = int(suite.get("failures", 0)) + int(suite.get("errors", 0))
-        label = GROUPS.get(suite.get("name"), suite.get("name"))
-        line = f"  {'Пройдено' if not bad else 'ОШИБКА':<9} {label:<48} {count - bad}/{count}"
-        lines.append(line)
-    count = int(root.get("tests", 0))
-    passed = count - int(root.get("failures", 0)) - int(root.get("errors", 0))
-    print(f"\n  {passed}/{count} {'PASSED' if passed == count else 'FAILED'}\n", flush=True)
+    ET.ElementTree(root).write(TEST_XML, encoding="utf-8", xml_declaration=True)
+    shutil.copyfile(TEST_XML, REPORTS / TEST_XML)
+    passed = len(names) - failed
+    status = "PASSED" if not failed else "FAILED"
+    print(f"\n  {passed}/{len(names)} {status}\n", flush=True)
     if failed:
         raise RuntimeError("Есть ошибки. Подробности в reports/tests.log")
-    return lines, len(names)
+    return [suite_summary(suite) for suite in root], len(names)
 
 def dialog(model, mode, steps=40):
     parts = [str(model), str(mode), "0"]
@@ -127,19 +138,19 @@ def integration(unit_count):
     print(f"      Start {unit_count + 1:2}: {name}", flush=True)
     started = time.perf_counter()
     answer = "1\n2\n0\n0.5\n2\n3\n3\n"
-    command([BUILD / "model.exe"], input=answer)
-    with open("simulation.csv", encoding="utf-8", newline="") as stream:
+    command([BUILD / MODEL_EXECUTABLE], input=answer)
+    with open(SIMULATION_CSV, encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter=";"))
-    assert float(rows[-1]["y_tau"]) == 3.5, "Ошибка задержанного импульса"
+    assert math.isclose(float(rows[-1]["y_tau"]), 3.5, rel_tol=0.0, abs_tol=1e-12), "Ошибка задержанного импульса"
     print(f"{unit_count + 1:2}/{total} Test #{unit_count + 1:2}: {name:.<76} "
           f" Passed  {time.perf_counter() - started:.2f} sec", flush=True)
     name = "Program.UnwritableCsv"
     print(f"      Start {total:2}: {name}", flush=True)
     started = time.perf_counter()
     blocked = BUILD / "blocked"
-    (blocked / "simulation.csv").mkdir(parents=True, exist_ok=True)
+    (blocked / SIMULATION_CSV).mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, GCOV_PREFIX="..")
-    p = subprocess.run([str(BUILD / "model.exe")], input=answer, cwd=blocked, env=env,
+    p = subprocess.run([str(BUILD / MODEL_EXECUTABLE)], input=answer, cwd=blocked, env=env,
                        capture_output=True, encoding="utf-8")
     assert p.returncode == 1 and "Cannot open simulation.csv" in p.stderr, "Ошибка проверки CSV"
     print(f"{total:2}/{total} Test #{total:2}: {name:.<76} "
@@ -150,29 +161,45 @@ def integration(unit_count):
         "unit": unit_count, "integration": 2,
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")}, indent=2), encoding="utf-8")
 
+def merge_coverage(file, data):
+    path = file["file"].replace("\\", "/")
+    if not path.startswith("src/"):
+        return
+    entry = data.setdefault(path[4:], {"lines": {}, "functions": {}, "branches": {}})
+    for line in file["lines"]:
+        number = line["line_number"]
+        entry["lines"][number] = entry["lines"].get(number, False) or line["count"] > 0
+        for index, branch in enumerate(line.get("branches", [])):
+            key = (number, index)
+            entry["branches"][key] = entry["branches"].get(key, False) or branch["count"] > 0
+    for function in file["functions"]:
+        key = function["name"]
+        entry["functions"][key] = entry["functions"].get(key, False) or function["execution_count"] > 0
+
+def coverage_row(entry):
+    row = []
+    for kind in ("lines", "functions", "branches"):
+        values = entry[kind].values()
+        row.extend([sum(values), len(values)])
+    return row
+
 def coverage():
-    names = ["models", "stability", "simulation", "console", "main"]
+    names = ["models", "stability", "simulation", "console", "main",
+             "dynamics_test", "console_test"]
     for name in names:
         if not Path(f"{name}.gcda").exists():
             raise RuntimeError("Не созданы счётчики покрытия")
     gcov = command([BUILD / "gcc/bin/gcov.exe", "-b", "-j", "-r"] +
                    [f"{n}.gcno" for n in names])
     (REPORTS / "coverage.txt").write_text(gcov.stdout, encoding="utf-8")
-    totals = [0, 0, 0, 0, 0, 0]
-    data = {}
+    measured = {}
     for name in names:
         with gzip.open(f"{name}.gcov.json.gz", "rt", encoding="utf-8") as stream:
             obj = json.load(stream)
         for file in obj["files"]:
-            if not file["file"].replace("\\", "/").endswith(f"src/{name}.cpp"):
-                continue
-            lines, functions = file["lines"], file["functions"]
-            branches = [b for line in lines for b in line.get("branches", [])]
-            row = [sum(l["count"] > 0 for l in lines), len(lines),
-                   sum(f["execution_count"] > 0 for f in functions), len(functions),
-                   sum(b["count"] > 0 for b in branches), len(branches)]
-            data[name + ".cpp"] = row
-            totals = [a + b for a, b in zip(totals, row)]
+            merge_coverage(file, measured)
+    data = {name: coverage_row(entry) for name, entry in sorted(measured.items())}
+    totals = [sum(row[index] for row in data.values()) for index in range(6)]
     data["total"] = totals
     (REPORTS / "coverage.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
     print(f"  Покрытие строк — {100 * totals[0] / totals[1]:.1f}%")
@@ -185,9 +212,9 @@ def simulate():
     for model in range(1, 4):
         data[model] = []
         for mode in range(1, 4):
-            command([BUILD / "model.exe"], input=dialog(model, mode))
+            command([BUILD / MODEL_EXECUTABLE], input=dialog(model, mode))
             dest = REPORTS / f"model_{model}_signal_{mode}.csv"
-            shutil.copyfile("simulation.csv", dest)
+            shutil.copyfile(SIMULATION_CSV, dest)
             with dest.open(encoding="utf-8", newline="") as stream:
                 data[model].append(list(csv.DictReader(stream, delimiter=";")))
     return data

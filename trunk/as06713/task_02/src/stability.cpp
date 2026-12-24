@@ -3,6 +3,7 @@
 #include <iomanip>
 #include <limits>
 #include <ostream>
+#include <sstream>
 
 namespace lab {
 Stability analyze(const Linear& model) {
@@ -15,9 +16,9 @@ bool Stability::stable() const {
 }
 
 void Stability::report(std::ostream& out) const {
-    const auto precision = out.precision();
-    out << "Корень z = " << std::setprecision(std::numeric_limits<double>::max_digits10)
-        << root << std::setprecision(precision) << ". ";
+    std::ostringstream value;
+    value << std::setprecision(std::numeric_limits<double>::max_digits10) << root;
+    out << "Корень z = " << value.str() << ". ";
     if (stable()) {
         out << "Свободный процесс затухает.\n";
     } else if (std::abs(root) == 1) {

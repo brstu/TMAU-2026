@@ -88,17 +88,19 @@ def show(data, reports, check=False):
         draw(index)
         fig.savefig(reports / f"model_{number}.png", dpi=170)
     draw(0)
+    if not check:
+        from coverage_window import open_report
+        fig._coverage_window = open_report(fig.canvas.manager.window, reports)
+    display(plt, check)
+
+def display(plt, check):
     if check:
         plt.close("all")
+        return
+    delay = os.environ.get("TMAU_PREVIEW_SECONDS")
+    if delay:
+        plt.show(block=False)
+        plt.pause(float(delay))
+        plt.close("all")
     else:
-        from coverage_window import open_report
-        report_window = open_report(fig.canvas.manager.window, reports)
-        fig._coverage_window = report_window
-        # Optional short preview used to verify native windows during development.
-        delay = os.environ.get("TMAU_PREVIEW_SECONDS")
-        if delay:
-            plt.show(block=False)
-            plt.pause(float(delay))
-            plt.close("all")
-        else:
-            plt.show()
+        plt.show()

@@ -1,5 +1,5 @@
 #include "simulation.hpp"
-#include <cmath>
+#include <array>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -8,6 +8,11 @@
 
 namespace lab {
 namespace {
+class ConsoleError final : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
 template<typename T>
 T ask(std::istream& in, std::ostream& out, const char* label, T fallback,
       T low, T high) {
@@ -15,15 +20,14 @@ T ask(std::istream& in, std::ostream& out, const char* label, T fallback,
         out << label << " [" << fallback << "]: ";
         std::string line;
         if (!std::getline(in, line)) {
-            throw std::runtime_error("Ввод прерван");
+            throw ConsoleError("Ввод прерван");
         }
         if (line.empty()) {
             return fallback;
         }
         std::istringstream parser(line);
         T value{};
-        char extra{};
-        if ((parser >> value) && !(parser >> extra) && value >= low && value <= high) {
+        if (char extra{}; (parser >> value) && !(parser >> extra) && value >= low && value <= high) {
             return value;
         }
         out << "Введите число от " << low << " до " << high << ".\n";
@@ -31,7 +35,7 @@ T ask(std::istream& in, std::ostream& out, const char* label, T fallback,
 }
 
 Model parameters(int choice, std::istream& in, std::ostream& out) {
-    const auto coefficient = [&](const char* name, double value) {
+    const auto coefficient = [&in, &out](const char* name, double value) {
         return ask(in, out, name, value, -1e6, 1e6);
     };
     if (choice == 1) {
@@ -53,11 +57,11 @@ int console(std::istream& in, std::ostream& screen, std::ostream& csv) {
         const double level = mode == 1 ? ask(in, screen, "Уровень ступени", 1.0, -1e6, 1e6) : 1.0;
         const Model model = parameters(choice, in, screen);
         const int steps = ask(in, screen, "Количество шагов", 20, 1, 100000);
-        constexpr const char* names[] = {"1.10", "2.4", "3.8"};
-        constexpr const char* signals[] = {"Ступень", "Импульс", "Синус"};
+        constexpr std::array<const char*, 3> names = {"1.10", "2.4", "3.8"};
+        constexpr std::array<const char*, 3> signals = {"Ступень", "Импульс", "Синус"};
         screen << '\n';
         csv << "Model;Input;Tau;Time;u_tau;y_tau\n" << std::setprecision(17);
-        const auto writeRow = [&](Sample s) {
+        const auto writeRow = [&screen, &csv, choice, mode, &names, &signals](const Sample& s) {
             if (s.k == 0) {
                 screen << "k\tВремя\tu[k]\ty[k]\n";
             }
@@ -68,11 +72,11 @@ int console(std::istream& in, std::ostream& screen, std::ostream& csv) {
         const bool ok = simulate(model, steps, initial, makeSignal(static_cast<Mode>(mode), level),
                                  writeRow, screen);
         if (!csv.flush()) {
-            throw std::runtime_error("Ошибка записи simulation.csv");
+            throw ConsoleError("Ошибка записи simulation.csv");
         }
         screen << "Данные сохранены в simulation.csv\n";
         return ok ? 0 : 1;
-    } catch (const std::runtime_error& error) {
+    } catch (const ConsoleError& error) {
         screen << error.what() << '\n';
         return 1;
     }
