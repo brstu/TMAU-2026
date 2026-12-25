@@ -1,0 +1,554 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TMAU-2026 - Practical Work 3: Файл Z:/test/test_plants.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<meta name="doxygen-page-layout" content="1" />
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="side-nav" class="ui-resizable side-nav-resizable"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">TMAU-2026 - Practical Work 3<span id="projectnumber">&#160;3</span>
+   </div>
+   <div id="projectbrief">Discrete PID controller for control objects</div>
+  </td>
+ </tr>
+   <tr><td colspan="2">        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+</td></tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+</div><!-- top -->
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('test__plants_8cpp.html','',''); });
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": true
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="container"><div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл test_plants.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;gtest/gtest.h&gt;</code><br />
+<code>#include &quot;<a class="el" href="_plant_8h_source.html">Plant.h</a>&quot;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;tuple&gt;</code><br />
+</div>
+<p><a href="test__plants_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:Model310ParameterizedTest" id="r_Model310ParameterizedTest"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_model310_parameterized_test.html">Model310ParameterizedTest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Параметризованные тесты Model 3.10.  <a href="class_model310_parameterized_test.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a65dd703aaf0b3beecf1616bca13fefd0" id="r_a65dd703aaf0b3beecf1616bca13fefd0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a65dd703aaf0b3beecf1616bca13fefd0">TEST</a> (Model16Test, CalculatesFirstStep)</td></tr>
+<tr class="memitem:a246ee54b104c9fb2a62ba0a28f56b7e5" id="r_a246ee54b104c9fb2a62ba0a28f56b7e5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a246ee54b104c9fb2a62ba0a28f56b7e5">TEST</a> (Model16Test, StoresPreviousStates)</td></tr>
+<tr class="memitem:aef31dad164d2874a3017013f4cefb033" id="r_aef31dad164d2874a3017013f4cefb033"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aef31dad164d2874a3017013f4cefb033">TEST</a> (Model16Test, ResetsAllStates)</td></tr>
+<tr class="memitem:af1276ec57e141ba8fce8e668f30c9dc2" id="r_af1276ec57e141ba8fce8e668f30c9dc2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af1276ec57e141ba8fce8e668f30c9dc2">TEST</a> (Model28Test, CalculatesNonlinearStep)</td></tr>
+<tr class="memitem:ae1b0f06a0bb347a5c59df956b24ddc9f" id="r_ae1b0f06a0bb347a5c59df956b24ddc9f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae1b0f06a0bb347a5c59df956b24ddc9f">TEST</a> (Model28Test, ResetsState)</td></tr>
+<tr class="memitem:a1f492e07e568005364e81b46c046cb3a" id="r_a1f492e07e568005364e81b46c046cb3a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1f492e07e568005364e81b46c046cb3a">TEST</a> (Model310Test, CalculatesEulerStep)</td></tr>
+<tr class="memitem:a97f0a69780617be4a65de5eb5b18aead" id="r_a97f0a69780617be4a65de5eb5b18aead"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a97f0a69780617be4a65de5eb5b18aead">TEST</a> (Model310Test, ResetsState)</td></tr>
+<tr class="memitem:a6c2eb408e9dd16c2c234890cf0b03333" id="r_a6c2eb408e9dd16c2c234890cf0b03333"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6c2eb408e9dd16c2c234890cf0b03333">TEST_P</a> (<a class="el" href="class_model310_parameterized_test.html">Model310ParameterizedTest</a>, CalculatesDifferentParameterSets)</td></tr>
+<tr class="memitem:a04a273e66af2d0a2a63562651b362522" id="r_a04a273e66af2d0a2a63562651b362522"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a04a273e66af2d0a2a63562651b362522">INSTANTIATE_TEST_SUITE_P</a> (DifferentParameters, <a class="el" href="class_model310_parameterized_test.html">Model310ParameterizedTest</a>, ::testing::Values(std::make_tuple(0.0, 1.0, 0.1, 0.0, 0.0, 0.0, 0.1), std::make_tuple(1.0, 0.0, 0.1, 10.0, 5.0, 0.0, 9.5), std::make_tuple(0.5, 2.0, 0.2, 4.0, 1.0, 3.0, 4.8)))</td></tr>
+<tr class="memitem:a127e9cb311767777016432d9d651203f" id="r_a127e9cb311767777016432d9d651203f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a127e9cb311767777016432d9d651203f">TEST</a> (PlantValidationTest, RejectsNaNControl)</td></tr>
+<tr class="memitem:a0b66f7bd46ebb060d31c98632f8ae27b" id="r_a0b66f7bd46ebb060d31c98632f8ae27b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0b66f7bd46ebb060d31c98632f8ae27b">TEST</a> (PlantValidationTest, RejectsInvalidEulerTimeStep)</td></tr>
+<tr class="memitem:af770fc38faa5829ba4b29a8d7f2a967b" id="r_af770fc38faa5829ba4b29a8d7f2a967b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af770fc38faa5829ba4b29a8d7f2a967b">TEST</a> (PlantValidationTest, DetectsCalculationOverflow)</td></tr>
+<tr class="memitem:a560e4ad5c086aaa1e05a38281b73db2c" id="r_a560e4ad5c086aaa1e05a38281b73db2c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a560e4ad5c086aaa1e05a38281b73db2c">TEST</a> (PlantFactoryTest, CreatesAllModels)</td></tr>
+<tr class="memitem:a56ab9617505139307c0d4c6e4863e219" id="r_a56ab9617505139307c0d4c6e4863e219"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a56ab9617505139307c0d4c6e4863e219">TEST</a> (PlantFactoryTest, RejectsUnknownPlantType)</td></tr>
+<tr class="memitem:a1533d9c1646662cd77ee77b021af0d45" id="r_a1533d9c1646662cd77ee77b021af0d45"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1533d9c1646662cd77ee77b021af0d45">TEST</a> (PlantCloneTest, CreatesIndependentCopy)</td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="a04a273e66af2d0a2a63562651b362522" name="a04a273e66af2d0a2a63562651b362522"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04a273e66af2d0a2a63562651b362522">&#9670;&#160;</a></span>INSTANTIATE_TEST_SUITE_P()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">INSTANTIATE_TEST_SUITE_P </td>
+          <td>(</td>
+          <td class="paramtype">DifferentParameters</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="class_model310_parameterized_test.html">Model310ParameterizedTest</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">::testing::Values(std::make_tuple(0.0, 1.0, 0.1, 0.0, 0.0, 0.0, 0.1), std::make_tuple(1.0, 0.0, 0.1, 10.0, 5.0, 0.0, 9.5), std::make_tuple(0.5, 2.0, 0.2, 4.0, 1.0, 3.0, 4.8))</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">Перекрестные ссылки <a class="el" href="#a04a273e66af2d0a2a63562651b362522">INSTANTIATE_TEST_SUITE_P()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="#a04a273e66af2d0a2a63562651b362522">INSTANTIATE_TEST_SUITE_P()</a> и <a class="el" href="test__simulation_8cpp.html#a99cf73204436fa9ef9477894a774570d">INSTANTIATE_TEST_SUITE_P()</a>.</p>
+
+</div>
+</div>
+<a id="a65dd703aaf0b3beecf1616bca13fefd0" name="a65dd703aaf0b3beecf1616bca13fefd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65dd703aaf0b3beecf1616bca13fefd0">&#9670;&#160;</a></span>TEST() <span class="overload">[1/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">Model16Test</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CalculatesFirstStep</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00010">10</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00128">Model16::reset()</a>, <a class="el" href="_plant_8h_source.html#l00099">Model16::step()</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="aef31dad164d2874a3017013f4cefb033" name="aef31dad164d2874a3017013f4cefb033"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef31dad164d2874a3017013f4cefb033">&#9670;&#160;</a></span>TEST() <span class="overload">[2/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">Model16Test</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ResetsAllStates</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00046">46</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00128">Model16::reset()</a>, <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a> и <a class="el" href="_plant_8h_source.html#l00124">Model16::value()</a>.</p>
+
+</div>
+</div>
+<a id="a246ee54b104c9fb2a62ba0a28f56b7e5" name="a246ee54b104c9fb2a62ba0a28f56b7e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a246ee54b104c9fb2a62ba0a28f56b7e5">&#9670;&#160;</a></span>TEST() <span class="overload">[3/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">Model16Test</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">StoresPreviousStates</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00026">26</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00128">Model16::reset()</a>, <a class="el" href="_plant_8h_source.html#l00099">Model16::step()</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="af1276ec57e141ba8fce8e668f30c9dc2" name="af1276ec57e141ba8fce8e668f30c9dc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1276ec57e141ba8fce8e668f30c9dc2">&#9670;&#160;</a></span>TEST() <span class="overload">[4/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">Model28Test</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CalculatesNonlinearStep</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00054">54</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00214">Model28::reset()</a>, <a class="el" href="_plant_8h_source.html#l00187">Model28::step()</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="ae1b0f06a0bb347a5c59df956b24ddc9f" name="ae1b0f06a0bb347a5c59df956b24ddc9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1b0f06a0bb347a5c59df956b24ddc9f">&#9670;&#160;</a></span>TEST() <span class="overload">[5/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">Model28Test</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ResetsState</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00073">73</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00214">Model28::reset()</a>, <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a> и <a class="el" href="_plant_8h_source.html#l00210">Model28::value()</a>.</p>
+
+</div>
+</div>
+<a id="a1f492e07e568005364e81b46c046cb3a" name="a1f492e07e568005364e81b46c046cb3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f492e07e568005364e81b46c046cb3a">&#9670;&#160;</a></span>TEST() <span class="overload">[6/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">Model310Test</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CalculatesEulerStep</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00081">81</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00297">Model310::reset()</a>, <a class="el" href="_plant_8h_source.html#l00270">Model310::step()</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="a97f0a69780617be4a65de5eb5b18aead" name="a97f0a69780617be4a65de5eb5b18aead"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97f0a69780617be4a65de5eb5b18aead">&#9670;&#160;</a></span>TEST() <span class="overload">[7/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">Model310Test</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ResetsState</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00098">98</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00297">Model310::reset()</a>, <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a> и <a class="el" href="_plant_8h_source.html#l00293">Model310::value()</a>.</p>
+
+</div>
+</div>
+<a id="a1533d9c1646662cd77ee77b021af0d45" name="a1533d9c1646662cd77ee77b021af0d45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1533d9c1646662cd77ee77b021af0d45">&#9670;&#160;</a></span>TEST() <span class="overload">[8/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PlantCloneTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CreatesIndependentCopy</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00213">213</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00140">Model16::clone()</a>, <a class="el" href="_plant_8h_source.html#l00128">Model16::reset()</a>, <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a> и <a class="el" href="_plant_8h_source.html#l00124">Model16::value()</a>.</p>
+
+</div>
+</div>
+<a id="a560e4ad5c086aaa1e05a38281b73db2c" name="a560e4ad5c086aaa1e05a38281b73db2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a560e4ad5c086aaa1e05a38281b73db2c">&#9670;&#160;</a></span>TEST() <span class="overload">[9/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PlantFactoryTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CreatesAllModels</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00189">189</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00334">createPlant()</a>, <a class="el" href="_plant_8h_source.html#l00020">Model16</a>, <a class="el" href="_plant_8h_source.html#l00021">Model28</a>, <a class="el" href="_plant_8h_source.html#l00022">Model310</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="a56ab9617505139307c0d4c6e4863e219" name="a56ab9617505139307c0d4c6e4863e219"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56ab9617505139307c0d4c6e4863e219">&#9670;&#160;</a></span>TEST() <span class="overload">[10/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PlantFactoryTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">RejectsUnknownPlantType</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00206">206</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00334">createPlant()</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="af770fc38faa5829ba4b29a8d7f2a967b" name="af770fc38faa5829ba4b29a8d7f2a967b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af770fc38faa5829ba4b29a8d7f2a967b">&#9670;&#160;</a></span>TEST() <span class="overload">[11/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PlantValidationTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DetectsCalculationOverflow</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00174">174</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00270">Model310::step()</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="a0b66f7bd46ebb060d31c98632f8ae27b" name="a0b66f7bd46ebb060d31c98632f8ae27b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b66f7bd46ebb060d31c98632f8ae27b">&#9670;&#160;</a></span>TEST() <span class="overload">[12/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PlantValidationTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">RejectsInvalidEulerTimeStep</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00164">164</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00252">Model310Config::dt</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="a127e9cb311767777016432d9d651203f" name="a127e9cb311767777016432d9d651203f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a127e9cb311767777016432d9d651203f">&#9670;&#160;</a></span>TEST() <span class="overload">[13/13]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST </td>
+          <td>(</td>
+          <td class="paramtype">PlantValidationTest</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">RejectsNaNControl</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00153">153</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00099">Model16::step()</a> и <a class="el" href="test__exporter_8cpp_source.html#l00099">TEST()</a>.</p>
+
+</div>
+</div>
+<a id="a6c2eb408e9dd16c2c234890cf0b03333" name="a6c2eb408e9dd16c2c234890cf0b03333"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c2eb408e9dd16c2c234890cf0b03333">&#9670;&#160;</a></span>TEST_P()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_P </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_model310_parameterized_test.html">Model310ParameterizedTest</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CalculatesDifferentParameterSets</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="test__plants_8cpp_source.html">test_plants.cpp</a> строка <a class="el" href="test__plants_8cpp_source.html#l00116">116</a></p>
+
+<p class="reference">Перекрестные ссылки <a class="el" href="_plant_8h_source.html#l00297">Model310::reset()</a> и <a class="el" href="test__plants_8cpp_source.html#l00116">TEST_P()</a>.</p>
+
+<p class="reference">Используется в <a class="el" href="test__plants_8cpp_source.html#l00116">TEST_P()</a> и <a class="el" href="test__simulation_8cpp_source.html#l00129">TEST_P()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_13e138d54eb8818da29c3992edef070a.html">test</a></li><li class="navelem"><a href="test__plants_8cpp.html">test_plants.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
