@@ -1,4 +1,6 @@
 import csv
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -7,6 +9,18 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def open_image(path):
+    try:
+        if os.name == "nt":
+            os.startfile(str(path))
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", str(path)])
+        else:
+            subprocess.Popen(["xdg-open", str(path)])
+    except Exception as error:
+        print("Не удалось автоматически открыть график:", error)
 
 
 def read_csv(path):
@@ -33,7 +47,7 @@ def read_csv(path):
     }
 
 
-def plot_process(data, title, image_path, stop_marker=False):
+def plot_process(data, title, image_path, stop_marker=False, open_after=True):
     figure, (upper, lower) = plt.subplots(2, 1, figsize=(10, 7), sharex=True,
                                           gridspec_kw={"height_ratios": [2, 1]})
     upper.plot(data["step"], data["target"], "--", linewidth=1.8, label="Уставка")
@@ -64,6 +78,8 @@ def plot_process(data, title, image_path, stop_marker=False):
     figure.savefig(image_path, dpi=160)
     plt.close(figure)
     print("Сохранён график:", image_path)
+    if open_after:
+        open_image(image_path)
 
 
 def plot_tuning(folder, image_path):
@@ -122,9 +138,13 @@ def examples():
         plot_process(read_csv(path),
                      plant + ", уставка " + str(setpoint),
                      figure_folder / (name + ".png"),
-                     stop_marker=(name == "diff_modeb"))
+                     stop_marker=(name == "diff_modeb"),
+                     open_after=False)
 
-    plot_tuning(data_folder, figure_folder / "tuning.png")
+    tuning_path = figure_folder / "tuning.png"
+    plot_tuning(data_folder, tuning_path)
+    if tuning_path.exists():
+        open_image(tuning_path)
     return 0
 
 

@@ -300,8 +300,8 @@ int runInteractive() {
     cout << "  2. Model 2.8 — логистическая модель с возмущением\n";
     cout << "  3. Model 3.2 — дифференциальное уравнение dy/dt = b*u\n\n";
 
-    const int plant = readInt("Выберите объект управления", 1, 3, 1);
-    ExperimentSpec spec = defaultExperiment(plant, 1.0, StopMode::FixedSteps);
+    const int plant = readInt("Выберите объект управления", 1, 3, 2);
+    ExperimentSpec spec = defaultExperiment(plant, plant == 2 ? 0.5 : 1.0, StopMode::FixedSteps);
     spec.name = "interactive";
 
     cout << "Режим: 1 — фиксированное число шагов (А), 2 — до допуска (Б)\n";
