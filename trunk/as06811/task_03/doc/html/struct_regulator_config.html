@@ -1,0 +1,281 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ — ПР №3 (Вариант 10): Структура RegulatorConfig</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ — ПР №3 (Вариант 10)<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">ПИД-регулятор для моделей 3.4, 1.10 и 2.2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_regulator_config.html','','struct_regulator_config-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура RegulatorConfig</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Параметры настройки дискретного ПИД-регулятора и границ исполнительного механизма.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_discrete_pid_8hpp_source.html">DiscretePid.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:aafb5f5bc1c1a20fc03e79a6198e2c843" id="r_aafb5f5bc1c1a20fc03e79a6198e2c843"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aafb5f5bc1c1a20fc03e79a6198e2c843">kp</a> = 1.0</td></tr>
+<tr class="memdesc:aafb5f5bc1c1a20fc03e79a6198e2c843"><td class="mdescLeft">&#160;</td><td class="mdescRight">Пропорциональный коэффициент Kp.  <br /></td></tr>
+<tr class="memitem:aeff36d12ba07cca7690133569799fd1c" id="r_aeff36d12ba07cca7690133569799fd1c"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aeff36d12ba07cca7690133569799fd1c">ki</a> = 0.0</td></tr>
+<tr class="memdesc:aeff36d12ba07cca7690133569799fd1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Интегральный коэффициент Ki.  <br /></td></tr>
+<tr class="memitem:ac8ad36957786d0dc0bc73e8d7bb29732" id="r_ac8ad36957786d0dc0bc73e8d7bb29732"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ac8ad36957786d0dc0bc73e8d7bb29732">kd</a> = 0.0</td></tr>
+<tr class="memdesc:ac8ad36957786d0dc0bc73e8d7bb29732"><td class="mdescLeft">&#160;</td><td class="mdescRight">Дифференциальный коэффициент Kd.  <br /></td></tr>
+<tr class="memitem:a0221437adb3c1a5dbd83d6b0da68ff23" id="r_a0221437adb3c1a5dbd83d6b0da68ff23"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a0221437adb3c1a5dbd83d6b0da68ff23">dt</a> = 0.1</td></tr>
+<tr class="memdesc:a0221437adb3c1a5dbd83d6b0da68ff23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Период квантования по времени dt (&gt; 0).  <br /></td></tr>
+<tr class="memitem:a872934e79f08d3d754b675ecabdb35f8" id="r_a872934e79f08d3d754b675ecabdb35f8"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a872934e79f08d3d754b675ecabdb35f8">uMin</a> = -250.0</td></tr>
+<tr class="memdesc:a872934e79f08d3d754b675ecabdb35f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Нижнее ограничение управляющего сигнала uMin.  <br /></td></tr>
+<tr class="memitem:a46e90810c0701f6429adb544fbab4c72" id="r_a46e90810c0701f6429adb544fbab4c72"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a46e90810c0701f6429adb544fbab4c72">uMax</a> = 250.0</td></tr>
+<tr class="memdesc:a46e90810c0701f6429adb544fbab4c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Верхнее ограничение управляющего сигнала uMax.  <br /></td></tr>
+<tr class="memitem:af543e6861487d6fd0258847d0e91fa0f" id="r_af543e6861487d6fd0258847d0e91fa0f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af543e6861487d6fd0258847d0e91fa0f">enableAntiWindup</a> = true</td></tr>
+<tr class="memdesc:af543e6861487d6fd0258847d0e91fa0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Флаг включения защиты от интегрального насыщения (Anti-windup).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Параметры настройки дискретного ПИД-регулятора и границ исполнительного механизма. </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a0221437adb3c1a5dbd83d6b0da68ff23" name="a0221437adb3c1a5dbd83d6b0da68ff23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0221437adb3c1a5dbd83d6b0da68ff23">&#9670;&#160;</a></span>dt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="structtmau_1_1as06811_1_1_regulator_config.html#a0221437adb3c1a5dbd83d6b0da68ff23">tmau::as06811::RegulatorConfig::dt</a> = 0.1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Период квантования по времени dt (&gt; 0). </p>
+
+</div>
+</div>
+<a id="af543e6861487d6fd0258847d0e91fa0f" name="af543e6861487d6fd0258847d0e91fa0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af543e6861487d6fd0258847d0e91fa0f">&#9670;&#160;</a></span>enableAntiWindup</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structtmau_1_1as06811_1_1_regulator_config.html#af543e6861487d6fd0258847d0e91fa0f">tmau::as06811::RegulatorConfig::enableAntiWindup</a> = true</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Флаг включения защиты от интегрального насыщения (Anti-windup). </p>
+
+</div>
+</div>
+<a id="ac8ad36957786d0dc0bc73e8d7bb29732" name="ac8ad36957786d0dc0bc73e8d7bb29732"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8ad36957786d0dc0bc73e8d7bb29732">&#9670;&#160;</a></span>kd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="structtmau_1_1as06811_1_1_regulator_config.html#ac8ad36957786d0dc0bc73e8d7bb29732">tmau::as06811::RegulatorConfig::kd</a> = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Дифференциальный коэффициент Kd. </p>
+
+</div>
+</div>
+<a id="aeff36d12ba07cca7690133569799fd1c" name="aeff36d12ba07cca7690133569799fd1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeff36d12ba07cca7690133569799fd1c">&#9670;&#160;</a></span>ki</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="structtmau_1_1as06811_1_1_regulator_config.html#aeff36d12ba07cca7690133569799fd1c">tmau::as06811::RegulatorConfig::ki</a> = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Интегральный коэффициент Ki. </p>
+
+</div>
+</div>
+<a id="aafb5f5bc1c1a20fc03e79a6198e2c843" name="aafb5f5bc1c1a20fc03e79a6198e2c843"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafb5f5bc1c1a20fc03e79a6198e2c843">&#9670;&#160;</a></span>kp</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="structtmau_1_1as06811_1_1_regulator_config.html#aafb5f5bc1c1a20fc03e79a6198e2c843">tmau::as06811::RegulatorConfig::kp</a> = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Пропорциональный коэффициент Kp. </p>
+
+</div>
+</div>
+<a id="a46e90810c0701f6429adb544fbab4c72" name="a46e90810c0701f6429adb544fbab4c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46e90810c0701f6429adb544fbab4c72">&#9670;&#160;</a></span>uMax</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="structtmau_1_1as06811_1_1_regulator_config.html#a46e90810c0701f6429adb544fbab4c72">tmau::as06811::RegulatorConfig::uMax</a> = 250.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Верхнее ограничение управляющего сигнала uMax. </p>
+
+</div>
+</div>
+<a id="a872934e79f08d3d754b675ecabdb35f8" name="a872934e79f08d3d754b675ecabdb35f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a872934e79f08d3d754b675ecabdb35f8">&#9670;&#160;</a></span>uMin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="structtmau_1_1as06811_1_1_regulator_config.html#a872934e79f08d3d754b675ecabdb35f8">tmau::as06811::RegulatorConfig::uMin</a> = -250.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Нижнее ограничение управляющего сигнала uMin. </p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов структуры находятся в файле:<ul>
+<li>src/<a class="el" href="_discrete_pid_8hpp_source.html">DiscretePid.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="struct_regulator_config.html">RegulatorConfig</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

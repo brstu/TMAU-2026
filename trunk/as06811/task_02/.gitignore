@@ -1,0 +1,10 @@
+build/
+build_app/
+_deps/
+report/
+*.exe
+*.csv
+*.gcno
+*.gcda
+*.gcov
+.vscode/

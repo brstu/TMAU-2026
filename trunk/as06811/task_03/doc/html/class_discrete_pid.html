@@ -1,0 +1,418 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ТМАУ — ПР №3 (Вариант 10): Класс DiscretePid</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  extensions: ["tex2jax.js"],
+  jax: ["input/TeX","output/HTML-CSS"],
+});
+</script>
+<script type="text/javascript" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">ТМАУ — ПР №3 (Вариант 10)<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">ПИД-регулятор для моделей 3.4, 1.10 и 2.2</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_discrete_pid.html','','class_discrete_pid-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс DiscretePid</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Рекуррентный дискретный ПИД-регулятор на базе кольцевого буфера ошибок.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_discrete_pid_8hpp_source.html">DiscretePid.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a553de68a0f39ecafeca5fd73f8913096" id="r_a553de68a0f39ecafeca5fd73f8913096"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a553de68a0f39ecafeca5fd73f8913096">DiscretePid</a> (const <a class="el" href="struct_regulator_config.html">RegulatorConfig</a> &amp;cfg)</td></tr>
+<tr class="memdesc:a553de68a0f39ecafeca5fd73f8913096"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт регулятор и проверяет допустимость настроек.  <br /></td></tr>
+<tr class="memitem:af0b2818cae2b06eb90bdac83418b9770" id="r_af0b2818cae2b06eb90bdac83418b9770"><td class="memItemLeft"><a class="el" href="struct_control_tick.html">ControlTick</a>&#160;</td><td class="memItemRight"><a class="el" href="#af0b2818cae2b06eb90bdac83418b9770">evaluate</a> (double target, double feedback)</td></tr>
+<tr class="memdesc:af0b2818cae2b06eb90bdac83418b9770"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вычисляет управляющий сигнал на текущем такте.  <br /></td></tr>
+<tr class="memitem:afe1dd02435618f7cfbb26183737b4da4" id="r_afe1dd02435618f7cfbb26183737b4da4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afe1dd02435618f7cfbb26183737b4da4">clearState</a> ()</td></tr>
+<tr class="memdesc:afe1dd02435618f7cfbb26183737b4da4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Очищает историю ошибок и накопленный уровень управления.  <br /></td></tr>
+<tr class="memitem:a682e4a4c9f6ec20ea31a36f95ec096a4" id="r_a682e4a4c9f6ec20ea31a36f95ec096a4"><td class="memItemLeft">const <a class="el" href="struct_regulator_config.html">RegulatorConfig</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a682e4a4c9f6ec20ea31a36f95ec096a4">settings</a> () const noexcept</td></tr>
+<tr class="memdesc:a682e4a4c9f6ec20ea31a36f95ec096a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущую конфигурацию регулятора.  <br /></td></tr>
+<tr class="memitem:a5bb3bed95272c71d50083f5bfce2fa6b" id="r_a5bb3bed95272c71d50083f5bfce2fa6b"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a5bb3bed95272c71d50083f5bfce2fa6b">coeffQ0</a> () const</td></tr>
+<tr class="memdesc:a5bb3bed95272c71d50083f5bfce2fa6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Коэффициент q0 разностной формы.  <br /></td></tr>
+<tr class="memitem:a72e4aa5bd1ff63c787a995efdcea2c57" id="r_a72e4aa5bd1ff63c787a995efdcea2c57"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a72e4aa5bd1ff63c787a995efdcea2c57">coeffQ1</a> () const</td></tr>
+<tr class="memdesc:a72e4aa5bd1ff63c787a995efdcea2c57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Коэффициент q1 разностной формы.  <br /></td></tr>
+<tr class="memitem:aa75c87eea930b6da277411d6a7bc78b5" id="r_aa75c87eea930b6da277411d6a7bc78b5"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#aa75c87eea930b6da277411d6a7bc78b5">coeffQ2</a> () const</td></tr>
+<tr class="memdesc:aa75c87eea930b6da277411d6a7bc78b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Коэффициент q2 разностной формы.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Открытые статические члены</h2></td></tr>
+<tr class="memitem:a64e2c55eca8e35aca6029deea5100598" id="r_a64e2c55eca8e35aca6029deea5100598"><td class="memItemLeft">static <a class="el" href="class_discrete_pid.html">DiscretePid</a>&#160;</td><td class="memItemRight"><a class="el" href="#a64e2c55eca8e35aca6029deea5100598">fromTimeParams</a> (double k, double tInt, double tDiff, double dt, double uMin=-250.0, double uMax=250.0, bool enableAntiWindup=true)</td></tr>
+<tr class="memdesc:a64e2c55eca8e35aca6029deea5100598"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт регулятор через классические постоянные времени (K, T, Td).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Рекуррентный дискретный ПИД-регулятор на базе кольцевого буфера ошибок. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a553de68a0f39ecafeca5fd73f8913096" name="a553de68a0f39ecafeca5fd73f8913096"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a553de68a0f39ecafeca5fd73f8913096">&#9670;&#160;</a></span>DiscretePid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtmau_1_1as06811_1_1_discrete_pid.html#a553de68a0f39ecafeca5fd73f8913096">tmau::as06811::DiscretePid::DiscretePid</a> </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_regulator_config.html">RegulatorConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>cfg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создаёт регулятор и проверяет допустимость настроек. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cfg</td><td>Структура настроек ПИД-регулятора. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>при некорректных коэффициентах, dt &lt;= 0 или uMin &gt; uMax. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="afe1dd02435618f7cfbb26183737b4da4" name="afe1dd02435618f7cfbb26183737b4da4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe1dd02435618f7cfbb26183737b4da4">&#9670;&#160;</a></span>clearState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classtmau_1_1as06811_1_1_discrete_pid.html#afe1dd02435618f7cfbb26183737b4da4">tmau::as06811::DiscretePid::clearState</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Очищает историю ошибок и накопленный уровень управления. </p>
+
+</div>
+</div>
+<a id="a5bb3bed95272c71d50083f5bfce2fa6b" name="a5bb3bed95272c71d50083f5bfce2fa6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bb3bed95272c71d50083f5bfce2fa6b">&#9670;&#160;</a></span>coeffQ0()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="classtmau_1_1as06811_1_1_discrete_pid.html#a5bb3bed95272c71d50083f5bfce2fa6b">tmau::as06811::DiscretePid::coeffQ0</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Коэффициент q0 разностной формы. </p>
+
+</div>
+</div>
+<a id="a72e4aa5bd1ff63c787a995efdcea2c57" name="a72e4aa5bd1ff63c787a995efdcea2c57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72e4aa5bd1ff63c787a995efdcea2c57">&#9670;&#160;</a></span>coeffQ1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="classtmau_1_1as06811_1_1_discrete_pid.html#a72e4aa5bd1ff63c787a995efdcea2c57">tmau::as06811::DiscretePid::coeffQ1</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Коэффициент q1 разностной формы. </p>
+
+</div>
+</div>
+<a id="aa75c87eea930b6da277411d6a7bc78b5" name="aa75c87eea930b6da277411d6a7bc78b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa75c87eea930b6da277411d6a7bc78b5">&#9670;&#160;</a></span>coeffQ2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double <a class="el" href="classtmau_1_1as06811_1_1_discrete_pid.html#aa75c87eea930b6da277411d6a7bc78b5">tmau::as06811::DiscretePid::coeffQ2</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Коэффициент q2 разностной формы. </p>
+
+</div>
+</div>
+<a id="af0b2818cae2b06eb90bdac83418b9770" name="af0b2818cae2b06eb90bdac83418b9770"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0b2818cae2b06eb90bdac83418b9770">&#9670;&#160;</a></span>evaluate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_control_tick.html">ControlTick</a> <a class="el" href="classtmau_1_1as06811_1_1_discrete_pid.html#af0b2818cae2b06eb90bdac83418b9770">tmau::as06811::DiscretePid::evaluate</a> </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>feedback</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Вычисляет управляющий сигнал на текущем такте. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">target</td><td>Задающее воздействие (уставка) w(tau). </td></tr>
+    <tr><td class="paramname">feedback</td><td>Текущий измеренный выход объекта y(tau). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Структура <a class="el" href="struct_control_tick.html" title="Результат одного шага вычисления управляющего воздействия.">ControlTick</a> с приращениями и выходным сигналом. </dd></dl>
+
+</div>
+</div>
+<a id="a64e2c55eca8e35aca6029deea5100598" name="a64e2c55eca8e35aca6029deea5100598"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64e2c55eca8e35aca6029deea5100598">&#9670;&#160;</a></span>fromTimeParams()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_discrete_pid.html">DiscretePid</a> <a class="el" href="classtmau_1_1as06811_1_1_discrete_pid.html#a64e2c55eca8e35aca6029deea5100598">tmau::as06811::DiscretePid::fromTimeParams</a> </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>k</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>tInt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>tDiff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>uMin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-250.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>uMax</em></span><span class="paramdefsep"> = </span><span class="paramdefval">250.0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enableAntiWindup</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создаёт регулятор через классические постоянные времени (K, T, Td). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">k</td><td>Общий коэффициент усиления K. </td></tr>
+    <tr><td class="paramname">tInt</td><td>Постоянная интегрирования T (&lt;= 0 отключает I-звено). </td></tr>
+    <tr><td class="paramname">tDiff</td><td>Постоянная дифференцирования Td. </td></tr>
+    <tr><td class="paramname">dt</td><td>Шаг квантования (&gt; 0). </td></tr>
+    <tr><td class="paramname">uMin</td><td>Нижний предел управления. </td></tr>
+    <tr><td class="paramname">uMax</td><td>Верхний предел управления. </td></tr>
+    <tr><td class="paramname">enableAntiWindup</td><td>Включение Anti-windup. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Настроенный экземпляр <a class="el" href="class_discrete_pid.html" title="Рекуррентный дискретный ПИД-регулятор на базе кольцевого буфера ошибок.">DiscretePid</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a682e4a4c9f6ec20ea31a36f95ec096a4" name="a682e4a4c9f6ec20ea31a36f95ec096a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a682e4a4c9f6ec20ea31a36f95ec096a4">&#9670;&#160;</a></span>settings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="struct_regulator_config.html">RegulatorConfig</a> &amp; <a class="el" href="classtmau_1_1as06811_1_1_discrete_pid.html#a682e4a4c9f6ec20ea31a36f95ec096a4">tmau::as06811::DiscretePid::settings</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Возвращает текущую конфигурацию регулятора. </p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>src/<a class="el" href="_discrete_pid_8hpp_source.html">DiscretePid.hpp</a></li>
+<li>src/<a class="el" href="_discrete_pid_8cpp.html">DiscretePid.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_discrete_pid.html">DiscretePid</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
