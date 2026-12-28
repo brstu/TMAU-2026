@@ -1,0 +1,16 @@
+PROJECT_NAME           = "Variant 4 - PID Control System"
+PROJECT_BRIEF          = "Lab 3: PID controller for discrete plants"
+OUTPUT_DIRECTORY       = doc
+INPUT                  = src
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_TREEVIEW      = YES
+SOURCE_BROWSER         = YES
+GENERATE_LATEX         = NO
+QUIET                  = NO
+WARN_IF_UNDOCUMENTED   = YES
