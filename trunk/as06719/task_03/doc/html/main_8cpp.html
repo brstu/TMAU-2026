@@ -1,0 +1,602 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 03 - PID Control (Variant 10): Файл main.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 03 - PID Control (Variant 10)<span id="projectnumber">&#160;3.0</span>
+   </div>
+   <div id="projectbrief">Automatic control systems: PID controller and mathematical models</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('main_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл main.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;clocale&gt;</code><br />
+<code>#include &lt;exception&gt;</code><br />
+<code>#include &lt;iomanip&gt;</code><br />
+<code>#include &quot;<a class="el" href="_model_8h_source.html">Model.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_p_i_d_controller_8h_source.html">PIDController.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_simulation_8h_source.html">Simulation.h</a>&quot;</code><br />
+</div>
+<p><a href="main_8cpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:abab3808c487217c21ade81fc23130330" id="r_abab3808c487217c21ade81fc23130330"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#abab3808c487217c21ade81fc23130330">readDouble</a> (const std::string &amp;prompt, double defaultValue)</td></tr>
+<tr class="memdesc:abab3808c487217c21ade81fc23130330"><td class="mdescLeft">&#160;</td><td class="mdescRight">Считывает вещественное число из консоли.  <br /></td></tr>
+<tr class="memitem:abc63a934909c3789922bb878dc007f7e" id="r_abc63a934909c3789922bb878dc007f7e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#abc63a934909c3789922bb878dc007f7e">readInt</a> (const std::string &amp;prompt, int defaultValue)</td></tr>
+<tr class="memdesc:abc63a934909c3789922bb878dc007f7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Считывает целое число из консоли.  <br /></td></tr>
+<tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
+<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Главная функция программы.  <br /></td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="ae66f6b31b5ad750f1fe042a706a4e3d4" name="ae66f6b31b5ad750f1fe042a706a4e3d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66f6b31b5ad750f1fe042a706a4e3d4">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Главная функция программы. </p>
+<p>Выполняет выбор модели объекта управления, настройку PID-регулятора, выбор режима моделирования и сохранение результатов в CSV.</p>
+<p>Выходная переменная y интерпретируется как температура в градусах Цельсия. Управляющее воздействие u не является температурой и указывается в условных единицах.</p>
+<dl class="section return"><dt>Возвращает</dt><dd>0 при успешном завершении, 1 при ошибке. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00089">89</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   90</span>{</div>
+<div class="line"><span class="lineno">   91</span>    setlocale(LC_ALL, <span class="stringliteral">&quot;.UTF-8&quot;</span>);</div>
+<div class="line"><span class="lineno">   92</span>    std::cout &lt;&lt; std::fixed &lt;&lt; std::setprecision(6);</div>
+<div class="line"><span class="lineno">   93</span> </div>
+<div class="line"><span class="lineno">   94</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;====================================================\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   95</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;       СИСТЕМА АВТОМАТИЧЕСКОГО УПРАВЛЕНИЯ\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   96</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;                  PID-РЕГУЛЯТОР\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   97</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;====================================================\n\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   98</span> </div>
+<div class="line"><span class="lineno">   99</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Выходная переменная: температура, градусы Цельсия.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  100</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Управляющее воздействие: условные единицы.\n\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  101</span> </div>
+<div class="line"><span class="lineno">  102</span>    <span class="keywordtype">int</span> modelChoice = <a class="code hl_function" href="#abc63a934909c3789922bb878dc007f7e">readInt</a>(</div>
+<div class="line"><span class="lineno">  103</span>        <span class="stringliteral">&quot;Выберите модель: 1 - Model 1.10, 2 - Model 2.2, 3 - Model 3.4&quot;</span>,</div>
+<div class="line"><span class="lineno">  104</span>        1</div>
+<div class="line"><span class="lineno">  105</span>    );</div>
+<div class="line"><span class="lineno">  106</span> </div>
+<div class="line"><span class="lineno">  107</span>    <span class="keywordflow">if</span> (modelChoice &lt; 1 || modelChoice &gt; 3) {</div>
+<div class="line"><span class="lineno">  108</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Ошибка: неизвестная модель.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  109</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  110</span>    }</div>
+<div class="line"><span class="lineno">  111</span> </div>
+<div class="line"><span class="lineno">  112</span>    std::unique_ptr&lt;Model&gt; model;</div>
+<div class="line"><span class="lineno">  113</span>    std::unique_ptr&lt;Model&gt; openLoopModel;</div>
+<div class="line"><span class="lineno">  114</span> </div>
+<div class="line"><span class="lineno">  115</span>    std::string modelName;</div>
+<div class="line"><span class="lineno">  116</span>    std::string modelParameters;</div>
+<div class="line"><span class="lineno">  117</span>    <span class="keywordtype">double</span> initialValue = 0.0;</div>
+<div class="line"><span class="lineno">  118</span> </div>
+<div class="line"><span class="lineno">  119</span>    <span class="keywordflow">switch</span> (modelChoice) {</div>
+<div class="line"><span class="lineno">  120</span> </div>
+<div class="line"><span class="lineno">  121</span>    <span class="keywordflow">case</span> 1: {</div>
+<div class="line"><span class="lineno">  122</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;\n--- Параметры модели 1.10 ---\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  123</span> </div>
+<div class="line"><span class="lineno">  124</span>        <span class="keywordtype">double</span> a1 = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите a1&quot;</span>, 0.5);</div>
+<div class="line"><span class="lineno">  125</span>        <span class="keywordtype">double</span> b1 = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите b1&quot;</span>, 0.3);</div>
+<div class="line"><span class="lineno">  126</span>        <span class="keywordtype">double</span> b2 = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите b2&quot;</span>, 0.1);</div>
+<div class="line"><span class="lineno">  127</span> </div>
+<div class="line"><span class="lineno">  128</span>        initialValue = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(</div>
+<div class="line"><span class="lineno">  129</span>            <span class="stringliteral">&quot;Начальная температура, °C&quot;</span>, 0.0</div>
+<div class="line"><span class="lineno">  130</span>        );</div>
+<div class="line"><span class="lineno">  131</span> </div>
+<div class="line"><span class="lineno">  132</span>        model = std::make_unique&lt;Model110&gt;(a1, b1, b2);</div>
+<div class="line"><span class="lineno">  133</span>        openLoopModel = std::make_unique&lt;Model110&gt;(a1, b1, b2);</div>
+<div class="line"><span class="lineno">  134</span> </div>
+<div class="line"><span class="lineno">  135</span>        modelName = <span class="stringliteral">&quot;Model 1.10&quot;</span>;</div>
+<div class="line"><span class="lineno">  136</span> </div>
+<div class="line"><span class="lineno">  137</span>        std::ostringstream parameters;</div>
+<div class="line"><span class="lineno">  138</span>        parameters &lt;&lt; <span class="stringliteral">&quot;a1=&quot;</span> &lt;&lt; a1</div>
+<div class="line"><span class="lineno">  139</span>                   &lt;&lt; <span class="stringliteral">&quot;, b1=&quot;</span> &lt;&lt; b1</div>
+<div class="line"><span class="lineno">  140</span>                   &lt;&lt; <span class="stringliteral">&quot;, b2=&quot;</span> &lt;&lt; b2;</div>
+<div class="line"><span class="lineno">  141</span> </div>
+<div class="line"><span class="lineno">  142</span>        modelParameters = parameters.str();</div>
+<div class="line"><span class="lineno">  143</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  144</span>    }</div>
+<div class="line"><span class="lineno">  145</span> </div>
+<div class="line"><span class="lineno">  146</span>    <span class="keywordflow">case</span> 2: {</div>
+<div class="line"><span class="lineno">  147</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;\n--- Параметры модели 2.2 ---\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  148</span> </div>
+<div class="line"><span class="lineno">  149</span>        <span class="keywordtype">double</span> a = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите a&quot;</span>, 0.5);</div>
+<div class="line"><span class="lineno">  150</span>        <span class="keywordtype">double</span> b = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите b&quot;</span>, 0.3);</div>
+<div class="line"><span class="lineno">  151</span>        <span class="keywordtype">double</span> uMin = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите Umin&quot;</span>, -100.0);</div>
+<div class="line"><span class="lineno">  152</span>        <span class="keywordtype">double</span> uMax = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите Umax&quot;</span>, 100.0);</div>
+<div class="line"><span class="lineno">  153</span> </div>
+<div class="line"><span class="lineno">  154</span>        <span class="keywordflow">if</span> (uMin &gt; uMax) {</div>
+<div class="line"><span class="lineno">  155</span>            std::cout &lt;&lt; <span class="stringliteral">&quot;Ошибка: Umin не может быть больше Umax.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  156</span>            <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  157</span>        }</div>
+<div class="line"><span class="lineno">  158</span> </div>
+<div class="line"><span class="lineno">  159</span>        initialValue = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(</div>
+<div class="line"><span class="lineno">  160</span>            <span class="stringliteral">&quot;Начальная температура, °C&quot;</span>, 0.0</div>
+<div class="line"><span class="lineno">  161</span>        );</div>
+<div class="line"><span class="lineno">  162</span> </div>
+<div class="line"><span class="lineno">  163</span>        model = std::make_unique&lt;Model22&gt;(a, b, uMin, uMax);</div>
+<div class="line"><span class="lineno">  164</span>        openLoopModel = std::make_unique&lt;Model22&gt;(a, b, uMin, uMax);</div>
+<div class="line"><span class="lineno">  165</span> </div>
+<div class="line"><span class="lineno">  166</span>        modelName = <span class="stringliteral">&quot;Model 2.2&quot;</span>;</div>
+<div class="line"><span class="lineno">  167</span> </div>
+<div class="line"><span class="lineno">  168</span>        std::ostringstream parameters;</div>
+<div class="line"><span class="lineno">  169</span>        parameters &lt;&lt; <span class="stringliteral">&quot;a=&quot;</span> &lt;&lt; a</div>
+<div class="line"><span class="lineno">  170</span>                   &lt;&lt; <span class="stringliteral">&quot;, b=&quot;</span> &lt;&lt; b</div>
+<div class="line"><span class="lineno">  171</span>                   &lt;&lt; <span class="stringliteral">&quot;, Umin=&quot;</span> &lt;&lt; uMin</div>
+<div class="line"><span class="lineno">  172</span>                   &lt;&lt; <span class="stringliteral">&quot;, Umax=&quot;</span> &lt;&lt; uMax;</div>
+<div class="line"><span class="lineno">  173</span> </div>
+<div class="line"><span class="lineno">  174</span>        modelParameters = parameters.str();</div>
+<div class="line"><span class="lineno">  175</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  176</span>    }</div>
+<div class="line"><span class="lineno">  177</span> </div>
+<div class="line"><span class="lineno">  178</span>    <span class="keywordflow">case</span> 3: {</div>
+<div class="line"><span class="lineno">  179</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;\n--- Параметры модели 3.4 ---\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  180</span> </div>
+<div class="line"><span class="lineno">  181</span>        <span class="keywordtype">double</span> a = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите a&quot;</span>, 0.1);</div>
+<div class="line"><span class="lineno">  182</span> </div>
+<div class="line"><span class="lineno">  183</span>        initialValue = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(</div>
+<div class="line"><span class="lineno">  184</span>            <span class="stringliteral">&quot;Начальная температура, °C&quot;</span>, 0.0</div>
+<div class="line"><span class="lineno">  185</span>        );</div>
+<div class="line"><span class="lineno">  186</span> </div>
+<div class="line"><span class="lineno">  187</span>        std::cout</div>
+<div class="line"><span class="lineno">  188</span>            &lt;&lt; <span class="stringliteral">&quot;\nВнимание: модель 3.4 не зависит от управляющего &quot;</span></div>
+<div class="line"><span class="lineno">  189</span>            &lt;&lt; <span class="stringliteral">&quot;сигнала PID.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  190</span> </div>
+<div class="line"><span class="lineno">  191</span>        model = std::make_unique&lt;Model34&gt;(a);</div>
+<div class="line"><span class="lineno">  192</span>        openLoopModel = std::make_unique&lt;Model34&gt;(a);</div>
+<div class="line"><span class="lineno">  193</span> </div>
+<div class="line"><span class="lineno">  194</span>        modelName = <span class="stringliteral">&quot;Model 3.4&quot;</span>;</div>
+<div class="line"><span class="lineno">  195</span> </div>
+<div class="line"><span class="lineno">  196</span>        std::ostringstream parameters;</div>
+<div class="line"><span class="lineno">  197</span>        parameters &lt;&lt; <span class="stringliteral">&quot;a=&quot;</span> &lt;&lt; a;</div>
+<div class="line"><span class="lineno">  198</span> </div>
+<div class="line"><span class="lineno">  199</span>        modelParameters = parameters.str();</div>
+<div class="line"><span class="lineno">  200</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><span class="lineno">  201</span>    }</div>
+<div class="line"><span class="lineno">  202</span> </div>
+<div class="line"><span class="lineno">  203</span>    }</div>
+<div class="line"><span class="lineno">  204</span> </div>
+<div class="line"><span class="lineno">  205</span>    <span class="keywordtype">double</span> setpoint = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(</div>
+<div class="line"><span class="lineno">  206</span>        <span class="stringliteral">&quot;\nВведите заданную температуру, °C&quot;</span>, 30.0</div>
+<div class="line"><span class="lineno">  207</span>    );</div>
+<div class="line"><span class="lineno">  208</span> </div>
+<div class="line"><span class="lineno">  209</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;\n--- Параметры PID-регулятора ---\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  210</span> </div>
+<div class="line"><span class="lineno">  211</span>    <span class="keywordtype">double</span> Kp = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите Kp&quot;</span>, 0.5);</div>
+<div class="line"><span class="lineno">  212</span>    <span class="keywordtype">double</span> Ki = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите Ki&quot;</span>, 0.1);</div>
+<div class="line"><span class="lineno">  213</span>    <span class="keywordtype">double</span> Kd = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите Kd&quot;</span>, 0.01);</div>
+<div class="line"><span class="lineno">  214</span>    <span class="keywordtype">double</span> dt = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(<span class="stringliteral">&quot;Введите шаг времени dt, с&quot;</span>, 1.0);</div>
+<div class="line"><span class="lineno">  215</span> </div>
+<div class="line"><span class="lineno">  216</span>    <span class="keywordflow">if</span> (dt &lt;= 0.0) {</div>
+<div class="line"><span class="lineno">  217</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Ошибка: шаг времени должен быть положительным.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  218</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  219</span>    }</div>
+<div class="line"><span class="lineno">  220</span> </div>
+<div class="line"><span class="lineno">  221</span>    <span class="keywordtype">double</span> controlMin = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(</div>
+<div class="line"><span class="lineno">  222</span>        <span class="stringliteral">&quot;Минимальное управляющее воздействие&quot;</span>, -100.0</div>
+<div class="line"><span class="lineno">  223</span>    );</div>
+<div class="line"><span class="lineno">  224</span> </div>
+<div class="line"><span class="lineno">  225</span>    <span class="keywordtype">double</span> controlMax = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(</div>
+<div class="line"><span class="lineno">  226</span>        <span class="stringliteral">&quot;Максимальное управляющее воздействие&quot;</span>, 100.0</div>
+<div class="line"><span class="lineno">  227</span>    );</div>
+<div class="line"><span class="lineno">  228</span> </div>
+<div class="line"><span class="lineno">  229</span>    <span class="keywordflow">if</span> (controlMin &gt; controlMax) {</div>
+<div class="line"><span class="lineno">  230</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Ошибка: минимальное управление больше максимального.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  231</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  232</span>    }</div>
+<div class="line"><span class="lineno">  233</span> </div>
+<div class="line"><span class="lineno">  234</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;\n--- Режим моделирования ---\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  235</span> </div>
+<div class="line"><span class="lineno">  236</span>    <span class="keywordtype">int</span> mode = <a class="code hl_function" href="#abc63a934909c3789922bb878dc007f7e">readInt</a>(</div>
+<div class="line"><span class="lineno">  237</span>        <span class="stringliteral">&quot;1 - Фиксированное количество шагов, &quot;</span></div>
+<div class="line"><span class="lineno">  238</span>        <span class="stringliteral">&quot;2 - До достижения заданной точности&quot;</span>,</div>
+<div class="line"><span class="lineno">  239</span>        1</div>
+<div class="line"><span class="lineno">  240</span>    );</div>
+<div class="line"><span class="lineno">  241</span> </div>
+<div class="line"><span class="lineno">  242</span>    <span class="keywordflow">if</span> (mode != 1 &amp;&amp; mode != 2) {</div>
+<div class="line"><span class="lineno">  243</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Ошибка: неизвестный режим.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  244</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  245</span>    }</div>
+<div class="line"><span class="lineno">  246</span> </div>
+<div class="line"><span class="lineno">  247</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><span class="lineno">  248</span>        <a class="code hl_class" href="class_p_i_d_controller.html">PIDController</a> pid(</div>
+<div class="line"><span class="lineno">  249</span>            Kp, Ki, Kd, dt, controlMin, controlMax</div>
+<div class="line"><span class="lineno">  250</span>        );</div>
+<div class="line"><span class="lineno">  251</span> </div>
+<div class="line"><span class="lineno">  252</span>        <a class="code hl_class" href="class_simulation.html">Simulation</a> simulation(</div>
+<div class="line"><span class="lineno">  253</span>            pid,</div>
+<div class="line"><span class="lineno">  254</span>            *model,</div>
+<div class="line"><span class="lineno">  255</span>            *openLoopModel,</div>
+<div class="line"><span class="lineno">  256</span>            dt</div>
+<div class="line"><span class="lineno">  257</span>        );</div>
+<div class="line"><span class="lineno">  258</span> </div>
+<div class="line"><span class="lineno">  259</span>        <a class="code hl_struct" href="struct_simulation_result.html">SimulationResult</a> result;</div>
+<div class="line"><span class="lineno">  260</span> </div>
+<div class="line"><span class="lineno">  261</span>        <span class="keywordflow">if</span> (mode == 1) {</div>
+<div class="line"><span class="lineno">  262</span>            <span class="keywordtype">int</span> steps = <a class="code hl_function" href="#abc63a934909c3789922bb878dc007f7e">readInt</a>(</div>
+<div class="line"><span class="lineno">  263</span>                <span class="stringliteral">&quot;Введите количество шагов моделирования&quot;</span>, 100</div>
+<div class="line"><span class="lineno">  264</span>            );</div>
+<div class="line"><span class="lineno">  265</span> </div>
+<div class="line"><span class="lineno">  266</span>            <span class="keywordflow">if</span> (steps &lt;= 0) {</div>
+<div class="line"><span class="lineno">  267</span>                std::cout &lt;&lt; <span class="stringliteral">&quot;Ошибка: количество шагов должно быть положительным.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  268</span>                <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  269</span>            }</div>
+<div class="line"><span class="lineno">  270</span> </div>
+<div class="line"><span class="lineno">  271</span>            result = simulation.runFixed(</div>
+<div class="line"><span class="lineno">  272</span>                setpoint, steps, initialValue</div>
+<div class="line"><span class="lineno">  273</span>            );</div>
+<div class="line"><span class="lineno">  274</span>        }</div>
+<div class="line"><span class="lineno">  275</span>        <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  276</span>            <span class="keywordtype">double</span> epsilon = <a class="code hl_function" href="#abab3808c487217c21ade81fc23130330">readDouble</a>(</div>
+<div class="line"><span class="lineno">  277</span>                <span class="stringliteral">&quot;Введите допустимую абсолютную ошибку epsilon, °C&quot;</span>,</div>
+<div class="line"><span class="lineno">  278</span>                0.01</div>
+<div class="line"><span class="lineno">  279</span>            );</div>
+<div class="line"><span class="lineno">  280</span> </div>
+<div class="line"><span class="lineno">  281</span>            <span class="keywordtype">int</span> maxSteps = <a class="code hl_function" href="#abc63a934909c3789922bb878dc007f7e">readInt</a>(</div>
+<div class="line"><span class="lineno">  282</span>                <span class="stringliteral">&quot;Введите максимальное количество шагов&quot;</span>, 1000</div>
+<div class="line"><span class="lineno">  283</span>            );</div>
+<div class="line"><span class="lineno">  284</span> </div>
+<div class="line"><span class="lineno">  285</span>            <span class="keywordflow">if</span> (epsilon &lt;= 0.0 || maxSteps &lt;= 0) {</div>
+<div class="line"><span class="lineno">  286</span>                std::cout &lt;&lt; <span class="stringliteral">&quot;Ошибка: epsilon и число шагов должны быть положительными.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  287</span>                <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  288</span>            }</div>
+<div class="line"><span class="lineno">  289</span> </div>
+<div class="line"><span class="lineno">  290</span>            result = simulation.runUntil(</div>
+<div class="line"><span class="lineno">  291</span>                setpoint, epsilon, maxSteps, initialValue</div>
+<div class="line"><span class="lineno">  292</span>            );</div>
+<div class="line"><span class="lineno">  293</span>        }</div>
+<div class="line"><span class="lineno">  294</span> </div>
+<div class="line"><span class="lineno">  295</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;\n====================================================\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  296</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;              РЕЗУЛЬТАТЫ МОДЕЛИРОВАНИЯ\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  297</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;====================================================\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  298</span> </div>
+<div class="line"><span class="lineno">  299</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Модель: &quot;</span> &lt;&lt; modelName &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  300</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Параметры модели: &quot;</span> &lt;&lt; modelParameters &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  301</span> </div>
+<div class="line"><span class="lineno">  302</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Коэффициенты PID: &quot;</span></div>
+<div class="line"><span class="lineno">  303</span>                  &lt;&lt; <span class="stringliteral">&quot;Kp=&quot;</span> &lt;&lt; Kp</div>
+<div class="line"><span class="lineno">  304</span>                  &lt;&lt; <span class="stringliteral">&quot;, Ki=&quot;</span> &lt;&lt; Ki</div>
+<div class="line"><span class="lineno">  305</span>                  &lt;&lt; <span class="stringliteral">&quot;, Kd=&quot;</span> &lt;&lt; Kd &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  306</span> </div>
+<div class="line"><span class="lineno">  307</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Заданная температура: &quot;</span></div>
+<div class="line"><span class="lineno">  308</span>                  &lt;&lt; setpoint &lt;&lt; <span class="stringliteral">&quot; °C\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  309</span> </div>
+<div class="line"><span class="lineno">  310</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Шаг времени: &quot;</span> &lt;&lt; dt &lt;&lt; <span class="stringliteral">&quot; с\n\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  311</span> </div>
+<div class="line"><span class="lineno">  312</span>        std::cout &lt;&lt; std::left</div>
+<div class="line"><span class="lineno">  313</span>                  &lt;&lt; std::setw(12) &lt;&lt; <span class="stringliteral">&quot;Время, с&quot;</span></div>
+<div class="line"><span class="lineno">  314</span>                  &lt;&lt; std::setw(20) &lt;&lt; <span class="stringliteral">&quot;Уставка, °C&quot;</span></div>
+<div class="line"><span class="lineno">  315</span>                  &lt;&lt; std::setw(20) &lt;&lt; <span class="stringliteral">&quot;Температура, °C&quot;</span></div>
+<div class="line"><span class="lineno">  316</span>                  &lt;&lt; std::setw(20) &lt;&lt; <span class="stringliteral">&quot;Ошибка, °C&quot;</span></div>
+<div class="line"><span class="lineno">  317</span>                  &lt;&lt; std::setw(25) &lt;&lt; <span class="stringliteral">&quot;Управление, отн. ед.&quot;</span></div>
+<div class="line"><span class="lineno">  318</span>                  &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  319</span> </div>
+<div class="line"><span class="lineno">  320</span>        std::ofstream file(<span class="stringliteral">&quot;results.csv&quot;</span>);</div>
+<div class="line"><span class="lineno">  321</span> </div>
+<div class="line"><span class="lineno">  322</span>        <span class="keywordflow">if</span> (!file.is_open()) {</div>
+<div class="line"><span class="lineno">  323</span>            std::cerr &lt;&lt; <span class="stringliteral">&quot;Не удалось создать results.csv\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  324</span>            <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  325</span>        }</div>
+<div class="line"><span class="lineno">  326</span> </div>
+<div class="line"><span class="lineno">  327</span>        <span class="comment">// Названия столбцов сохраняются для совместимости с plot.py.</span></div>
+<div class="line"><span class="lineno">  328</span>        file &lt;&lt; <span class="stringliteral">&quot;Time;Setpoint;Output;OpenLoopOutput;Error;Control;&quot;</span></div>
+<div class="line"><span class="lineno">  329</span>            &lt;&lt; <span class="stringliteral">&quot;Model;ModelParameters;Kp;Ki;Kd;Mode\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  330</span> </div>
+<div class="line"><span class="lineno">  331</span>        <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; result.<a class="code hl_variable" href="struct_simulation_result.html#afe6fa78b720744000dac9a8fccb7a7b1">time</a>.size(); ++i) {</div>
+<div class="line"><span class="lineno">  332</span> </div>
+<div class="line"><span class="lineno">  333</span>            file &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#afe6fa78b720744000dac9a8fccb7a7b1">time</a>[i] &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  334</span>                 &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#ab0f2e5cf5b87a9ff26e6c4a87d811590">setpoint</a>[i] &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  335</span>                 &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#a02efe5eb3a9862ae34eadd86edf41ff4">output</a>[i] &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  336</span>                 &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#aa0062e4bd90d82d952a4d3cee848536b">openLoopOutput</a>[i] &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  337</span>                 &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#a446120d72cef442c2a2fc738c0639121">error</a>[i] &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  338</span>                 &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#a62a23c171e0390c04d308a1842ce9b7d">control</a>[i] &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  339</span>                 &lt;&lt; modelName &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  340</span>                 &lt;&lt; modelParameters &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  341</span>                 &lt;&lt; Kp &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  342</span>                 &lt;&lt; Ki &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  343</span>                 &lt;&lt; Kd &lt;&lt; <span class="charliteral">&#39;;&#39;</span></div>
+<div class="line"><span class="lineno">  344</span>                 &lt;&lt; mode &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  345</span> </div>
+<div class="line"><span class="lineno">  346</span>            std::cout &lt;&lt; std::left</div>
+<div class="line"><span class="lineno">  347</span>                      &lt;&lt; std::setw(12) &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#afe6fa78b720744000dac9a8fccb7a7b1">time</a>[i]</div>
+<div class="line"><span class="lineno">  348</span>                      &lt;&lt; std::setw(20) &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#ab0f2e5cf5b87a9ff26e6c4a87d811590">setpoint</a>[i]</div>
+<div class="line"><span class="lineno">  349</span>                      &lt;&lt; std::setw(20) &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#a02efe5eb3a9862ae34eadd86edf41ff4">output</a>[i]</div>
+<div class="line"><span class="lineno">  350</span>                      &lt;&lt; std::setw(20) &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#a446120d72cef442c2a2fc738c0639121">error</a>[i]</div>
+<div class="line"><span class="lineno">  351</span>                      &lt;&lt; std::setw(25) &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#a62a23c171e0390c04d308a1842ce9b7d">control</a>[i]</div>
+<div class="line"><span class="lineno">  352</span>                      &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  353</span>        }</div>
+<div class="line"><span class="lineno">  354</span> </div>
+<div class="line"><span class="lineno">  355</span>        file.close();</div>
+<div class="line"><span class="lineno">  356</span> </div>
+<div class="line"><span class="lineno">  357</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;\nРезультаты сохранены в results.csv\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  358</span> </div>
+<div class="line"><span class="lineno">  359</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Количество выполненных шагов: &quot;</span></div>
+<div class="line"><span class="lineno">  360</span>                  &lt;&lt; result.<a class="code hl_variable" href="struct_simulation_result.html#afe6fa78b720744000dac9a8fccb7a7b1">time</a>.size() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  361</span> </div>
+<div class="line"><span class="lineno">  362</span>        <span class="keywordflow">if</span> (mode == 2) {</div>
+<div class="line"><span class="lineno">  363</span>            <span class="keywordflow">if</span> (result.<a class="code hl_variable" href="struct_simulation_result.html#aa0ee834b2120b85b9b9c83a445b6b731">toleranceReached</a>) {</div>
+<div class="line"><span class="lineno">  364</span>                std::cout</div>
+<div class="line"><span class="lineno">  365</span>                    &lt;&lt; <span class="stringliteral">&quot;Статус: заданная точность достигнута.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  366</span>            }</div>
+<div class="line"><span class="lineno">  367</span>            <span class="keywordflow">else</span> {</div>
+<div class="line"><span class="lineno">  368</span>                std::cout</div>
+<div class="line"><span class="lineno">  369</span>                    &lt;&lt; <span class="stringliteral">&quot;Статус: достигнут максимальный лимит шагов.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">  370</span>            }</div>
+<div class="line"><span class="lineno">  371</span>        }</div>
+<div class="line"><span class="lineno">  372</span>    }</div>
+<div class="line"><span class="lineno">  373</span>    <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::exception&amp; e) {</div>
+<div class="line"><span class="lineno">  374</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;\nОшибка: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><span class="lineno">  375</span>        <span class="keywordflow">return</span> 1;</div>
+<div class="line"><span class="lineno">  376</span>    }</div>
+<div class="line"><span class="lineno">  377</span> </div>
+<div class="line"><span class="lineno">  378</span>    <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  379</span>}</div>
+<div class="ttc" id="aclass_p_i_d_controller_html"><div class="ttname"><a href="class_p_i_d_controller.html">PIDController</a></div><div class="ttdoc">Дискретный PID-регулятор с защитой anti-windup.</div><div class="ttdef"><b>Определения</b> <a href="_p_i_d_controller_8h_source.html#l00010">PIDController.h:10</a></div></div>
+<div class="ttc" id="aclass_simulation_html"><div class="ttname"><a href="class_simulation.html">Simulation</a></div><div class="ttdoc">Выполняет моделирование системы с PID-регулятором.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00032">Simulation.h:32</a></div></div>
+<div class="ttc" id="amain_8cpp_html_abab3808c487217c21ade81fc23130330"><div class="ttname"><a href="#abab3808c487217c21ade81fc23130330">readDouble</a></div><div class="ttdeci">double readDouble(const std::string &amp;prompt, double defaultValue)</div><div class="ttdoc">Считывает вещественное число из консоли.</div><div class="ttdef"><b>Определения</b> <a href="main_8cpp_source.html#l00024">main.cpp:24</a></div></div>
+<div class="ttc" id="amain_8cpp_html_abc63a934909c3789922bb878dc007f7e"><div class="ttname"><a href="#abc63a934909c3789922bb878dc007f7e">readInt</a></div><div class="ttdeci">int readInt(const std::string &amp;prompt, int defaultValue)</div><div class="ttdoc">Считывает целое число из консоли.</div><div class="ttdef"><b>Определения</b> <a href="main_8cpp_source.html#l00056">main.cpp:56</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html"><div class="ttname"><a href="struct_simulation_result.html">SimulationResult</a></div><div class="ttdoc">Содержит результаты моделирования системы управления.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00015">Simulation.h:15</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_a02efe5eb3a9862ae34eadd86edf41ff4"><div class="ttname"><a href="struct_simulation_result.html#a02efe5eb3a9862ae34eadd86edf41ff4">SimulationResult::output</a></div><div class="ttdeci">std::vector&lt; double &gt; output</div><div class="ttdoc">Выход замкнутой системы.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00018">Simulation.h:18</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_a446120d72cef442c2a2fc738c0639121"><div class="ttname"><a href="struct_simulation_result.html#a446120d72cef442c2a2fc738c0639121">SimulationResult::error</a></div><div class="ttdeci">std::vector&lt; double &gt; error</div><div class="ttdoc">Ошибка регулирования.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00020">Simulation.h:20</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_a62a23c171e0390c04d308a1842ce9b7d"><div class="ttname"><a href="struct_simulation_result.html#a62a23c171e0390c04d308a1842ce9b7d">SimulationResult::control</a></div><div class="ttdeci">std::vector&lt; double &gt; control</div><div class="ttdoc">Управляющее воздействие PID-регулятора.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00021">Simulation.h:21</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_aa0062e4bd90d82d952a4d3cee848536b"><div class="ttname"><a href="struct_simulation_result.html#aa0062e4bd90d82d952a4d3cee848536b">SimulationResult::openLoopOutput</a></div><div class="ttdeci">std::vector&lt; double &gt; openLoopOutput</div><div class="ttdoc">Выход разомкнутой системы.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00019">Simulation.h:19</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_aa0ee834b2120b85b9b9c83a445b6b731"><div class="ttname"><a href="struct_simulation_result.html#aa0ee834b2120b85b9b9c83a445b6b731">SimulationResult::toleranceReached</a></div><div class="ttdeci">bool toleranceReached</div><div class="ttdoc">Признак достижения заданной точности.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00023">Simulation.h:23</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_ab0f2e5cf5b87a9ff26e6c4a87d811590"><div class="ttname"><a href="struct_simulation_result.html#ab0f2e5cf5b87a9ff26e6c4a87d811590">SimulationResult::setpoint</a></div><div class="ttdeci">std::vector&lt; double &gt; setpoint</div><div class="ttdoc">Заданные значения.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00017">Simulation.h:17</a></div></div>
+<div class="ttc" id="astruct_simulation_result_html_afe6fa78b720744000dac9a8fccb7a7b1"><div class="ttname"><a href="struct_simulation_result.html#afe6fa78b720744000dac9a8fccb7a7b1">SimulationResult::time</a></div><div class="ttdeci">std::vector&lt; double &gt; time</div><div class="ttdoc">Моменты времени.</div><div class="ttdef"><b>Определения</b> <a href="_simulation_8h_source.html#l00016">Simulation.h:16</a></div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="abab3808c487217c21ade81fc23130330" name="abab3808c487217c21ade81fc23130330"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abab3808c487217c21ade81fc23130330">&#9670;&#160;</a></span>readDouble()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double readDouble </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>defaultValue</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Считывает вещественное число из консоли. </p>
+<p>Поддерживает ввод десятичной дроби с точкой или запятой. При пустом или некорректном вводе возвращает значение по умолчанию.</p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prompt</td><td>Текст приглашения для ввода. </td></tr>
+    <tr><td class="paramname">defaultValue</td><td>Значение по умолчанию. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Считанное число. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00024">24</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   25</span>{</div>
+<div class="line"><span class="lineno">   26</span>    std::string input;</div>
+<div class="line"><span class="lineno">   27</span> </div>
+<div class="line"><span class="lineno">   28</span>    std::cout &lt;&lt; prompt &lt;&lt; <span class="stringliteral">&quot; (&quot;</span> &lt;&lt; defaultValue &lt;&lt; <span class="stringliteral">&quot;): &quot;</span>;</div>
+<div class="line"><span class="lineno">   29</span>    std::getline(std::cin, input);</div>
+<div class="line"><span class="lineno">   30</span> </div>
+<div class="line"><span class="lineno">   31</span>    <span class="keywordflow">if</span> (input.empty()) <span class="keywordflow">return</span> defaultValue;</div>
+<div class="line"><span class="lineno">   32</span> </div>
+<div class="line"><span class="lineno">   33</span>    <span class="keywordflow">for</span> (<span class="keywordtype">char</span>&amp; c : input) {</div>
+<div class="line"><span class="lineno">   34</span>        <span class="keywordflow">if</span> (c == <span class="charliteral">&#39;,&#39;</span>) c = <span class="charliteral">&#39;.&#39;</span>;</div>
+<div class="line"><span class="lineno">   35</span>    }</div>
+<div class="line"><span class="lineno">   36</span> </div>
+<div class="line"><span class="lineno">   37</span>    std::stringstream ss(input);</div>
+<div class="line"><span class="lineno">   38</span>    <span class="keywordtype">double</span> value;</div>
+<div class="line"><span class="lineno">   39</span>    <span class="keywordtype">char</span> extra;</div>
+<div class="line"><span class="lineno">   40</span> </div>
+<div class="line"><span class="lineno">   41</span>    <span class="keywordflow">if</span> (!(ss &gt;&gt; value) || (ss &gt;&gt; extra)) {</div>
+<div class="line"><span class="lineno">   42</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Некорректный ввод. Используется значение по умолчанию.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   43</span>        <span class="keywordflow">return</span> defaultValue;</div>
+<div class="line"><span class="lineno">   44</span>    }</div>
+<div class="line"><span class="lineno">   45</span> </div>
+<div class="line"><span class="lineno">   46</span>    <span class="keywordflow">return</span> value;</div>
+<div class="line"><span class="lineno">   47</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="abc63a934909c3789922bb878dc007f7e" name="abc63a934909c3789922bb878dc007f7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc63a934909c3789922bb878dc007f7e">&#9670;&#160;</a></span>readInt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int readInt </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>defaultValue</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Считывает целое число из консоли. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">prompt</td><td>Текст приглашения для ввода. </td></tr>
+    <tr><td class="paramname">defaultValue</td><td>Значение по умолчанию. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Считанное целое число. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="main_8cpp_source.html">main.cpp</a> строка <a class="el" href="main_8cpp_source.html#l00056">56</a></p>
+<div class="fragment"><div class="line"><span class="lineno">   57</span>{</div>
+<div class="line"><span class="lineno">   58</span>    std::string input;</div>
+<div class="line"><span class="lineno">   59</span> </div>
+<div class="line"><span class="lineno">   60</span>    std::cout &lt;&lt; prompt &lt;&lt; <span class="stringliteral">&quot; (&quot;</span> &lt;&lt; defaultValue &lt;&lt; <span class="stringliteral">&quot;): &quot;</span>;</div>
+<div class="line"><span class="lineno">   61</span>    std::getline(std::cin, input);</div>
+<div class="line"><span class="lineno">   62</span> </div>
+<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">if</span> (input.empty()) <span class="keywordflow">return</span> defaultValue;</div>
+<div class="line"><span class="lineno">   64</span> </div>
+<div class="line"><span class="lineno">   65</span>    std::stringstream ss(input);</div>
+<div class="line"><span class="lineno">   66</span>    <span class="keywordtype">int</span> value;</div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordtype">char</span> extra;</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">if</span> (!(ss &gt;&gt; value) || (ss &gt;&gt; extra)) {</div>
+<div class="line"><span class="lineno">   70</span>        std::cout &lt;&lt; <span class="stringliteral">&quot;Некорректный ввод. Используется значение по умолчанию.\n&quot;</span>;</div>
+<div class="line"><span class="lineno">   71</span>        <span class="keywordflow">return</span> defaultValue;</div>
+<div class="line"><span class="lineno">   72</span>    }</div>
+<div class="line"><span class="lineno">   73</span> </div>
+<div class="line"><span class="lineno">   74</span>    <span class="keywordflow">return</span> value;</div>
+<div class="line"><span class="lineno">   75</span>}</div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="main_8cpp.html">main.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

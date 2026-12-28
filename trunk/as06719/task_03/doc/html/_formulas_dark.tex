@@ -1,0 +1,80 @@
+\documentclass{article}
+\usepackage{iftex}
+\usepackage{ifthen}
+\usepackage{epsfig}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\color{white}
+\pagecolor{black}
+\ifPDFTeX
+\usepackage{newunicodechar}
+  \makeatletter
+    \def\doxynewunicodechar#1#2{%
+    \@tempswafalse
+    \edef\nuc@tempa{\detokenize{#1}}%
+    \if\relax\nuc@tempa\relax
+      \nuc@emptyargerr
+    \else
+      \edef\@tempb{\expandafter\@car\nuc@tempa\@nil}%
+      \nuc@check
+      \if@tempswa
+        \@namedef{u8:\nuc@tempa}{#2}%
+      \fi
+    \fi
+  }
+  \makeatother
+  \doxynewunicodechar{⁻}{${}^{-}$}% Superscript minus
+  \doxynewunicodechar{²}{${}^{2}$}% Superscript two
+  \doxynewunicodechar{³}{${}^{3}$}% Superscript three
+
+\fi
+\pagestyle{empty}
+\begin{document}
+\[y_{k+1} = a_1 y_k + b_1 u_k + b_2 u_{k-2}
+\]
+\pagebreak
+
+\[y_{k+1} = a y_k + b \cdot \operatorname{sat}(u_k)
+\]
+\pagebreak
+
+\[\operatorname{sat}(u_k) =
+\min\left(u_{\max},\max(u_{\min},u_k)\right)
+\]
+\pagebreak
+
+\[\frac{dy}{dt} = -a y^2
+\]
+\pagebreak
+
+\[y_{k+1} = y_k - \Delta t \cdot a \cdot y_k^2
+\]
+\pagebreak
+
+\[e(t) = g(t) - y(t)
+\]
+\pagebreak
+
+\[u(t) =
+K_p e(t)
++ K_i \int_0^t e(\tau)\,d\tau
++ K_d \frac{de(t)}{dt}
+\]
+\pagebreak
+
+\[u_k =
+K_p e_k
++ K_i \Delta t \sum_{i=0}^{k} e_i
++ K_d \frac{e_k-e_{k-1}}{\Delta t}
+\]
+\pagebreak
+
+\[u_{\min} \leq u_k \leq u_{\max}
+\]
+\pagebreak
+
+\[|e_k| < \varepsilon
+\]
+\pagebreak
+
+\end{document}

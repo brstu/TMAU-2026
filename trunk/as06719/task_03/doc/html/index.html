@@ -1,0 +1,532 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Task 03 - PID Control (Variant 10): Task 03 - PID Control (Variant 10)</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Task 03 - PID Control (Variant 10)<span id="projectnumber">&#160;3.0</span>
+   </div>
+   <div id="projectbrief">Automatic control systems: PID controller and mathematical models</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Task 03 - PID Control (Variant 10) </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p align="center"><a class="anchor" id="md_doc_2readme"></a> </p>
+<p>Министерство образования Республики Беларусь</p>
+<p align="center"></p>
+<p>Учреждение образования</p>
+<p align="center"></p>
+<p>«Брестский государственный технический университет»</p>
+<p align="center"></p>
+<p>Кафедра ИИТ</p>
+<p><br  />
+<br  />
+<br  />
+<br  />
+<br  />
+<br  />
+</p>
+<p align="center"></p>
+<p><b>Практическая работа № 3</b></p>
+<p align="center"></p>
+<p>По дисциплине «Теория и методы автоматического управления»</p>
+<p align="center"></p>
+<p>Тема: «Система автоматического управления на основе ПИД-регулятора»</p>
+<p><br  />
+<br  />
+<br  />
+<br  />
+<br  />
+</p>
+<p align="right"></p>
+<p>Выполнил:</p>
+<p align="right"></p>
+<p>Студент 3-го курса</p>
+<p align="right"></p>
+<p>Группы АС-67</p>
+<p align="right"></p>
+<p>Тюрина Т. А.</p>
+<p align="right"></p>
+<p>Проверил:</p>
+<p align="right"></p>
+<p>Дворанович Д. А.</p>
+<p><br  />
+<br  />
+<br  />
+<br  />
+<br  />
+</p>
+<p align="center"></p>
+<p>Брест 2026</p>
+<p><br  />
+<br  />
+<br  />
+</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Вариант 10</h2>
+<ul>
+<li>Линейная модель: <b><a class="el" href="class_model.html" title="Базовый абстрактный класс математической модели.">Model</a> 1.10</b></li>
+<li>Нелинейная модель: <b><a class="el" href="class_model.html" title="Базовый абстрактный класс математической модели.">Model</a> 2.2</b></li>
+<li>Дифференциальное уравнение: <b><a class="el" href="class_model.html" title="Базовый абстрактный класс математической модели.">Model</a> 3.4</b></li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Цель работы</h2>
+<p>Реализовать систему автоматического управления объектами из практической работы №1 на основе дискретного ПИД-регулятора, обеспечить переключение моделей, два режима симуляции, табличное представление результатов, графическую визуализацию, модульное тестирование и автоматическую генерацию документации.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Задачи работы</h2>
+<ol type="1">
+<li>Реализовать дискретный ПИД-регулятор.</li>
+<li>Реализовать замкнутую систему управления с обратной связью.</li>
+<li>Добавить возможность переключения объектов управления.</li>
+<li>Реализовать два режима моделирования.</li>
+<li>Сохранять результаты моделирования в CSV.</li>
+<li>Построить графики переходных процессов и ошибки регулирования.</li>
+<li>Покрыть программу модульными тестами Google Test.</li>
+<li>Документировать исходный код с помощью Doxygen и опубликовать на GitHub Pages.</li>
+<li>Создать автоматизированный сценарий <span class="tt">run_all.bat</span>.</li>
+<li>Провести инженерный анализ: пошаговая настройка коэффициентов $K_p$, $K_i$, $K_d$ и графики для разных уставок.</li>
+</ol>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+Реализованные модели</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Model 1.10 — дискретная линейная система</h3>
+<p>Уравнение модели:</p>
+<p>$$ y_{k+1} = a_1 y_k + b_1 u_k + b_2 u_{k-2} $$</p>
+<p>Параметры:</p>
+<ul>
+<li>$a_1 = 0.5$;</li>
+<li>$b_1 = 0.3$;</li>
+<li>$b_2 = 0.1$.</li>
+</ul>
+<p>Модель учитывает текущее управляющее воздействие и запаздывающее воздействие на два такта назад.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Model 2.2 — система с ограничением входного сигнала</h3>
+<p>Уравнение модели:</p>
+<p>$$ y_{k+1} = a y_k + b \cdot \mathrm{sat}(u_k) $$</p>
+<p>Параметры:</p>
+<ul>
+<li>$a = 0.5$;</li>
+<li>$b = 0.3$.</li>
+</ul>
+<p>Функция $\mathrm{sat}(u_k)$ ограничивает управляющее воздействие заданным диапазоном $[u_{min}, u_{max}]$.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Model 3.4 — нелинейная непрерывная система</h3>
+<p>Дифференциальное уравнение:</p>
+<p>$$ \frac{dy}{dt} = -a y^2 $$</p>
+<p>Для численного моделирования используется метод Эйлера:</p>
+<p>$$ y_{k+1} = y_k - \Delta t \cdot a \cdot y_k^2 $$</p>
+<blockquote class="doxtable">
+<p><b>Важное ограничение.</b> Уравнение модели 3.4 не содержит управляющего сигнала $u$. Поэтому выход этой модели не регулируется ПИД-регулятором: она приведена как демонстрация свободной динамики объекта и честно отмечена как нерегулируемая. Изменение поведения возможно только через изменение самой математической модели. Это ограничение не является ошибкой реализации. </p>
+</blockquote>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+PITCHING</h2>
+<p>В первой практической работе я реализовала три математические модели систем автоматического управления, а во второй добавила автоматизированное тестирование для проверки корректности их работы.</p>
+<p>В третьей практической работе я решила перейти от простого моделирования к полноценному исследованию управления системой. Для этого я реализовала PID-регулятор, который позволяет влиять на поведение объекта и приближать его выходное значение к заданной уставке.</p>
+<p>Я добавила два режима моделирования: с фиксированным количеством шагов и до достижения заданной точности. Также предусмотрела настройку коэффициентов регулятора, сохранение результатов в CSV-файл и построение графиков переходных процессов и ошибок регулирования.</p>
+<p>Итогом работы стала программа, которая позволяет не только моделировать математические модели, анализировать качество управления, сравнивать результаты и исследовать влияние настроек PID-регулятора на поведение системы.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Теоретическая часть</h2>
+<p>Ошибка регулирования:</p>
+<p>$$ e(t) = g(t) - y(t) $$</p>
+<p>где $g(t)$ — заданное значение (уставка), $y(t)$ — текущий выход объекта.</p>
+<p>Непрерывный закон ПИД-регулирования:</p>
+<p>$$ u(t) = K_p e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d \frac{de(t)}{dt} $$</p>
+<p>Дискретная позиционная форма, реализованная в программе:</p>
+<p>$$ u_k = K_p e_k + K_i \sum_{i=0}^{k} e_i \Delta t + K_d \frac{e_k - e_{k-1}}{\Delta t} $$</p>
+<p>где:</p>
+<ul>
+<li>$k$ — номер временного шага;</li>
+<li>$\Delta t$ — шаг моделирования;</li>
+<li>$e_k$ — ошибка на текущем шаге;</li>
+<li>$e_{k-1}$ — ошибка на предыдущем шаге.</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+Составляющие регулятора</h3>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Составляющая  </th><th class="markdownTableHeadNone">Назначение  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">P — пропорциональная  </td><td class="markdownTableBodyNone">Реагирует на текущую ошибку  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">I — интегральная  </td><td class="markdownTableBodyNone">Устраняет накопленную статическую ошибку  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">D — дифференциальная  </td><td class="markdownTableBodyNone">Демпфирует колебания по скорости изменения ошибки  </td></tr>
+</table>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+Ограничение управляющего сигнала и anti-windup</h3>
+<p>Управляющее воздействие ограничено физическими пределами исполнительного устройства $[u_{min}, u_{max}]$. При насыщении текущее приращение интеграла откатывается назад, чтобы интегральная сумма не «раскручивалась» и система быстро выходила из насыщения. Это предотвращает некорректную работу регулятора при достижении ограничений актуатора.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+Структура проекта</h2>
+<div class="fragment"><div class="line">task_03/</div>
+<div class="line">│</div>
+<div class="line">├── src/</div>
+<div class="line">│   ├── main.cpp</div>
+<div class="line">│   ├── Model.cpp</div>
+<div class="line">│   ├── Model.h</div>
+<div class="line">│   ├── PIDController.cpp</div>
+<div class="line">│   ├── PIDController.h</div>
+<div class="line">│   ├── Simulation.cpp</div>
+<div class="line">│   ├── Simulation.h</div>
+<div class="line">│   └── plot.py</div>
+<div class="line">│</div>
+<div class="line">├── test/</div>
+<div class="line">│   ├── test_pid.cpp</div>
+<div class="line">│   └── test_simulation.cpp</div>
+<div class="line">│</div>
+<div class="line">├── doc/</div>
+<div class="line">│   ├── readme.md</div>
+<div class="line">│   ├── images/</div>
+<div class="line">│   └── html/</div>
+<div class="line">│</div>
+<div class="line">├── results.csv</div>
+<div class="line">├── Doxyfile</div>
+<div class="line">├── CMakeLists.txt</div>
+<div class="line">└── run_all.bat</div>
+</div><!-- fragment --><p>Назначение каталогов и файлов:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Файл или каталог  </th><th class="markdownTableHeadNone">Назначение  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">src/</span>  </td><td class="markdownTableBodyNone">Исходный код программы на C++ и Python  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="main_8cpp.html">src/main.cpp</a></span>  </td><td class="markdownTableBodyNone">Главная функция, ввод параметров и запуск симуляции  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_p_i_d_controller_8cpp.html">src/PIDController.cpp</a></span>, <span class="tt"><a class="el" href="_p_i_d_controller_8h.html">src/PIDController.h</a></span>  </td><td class="markdownTableBodyNone">Реализация ПИД-регулятора  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_simulation_8cpp.html">src/Simulation.cpp</a></span>, <span class="tt"><a class="el" href="_simulation_8h.html">src/Simulation.h</a></span>  </td><td class="markdownTableBodyNone">Реализация моделирования, режимы 1 и 2  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_model_8cpp.html">src/Model.cpp</a></span>, <span class="tt"><a class="el" href="_model_8h.html">src/Model.h</a></span>  </td><td class="markdownTableBodyNone">Интерфейс и математические модели объектов  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">src/plot.py</span>  </td><td class="markdownTableBodyNone">Построение графиков с помощью Matplotlib  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">test/</span>  </td><td class="markdownTableBodyNone">Модульные тесты Google Test  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">doc/</span>  </td><td class="markdownTableBodyNone">Документация и отчёт  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="readme_8md.html">doc/readme.md</a></span>  </td><td class="markdownTableBodyNone">Основной отчёт по лабораторной работе  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">doc/images/</span>  </td><td class="markdownTableBodyNone">Изображения, вставляемые в отчёт  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">doc/html/</span>  </td><td class="markdownTableBodyNone">Сгенерированная HTML-документация Doxygen  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">build/</span>  </td><td class="markdownTableBodyNone">Результаты сборки проекта  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">results.csv</span>  </td><td class="markdownTableBodyNone">Табличные результаты симуляции  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Doxyfile</span>  </td><td class="markdownTableBodyNone">Настройки генерации документации  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">CMakeLists.txt</span>  </td><td class="markdownTableBodyNone">Конфигурация сборки CMake  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">run_all.bat</span>  </td><td class="markdownTableBodyNone">Автоматизация сборки, тестирования и документирования  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+Режимы моделирования</h2>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Режим 1 — фиксированное количество шагов</h3>
+<p>Моделирование выполняется в течение заданного пользователем числа временных шагов $n$. Пользователь задаёт уставку, начальное значение объекта, количество шагов и коэффициенты $K_p$, $K_i$, $K_d$.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+Режим 2 — до достижения заданной точности</h3>
+<p>Моделирование продолжается до достижения критерия:</p>
+<p>$$ |e_k| &lt; \varepsilon $$</p>
+<p>где $\varepsilon$ — допустимая абсолютная ошибка. Дополнительно задаётся максимальное количество шагов <span class="tt">maxSteps</span>, чтобы предотвратить бесконечное моделирование при расходящемся процессе.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
+Формат CSV</h2>
+<p>Файл <span class="tt">task_03/results.csv</span>, разделитель столбцов — точка с запятой <span class="tt">;</span>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Столбец  </th><th class="markdownTableHeadNone">Значение  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Time</span>  </td><td class="markdownTableBodyNone">Время моделирования  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Setpoint</span>  </td><td class="markdownTableBodyNone">Заданное значение  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Output</span>  </td><td class="markdownTableBodyNone">Выход объекта с регулятором  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">OpenLoopOutput</span>  </td><td class="markdownTableBodyNone">Выход объекта без регулятора  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Error</span>  </td><td class="markdownTableBodyNone">Ошибка регулирования  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Control</span>  </td><td class="markdownTableBodyNone">Управляющее воздействие  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_model.html" title="Базовый абстрактный класс математической модели.">Model</a></span>  </td><td class="markdownTableBodyNone">Название модели  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">ModelParameters</span>  </td><td class="markdownTableBodyNone">Параметры модели  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Kp</span>  </td><td class="markdownTableBodyNone">Пропорциональный коэффициент  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Ki</span>  </td><td class="markdownTableBodyNone">Интегральный коэффициент  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Kd</span>  </td><td class="markdownTableBodyNone">Дифференциальный коэффициент  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Mode</span>  </td><td class="markdownTableBodyNone">Номер режима моделирования  </td></tr>
+</table>
+<p>CSV используется скриптом <span class="tt">plot.py</span> как источник данных для графиков.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
+Графическая визуализация</h2>
+<p>Графики строятся скриптом <span class="tt">src/plot.py</span> на библиотеке Matplotlib. Изображения сохраняются в <span class="tt">doc/images/</span>. Скрипт читает <span class="tt">results.csv</span>, определяет модель и режим по первой строке и формирует имя файла по шаблону:</p>
+<div class="fragment"><div class="line">{Model}_setpoint_{Setpoint:g}_mode_{Mode}_transition.png</div>
+<div class="line">{Model}_setpoint_{Setpoint:g}_mode_{Mode}_error.png</div>
+</div><!-- fragment --><p>где <span class="tt">:g</span> — формат, убирающий лишние нули (<span class="tt">30.0</span> превращается в <span class="tt">30</span>).</p>
+<p><b>График 1 — переходный процесс.</b> Четыре линии: зелёная — объект без регулятора, синяя — выход с ПИД-регулятором, красная — управляющее воздействие, чёрная пунктирная — заданное значение. Оси: X — время, Y — значение в условных единицах.</p>
+<p><b>График 2 — ошибка регулирования.</b> Фиолетовая линия — изменение ошибки, чёрная пунктирная — нулевая ошибка. Оси: X — время, Y — отклонение в условных единицах.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
+Как получить графики для всех комбинаций</h3>
+<p>Поскольку <span class="tt">plot.py</span> строит графики по одному прогону за раз (читает весь <span class="tt">results.csv</span>), для каждой комбинации «модель + уставка + режим» необходимо:</p>
+<ol type="1">
+<li>Запустить программу с нужными параметрами — она создаст <span class="tt">results.csv</span>.</li>
+<li>Запустить <span class="tt">python src/plot.py</span> — появятся два PNG в <span class="tt">doc/images/</span>.</li>
+</ol>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
+Настройка коэффициентов регулятора</h2>
+<p>Метод — последовательный подбор. Для каждого шага фиксируются фактические $K_p$, $K_i$, $K_d$, уставка и режим; ниже приведены результаты реальных запусков.</p>
+<p><b>Шаг 0. Начальные значения.</b> $K_p = {{...}}$, $K_i = {{...}}$, $K_d = {{...}}$.</p>
+<p><b>Шаг 1. Только пропорциональная составляющая.</b> $K_p = {{...}}$. Наблюдаемый выход $y_{уст} = {{...}}$, статическая ошибка ${{...}}\,%$. Вывод: P-составляющая ускоряет реакцию, но оставляет статическую ошибку.</p>
+<p><b>Шаг 2. Увеличение $K_p$.</b> $K_p = {{...}}$. Реакция ускоряется, статическая ошибка уменьшается до ${{...}}\,%$. При дальнейшем росте $K_p$ появляются колебания и перерегулирование ${{...}}\,%$.</p>
+<p><b>Шаг 3. Добавление интегральной составляющей.</b> $K_i = {{...}}$. Статическая ошибка устранена ($y_{уст} = {{...}}$), но появляется перерегулирование ${{...}}\,%$ и затянутые колебания.</p>
+<p><b>Шаг 4. Добавление дифференциальной составляющей.</b> $K_d = {{...}}$. Колебания демпфируются, перерегулирование снижается до ${{...}}\,%$. При избыточном $K_d$ контур теряет устойчивость из-за усиления шума ошибки.</p>
+<p><b>Итоговые значения:</b> $K_p = {{...}}$, $K_i = {{...}}$, $K_d = {{...}}$.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Шаг  </th><th class="markdownTableHeadNone">Регулятор  </th><th class="markdownTableHeadNone">y_уст  </th><th class="markdownTableHeadNone">Перерегулирование, %  </th><th class="markdownTableHeadNone">t_рег, такт  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">П  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">П  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone">ПИ  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">4  </td><td class="markdownTableBodyNone">ПИД  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+</table>
+<p>Фрагмент процесса при итоговых коэффициентах (режим 1):</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">k  </th><th class="markdownTableHeadNone">g  </th><th class="markdownTableHeadNone">e_k  </th><th class="markdownTableHeadNone">u_k  </th><th class="markdownTableHeadNone">y_k  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">0  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">...  </td><td class="markdownTableBodyNone">...  </td><td class="markdownTableBodyNone">...  </td><td class="markdownTableBodyNone">...  </td><td class="markdownTableBodyNone">...  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+Переходные процессы для разных заданных значений</h2>
+<p>Ниже — графики для нескольких уставок и обоих режимов при итоговых настройках. Все изображения берутся из <span class="tt">doc/images/</span> и имеют имена, сформированные <span class="tt">plot.py</span>.</p>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
+Model 1.10, уставка 10, режим 1</h3>
+<div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+1.10_setpoint_10_mode_1_transition.png "Переходный процесс"</div></div>
+    <div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+1.10_setpoint_10_mode_1_error.png "Ошибка регулирования"</div></div>
+    <h3 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
+Model 1.10, уставка 30, режим 1</h3>
+<div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+1.10_setpoint_30_mode_1_transition.png "Переходный процесс"</div></div>
+    <div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+1.10_setpoint_30_mode_1_error.png "Ошибка регулирования"</div></div>
+    <h3 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+Model 1.10, уставка 50, режим 1</h3>
+<div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+1.10_setpoint_50_mode_1_transition.png "Переходный процесс"</div></div>
+    <div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+1.10_setpoint_50_mode_1_error.png "Ошибка регулирования"</div></div>
+    <h3 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
+Model 1.10, уставка 30, режим 2</h3>
+<div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+1.10_setpoint_30_mode_2_transition.png "Переходный процесс"</div></div>
+    <div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+1.10_setpoint_30_mode_2_error.png "Ошибка регулирования"</div></div>
+    <h3 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
+Model 2.2, уставка 30, режим 1</h3>
+<div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+2.2_setpoint_30_mode_1_transition.png "Переходный процесс"</div></div>
+    <div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+2.2_setpoint_30_mode_1_error.png "Ошибка регулирования"</div></div>
+    <h3 class="doxsection"><a class="anchor" id="autotoc_md34"></a>
+Model 3.4, уставка 30, режим 1</h3>
+<div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+3.4_setpoint_30_mode_1_transition.png "Свободная динамика"</div></div>
+    <div class="image">
+<img src="images/Model" alt=""/>
+<div class="caption">
+3.4_setpoint_30_mode_1_error.png "Ошибка регулирования"</div></div>
+    <blockquote class="doxtable">
+<p>Если для какой-то комбинации график ещё не построен — запусти программу с нужными параметрами, затем <span class="tt">python src/plot.py</span>, и файл появится в <span class="tt">doc/images/</span> с именем по шаблону из раздела «Графическая визуализация». </p>
+</blockquote>
+<p>Сводная таблица результатов по уставкам:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Модель  </th><th class="markdownTableHeadNone">Уставка  </th><th class="markdownTableHeadNone">Режим  </th><th class="markdownTableHeadNone">y_уст  </th><th class="markdownTableHeadNone">Перерегулирование, %  </th><th class="markdownTableHeadNone">t_рег, такт  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">1.10  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">1.10  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">2  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">2.2  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">{{...}}  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">3.4  </td><td class="markdownTableBodyNone">{{...}}  </td><td class="markdownTableBodyNone">1  </td><td class="markdownTableBodyNone">не регулируется  </td><td class="markdownTableBodyNone">—  </td><td class="markdownTableBodyNone">—  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="autotoc_md36"></a>
+Анализ результатов</h2>
+<ul>
+<li>На модели 1.10 итоговая настройка обеспечивает выход на уставку с перерегулированием ${{...}}\,%$ за ${{...}}$ тактов. Запаздывание $u_{k-2}$ учитывается регулятором через обратную связь по выходу.</li>
+<li>На модели 2.2 насыщение входа ограничивает скорость нарастания; при больших уставках регулятор на первых тактах упирается в предел $u_{max}$, но за счёт anti-windup перерегулирование не растёт.</li>
+<li>Модель 3.4 не зависит от $u$, поэтому ПИД-регулирование её выхода невозможно. На графике видно только свободное затухание по закону $</li>
+</ul>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
