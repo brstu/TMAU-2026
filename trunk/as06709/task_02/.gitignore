@@ -1,0 +1,7 @@
+.vs/
+build/
+out/
+coverage/
+*.exe
+*.obj
+*.vsidx
