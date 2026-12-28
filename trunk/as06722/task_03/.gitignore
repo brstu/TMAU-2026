@@ -1,0 +1,6 @@
+build/
+out/
+results.csv
+results.png
+*.gcda
+*.gcno
