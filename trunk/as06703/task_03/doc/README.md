@@ -62,7 +62,7 @@ $$
 \begin{aligned}
 I_k &= I_{k-1} + K_i e_k \Delta t, \\
 D_k &= K_d \frac{e_k - e_{k-1}}{\Delta t}, \\
-u_k &= \operatorname{clamp}\left(K_p e_k + I_k + D_k,\; u_{\min},\; u_{\max}\right).
+u_k &= \mathrm{clamp}\left(K_p e_k + I_k + D_k,\; u_{\min},\; u_{\max}\right).
 \end{aligned}
 $$
 
@@ -103,9 +103,9 @@ $$
 Теоретическая проверка установившегося режима для Model 3.8 при $y^* = 1$:
 
 $$
-0 = -a_1 y^* - a_2 (y^*)^2 + b u^*
+0 = -a_1 y^{*} - a_2 (y^{*})^2 + b u^{*}
 \;\Rightarrow\;
-u^* = 0.5\cdot 1 + 0.1\cdot 1^2 = 0.6.
+u^{*} = 0.5\cdot 1 + 0.1\cdot 1^2 = 0.6.
 $$
 
 Расчётное значение $u_{100} = 0.5997$ совпадает с аналитическим.
