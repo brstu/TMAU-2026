@@ -1,0 +1,2 @@
+add_executable(as06813_task_02 main.cpp)
+target_compile_features(as06813_task_02 PRIVATE cxx_std_17)
